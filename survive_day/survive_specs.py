@@ -133,14 +133,39 @@ class SurviveDayEnvSpec(SimpleEmbodimentEnvSpec):
         )
 
 
-def make_env(world_seed, action_repeat=1, strip_reward=False):
+def normalize_resolution(value, default=64):
+    """把显式尺寸 / 自动检测结果归一成 (width, height)。
+
+    接受 128 或 (128, 128) 或 [128, 96]；None / 空串 -> 默认 64。
+    非法值一律回退默认，避免学生声明写错就把评测搞崩。
+    """
+    if value is None or value == "":
+        return (default, default)
+    try:
+        if isinstance(value, (int, float)):
+            width = height = int(value)
+        else:
+            pair = tuple(value)
+            if len(pair) != 2:
+                return (default, default)
+            width, height = int(pair[0]), int(pair[1])
+    except (TypeError, ValueError):
+        return (default, default)
+    if width < 48 or height < 48 or width > 512 or height > 512:
+        return (default, default)
+    return (width, height)
+
+
+def make_env(world_seed, action_repeat=1, strip_reward=False, resolution=(64, 64)):
     """创建一个带死亡判定和存活奖励的环境。
 
     直接用 EnvSpec.make()，不经过 gym.make 的 TimeLimit。
     24000 刻的限制由 Malmo 的 ServerQuitFromTimeUp 和包装器共同保证。
     每个种子单独构造规格，因为世界生成器在规格初始化时就把种子写进 XML。
+    resolution 默认 64×64；显式声明用 normalize_resolution 归一化。
     """
-    spec = SurviveDayEnvSpec(world_seed=world_seed)
+    size = normalize_resolution(resolution)
+    spec = SurviveDayEnvSpec(world_seed=world_seed, resolution=size)
     env = spec.make()
     return SurviveDayWrapper(
         env,

@@ -41,6 +41,7 @@ def _vec(args, expert=True):
         "action_repeat": args.action_repeat,
         "display": os.environ.get("DISPLAY"),
         "launch_stagger": 0.0 if args.env == "mock" else args.start_delay,
+        "pov_size": int(getattr(args, "pov_size", 64) or 64),
         "env_vars": {k: os.environ[k] for k in ("JAVA_HOME", "PATH", "MINERL_GRADLE_USER_HOME") if k in os.environ},
     }
     return SubprocVecEnv(args.num_envs, spec)
@@ -186,7 +187,8 @@ def cmd_eval(args):
     env_vars = {k: os.environ[k] for k in ("DISPLAY", "JAVA_HOME", "PATH") if k in os.environ}
     report = evaluate_parallel(args.agent, args.checkpoint, seeds=seeds, task=args.task,
                                action_repeat=args.action_repeat, workers=args.workers, record=args.record,
-                               out_dir=args.run, env_kind=args.env, env_vars=env_vars)
+                               out_dir=args.run, env_kind=args.env, env_vars=env_vars,
+                               pov_size=args.pov_size)
     out = args.out or os.path.join(args.run, f"eval_{args.agent}.json")
     write_report(report, out)
     print(f"{args.agent}: 中位存活 {report['median_survival_steps']}，活过一天 {report['survived_day_count']}/"
@@ -231,6 +233,8 @@ def main(argv=None):
         p.add_argument("--action-repeat", type=int, default=8)
         p.add_argument("--device", default="auto")
         p.add_argument("--seed", type=int, default=0)
+        p.add_argument("--pov-size", type=int, default=64,
+                       help="画面边长（48-512），训练与评测需一致")
         if envs:
             p.add_argument("--num-envs", type=int, default=8)
             p.add_argument("--start-delay", type=float, default=3.0)

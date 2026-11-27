@@ -196,8 +196,9 @@ def num_actions():
     return NUM_MACROS
 
 
-def make_base_factory(kind="minerl", privileged=True, action_repeat=8, **mock_kwargs):
-    """返回 base_factory(seed)。kind = minerl | mock。"""
+def make_base_factory(kind="minerl", privileged=True, action_repeat=8,
+                      resolution=(64, 64), **mock_kwargs):
+    """返回 base_factory(seed)。kind = minerl | mock。resolution 传画面尺寸。"""
     if kind == "mock":
         from mc_rl.mock_env import MockSurviveEnv
 
@@ -210,11 +211,13 @@ def make_base_factory(kind="minerl", privileged=True, action_repeat=8, **mock_kw
         if privileged:
             from mc_rl.privileged import make_privileged_env
 
-            env = make_privileged_env(seed, action_repeat=action_repeat)
+            env = make_privileged_env(seed, action_repeat=action_repeat,
+                                      resolution=resolution)
         else:
             from survive_day import make_env
 
-            env = make_env(seed, action_repeat=action_repeat, strip_reward=False)
+            env = make_env(seed, action_repeat=action_repeat, strip_reward=False,
+                           resolution=resolution)
         from mc_rl.privileged import set_world_seed
 
         def set_seed(new_seed):

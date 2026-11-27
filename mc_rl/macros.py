@@ -156,7 +156,10 @@ def expand(name, state, repeat):
             {"place": "furnace"},
         ]
     if name == "smelt_meat":
-        item = "cooked_beef" if state.get("beef", 0) >= 1 else "cooked_porkchop"
+        raw_to_cooked = {"beef": "cooked_beef", "porkchop": "cooked_porkchop",
+                         "mutton": "cooked_mutton", "chicken": "cooked_chicken"}
+        item = next((cooked for raw, cooked in raw_to_cooked.items()
+                     if state.get(raw, 0) >= 1), "cooked_beef")
         return [_face_table(state, repeat, "furnace_offset"), {"nearbySmelt": item}]
     if name == "place_torch":
         return [
@@ -192,5 +195,5 @@ def action_mask(state):
     off("craft_furnace", near and state["cobblestone"] >= 8)
     off("place_furnace", state["furnace"] >= 1)
     fuel = state["planks"] + state["coal"] + state["log"]
-    off("smelt_meat", state.get("furnace_near", 0.0) > 0.5 and state["beef"] + state["porkchop"] >= 1 and fuel >= 1)
+    off("smelt_meat", state.get("furnace_near", 0.0) > 0.5 and state["raw_meat"] >= 1 and fuel >= 1)
     return mask

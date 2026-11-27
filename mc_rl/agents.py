@@ -26,9 +26,11 @@ class MacroAgent:
       （合成/装备/放置只在第一刻发），所以 action_repeat=1 和 8 下行为一致。
     """
 
-    def __init__(self, task="survive_day", action_repeat=TRAIN_REPEAT):
+    def __init__(self, task="survive_day", action_repeat=TRAIN_REPEAT, pov_size=64):
         self.task_index = TASK_INDEX[task]
         self.action_repeat = action_repeat
+        # 评测脚本读这个属性决定给多大的画面；老提交没有时用默认 64。
+        self.pov_size = pov_size
         self._env = None
         self.reset()
 
@@ -87,7 +89,8 @@ class MacroAgent:
 
 
 class PolicyAgent(MacroAgent):
-    def __init__(self, model, task="survive_day", device="cpu", deterministic=False, seed=0):
+    def __init__(self, model, task="survive_day", device="cpu", deterministic=False, seed=0,
+                 pov_size=64):
         self.model = model.to(device).eval()
         self.device = device
         self.deterministic = deterministic
@@ -95,7 +98,7 @@ class PolicyAgent(MacroAgent):
         import torch
 
         torch.manual_seed(seed)  # 采样可复现
-        super().__init__(task)
+        super().__init__(task, pov_size=pov_size)
 
     def choose(self, observation, state):
         import torch
@@ -104,7 +107,7 @@ class PolicyAgent(MacroAgent):
 
         batch = {
             "vec": vectorize(state, self.task_index, len(TASKS))[None],
-            "pov": pov_array(observation)[None],
+            "pov": pov_array(observation, self.pov_size)[None],
             "mask": action_mask(state)[None],
         }
         with torch.no_grad():

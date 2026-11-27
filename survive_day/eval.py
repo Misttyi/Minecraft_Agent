@@ -5,7 +5,28 @@ import json
 
 from survive_day.constants import EVAL_SEEDS
 from survive_day.scoring import check_seeds, summarize
-from survive_day.survive_specs import make_env
+from survive_day.survive_specs import make_env, normalize_resolution
+
+
+DEFAULT_POV_SIZE = 64
+
+
+def agent_pov_size(agent):
+    """读 agent 声明的画面尺寸。
+
+    - agent.pov_size 显式给出（整数或二元组）-> 用它；
+    - 置空（None / ""）-> 自动检测：尝试从 agent.model 的配置推断，取不到用 64；
+    - 没有这个属性（老提交）-> 默认 64，行为完全不变。
+
+    这里只决定"环境给多大的 pov"；自定义策略仍需自己把该尺寸的画面喂给自己的网络。
+    """
+    explicit = getattr(agent, "pov_size", None)
+    if explicit not in (None, ""):
+        return normalize_resolution(explicit)
+    # 置空或老提交：自动检测。框架自带的 PovEncoder 固定吃 64×64。
+    model = getattr(agent, "model", None)
+    detected = getattr(model, "pov_size", None)
+    return normalize_resolution(detected, default=DEFAULT_POV_SIZE)
 
 
 def _plain(value):
@@ -18,8 +39,9 @@ def _plain(value):
     return value
 
 
-def run_episode(agent, seed, action_repeat):
-    env = make_env(seed, action_repeat=action_repeat, strip_reward=True)
+def run_episode(agent, seed, action_repeat, resolution=(64, 64)):
+    env = make_env(seed, action_repeat=action_repeat, strip_reward=True,
+                   resolution=resolution)
     try:
         observation = env.reset()
         done = False
@@ -47,8 +69,10 @@ def evaluate(agent, seeds=EVAL_SEEDS, action_repeat=1):
     """agent(observation, env) -> action。奖励已被评测包装器丢掉。"""
     selected = tuple(seeds)
     check_seeds(selected)
+    resolution = agent_pov_size(agent)
     episodes = [
-        run_episode(agent, seed, action_repeat=action_repeat) for seed in selected
+        run_episode(agent, seed, action_repeat=action_repeat, resolution=resolution)
+        for seed in selected
     ]
     return summarize(episodes)
 

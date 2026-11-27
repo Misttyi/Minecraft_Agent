@@ -9,6 +9,10 @@ import torch
 from torch import nn
 from torch.distributions import Categorical
 
+# PovEncoder 卷积后统一池化到 4×4，再进固定大小的 Linear。
+# 这样任意分辨率（含默认 64）都能用同一套权重；64 输入下 4×4 恒等，老 checkpoint 兼容。
+POV_POOL = (4, 4)
+
 NEG_INF = -1e8
 
 
@@ -25,8 +29,9 @@ class PovEncoder(nn.Module):
             _init(nn.Conv2d(3, 32, 8, stride=4), 2 ** 0.5), nn.ReLU(),
             _init(nn.Conv2d(32, 64, 4, stride=2), 2 ** 0.5), nn.ReLU(),
             _init(nn.Conv2d(64, 64, 3, stride=1), 2 ** 0.5), nn.ReLU(),
+            nn.AdaptiveAvgPool2d(POV_POOL),  # 任意尺寸 -> 固定 4×4；无参数，老权重兼容
             nn.Flatten(),
-            _init(nn.Linear(64 * 4 * 4, out_dim), 2 ** 0.5), nn.ReLU(),
+            _init(nn.Linear(64 * POV_POOL[0] * POV_POOL[1], out_dim), 2 ** 0.5), nn.ReLU(),
         )
 
     def forward(self, pov):

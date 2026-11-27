@@ -88,10 +88,14 @@ class SpecificationTests(unittest.TestCase):
                 "wooden_sword": 8,
                 "beef": 16,
                 "porkchop": 16,
+                "mutton": 16,
+                "chicken": 16,
                 "coal": 16,
                 "torch": 32,
                 "cooked_beef": 64,
                 "cooked_porkchop": 64,
+                "cooked_mutton": 64,
+                "cooked_chicken": 64,
             },
         )
         self.assertTrue(all(item["amount"] == 1 for item in REWARD_SCHEDULE))
@@ -99,7 +103,7 @@ class SpecificationTests(unittest.TestCase):
     def test_craft_lists_do_not_overlap(self):
         self.assertFalse(set(CRAFT_ITEMS) & set(NEARBY_CRAFT_ITEMS) - {"none"})
         self.assertFalse(set(CRAFT_ITEMS) & set(NEARBY_SMELT_ITEMS) - {"none"})
-        for item in ("beef", "porkchop", "cooked_beef", "log"):
+        for item in ("beef", "porkchop", "mutton", "chicken", "cooked_beef", "log"):
             self.assertIn(item, INVENTORY_ITEMS)
 
     def test_vector_features_leave_out_the_image(self):

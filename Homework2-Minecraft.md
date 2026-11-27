@@ -1,5 +1,7 @@
 # 大作业2：在 Minecraft 里活过一天
 
+> **当前版本 v1.1.0（2026-11-27）**。开始做和提交前请看仓库根目录的 `CHANGELOG.md`，确认你手上的版本、以及有没有需要迁移的地方。提问请注明版本号。
+
 用 MineRL 0.4.4 训练一个智能体，在真实 Minecraft 生存世界里从清晨活到第二天（24000 游戏刻）。你可以用强化学习、模仿学习，或两者结合。
 
 本文件包含环境搭建、任务说明、要写什么代码、怎么训练评测、提交什么、怎么评分。
@@ -512,7 +514,7 @@ python -c "from submission import agent; print(callable(agent))"
 | 1   | 0   | 采原木 `wood`         | 2400  | 收 3 原木     | log1(40) → log3(35,log1) → log5(25,log3)                                                                                         |
 | 2   | 1   | 基础合成 `craft`       | 3600  | 放下工作台      | log1(10) → log3(10,log1) → planks(15,log1) → stick(15,planks) → table(20,planks) → placed(30,table)                              |
 | 3   | 2   | 木制工具 `tools`       | 6000  | 合成木镐       | log3(10) → table(10,log3) → placed(10,table) → sword(25,placed) → pickaxe(25,placed) → wield(20,sword)                           |
-| 4   | 2   | 狩猎 `hunt`          | 6000  | 得 1 块肉     | meat1(50) → meat3(25,meat1) → healthy(25,meat1,局末)                                                                               |
+| 4   | 2   | 狩猎 `hunt`          | 6000  | 得 1 块肉（牛 / 猪 / 羊 / 鸡的生肉熟肉均计入） | meat1(50) → meat3(25,meat1) → healthy(25,meat1,局末)                                                                               |
 | 5   | 2   | 进食 `eat`           | 7200  | 吃下一块肉      | meat1(30) → hold(15,meat1) → ate(35,hold) → fed(20,ate,局末)                                                                       |
 | 6   | 1   | 挖坑封顶 `shelter`     | 2400  | 头顶封住       | dig1(15) → dig2(15,dig1) → dig3(20,dig2) → sealed(30,dig2) → stay(20,sealed)                                                     |
 | 7   | 3   | 日落前庇护 `nightfall`  | 16000 | 入夜前藏好      | log3(5) → table(5,log3) → shelter(35) → dusk(20) → night(35,dusk)                                                                |
@@ -563,6 +565,8 @@ python -c "from submission import agent; print(callable(agent))"
 **Q：打猎/进食为什么 0 分？** 攻击宏动作已改成“按下-松开”，老师要先做木剑。徒手伤害 1，动物被击退逃跑。照这个改。
 
 **Q：跑 mock 和真实结果差很多？** 正常。mock 只是替身，用来验证代码逻辑；技能要在真实环境里学。
+
+**Q：画面分辨率能自己定吗？** 可以，而且它不是评分项。训练时加 `--pov-size 128`（48–512，默认 64），评测也要用同一个尺寸。完全自定义策略时，在 `submission.py` 里给 agent 设 `pov_size`：显式写 `(128, 128)` 或 `128` 就按它建环境；设为 `None` 或不写则自动检测、取不到回退 64。老提交什么都不用改，仍是 64。报告里写明你用的尺寸即可。注意维度越大越慢、越吃内存；种子、动作空间、24000 步上限和评分口径都不变。
 
 ---
 

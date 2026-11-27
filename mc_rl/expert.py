@@ -10,6 +10,7 @@ from collections import defaultdict
 import numpy as np
 
 from mc_rl.features import MEAT_ITEMS
+from mc_rl.privileged import ANIMALS, MEAT_DROPS
 
 EYE = 1.62
 REACH = 4.0
@@ -248,10 +249,10 @@ class Expert:
         if state["wooden_sword"] >= 1 and state["hand"] != "wooden_sword":
             return "equip_sword"
         entities = (priv or {}).get("entities") or []
-        drops = [e for e in entities if e["name"] in ("beef", "porkchop")]
-        animals = [e for e in entities if e["name"] in ("Cow", "Pig")]
+        drops = [e for e in entities if e["name"] in MEAT_DROPS]
+        animals = [e for e in entities if e["name"] in ANIMALS]
         ray = (priv or {}).get("ray")
-        if ray and ray["hit"] == "entity" and ray["type"] in ("Cow", "Pig") and ray["distance"] <= 3.2:
+        if ray and ray["hit"] == "entity" and ray["type"] in ANIMALS and ray["distance"] <= 3.2:
             return "attack"
         targets = drops or animals
         if not targets:

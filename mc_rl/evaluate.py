@@ -15,14 +15,14 @@ import numpy as np
 from survive_day.constants import EVAL_SEEDS
 
 
-def _make_agent(kind, checkpoint, task, seed, device):
+def _make_agent(kind, checkpoint, task, seed, device, pov_size=64):
     from mc_rl.agents import DaytimeScript, PolicyAgent, RandomMacroAgent
 
     if kind == "policy":
         from mc_rl.models import load_checkpoint
 
         model, _ = load_checkpoint(checkpoint, device)
-        return PolicyAgent(model, task=task, device=device, seed=seed)
+        return PolicyAgent(model, task=task, device=device, seed=seed, pov_size=pov_size)
     if kind == "random_macro":
         return RandomMacroAgent(task=task, seed=seed)
     if kind == "daytime":
@@ -33,7 +33,8 @@ def _make_agent(kind, checkpoint, task, seed, device):
 
 
 def run_eval_episode(args):
-    kind, checkpoint, task, seed, action_repeat, record, out_dir, env_kind, env_vars = args
+    (kind, checkpoint, task, seed, action_repeat, record, out_dir, env_kind, env_vars,
+     pov_size) = args
     os.environ.update(env_vars or {})
     from mc_rl.features import EpisodeMemory, pov_array, snapshot
     from mc_rl.tasks import classify_death
@@ -45,8 +46,9 @@ def run_eval_episode(args):
     else:
         from survive_day import make_env
 
-        env = make_env(seed, action_repeat=action_repeat, strip_reward=True)
-    agent = _make_agent(kind, checkpoint, task, seed, "cpu")
+        env = make_env(seed, action_repeat=action_repeat, strip_reward=True,
+                       resolution=(pov_size, pov_size))
+    agent = _make_agent(kind, checkpoint, task, seed, "cpu", pov_size=pov_size)
     history, frames, trace = [], [], []
     mem = EpisodeMemory()
     info = {"survival_steps": 0, "survived_day": False, "life": None, "food": None}
@@ -66,7 +68,7 @@ def run_eval_episode(args):
             history.append(state)
             history = history[-8:]
             if record and (step % 2 == 0 or done):
-                frames.append(pov_array(observation).copy())
+                frames.append(pov_array(observation, pov_size).copy())
                 entry = {k: state.get(k) for k in ("life", "food", "sun", "dy", "ticks", "log", "planks",
                                                    "stick", "crafting_table", "dirt", "meat", "hand", "pitch")}
                 entry.update(macro=agent.pending if agent is not None else "noop", reward=0.0, newly=[], score=0)
@@ -96,13 +98,16 @@ def run_eval_episode(args):
 
 
 def evaluate_parallel(kind, checkpoint=None, seeds=EVAL_SEEDS, task="survive_day", action_repeat=8,
-                      workers=10, record=False, out_dir=None, env_kind="minerl", env_vars=None):
+                      workers=10, record=False, out_dir=None, env_kind="minerl", env_vars=None,
+                      pov_size=64):
     from survive_day.scoring import check_seeds, summarize
 
     seeds = tuple(seeds)
     if env_kind != "mock":
         check_seeds(seeds)
-    jobs = [(kind, checkpoint, task, s, action_repeat, record, out_dir, env_kind, env_vars) for s in seeds]
+    pov_size = int(pov_size or 64)
+    jobs = [(kind, checkpoint, task, s, action_repeat, record, out_dir, env_kind, env_vars,
+             pov_size) for s in seeds]
     ctx = mp.get_context("spawn")
     with ctx.Pool(min(workers, len(jobs))) as pool:
         episodes = pool.map(run_eval_episode, jobs)

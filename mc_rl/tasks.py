@@ -17,6 +17,8 @@ from collections import defaultdict
 
 from survive_day.constants import MAX_EPISODE_STEPS, REWARD_SCHEDULE
 
+from mc_rl.features import MEAT_ITEMS
+
 SUNSET_TICK = 12000
 NIGHT_TICK = 13000
 
@@ -545,7 +547,7 @@ class TaskTracker:
         self.min_life = min(self.min_life, state["life"])
         if state["hand"] == "wooden_sword":
             self.events["hold_sword"] += 1
-        if state["hand"] in ("beef", "porkchop", "cooked_beef", "cooked_porkchop"):
+        if state["hand"] in MEAT_ITEMS:
             self.events["hold_meat"] += 1
         if macro == "eat" and (state["meat"] < prev["meat"] or state["food"] > prev["food"]):
             self.events["ate"] += 1
