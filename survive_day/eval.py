@@ -11,6 +11,16 @@ from survive_day.survive_specs import make_env, normalize_resolution
 DEFAULT_POV_SIZE = 64
 
 
+class AgentEnvView:
+    """Minimal environment surface exposed to untrusted evaluation agents."""
+
+    __slots__ = ("action_space", "action_repeat")
+
+    def __init__(self, env):
+        self.action_space = env.action_space
+        self.action_repeat = getattr(env, "action_repeat", 1)
+
+
 def agent_pov_size(agent):
     """读 agent 声明的画面尺寸。
 
@@ -42,6 +52,7 @@ def _plain(value):
 def run_episode(agent, seed, action_repeat, resolution=(64, 64)):
     env = make_env(seed, action_repeat=action_repeat, strip_reward=True,
                    resolution=resolution)
+    agent_env = AgentEnvView(env)
     try:
         observation = env.reset()
         done = False
@@ -52,7 +63,7 @@ def run_episode(agent, seed, action_repeat, resolution=(64, 64)):
             "food": None,
         }
         while not done:
-            action = agent(observation, env)
+            action = agent(observation, agent_env)
             observation, _reward, done, info = env.step(action)
     finally:
         env.close()
@@ -62,6 +73,7 @@ def run_episode(agent, seed, action_repeat, resolution=(64, 64)):
         "survived_day": bool(info["survived_day"]),
         "life": _plain(info["life"]),
         "food": _plain(info["food"]),
+        "alive": bool(info.get("alive", True)),
     }
 
 
@@ -74,7 +86,9 @@ def evaluate(agent, seeds=EVAL_SEEDS, action_repeat=1):
         run_episode(agent, seed, action_repeat=action_repeat, resolution=resolution)
         for seed in selected
     ]
-    return summarize(episodes)
+    report = summarize(episodes)
+    report["pov_size"] = list(resolution)
+    return report
 
 
 def write_report(report, path):
@@ -98,7 +112,7 @@ def main(argv=None):
     print(
         f"中位存活步数 {report['median_survival_steps']} / "
         f"{report['max_episode_steps']}，"
-        f"活过一天 {report['survived_day_count']} / {len(report['episodes'])}"
+        f"活过一天 {report['completed_day_count']} / {len(report['episodes'])}"
     )
 
 

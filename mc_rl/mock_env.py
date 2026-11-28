@@ -67,7 +67,7 @@ class MockSurviveEnv:
         self.hand = "air"
         self.trees = [[float(rng.uniform(-14, 14)), float(rng.uniform(-14, 14)), 4] for _ in range(6)]
         self.animals = [[float(rng.uniform(-20, 20)), float(rng.uniform(-20, 20)),
-                         str(rng.choice(["Cow", "Pig", "Sheep", "Chicken"])), 10.0]
+                         str(rng.choice(["Cow", "Pig", "Sheep", "Chicken", "Rabbit"])), 10.0]
                         for _ in range(4)]
         self.items = []
         self.break_progress = 0
@@ -105,6 +105,8 @@ class MockSurviveEnv:
         self.yaw = (self.yaw + float(cam[1]) + 180) % 360 - 180
         if self.depth == 0 and (action.get("forward") or action.get("back")):
             sign = 1.0 if action.get("forward") else -0.5
+            if action.get("sneak"):
+                sign *= 0.3
             rad = math.radians(self.yaw)
             self.x += -math.sin(rad) * 0.2 * sign
             self.z += math.cos(rad) * 0.2 * sign
@@ -141,7 +143,8 @@ class MockSurviveEnv:
                         animal[3] -= 4 if self.hand == "wooden_sword" else 2
                         if animal[3] <= 0:
                             drop = {"Cow": "beef", "Pig": "porkchop",
-                                    "Sheep": "mutton", "Chicken": "chicken"}[animal[2]]
+                                    "Sheep": "mutton", "Chicken": "chicken",
+                                    "Rabbit": "rabbit"}[animal[2]]
                             self.items.append([animal[0], animal[1], drop])
                             self.animals.remove(animal)
                         break
@@ -178,7 +181,8 @@ class MockSurviveEnv:
                 self.furnace = (self.x, self.z)
             smelt = action.get("nearbySmelt", "none")
             raw_to_cooked = {"beef": "cooked_beef", "porkchop": "cooked_porkchop",
-                             "mutton": "cooked_mutton", "chicken": "cooked_chicken"}
+                             "mutton": "cooked_mutton", "chicken": "cooked_chicken",
+                             "rabbit": "cooked_rabbit"}
             if smelt in raw_to_cooked.values() and self.furnace is not None \
                     and math.hypot(self.furnace[0] - self.x, self.furnace[1] - self.z) < 4:
                 raw = next(r for r, c in raw_to_cooked.items() if c == smelt)

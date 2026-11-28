@@ -40,6 +40,14 @@ class MacroAgent:
         self.prev_state = None
         self.pending = None
         self.macros = []
+        self._last_place = None
+        self.safety_actions = 0
+
+    def _action(self, override, observation, env):
+        item = override.get("place")
+        if item and item != "none":
+            self._last_place = (item, snapshot(observation, self.mem))
+        return merge_action(env.action_space.no_op(), override)
 
     def choose(self, observation, state):
         raise NotImplementedError
@@ -62,18 +70,25 @@ class MacroAgent:
         repeat = getattr(env, "action_repeat", 1)
         if self.mem.spawn is None:
             self.mem.observe(snapshot(observation))
+        if self._last_place is not None:
+            item, before = self._last_place
+            after = snapshot(observation, self.mem)
+            consumed = after.get(item, 0) < before.get(item, 0)
+            if consumed:
+                if item == "crafting_table":
+                    self.mem.place_table(before)
+                elif item == "furnace":
+                    self.mem.place_furnace(before)
+                elif item in ("dirt", "cobblestone") and self.pending == "seal_above":
+                    self.mem.sealed += 1
+            # repeat=1 时服务端背包确认可能迟一两刻；保留到这一拍的排队动作结束。
+            if consumed or not self.queue:
+                self._last_place = None
         if self.queue:
-            return merge_action(env.action_space.no_op(), self.queue.pop(0))
+            return self._action(self.queue.pop(0), observation, env)
         state = snapshot(observation, self.mem)
         if self.pending is not None and self.prev_state is not None:
             macro = self.pending
-            if macro == "place_table" and state["crafting_table"] < self.prev_state["crafting_table"]:
-                self.mem.place_table(self.prev_state)
-            if macro == "place_furnace" and state["furnace"] < self.prev_state["furnace"]:
-                self.mem.place_furnace(self.prev_state)
-            if macro == "seal_above" and (state["dirt"] < self.prev_state["dirt"]
-                                          or state["cobblestone"] < self.prev_state["cobblestone"]):
-                self.mem.sealed += 1
             self.mem.observe(state)
             state = snapshot(observation, self.mem)
         name = self.choose(observation, state)
@@ -85,15 +100,16 @@ class MacroAgent:
         self.mem.decisions += 1
         actions = self._emit(steps, repeat)
         self.queue = actions[1:]
-        return merge_action(env.action_space.no_op(), actions[0])
+        return self._action(actions[0], observation, env)
 
 
 class PolicyAgent(MacroAgent):
     def __init__(self, model, task="survive_day", device="cpu", deterministic=False, seed=0,
-                 pov_size=64):
+                 pov_size=64, water_guard=False):
         self.model = model.to(device).eval()
         self.device = device
         self.deterministic = deterministic
+        self.water_guard = water_guard
         self.rng = np.random.default_rng(seed)
         import torch
 
@@ -102,6 +118,10 @@ class PolicyAgent(MacroAgent):
 
     def choose(self, observation, state):
         import torch
+
+        if self.water_guard and state["air"] < 280:
+            self.safety_actions += 1
+            return "forward_jump"
 
         from mc_rl.models import to_tensors
 
@@ -116,11 +136,15 @@ class PolicyAgent(MacroAgent):
 
 
 class RandomMacroAgent(MacroAgent):
-    def __init__(self, task="survive_day", seed=0):
+    def __init__(self, task="survive_day", seed=0, water_guard=False):
         self.rng = np.random.default_rng(seed)
+        self.water_guard = water_guard
         super().__init__(task)
 
     def choose(self, observation, state):
+        if self.water_guard and state["air"] < 280:
+            self.safety_actions += 1
+            return "forward_jump"
         valid = np.nonzero(action_mask(state))[0]
         return MACROS[int(self.rng.choice(valid))]
 
@@ -130,7 +154,13 @@ class DaytimeScript(MacroAgent):
 
     def __init__(self, task="survive_day"):
         super().__init__(task)
+
+    def reset(self):
+        super().reset()
         self.turns = 0
 
     def choose(self, observation, state):
-        raise NotImplementedError("TODO(学生)：白天脚本：sun>0.5 时转向+挥击直到有原木；合成木板、木棍、工作台；然后蹲下（不进食、不打怪、不挖洞）")
+        raise NotImplementedError(
+            "TODO(学生)：白天脚本：sun>0.5 时转向+挥击直到有原木；合成木板、木棍、工作台；"
+            "然后蹲下（不进食、不打怪、不挖洞）"
+        )

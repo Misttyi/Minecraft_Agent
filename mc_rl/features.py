@@ -23,12 +23,14 @@ VECTOR_HAND_ITEMS = (
     "beef", "porkchop", "cooked_beef", "cooked_porkchop", "other",
 )
 
-# v1.1.0 新增：羊/鸡的肉。加到观测与判定列表，向量里作为末尾追加维度。
-APPENDED_MEAT_ITEMS = ("mutton", "chicken", "cooked_mutton", "cooked_chicken")
+# 新肉类始终追加，保持旧 checkpoint 的输入列语义不变。
+APPENDED_MEAT_ITEMS = ("mutton", "chicken", "cooked_mutton", "cooked_chicken",
+                       "rabbit", "cooked_rabbit")
 
 # 判定用列表（手持识别、mask、聚合）：包含所有肉。
 HAND_ITEMS = VECTOR_HAND_ITEMS[:-1] + APPENDED_MEAT_ITEMS + ("other",)
-MEAT_ITEMS = ("cooked_beef", "cooked_porkchop", "beef", "porkchop") + APPENDED_MEAT_ITEMS
+MEAT_ITEMS = ("cooked_beef", "cooked_porkchop", "cooked_mutton", "cooked_chicken",
+              "cooked_rabbit", "beef", "porkchop", "mutton", "chicken", "rabbit")
 
 
 def _scalar(value, default=0.0):
@@ -170,9 +172,10 @@ def snapshot(observation, memory=None):
         state[item] = _scalar(inventory.get(item), 0.0)
     state["meat"] = sum(state[item] for item in MEAT_ITEMS)
     state["raw_meat"] = sum(state[item] for item in
-                            ("beef", "porkchop", "mutton", "chicken"))
+                            ("beef", "porkchop", "mutton", "chicken", "rabbit"))
     state["cooked"] = sum(state[item] for item in
-                          ("cooked_beef", "cooked_porkchop", "cooked_mutton", "cooked_chicken"))
+                          ("cooked_beef", "cooked_porkchop", "cooked_mutton", "cooked_chicken",
+                           "cooked_rabbit"))
     if memory is not None and memory.spawn is not None:
         state["dy"] = state["y"] - memory.spawn[1]
         state["dist"] = math.hypot(state["x"] - memory.spawn[0], state["z"] - memory.spawn[2])
@@ -268,7 +271,9 @@ def vectorize(state, task_index, num_tasks=None):
     yaw = math.radians(state["yaw"])
     values += [math.sin(yaw), math.cos(yaw)]
     values += [math.log1p(max(state[item], 0.0)) / 3.0 for item in VECTOR_INVENTORY_ITEMS]
-    values += [1.0 if state["hand"] == item else 0.0 for item in VECTOR_HAND_ITEMS]
+    # 冻结的主手前缀里，后加的羊/鸡肉仍映射到旧的 other 槽位。
+    frozen_hand = state["hand"] if state["hand"] in VECTOR_HAND_ITEMS else "other"
+    values += [1.0 if frozen_hand == item else 0.0 for item in VECTOR_HAND_ITEMS]
     core = [0.0] * n_core
     if task_index < n_core:
         core[task_index] = 1.0
