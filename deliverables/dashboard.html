@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Minecraft 生存策略训练看板</title><style>
+.viz-root{color-scheme:light;--surface-0:#f4f3ef;--surface-1:#fcfcfb;--border:#dcdad3;
+--text-primary:#0b0b0b;--text-secondary:#52514e;--text-muted:#7a7873;--grid:#e8e6e0;
+--s1:#2a78d6;--s2:#eb6834;--s3:#1baf7a;--s4:#eda100;--s5:#e87ba4;--s6:#008300;--s7:#6250d6;--s8:#e34948;
+--good:#1f8a4c;--bad:#c23b3a;--accent:#2a78d6}
+@media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])) .viz-root{color-scheme:dark;
+--surface-0:#121211;--surface-1:#1a1a19;--border:#34332f;--text-primary:#f0efec;--text-secondary:#c3c2b7;
+--text-muted:#8f8d86;--grid:#2a2a27;--s1:#3987e5;--s2:#d95926;--s3:#199e70;--s4:#c98500;--s5:#d55181;
+--s6:#008300;--s7:#9085e9;--s8:#e66767;--good:#3fb46e;--bad:#e66767;--accent:#3987e5}}
+:root[data-theme="dark"] .viz-root{color-scheme:dark;--surface-0:#121211;--surface-1:#1a1a19;--border:#34332f;
+--text-primary:#f0efec;--text-secondary:#c3c2b7;--text-muted:#8f8d86;--grid:#2a2a27;--s1:#3987e5;--s2:#d95926;
+--s3:#199e70;--s4:#c98500;--s5:#d55181;--s6:#008300;--s7:#9085e9;--s8:#e66767;--good:#3fb46e;--bad:#e66767;--accent:#3987e5}
+*{box-sizing:border-box}body{margin:0}
+.viz-root{background:var(--surface-0);color:var(--text-primary);min-height:100vh;
+font-family:system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif;font-size:14px;line-height:1.55}
+.wrap{max-width:1240px;margin:0 auto;padding:20px 24px 60px}
+h1{font-size:22px;margin:4px 0 2px}h2{font-size:17px;margin:28px 0 10px}h3{font-size:14px;margin:0 0 6px}
+.sub{color:var(--text-secondary)}.muted{color:var(--text-muted)}
+.card{background:var(--surface-1);border:1px solid var(--border);border-radius:8px;padding:14px 16px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+table{border-collapse:collapse;width:100%;font-size:13px}th,td{text-align:left;padding:5px 8px;border-bottom:1px solid var(--grid)}
+th{color:var(--text-secondary);font-weight:600}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.tag{display:inline-block;padding:0 6px;border-radius:4px;border:1px solid var(--border);font-size:12px;color:var(--text-secondary)}
+.ok{color:var(--good);font-weight:600}.no{color:var(--text-muted)}.bad{color:var(--bad);font-weight:600}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:12px 0}
+.stat{background:var(--surface-1);border:1px solid var(--border);border-radius:8px;padding:10px 12px}
+.stat b{display:block;font-size:22px;font-variant-numeric:tabular-nums}.stat span{font-size:12px;color:var(--text-secondary)}
+svg text{fill:var(--text-secondary);font-size:11px}
+.tip{position:fixed;pointer-events:none;background:var(--surface-1);border:1px solid var(--border);border-radius:6px;
+padding:6px 9px;font-size:12px;box-shadow:0 4px 14px #0002;display:none;z-index:9;min-width:120px}
+.tip .row{display:flex;align-items:center;gap:6px}.tip .key{width:12px;height:2px;display:inline-block}
+.tip strong{font-variant-numeric:tabular-nums}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--text-secondary);margin:4px 0 6px}
+.legend i{display:inline-block;width:14px;height:2px;vertical-align:middle;margin-right:5px}
+button,select,input[type=range]{font:inherit}button{background:var(--surface-1);color:var(--text-primary);
+border:1px solid var(--border);border-radius:6px;padding:4px 12px;cursor:pointer}
+.toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+details summary{cursor:pointer;color:var(--text-secondary)}
+a{color:var(--accent)}
+</style></head>
+<body><div class="viz-root"><div class="wrap">
+<h1>Minecraft 生存策略训练看板</h1>
+<p class="sub">BC 使用真实老师示范。DAgger 采样环境为 mock。存活指标采用 23800 游戏刻且角色存活。</p>
+<h2>BC 与 DAgger 学习曲线</h2>
+<p class="sub">BC 选用第 17 轮，验证准确率 70.1%，稀有动作准确率
+46.2%（52 条）。稀有动作占当前数据集不到 2%。</p>
+<div id="curves"></div>
+<div class="grid2"><div class="card"><h3>加权交叉熵</h3><div id="loss"></div></div>
+<div class="card"><h3>总体准确率</h3><div id="acc"></div></div>
+<div class="card"><h3>稀有动作准确率</h3><div id="rare"></div></div></div>
+<p class="muted">来源 <code>runs/bc/bc_history.json</code> 与 <code>runs/dagger/mock/dagger_history.json</code>。不同轮次的训练集和验证样本量会变化。</p>
+<h2>DAgger 采样</h2>
+<div class='card' style='overflow-x:auto'><table><thead><tr><th>轮次</th><th>老师接管概率</th><th>新增有效标签</th><th>完成局数</th><th>学生分歧</th><th>总体准确率</th><th>稀有准确率</th><th>稀有样本</th></tr></thead><tbody><tr><td>1</td><td>0.5</td><td>800</td><td>3</td><td>384/408 · 94.1%</td><td>69.3%</td><td>37.3%</td><td>59</td></tr><tr><td>2</td><td>0.25</td><td>800</td><td>0</td><td>602/609 · 98.9%</td><td>72.1%</td><td>36.5%</td><td>52</td></tr><tr><td>3</td><td>0.125</td><td>800</td><td>3</td><td>426/716 · 59.5%</td><td>70.5%</td><td>30.8%</td><td>52</td></tr></tbody></table></div>
+<p class="muted">分歧率的分母包含执行学生动作且有有效老师标签的状态。</p>
+<details><summary>BC 每类动作的样本数与验证准确率</summary><div class='card' style='overflow-x:auto'><table><thead><tr><th>动作</th><th>训练样本</th><th>验证样本</th><th>验证准确率</th></tr></thead><tbody><tr><td>noop</td><td>0</td><td>0</td><td>样本不足</td></tr><tr><td>forward</td><td>2420</td><td>155</td><td>86.5%</td></tr><tr><td>forward_jump</td><td>994</td><td>58</td><td>65.5%</td></tr><tr><td>back</td><td>8</td><td>2</td><td>50.0%</td></tr><tr><td>turn_left</td><td>163</td><td>12</td><td>0.0%</td></tr><tr><td>turn_right</td><td>187</td><td>11</td><td>0.0%</td></tr><tr><td>turn_left_big</td><td>282</td><td>12</td><td>41.7%</td></tr><tr><td>turn_right_big</td><td>532</td><td>23</td><td>13.0%</td></tr><tr><td>look_up</td><td>234</td><td>9</td><td>22.2%</td></tr><tr><td>look_down</td><td>59</td><td>3</td><td>33.3%</td></tr><tr><td>look_level</td><td>168</td><td>7</td><td>14.3%</td></tr><tr><td>attack</td><td>66</td><td>32</td><td>37.5%</td></tr><tr><td>chop</td><td>588</td><td>68</td><td>73.5%</td></tr><tr><td>use</td><td>0</td><td>0</td><td>样本不足</td></tr><tr><td>sneak</td><td>783</td><td>90</td><td>100.0%</td></tr><tr><td>craft_planks</td><td>56</td><td>4</td><td>100.0%</td></tr><tr><td>craft_stick</td><td>17</td><td>1</td><td>0.0%</td></tr><tr><td>craft_table</td><td>17</td><td>1</td><td>0.0%</td></tr><tr><td>craft_torch</td><td>0</td><td>0</td><td>样本不足</td></tr><tr><td>place_table</td><td>42</td><td>7</td><td>57.1%</td></tr><tr><td>craft_pickaxe</td><td>8</td><td>0</td><td>样本不足</td></tr><tr><td>craft_sword</td><td>15</td><td>1</td><td>100.0%</td></tr><tr><td>equip_sword</td><td>10</td><td>1</td><td>100.0%</td></tr><tr><td>equip_pickaxe</td><td>3</td><td>0</td><td>样本不足</td></tr><tr><td>equip_meat</td><td>2</td><td>0</td><td>样本不足</td></tr><tr><td>eat</td><td>1</td><td>0</td><td>样本不足</td></tr><tr><td>dig_down</td><td>586</td><td>0</td><td>样本不足</td></tr><tr><td>seal_above</td><td>108</td><td>0</td><td>样本不足</td></tr><tr><td>place_torch</td><td>0</td><td>0</td><td>样本不足</td></tr><tr><td>craft_furnace</td><td>0</td><td>0</td><td>样本不足</td></tr><tr><td>place_furnace</td><td>0</td><td>0</td><td>样本不足</td></tr><tr><td>smelt_meat</td><td>0</td><td>0</td><td>样本不足</td></tr><tr><td>sprint_jump</td><td>659</td><td>15</td><td>80.0%</td></tr></tbody></table></div></details>
+<h2>真实 MineRL 评测</h2>
+<div class='card' style='overflow-x:auto'><table><thead><tr><th>策略</th><th>中位存活游戏刻</th><th>活过一天</th><th>数据来源</th></tr></thead><tbody><tr><td>noop</td><td>待完整评测</td><td>待完整评测</td><td>results/noop.json</td></tr><tr><td>daytime</td><td>待完整评测</td><td>待完整评测</td><td>results/daytime.json</td></tr><tr><td>random_macro</td><td>待完整评测</td><td>待完整评测</td><td>results/random_macro.json</td></tr><tr><td>DAgger · CLI</td><td>待完整评测</td><td>待完整评测</td><td>runs/eval/dagger.json</td></tr><tr><td>DAPG · CLI</td><td>待完整评测</td><td>待完整评测</td><td>runs/eval/policy.json</td></tr><tr><td>关闭持续 BC · CLI</td><td>待完整评测</td><td>待完整评测</td><td>runs/eval/ablation.json</td></tr><tr><td>DAPG · 正式接口</td><td>待完整评测</td><td>待完整评测</td><td>results/policy.json</td></tr></tbody></table></div>
+<h2>Mock 检查</h2>
+<p class="sub">对照使用 2001–2010。该组数据用于验证两套权重的运行链路。</p>
+<div class='card' style='overflow-x:auto'><table><thead><tr><th>策略</th><th>中位存活游戏刻</th><th>活过一天</th><th>数据来源</th></tr></thead><tbody><tr><td>BC</td><td>13,900.5</td><td>0/10</td><td>runs/bc/mock-eval/policy.json</td></tr><tr><td>DAgger</td><td>24,000.0</td><td>10/10</td><td>runs/dagger/mock-eval/policy.json</td></tr></tbody></table></div><details><summary>逐种子存活游戏刻</summary><div class='card' style='overflow-x:auto'><table><thead><tr><th>种子</th><th>BC</th><th>DAgger</th></tr></thead><tbody><tr><td>2001</td><td>13891</td><td>24000</td></tr><tr><td>2002</td><td>13326</td><td>24000</td></tr><tr><td>2003</td><td>13643</td><td>24000</td></tr><tr><td>2004</td><td>13910</td><td>24000</td></tr><tr><td>2005</td><td>13851</td><td>24000</td></tr><tr><td>2006</td><td>14503</td><td>24000</td></tr><tr><td>2007</td><td>13571</td><td>24000</td></tr><tr><td>2008</td><td>13927</td><td>24000</td></tr><tr><td>2009</td><td>13928</td><td>24000</td></tr><tr><td>2010</td><td>13932</td><td>24000</td></tr></tbody></table></div></details>
+</div></div>
+<script>const DATA={"bc": [{"epoch": 1, "loss": 2.688737042248249, "val_acc": 0.48828125, "val_rare_acc": 0.15384615384615385}, {"epoch": 2, "loss": 2.2251166589558125, "val_acc": 0.48046875, "val_rare_acc": 0.15384615384615385}, {"epoch": 3, "loss": 1.8243845961987972, "val_acc": 0.634765625, "val_rare_acc": 0.21153846153846154}, {"epoch": 4, "loss": 1.6218778006732464, "val_acc": 0.572265625, "val_rare_acc": 0.19230769230769232}, {"epoch": 5, "loss": 1.4952052272856236, "val_acc": 0.646484375, "val_rare_acc": 0.21153846153846154}, {"epoch": 6, "loss": 1.3896439038217068, "val_acc": 0.650390625, "val_rare_acc": 0.21153846153846154}, {"epoch": 7, "loss": 1.3117231540381908, "val_acc": 0.65625, "val_rare_acc": 0.25}, {"epoch": 8, "loss": 1.2474029213190079, "val_acc": 0.697265625, "val_rare_acc": 0.25}, {"epoch": 9, "loss": 1.1927113942801952, "val_acc": 0.685546875, "val_rare_acc": 0.2692307692307692}, {"epoch": 10, "loss": 1.146068673580885, "val_acc": 0.708984375, "val_rare_acc": 0.2692307692307692}, {"epoch": 11, "loss": 1.0949402321130037, "val_acc": 0.724609375, "val_rare_acc": 0.40384615384615385}, {"epoch": 12, "loss": 1.0704764313995838, "val_acc": 0.650390625, "val_rare_acc": 0.2692307692307692}, {"epoch": 13, "loss": 1.0270901322364807, "val_acc": 0.69140625, "val_rare_acc": 0.2692307692307692}, {"epoch": 14, "loss": 0.9843285419046879, "val_acc": 0.69140625, "val_rare_acc": 0.36538461538461536}, {"epoch": 15, "loss": 0.9467063043266535, "val_acc": 0.716796875, "val_rare_acc": 0.34615384615384615}, {"epoch": 16, "loss": 0.9252220001071692, "val_acc": 0.70703125, "val_rare_acc": 0.3269230769230769}, {"epoch": 17, "loss": 0.8921416904777288, "val_acc": 0.701171875, "val_rare_acc": 0.46153846153846156}, {"epoch": 18, "loss": 0.8732077218592167, "val_acc": 0.708984375, "val_rare_acc": 0.38461538461538464}, {"epoch": 19, "loss": 0.8442867510020733, "val_acc": 0.71875, "val_rare_acc": 0.34615384615384615}, {"epoch": 20, "loss": 0.8240237087011337, "val_acc": 0.705078125, "val_rare_acc": 0.2692307692307692}], "dagger": [{"epochs": [{"epoch": 1, "loss": 1.016745150089264, "val_acc": 0.712890625, "val_rare_acc": 0.288135593220339}, {"epoch": 2, "loss": 0.8958162563187736, "val_acc": 0.708984375, "val_rare_acc": 0.2711864406779661}, {"epoch": 3, "loss": 0.8583784546170916, "val_acc": 0.712890625, "val_rare_acc": 0.2711864406779661}, {"epoch": 4, "loss": 0.8329126579420907, "val_acc": 0.69921875, "val_rare_acc": 0.3050847457627119}, {"epoch": 5, "loss": 0.8160153797694615, "val_acc": 0.71484375, "val_rare_acc": 0.2711864406779661}, {"epoch": 6, "loss": 0.7825732980455671, "val_acc": 0.693359375, "val_rare_acc": 0.3728813559322034}, {"epoch": 7, "loss": 0.7631929738180978, "val_acc": 0.73046875, "val_rare_acc": 0.3220338983050847}, {"epoch": 8, "loss": 0.739101231098175, "val_acc": 0.71875, "val_rare_acc": 0.3220338983050847}]}, {"epochs": [{"epoch": 1, "loss": 0.940362695016359, "val_acc": 0.71875, "val_rare_acc": 0.34615384615384615}, {"epoch": 2, "loss": 0.843288358889128, "val_acc": 0.703125, "val_rare_acc": 0.3076923076923077}, {"epoch": 3, "loss": 0.8105479353352597, "val_acc": 0.720703125, "val_rare_acc": 0.36538461538461536}, {"epoch": 4, "loss": 0.772564582134548, "val_acc": 0.7109375, "val_rare_acc": 0.34615384615384615}, {"epoch": 5, "loss": 0.7538350961710277, "val_acc": 0.7109375, "val_rare_acc": 0.2692307692307692}, {"epoch": 6, "loss": 0.7294480361436543, "val_acc": 0.716796875, "val_rare_acc": 0.36538461538461536}, {"epoch": 7, "loss": 0.7053765654563904, "val_acc": 0.7109375, "val_rare_acc": 0.28846153846153844}, {"epoch": 8, "loss": 0.7036065725903762, "val_acc": 0.71875, "val_rare_acc": 0.3076923076923077}]}, {"epochs": [{"epoch": 1, "loss": 0.9147396494702595, "val_acc": 0.705078125, "val_rare_acc": 0.3076923076923077}, {"epoch": 2, "loss": 0.8429814199121987, "val_acc": 0.72265625, "val_rare_acc": 0.28846153846153844}, {"epoch": 3, "loss": 0.8051871366617156, "val_acc": 0.716796875, "val_rare_acc": 0.2692307692307692}, {"epoch": 4, "loss": 0.7756091109136256, "val_acc": 0.7109375, "val_rare_acc": 0.28846153846153844}, {"epoch": 5, "loss": 0.750726341474347, "val_acc": 0.708984375, "val_rare_acc": 0.25}, {"epoch": 6, "loss": 0.7320226416355227, "val_acc": 0.716796875, "val_rare_acc": 0.28846153846153844}, {"epoch": 7, "loss": 0.7006970673072629, "val_acc": 0.701171875, "val_rare_acc": 0.25}, {"epoch": 8, "loss": 0.689258460591479, "val_acc": 0.69921875, "val_rare_acc": 0.28846153846153844}]}]};</script>
+<script>
+const SERIES=['--s1','--s2','--s3','--s4','--s5','--s6','--s7','--s8'];
+function cssVar(name){return getComputedStyle(document.querySelector('.viz-root')).getPropertyValue(name).trim();}
+function el(tag,attrs,parent){const e=document.createElementNS('http://www.w3.org/2000/svg',tag);
+ for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e;}
+function niceMax(v){if(v<=0)return 1;const p=Math.pow(10,Math.floor(Math.log10(v)));const m=v/p;
+ return (m<=1?1:m<=2?2:m<=5?5:10)*p;}
+function fmt(v){if(v==null||isNaN(v))return '—';const a=Math.abs(v);
+ return a>=1e6?(v/1e6).toFixed(2)+'M':a>=1e4?(v/1e3).toFixed(0)+'k':a>=100?v.toFixed(0):a>=10?v.toFixed(1):v.toFixed(2);}
+const tip=document.createElement('div');tip.className='tip';document.addEventListener('DOMContentLoaded',()=>document.querySelector('.viz-root').appendChild(tip));
+function showTip(ev,title,rows){tip.textContent='';const t=document.createElement('div');t.className='muted';t.textContent=title;tip.appendChild(t);
+ rows.forEach(r=>{const d=document.createElement('div');d.className='row';const k=document.createElement('span');k.className='key';k.style.background=r.color;
+ const s=document.createElement('strong');s.textContent=r.value;const l=document.createElement('span');l.className='muted';l.textContent=r.label;
+ d.append(k,s,l);tip.appendChild(d);});tip.style.display='block';
+ const x=Math.min(ev.clientX+14,window.innerWidth-tip.offsetWidth-8);tip.style.left=x+'px';tip.style.top=(ev.clientY+12)+'px';}
+function hideTip(){tip.style.display='none';}
+/* 折线图：series=[{name,color,points:[[x,y],...]}]，单一 y 轴；opts={xLabel,yMax,yMin,height,markers:[{x,label}],onHover} */
+function lineChart(host,series,opts){opts=opts||{};host.textContent='';const W=Math.max(Math.round(host.getBoundingClientRect().width),240)||520,H=opts.height||200;
+ const m={l:44,r:opts.right||70,t:10,b:28};const svg=el('svg',{viewBox:`0 0 ${W} ${H}`,width:'100%',preserveAspectRatio:'xMinYMin meet',role:'img'},host);svg.style.display='block';svg.style.maxWidth='100%';
+ let xs=[],ys=[];series.forEach(s=>s.points.forEach(p=>{xs.push(p[0]);if(p[1]!=null)ys.push(p[1]);}));
+ if(!xs.length){const t=el('text',{x:10,y:20},svg);t.textContent='暂无数据';return;}
+ const x0=opts.xMin!=null?opts.xMin:Math.min(...xs),x1=Math.max(...xs,x0+1e-9);
+ const y0=opts.yMin!=null?opts.yMin:Math.min(0,...ys),y1=opts.yMax!=null?opts.yMax:niceMax(Math.max(...ys,1e-9));
+ const X=v=>m.l+(v-x0)/(x1-x0||1)*(W-m.l-m.r),Y=v=>H-m.b-(v-y0)/(y1-y0||1)*(H-m.t-m.b);
+ for(let i=0;i<=4;i++){const v=y0+(y1-y0)*i/4;el('line',{x1:m.l,x2:W-m.r,y1:Y(v),y2:Y(v),stroke:cssVar('--grid')},svg);
+  const t=el('text',{x:m.l-6,y:Y(v)+4,'text-anchor':'end'},svg);t.textContent=fmt(v);}
+ for(let i=0;i<=4;i++){const v=x0+(x1-x0)*i/4;const t=el('text',{x:X(v),y:H-8,'text-anchor':'middle'},svg);t.textContent=fmt(v);}
+ if(opts.xLabel){const t=el('text',{x:W-m.r,y:H-8,'text-anchor':'start',dx:22},svg);t.textContent=opts.xLabel;}
+ (opts.markers||[]).forEach(mk=>{el('line',{x1:X(mk.x),x2:X(mk.x),y1:m.t,y2:H-m.b,stroke:cssVar('--text-muted'),'stroke-dasharray':'2 3'},svg);});
+ const ends=[];series.forEach(s=>{const pts=s.points.filter(p=>p[1]!=null);if(!pts.length)return;
+  el('path',{d:pts.map((p,i)=>(i?'L':'M')+X(p[0]).toFixed(1)+' '+Y(p[1]).toFixed(1)).join(''),fill:'none',stroke:s.color,'stroke-width':2,'stroke-linejoin':'round'},svg);
+  if(opts.directLabels!==false&&series.length<=4){const p=pts[pts.length-1];ends.push({x:X(p[0])+6,y:Y(p[1])+4,name:s.name});}});
+ ends.sort((a,b)=>a.y-b.y);for(let k=1;k<ends.length;k++)if(ends[k].y-ends[k-1].y<13)ends[k].y=ends[k-1].y+13;
+ ends.forEach(e=>{const t=el('text',{x:e.x,y:e.y},svg);t.textContent=e.name;});
+ const cross=el('line',{y1:m.t,y2:H-m.b,stroke:cssVar('--text-muted'),visibility:'hidden'},svg);
+ const hit=el('rect',{x:m.l,y:m.t,width:W-m.l-m.r,height:H-m.t-m.b,fill:'transparent'},svg);
+ const toX=ev=>{const r=svg.getBoundingClientRect();return x0+((ev.clientX-r.left)*W/r.width-m.l)/(W-m.l-m.r)*(x1-x0);};
+ hit.addEventListener('pointermove',ev=>{const xv=toX(ev);
+  const rows=[];let snap=null;series.forEach(s=>{let best=null;s.points.forEach(p=>{if(best==null||Math.abs(p[0]-xv)<Math.abs(best[0]-xv))best=p;});
+   if(best){snap=snap==null?best[0]:snap;rows.push({color:s.color,value:fmt(best[1]),label:s.name});}});
+  if(snap==null)return;cross.setAttribute('x1',X(snap));cross.setAttribute('x2',X(snap));cross.setAttribute('visibility','visible');
+  showTip(ev,(opts.xLabel||'x')+' '+fmt(snap),rows);if(opts.onHover)opts.onHover(snap);});
+ hit.addEventListener('pointerleave',()=>{cross.setAttribute('visibility','hidden');hideTip();});
+ hit.addEventListener('click',ev=>{if(opts.onClick)opts.onClick(toX(ev));});
+ return {svg,X,Y,setCursor:v=>{cross.setAttribute('x1',X(v));cross.setAttribute('x2',X(v));cross.setAttribute('visibility','visible');}};}
+function legend(host,series){host.textContent='';host.className='legend';series.forEach(s=>{const sp=document.createElement('span');
+ const i=document.createElement('i');i.style.background=s.color;sp.append(i,document.createTextNode(s.name));host.appendChild(sp);});}
+</script>
+<script>
+const groups = [{name:'BC', rows: DATA.bc}, ...DATA.dagger.map((r, i) =>
+  ({name:'DAgger ' + (i + 1), rows:r.epochs}))];
+const series = key => groups.map((g,i) => ({name:g.name, color:cssVar(SERIES[i % 8]),
+  points:g.rows.map(r => [r.epoch,r[key]])}));
+legend(document.querySelector('#curves'), series('loss'));
+lineChart(document.querySelector('#loss'),series('loss'),{xLabel:'训练轮次',yMin:0,height:230});
+lineChart(document.querySelector('#acc'),series('val_acc'),{xLabel:'训练轮次',yMin:0,yMax:1,height:230});
+lineChart(document.querySelector('#rare'),series('val_rare_acc'),{xLabel:'训练轮次',yMin:0,yMax:1,height:230});
+</script>
+</body></html>
