@@ -22,6 +22,11 @@ legend(document.querySelector('#curves'), series('loss'));
 lineChart(document.querySelector('#loss'),series('loss'),{xLabel:'训练轮次',yMin:0,height:230});
 lineChart(document.querySelector('#acc'),series('val_acc'),{xLabel:'训练轮次',yMin:0,yMax:1,height:230});
 lineChart(document.querySelector('#rare'),series('val_rare_acc'),{xLabel:'训练轮次',yMin:0,yMax:1,height:230});
+if (DATA.ppo.length) {
+  const runs = DATA.ppo.map((r,i) => ({name:r.name,color:cssVar(SERIES[i % 8]),points:r.points}));
+  legend(document.querySelector('#ppo-legend'), runs);
+  lineChart(document.querySelector('#ppo-score'), runs, {xLabel:'环境刻',yMin:0,yMax:100,height:240});
+}
 """
 
 
@@ -83,7 +88,24 @@ def main():
         ("DAPG · CLI", "runs/eval/policy.json"), ("关闭持续 BC · CLI", "runs/eval/ablation.json"),
         ("DAPG · 正式接口", "results/policy.json"),
     ]
-    mock_eval = [("BC", "runs/bc/mock-eval/policy.json"), ("DAgger", "runs/dagger/mock-eval/policy.json")]
+    mock_eval = [
+        ("BC", "runs/bc/mock-eval/policy.json"),
+        ("真实训练 DAgger", "runs/dagger/real-checkpoint-mock-eval/policy.json"),
+        ("mock 训练 DAgger", "runs/dagger/mock-eval/policy.json"),
+    ]
+    ppo_runs = []
+    for pattern in ("dapg*/metrics.jsonl", "ablation*/metrics.jsonl"):
+        for path in sorted((ROOT / "runs").glob(pattern)):
+            rows = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
+            points = [[row["ticks"], row["mean_score"]] for row in rows if "ticks" in row and "mean_score" in row]
+            if points:
+                ppo_runs.append({"name": path.parent.name, "points": points,
+                                 "source": path.relative_to(ROOT).as_posix()})
+    ppo_section = "<p class='sub'>待 4 号交付训练日志。</p>"
+    if ppo_runs:
+        sources = "、".join(escape(run["source"]) for run in ppo_runs)
+        ppo_section = (f"<div class='card'><div id='ppo-legend'></div><div id='ppo-score'></div></div>"
+                       f"<p class='muted'>曲线为各组训练中的平均任务分。来源 {sources}。</p>")
     body = f"""
 <h1>Minecraft 生存策略训练看板</h1>
 <p class="sub">BC 使用真实老师示范。DAgger 采样环境为 {dagger_label}。存活指标采用 23800 游戏刻且角色存活。</p>
@@ -99,16 +121,19 @@ def main():
 {table(("轮次", "老师接管概率", "新增有效标签", "完成局数", "学生分歧", "总体准确率", "稀有准确率", "稀有样本"), round_rows)}
 <p class="muted">分歧率的分母包含执行学生动作且有有效老师标签的状态。</p>
 <details><summary>BC 每类动作的样本数与验证准确率</summary>{counts}</details>
+<h2>PPO 微调与消融曲线</h2>
+{ppo_section}
 <h2>真实 MineRL 评测</h2>
 {eval_table(course_eval, EVAL_SEEDS)}
 <h2>Mock 检查</h2>
-<p class="sub">对照使用 2001–2010。该组数据用于验证两套权重的运行链路。</p>
+<p class="sub">三套权重使用相同的 mock 种子 2001–2010。真实 DAgger 的技能表现由真实回放和正式评测核验。</p>
 {eval_table(mock_eval, range(2001, 2011))}
 """
     curve_keys = ("epoch", "loss", "val_acc", "val_rare_acc")
     payload = {
         "bc": [{k: row[k] for k in curve_keys} for row in bc],
         "dagger": [{"epochs": [{k: row[k] for k in curve_keys} for row in r["bc_history"]]} for r in dagger],
+        "ppo": ppo_runs,
     }
     path = ROOT / "deliverables" / "dashboard.html"
     with path.open("w", encoding="utf-8", newline="\n") as output:

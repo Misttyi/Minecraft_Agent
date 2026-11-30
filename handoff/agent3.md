@@ -34,16 +34,37 @@ python deliverables/build_dashboard.py
 - 真实示范 8520 条，SHA-256 与 2 号交付一致，全部标签合法。BC 的训练损失从 2.689 降至 0.824，最佳第 17 轮总体 70.1%、稀有动作 46.2%（52 条），训练与验证各 8008、512 条。
 - mock DAgger 三轮共 2400 次决策、6 个完成局、0 次崩溃。相同 512 条真实示范验证样本上，学生总体准确率为 70.5%，稀有准确率为 30.8%。mock 评估的中位存活时长为 BC 13900.5 刻与 mock DAgger 24000 刻，对应成功 0/10 与 10/10。
 
+## 真实 MineRL 训练
+
+本机 Docker 容器 `minecraft-agent-minerl-build` 使用 Debian 12、Python 3.8.20、Temurin JDK 8、PyTorch 2.4.1+cpu 和 MineRL 0.4.4。容器内构建 PyPI 源码，修复旧 Gradle 依赖地址并用官方 HTTPS 素材按索引校验 1181 项。训练前用种子 1001 实际 reset 并执行一个动作，读取到 64 × 64 画面、标准观测与第 8 游戏刻。
+
+在容器 `/workspace` 下执行了 README 中的三轮真实 DAgger 命令。再次运行可用 `docker start minecraft-agent-minerl-build` 启动本机容器，并用 `docker exec --workdir /workspace --env PYTHONPATH=/opt/minerl-0.4.4:/workspace minecraft-agent-minerl-build` 执行所需命令。该容器保存了本次工程快照和已构建的运行环境。
+
+| 轮次 | β | 新标签 | 完整局数 | 学生分歧 | 该轮验证总体 / 稀有 |
+| --- | --- | --- | --- | --- | --- |
+| 1 | 0.5 | 800 | 1 | 245/406 | 71.3% / 50.0% |
+| 2 | 0.25 | 800 | 1 | 524/610 | 71.7% / 36.5% |
+| 3 | 0.125 | 800 | 3 | 432/716 | 73.4% / 50.0% |
+
+三轮共 2400 个真实决策、5 个结算局、0 次崩溃重置。有效标签均满足动作掩码，全部训练损失和模型参数有限。第 1 轮混合策略在种子 1850 完成封顶，第 3 轮种子 1837 放置工作台。第 2 轮种子 1473 完成木剑后始终未获肉，第 3 轮有 2 局溺水。具体种子、时间和动作对见各轮日志。
+
+真实训练 DAgger 对同一 512 条真实示范验证样本的总体准确率为 73.4%，稀有准确率为 50.0%（52 条）。真实 DAgger 和 BC 在相同 10 个 mock 种子上的中位存活均为 13900.5 刻，成功均为 0/10，均因夜间怪物死亡。真实十种子存活仍待 1 号评测。
+
 ## 权重与下游输入
 
 | 文件 | 用途 |
 | --- | --- |
 | `runs/bc/bc.pt`、`runs/bc/bc_history.json` | 真实老师数据离线训练，DAgger 初始化 |
+| `runs/dagger/bc.pt`、`runs/dagger/dagger_history.json` | **4 号 DAPG 的初始化权重**，以及真实采样、每轮训练和预算 |
+| `runs/dagger/bc_v1.2.0.pt` | 使用课程 v1.2.0 框架时的同一权重 |
+| `runs/dagger/shared_validation.json`、`runs/dagger/real-checkpoint-mock-eval/policy.json` | 真实 DAgger 的同一验证集对照和 mock 十种子存活诊断 |
 | `runs/dagger/mock/bc.pt`、`runs/dagger/mock/dagger_history.json` | mock 路径的权重、样本分歧与训练历史，用于接口和训练冒烟 |
 | `runs/dagger/mock/shared_validation.json` | 相同两块真实示范上的 BC 与 mock DAgger 精度 |
 | `deliverables/dashboard.html`、`deliverables/report_source.md`、`deliverables/report.pdf` | 训练看板和阶段报告草稿，正式结果留待补齐 |
 
-模型配置为 `arch=cnn`、`vec_dim=61`、`num_actions=33`，64 × 64 RGB。BC 的真实在线决策与局数是 0，8520 条数据属于示范采集。将 DAgger 的真实采样决策和完整局数交给 4 号，用于核对主训练剩余预算。最新课程 CLI 的 `--total-steps`、`--max-episodes` 对应这两个口径；团队现有 `--total-ticks` 对应游戏刻，需由负责 PPO 的成员和集成人员处理版本差异。
+模型配置为 `arch=cnn`、`vec_dim=61`、`num_actions=33`，64 × 64 RGB。用与 PPO 初始化相同的 `load_checkpoint('runs/dagger/bc.pt', device='cpu', upgrade=True)` 成功加载，权重内 `extra` 记录 `dagger_round=2`（零基），`decision_steps=2400`，`episodes=5`。BC 的真实在线决策与局数为 0，8520 条数据属于示范采集。按联合预算计入真实 DAgger 后，主训练余量为 97,600 决策步与 95 个结算局，先到即停。最新课程 CLI 用 `--total-steps`、`--max-episodes` 限制对应计数，团队现有 `--total-ticks` 对应游戏刻，需由 PPO 和集成人员处理版本差异。
+
+课程版在 64 × 64 CNN 的 4 × 4 特征图上插入恒等池化，线性层的键从 `pov.net.7.*` 变为 `pov.net.8.*`。用 `deliverables/export_course_checkpoint.py` 导出后，在独立课程 v1.2.0 源码中用 `upgrade=False` 和 `upgrade=True` 分别加载。对 107 条真实示范观测，动作 logits 和价值输出均与团队原始权重逐元素一致。`upgrade=True` 会将现有向量扩为 67 维以便续训。4 号与 1 号选定框架后，使用对应权重格式，并在打包前以课程发布包验证最终 `weights/best.pt` 的导入。
 
 ## 分工与课程要求
 

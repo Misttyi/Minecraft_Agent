@@ -1,0 +1,38 @@
+DAgger 第 1 轮：beta=0.5，每环境 400 步
+  局    1 shelter      分 100.0 成功 True 存活 2408 死因 None
+  BC epoch   1 loss 1.008 val_acc 0.709 rare_acc 0.288 (n=52)
+  BC epoch   2 loss 0.907 val_acc 0.717 rare_acc 0.327 (n=52)
+  BC epoch   3 loss 0.883 val_acc 0.699 rare_acc 0.308 (n=52)
+  BC epoch   4 loss 0.852 val_acc 0.719 rare_acc 0.442 (n=52)
+  BC epoch   5 loss 0.833 val_acc 0.715 rare_acc 0.327 (n=52)
+  BC epoch   6 loss 0.794 val_acc 0.713 rare_acc 0.500 (n=52)
+  BC epoch   7 loss 0.774 val_acc 0.713 rare_acc 0.327 (n=52)
+  BC epoch   8 loss 0.753 val_acc 0.715 rare_acc 0.346 (n=52)
+  BC 选用第 6 轮（val_acc 0.713 rare_acc 0.5，稀有动作样本 52）
+  新增有效标签 800，完成 1 局，动作分歧 245/406
+DAgger 第 2 轮：beta=0.25，每环境 400 步
+  局    1 eat          分   0.0 成功 False 存活 7240 死因 None
+  BC epoch   1 loss 0.962 val_acc 0.717 rare_acc 0.308 (n=52)
+  BC epoch   2 loss 0.875 val_acc 0.727 rare_acc 0.327 (n=52)
+  BC epoch   3 loss 0.826 val_acc 0.703 rare_acc 0.308 (n=52)
+  BC epoch   4 loss 0.784 val_acc 0.730 rare_acc 0.327 (n=52)
+  BC epoch   5 loss 0.761 val_acc 0.717 rare_acc 0.365 (n=52)
+  BC epoch   6 loss 0.732 val_acc 0.707 rare_acc 0.288 (n=52)
+  BC epoch   7 loss 0.716 val_acc 0.695 rare_acc 0.288 (n=52)
+  BC epoch   8 loss 0.691 val_acc 0.711 rare_acc 0.346 (n=52)
+  BC 选用第 5 轮（val_acc 0.717 rare_acc 0.36538461538461536，稀有动作样本 52）
+  新增有效标签 800，完成 1 局，动作分歧 524/610
+DAgger 第 3 轮：beta=0.125，每环境 400 步
+  局    1 craft        分   0.0 成功 False 存活 644 死因 drown
+  局    2 craft        分  90.0 成功 True 存活 3600 死因 None
+  局    3 explore      分  25.0 成功 False 存活 644 死因 drown
+  BC epoch   1 loss 0.866 val_acc 0.723 rare_acc 0.308 (n=52)
+  BC epoch   2 loss 0.788 val_acc 0.723 rare_acc 0.365 (n=52)
+  BC epoch   3 loss 0.753 val_acc 0.715 rare_acc 0.327 (n=52)
+  BC epoch   4 loss 0.717 val_acc 0.717 rare_acc 0.308 (n=52)
+  BC epoch   5 loss 0.695 val_acc 0.734 rare_acc 0.500 (n=52)
+  BC epoch   6 loss 0.662 val_acc 0.721 rare_acc 0.327 (n=52)
+  BC epoch   7 loss 0.638 val_acc 0.713 rare_acc 0.365 (n=52)
+  BC epoch   8 loss 0.620 val_acc 0.723 rare_acc 0.327 (n=52)
+  BC 选用第 5 轮（val_acc 0.734 rare_acc 0.5，稀有动作样本 52）
+  新增有效标签 800，完成 3 局，动作分歧 432/716

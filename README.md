@@ -7,7 +7,7 @@
 | 成员 | 读取 | 交付给下一位 |
 | --- | --- | --- |
 | 2 号 lwy · 老师与示范 | 原版训练环境和任务规格 | 已交付 [8520 条真实示范](runs/demo/demo_0.npz)、[逐局记录](runs/demo/demo_0_episodes.jsonl)、[动作分布与采集命令](handoff/agent2.md)。3 号可以开始训练 |
-| 3 号 lqr · BC 与 DAgger | 2 号的合并示范 | [3 号运行记录、模型与预算](handoff/agent3.md)，以及[训练看板](deliverables/dashboard.html)和[报告草稿](deliverables/report.pdf) |
+| 3 号 lqr · BC 与 DAgger | 2 号的合并示范 | 已交付 [真实 DAgger 权重](runs/dagger/bc.pt)、[运行记录与预算](handoff/agent3.md)、[训练看板](deliverables/dashboard.html)和[报告草稿](deliverables/report.pdf) |
 | 4 号 hyw · DAPG 与消融 | 3 号的 DAgger 权重 | 向 1 号交付最终的 `weights/best.pt`，向 3 号交付训练日志与消融结果 |
 | 1 号 xky · 评测与集成 | 4 号的最终权重 | [白天基线与提交入口已就绪](handoff/agent1.md)。正式结果写入 `results/policy.json`，同权重的 CLI 结果写入 `runs/eval/policy.json`，10 个种子的原始回放保存在 `runs/eval/replays/` |
 
@@ -43,11 +43,19 @@ xvfb-run -a python scripts/mcrl.py dagger --env minerl --run runs/dagger \
 
 Windows 可将 `--env minerl --run runs/dagger` 改成 `--env mock --run runs/dagger/mock` 并去掉 `xvfb-run -a`，用于本地验证。决策步、完整局数、每轮训练历史和动作分歧见相应目录的 `dagger_history.json`。4 号读取真实 DAgger 的 `runs/dagger/bc.pt`，使用 `load_checkpoint(path, device='cpu', upgrade=True)`。本地调试使用 `runs/dagger/mock/bc.pt`。
 
+实际真实采样为 **2400 次决策、5 局结算、0 次崩溃重置**。在同一组 512 条真实示范验证样本上，BC 到真实 DAgger 的总体准确率由 70.1% 升到 73.4%，稀有动作准确率由 46.2% 升到 50.0%（52 条）。在同一组 mock 生存评估种子上，两份真实训练权重均为 0/10，须结合后续真实十种子评测判断生存效果。
+
+迁移到课程 v1.2.0 时使用 [`runs/dagger/bc_v1.2.0.pt`](runs/dagger/bc_v1.2.0.pt)。若在团队旧框架继续训练，可以用同一命令导出最终旧版 CNN 权重对应的课程版。转换后的 64 × 64 输入已对照两版模型验证。
+
+```bash
+python deliverables/export_course_checkpoint.py runs/dagger/bc.pt runs/dagger/bc_v1.2.0.pt
+```
+
 ```bash
 python deliverables/build_dashboard.py
 ```
 
-该命令读取 BC、DAgger 和评测 JSON，生成可离线打开的 `deliverables/dashboard.html`。DAPG 日志到齐后，可用原框架的 `python scripts/mcrl.py dashboard --runs 'runs/dapg*' --evals 'runs/eval/*.json' --out runs/dashboard_ppo.html` 检查 PPO 训练曲线，报告源稿位于 `deliverables/report_source.md`。
+该命令读取 BC、DAgger、评测 JSON 和已有的 `runs/dapg*/metrics.jsonl`、`runs/ablation*/metrics.jsonl`，生成可离线打开的 `deliverables/dashboard.html`。报告源稿位于 `deliverables/report_source.md`。
 
 课程仓库 v1.2.0 使用 `decision_steps` 与完成局数共同限制训练，以及 23,800 游戏刻且仍存活的完成口径。团队基线版本的 `--total-ticks` 统计底层游戏刻。接续主训练前请按课程版本核对预算实现与评测口径。PPT 第 9 页与现行文字版的上传人数有差异，文字版写每组一个 `组长学号.zip`。
 
