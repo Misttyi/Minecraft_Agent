@@ -17,8 +17,8 @@ DATA = ROOT / "runs/demo/repair_v1"
 EVIDENCE = ROOT / "evidence/agent2/repair_v1"
 
 
-def collect(env, task, seed, screen=False):
-    stem = f"{task}_{seed}"
+def collect(env, task, seed, screen=False, trial=1):
+    stem = f"{task}_{seed}" + (f"_r{trial}" if trial != 1 else "")
     report = DATA / (stem + ".json")
     if report.exists():
         return True
@@ -66,6 +66,7 @@ if __name__ == "__main__":
     parser.add_argument("tasks", nargs="+", choices=["wood", "craft", "tools", "hunt", "eat"])
     parser.add_argument("--screen-seeds", type=int, default=0, help="screen this many consecutive natural spawns")
     parser.add_argument("--limit", type=int, default=3, help="maximum accepted episodes when screening")
+    parser.add_argument("--trial", type=int, default=1, help="independent repeat of a training world")
     args = parser.parse_args()
     seeds = range(args.seed, args.seed + max(1, args.screen_seeds))
     if set(seeds).intersection(EVAL_SEEDS):
@@ -76,7 +77,7 @@ if __name__ == "__main__":
         accepted = 0
         for seed in seeds:
             for task in args.tasks:
-                accepted += bool(collect(env, task, seed, screen=bool(args.screen_seeds)))
+                accepted += bool(collect(env, task, seed, screen=bool(args.screen_seeds), trial=args.trial))
             if args.screen_seeds and accepted >= args.limit:
                 break
     finally:
