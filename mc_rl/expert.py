@@ -303,6 +303,28 @@ class Expert:
             return "equip_meat"
         return "eat"
 
+    def move_with_food(self, state, priv):
+        """持肉但尚未饥饿时，优先在有支撑且头顶开阔的地面移动。"""
+        from mc_rl.privileged import grid_index
+
+        grid = (priv or {}).get("grid")
+        if grid is not None and not self.in_danger(state):
+            for angle in (0, 60, -60, 120, -120, 180):
+                yaw = math.radians(state["yaw"] + angle)
+                for dist in range(1, 7):
+                    x = math.floor(state["x"] - dist * math.sin(yaw)) - math.floor(state["x"])
+                    z = math.floor(state["z"] + dist * math.cos(yaw)) - math.floor(state["z"])
+                    column = [int(grid[grid_index(x, y, z)]) for y in (-2, -1, 0, 1, 2)]
+                    if column[2:] != [1, 1, 1] or column[1] in (7, 8):
+                        break
+                    if column[1] == 1 and column[0] in (1, 7, 8):
+                        break
+                else:
+                    return self._turn_towards(state, state["yaw"] + angle) or "sprint_jump"
+        if state["stuck"] >= 2:
+            return self.wander(state, priv)
+        return self.sprint_jump(state, priv)
+
     def craft_chain(self, state, want_tools=False, want_table_placed=True, tracker=None):
         placed = tracker is not None and tracker.events.get("table_placed", 0) > 0
         need_planks = 4 + (5 if want_tools else 0) + (2 if state["stick"] < (3 if want_tools else 1) else 0)
@@ -514,9 +536,7 @@ class Expert:
             if state["meat"] >= 1:
                 if state["hand"] not in MEAT_ITEMS or state["food"] < 20:
                     return self.eat(state)
-                if state["stuck"] >= 2:
-                    return self.wander(state, priv)
-                return self.sprint_jump(state, priv)  # 满饥饿值吃不下：疾跑跳跃消耗饥饿值
+                return self.move_with_food(state, priv)
             return self.get_sword(state, priv, tracker) or self.hunt(state, priv)
         if name == "shelter":
             return self.shelter(state, tracker, priv)
