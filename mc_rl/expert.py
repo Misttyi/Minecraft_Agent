@@ -204,7 +204,7 @@ class Expert:
         turn = self._turn_towards(state, yaw)
         if turn:
             return turn
-        if horiz > 2.4:
+        if math.hypot(horiz, best[1] - EYE) > REACH - 0.5:
             if abs(state["pitch"]) > 25:
                 return "look_level"
             if state["stuck"] >= 2:
@@ -222,6 +222,9 @@ class Expert:
         self.chops += 1
         if ray and ray["hit"] == "block" and ray["type"] == "leaves":
             return "chop"
+        if priv and priv.get("grid") is not None:
+            # 方块在网格中但准星没有命中；调整位置再瞄准，避免反复空砍。
+            return "forward_jump" if state["stuck"] >= 2 else "forward"
         return "forward" if self.chops % 5 == 4 else "chop"
 
     def _blocks(self, priv, kinds):
