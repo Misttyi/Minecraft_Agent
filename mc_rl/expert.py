@@ -56,6 +56,8 @@ class Expert:
         self.shaft_anchor = None
         self.committed = False
         self.ground_search = 0
+        self.last_animal = None
+        self.hunt_detour = 0
 
     # ------------------------------------------------------------ 基础动作
     def _turn_towards(self, state, yaw_target):
@@ -161,18 +163,22 @@ class Expert:
     def chop_toward(self, state, priv, kinds=("log",)):
         """走到最近的可达目标方块前，对准并砍。没有进展的目标拉黑，被挡住就砍掉挡路的方块。"""
         ray = (priv or {}).get("ray")
+        gained = state["log"] + state["cobblestone"] + state["coal"]
+        if gained > self.last_gain:
+            self.attempts.clear()
+            self.chops = 0
+            self.no_progress = 0
+        self.last_gain = gained
         if ray and ray["hit"] == "block" and ray["type"] in kinds and ray["distance"] <= REACH:
             self.chops += 1
+            if self.chops % 5 == 0 and ray["distance"] > 2:
+                return "forward"  # 接近掉落物，下一步按库存变化确认是否捡起
             if self.chops > 10 and self.target is not None:
                 self.blacklist.add(self.target)
                 self.target = None
                 self.chops = 0
                 return "turn_right_big"
             return "chop"
-        gained = state["log"] + state["cobblestone"] + state["coal"]
-        if gained > self.last_gain:
-            self.attempts.clear()  # 拿到东西了：之前的尝试计数清零
-        self.last_gain = gained
         points = (priv or {}).get("logs") if kinds == ("log",) else self._blocks(priv, kinds)
         reachable = [p for p in (points or []) if -0.5 <= p[1] <= 3.6 and self._key(state, p) not in self.blacklist]
         if not reachable:
@@ -199,11 +205,11 @@ class Expert:
         turn = self._turn_towards(state, yaw)
         if turn:
             return turn
-        if horiz > 2.4:
+        if math.hypot(horiz, best[1] - EYE) > REACH - 0.5:
             if abs(state["pitch"]) > 25:
                 return "look_level"
             if state["stuck"] >= 2:
-                if ray and ray["hit"] == "block" and ray["type"] not in ("air", "water", "lava") and ray["distance"] <= 2.0:
+                if ray and ray["hit"] == "block" and ray["type"] == "leaves" and ray["distance"] <= 2.0:
                     return "chop"  # 树叶、泥土挡路：砍开
                 return "forward_jump"
             if self._hazard_ahead(state, priv):
@@ -217,6 +223,9 @@ class Expert:
         self.chops += 1
         if ray and ray["hit"] == "block" and ray["type"] == "leaves":
             return "chop"
+        if priv and priv.get("grid") is not None:
+            # 方块在网格中但准星没有命中；调整位置再瞄准，避免反复空砍。
+            return "forward_jump" if state["stuck"] >= 2 else "forward"
         return "forward" if self.chops % 5 == 4 else "chop"
 
     def _blocks(self, priv, kinds):
@@ -252,9 +261,22 @@ class Expert:
         animals = [e for e in entities if e["name"] in ("Cow", "Pig")]
         ray = (priv or {}).get("ray")
         if ray and ray["hit"] == "entity" and ray["type"] in ("Cow", "Pig") and ray["distance"] <= 3.2:
+            self.hunt_detour = 0
             return "attack"
+        if self.hunt_detour:
+            self.hunt_detour -= 1
+            if self._hazard_ahead(state, priv):
+                return "turn_right_big"
+            return "forward_jump"
         targets = drops or animals
         if not targets:
+            if self.last_animal is not None:
+                x, z, tick = self.last_animal
+                dx, dz = x - state["x"], z - state["z"]
+                if state["ticks"] - tick < 1600 and math.hypot(dx, dz) > 3 and not self._hazard_ahead(state, priv):
+                    turn = self._turn_towards(state, math.degrees(math.atan2(-dx, dz)))
+                    return turn or self._go(state, priv)
+                self.last_animal = None
             return self.wander(state, priv)
         target = min(targets, key=lambda e: math.hypot(e["dx"], e["dz"]))
         yaw, pitch, horiz = target_angles(target["dx"], target["dy"] + 0.6, target["dz"])
@@ -265,7 +287,13 @@ class Expert:
             if abs(state["pitch"]) > 30:
                 return "look_level"
             if self._hazard_ahead(state, priv) and horiz > 3:
+                self.hunt_detour = 3
                 return "turn_right_big" if self.turn_dir > 0 else "turn_left_big"
+            if state["stuck"] >= 4 and self.mem.last_macro == "forward_jump":
+                self.hunt_detour = 3
+                return "turn_right_big"
+            if horiz > 4 and self.task.name == "eat" and state["stuck"] < 2:
+                return "sprint_jump"
             return self._go(state, priv)
         look = self._pitch_towards(state, pitch, tolerance=15)
         return look or "attack"
@@ -292,6 +320,11 @@ class Expert:
             if self.place_tries % 3 == 0:
                 return "turn_right_big" if self.place_tries % 6 == 0 else "back"
             return "place_table"
+        if want_tools and placed and not state["table_near"] and state.get("table_offset"):
+            need = 2 if state["wooden_sword"] < 1 else 3
+            if state["planks"] >= need and state["stick"] >= need - 1:
+                yaw, _, _ = target_angles(*state["table_offset"])
+                return self._turn_towards(state, yaw) or self._go(state)
         if want_tools and state["table_near"] > 0.5:
             if state["wooden_sword"] < 1 and state["planks"] >= 2 and state["stick"] >= 1:
                 return "craft_sword"
@@ -448,6 +481,11 @@ class Expert:
     # ------------------------------------------------------------ 任务入口
     def act(self, state, priv, mem, tracker):
         name = self.task.name
+        if name in ("eat", "hunt", "nightfall", "survive_day"):
+            animals = [e for e in (priv or {}).get("entities", []) if e["name"] in ("Cow", "Pig")]
+            if animals:
+                animal = min(animals, key=lambda e: math.hypot(e["dx"], e["dz"]))
+                self.last_animal = state["x"] + animal["dx"], state["z"] + animal["dz"], state["ticks"]
         self.mem = mem
         if state["air"] < 290 and name != "shelter":
             return self.go_home(state, mem)
@@ -537,10 +575,6 @@ class Expert:
             step = self.craft_chain(state, want_tools=True, tracker=tracker)
             if step:
                 return step
-            offset = state["table_offset"]
-            if offset and not state["table_near"] and state["planks"] >= 3 and state["stick"] >= 2:
-                yaw, _, _ = target_angles(*offset)
-                return self._turn_towards(state, yaw) or self._go(state, priv)
             return self.chop_toward(state, priv)
         if state["meat"] < 4:
             return self.hunt(state, priv)

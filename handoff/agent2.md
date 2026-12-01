@@ -1,5 +1,7 @@
 # 2 号 lwy 交接说明
 
+基础技能返工的新增真实示范、训练与验证清单及运行命令见[第二次交接](agent2_repair_v1.md)。本页保留第一版 8520 条数据的来源记录。
+
 ## 修改范围
 
 算法变更在 `mc_rl/expert.py` 的 `Expert.survival_strategy`。接口依据为 `task_env.py`、`features.py`、`macros.py`、`tasks.py`、`imitation.py` 及 `tests/test_mc_rl.py`。本分支按项目相对路径交接。

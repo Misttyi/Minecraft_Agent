@@ -1,0 +1,6 @@
+task,total,noop,forward,forward_jump,back,turn_left,turn_right,turn_left_big,turn_right_big,look_up,look_down,look_level,attack,chop,use,sneak,craft_planks,craft_stick,craft_table,craft_torch,place_table,craft_pickaxe,craft_sword,equip_sword,equip_pickaxe,equip_meat,eat,dig_down,seal_above,place_torch,craft_furnace,place_furnace,smelt_meat,sprint_jump
+craft,411,0,56,87,1,12,19,25,53,16,12,4,0,98,0,0,12,4,4,0,8,0,0,0,0,0,0,0,0,0,0,0,0,0
+eat,8437,0,890,1617,3,224,248,1093,1073,351,97,275,224,507,0,0,53,15,15,0,23,0,16,9,0,12,3,0,0,0,0,0,0,1689
+hunt,4153,0,611,858,2,168,150,745,803,273,24,246,52,148,0,0,25,8,8,0,16,0,9,7,0,0,0,0,0,0,0,0,0,0
+tools,177,0,19,11,1,5,4,12,10,19,8,2,0,39,0,0,15,5,5,0,7,5,5,5,0,0,0,0,0,0,0,0,0,0
+wood,408,0,30,107,0,19,16,21,34,33,16,7,0,125,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
