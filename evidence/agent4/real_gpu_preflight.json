@@ -1,0 +1,34 @@
+{
+  "passed": true,
+  "device": "NVIDIA GeForce RTX 5070 Laptop GPU",
+  "decision_steps": 32,
+  "completed_episodes": 0,
+  "initial_shapes": [
+    {
+      "vec": [
+        61
+      ],
+      "pov": [
+        64,
+        64,
+        3
+      ],
+      "mask": [
+        33
+      ]
+    },
+    {
+      "vec": [
+        61
+      ],
+      "pov": [
+        64,
+        64,
+        3
+      ],
+      "mask": [
+        33
+      ]
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "reset_ok": true,
+  "step_ok": true,
+  "keys": [
+    "equipped_items",
+    "inventory",
+    "life_stats",
+    "location_stats",
+    "pov"
+  ],
+  "pov_shape": [
+    64,
+    64,
+    3
+  ],
+  "reward": 0.0,
+  "done": false,
+  "survival_steps": 8
+}

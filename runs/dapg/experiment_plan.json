@@ -1,0 +1,10 @@
+{
+  "prior_decision_steps": 2432,
+  "prior_completed_episodes": 5,
+  "decision_budget_each": 48784,
+  "episode_budget_each": 47,
+  "start_stage": 3,
+  "device": "cuda",
+  "num_envs": 2,
+  "reason": "DAgger已预训练；有限局数下包含survive_day，并保留已解锁早期任务采样"
+}

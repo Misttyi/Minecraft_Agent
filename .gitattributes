@@ -1,0 +1,12 @@
+# Keep source, logs and reports portable across Windows and Linux.
+*.py    text eol=lf
+*.sh    text eol=lf
+*.md    text eol=lf
+*.json  text eol=lf
+*.jsonl text eol=lf
+*.txt   text eol=lf
+*.html  text eol=lf
+
+# Model and replay files must remain byte-for-byte unchanged.
+*.pt    binary
+*.npz   binary
