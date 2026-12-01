@@ -57,6 +57,7 @@ class Expert:
         self.committed = False
         self.ground_search = 0
         self.last_animal = None
+        self.hunt_detour = 0
 
     # ------------------------------------------------------------ 基础动作
     def _turn_towards(self, state, yaw_target):
@@ -260,7 +261,13 @@ class Expert:
         animals = [e for e in entities if e["name"] in ("Cow", "Pig")]
         ray = (priv or {}).get("ray")
         if ray and ray["hit"] == "entity" and ray["type"] in ("Cow", "Pig") and ray["distance"] <= 3.2:
+            self.hunt_detour = 0
             return "attack"
+        if self.hunt_detour:
+            self.hunt_detour -= 1
+            if self._hazard_ahead(state, priv):
+                return "turn_right_big"
+            return "forward_jump"
         targets = drops or animals
         if not targets:
             if self.last_animal is not None:
@@ -280,7 +287,13 @@ class Expert:
             if abs(state["pitch"]) > 30:
                 return "look_level"
             if self._hazard_ahead(state, priv) and horiz > 3:
+                self.hunt_detour = 3
                 return "turn_right_big" if self.turn_dir > 0 else "turn_left_big"
+            if state["stuck"] >= 4 and self.mem.last_macro == "forward_jump":
+                self.hunt_detour = 3
+                return "turn_right_big"
+            if horiz > 4 and self.task.name == "eat" and state["stuck"] < 2:
+                return "sprint_jump"
             return self._go(state, priv)
         look = self._pitch_towards(state, pitch, tolerance=15)
         return look or "attack"

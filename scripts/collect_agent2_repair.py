@@ -17,12 +17,22 @@ DATA = ROOT / "runs/demo/repair_v1"
 EVIDENCE = ROOT / "evidence/agent2/repair_v1"
 
 
-def collect(env, task, seed):
+def collect(env, task, seed, screen=False):
     stem = f"{task}_{seed}"
     report = DATA / (stem + ".json")
     if report.exists():
-        return
+        return True
     obs = env.reset(task, seed)
+    if screen:
+        tree = env.priv.get("nearest_log")
+        animal = env.priv.get("nearest_animal")
+        selected = tree is not None and animal is not None and animal <= 28
+        EVIDENCE.mkdir(parents=True, exist_ok=True)
+        with (EVIDENCE / f"screen_{seed}.jsonl").open("a", encoding="utf8") as handle:
+            handle.write(json.dumps(dict(task=task, seed=seed, nearest_log=tree,
+                                         nearest_animal=animal, selected=selected)) + "\n")
+        if not selected:
+            return False
     rows = {key: [] for key in ("vec", "mask", "pov", "labels")}
     meals = []
     done = False
@@ -47,19 +57,27 @@ def collect(env, task, seed):
     row = dict(ep, complete=True, file=path.name, start=0, stop=len(rows["labels"]), meals=meals)
     report.write_text(json.dumps(row, ensure_ascii=False), encoding="utf8")
     print(stem, ep["success"], ep["decisions"], ep["milestones"], flush=True)
+    return True
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("seed", type=int)
     parser.add_argument("tasks", nargs="+", choices=["wood", "craft", "tools", "hunt", "eat"])
+    parser.add_argument("--screen-seeds", type=int, default=0, help="screen this many consecutive natural spawns")
+    parser.add_argument("--limit", type=int, default=3, help="maximum accepted episodes when screening")
     args = parser.parse_args()
-    if args.seed in EVAL_SEEDS:
+    seeds = range(args.seed, args.seed + max(1, args.screen_seeds))
+    if set(seeds).intersection(EVAL_SEEDS):
         parser.error("use a training seed")
     DATA.mkdir(parents=True, exist_ok=True)
     env = TaskEnv(make_base_factory("minerl"), expert=Expert(seed=args.seed), record=True)
     try:
-        for task in args.tasks:
-            collect(env, task, args.seed)
+        accepted = 0
+        for seed in seeds:
+            for task in args.tasks:
+                accepted += bool(collect(env, task, seed, screen=bool(args.screen_seeds)))
+            if args.screen_seeds and accepted >= args.limit:
+                break
     finally:
         env.close()
