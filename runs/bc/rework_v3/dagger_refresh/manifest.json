@@ -1,0 +1,193 @@
+{
+  "initial_checkpoint": "..\\Minecraft_Agent_agent4_snapshot\\runs\\dagger\\bc.pt",
+  "initial_sha256": "96c93a245b3112e673aa2fa0c832c0a3e0ec68e984672949aa69b877d5626af3",
+  "initial_extra": {
+    "dagger_round": 2,
+    "decision_steps": 2400,
+    "episodes": 5
+  },
+  "original_demo": "runs\\demo\\demo_0.npz",
+  "original_sha256": "fc3194e4cbbc38e44545b33bea986351258fa761d3040149e2c4780dcd0911ea",
+  "original_train_samples": 8008,
+  "original_validation_indices": [
+    [
+      2560,
+      2815
+    ],
+    [
+      7680,
+      7935
+    ]
+  ],
+  "splits": {
+    "repair_v1_train": {
+      "files": [
+        "runs/demo/repair_v1/craft_1112.npz",
+        "runs/demo/repair_v1/craft_1113.npz",
+        "runs/demo/repair_v1/craft_1118.npz",
+        "runs/demo/repair_v1/craft_1130.npz",
+        "runs/demo/repair_v1/eat_1112.npz",
+        "runs/demo/repair_v1/eat_1112_r2.npz",
+        "runs/demo/repair_v1/eat_1116.npz",
+        "runs/demo/repair_v1/eat_1118_r2.npz",
+        "runs/demo/repair_v1/eat_1130.npz",
+        "runs/demo/repair_v1/eat_1872.npz",
+        "runs/demo/repair_v1/hunt_1112.npz",
+        "runs/demo/repair_v1/hunt_1113.npz",
+        "runs/demo/repair_v1/hunt_1116.npz",
+        "runs/demo/repair_v1/hunt_1872.npz",
+        "runs/demo/repair_v1/tools_1112.npz",
+        "runs/demo/repair_v1/tools_1113.npz",
+        "runs/demo/repair_v1/tools_1118.npz",
+        "runs/demo/repair_v1/tools_1130.npz",
+        "runs/demo/repair_v1/wood_1113.npz",
+        "runs/demo/repair_v1/wood_1118.npz",
+        "runs/demo/repair_v1/wood_1130.npz"
+      ],
+      "seeds": [
+        1112,
+        1113,
+        1116,
+        1118,
+        1130,
+        1872
+      ],
+      "samples": 5197
+    },
+    "repair_v1_validation": {
+      "files": [
+        "runs/demo/repair_v1/craft_1124.npz",
+        "runs/demo/repair_v1/eat_1124.npz",
+        "runs/demo/repair_v1/eat_1154.npz",
+        "runs/demo/repair_v1/eat_1154_r2.npz",
+        "runs/demo/repair_v1/eat_1162.npz",
+        "runs/demo/repair_v1/hunt_1124.npz",
+        "runs/demo/repair_v1/hunt_1162.npz",
+        "runs/demo/repair_v1/tools_1124.npz",
+        "runs/demo/repair_v1/wood_1124.npz"
+      ],
+      "seeds": [
+        1124,
+        1154,
+        1162
+      ],
+      "samples": 3756
+    },
+    "foraging_v3_train": {
+      "files": [
+        "runs/demo/foraging_v3/field_holdout/eat_1920.npz",
+        "runs/demo/foraging_v3/field_holdout/eat_1925.npz",
+        "runs/demo/foraging_v3/field_holdout/eat_1927.npz",
+        "runs/demo/foraging_v3/habitat_holdout/eat_2024.npz",
+        "runs/demo/foraging_v3/holdout/eat_1721.npz",
+        "runs/demo/foraging_v3/holdout/hunt_1721.npz",
+        "runs/demo/foraging_v3/holdout/hunt_1722.npz",
+        "runs/demo/foraging_v3/holdout/hunt_1724.npz",
+        "runs/demo/foraging_v3/holdout/hunt_1725.npz",
+        "runs/demo/foraging_v3/holdout/hunt_1727.npz",
+        "runs/demo/foraging_v3/holdout/tools_1720.npz",
+        "runs/demo/foraging_v3/holdout/tools_1721.npz",
+        "runs/demo/foraging_v3/holdout/tools_1722.npz",
+        "runs/demo/foraging_v3/holdout/tools_1723.npz",
+        "runs/demo/foraging_v3/holdout/tools_1724.npz",
+        "runs/demo/foraging_v3/holdout/tools_1725.npz",
+        "runs/demo/foraging_v3/holdout/tools_1726.npz",
+        "runs/demo/foraging_v3/holdout/tools_1727.npz",
+        "runs/demo/foraging_v3/holdout/wood_1720.npz",
+        "runs/demo/foraging_v3/holdout/wood_1721.npz",
+        "runs/demo/foraging_v3/holdout/wood_1722.npz",
+        "runs/demo/foraging_v3/holdout/wood_1723.npz",
+        "runs/demo/foraging_v3/holdout/wood_1724.npz",
+        "runs/demo/foraging_v3/holdout/wood_1725.npz",
+        "runs/demo/foraging_v3/holdout/wood_1726.npz",
+        "runs/demo/foraging_v3/holdout/wood_1727.npz",
+        "runs/demo/foraging_v3/tracking_holdout/eat_1822.npz"
+      ],
+      "seeds": [
+        1720,
+        1721,
+        1722,
+        1723,
+        1724,
+        1725,
+        1726,
+        1727,
+        1822,
+        1920,
+        1925,
+        1927,
+        2024
+      ],
+      "samples": 5462
+    },
+    "foraging_v3_validation": {
+      "files": [
+        "runs/demo/foraging_v3/field_holdout/eat_1922.npz",
+        "runs/demo/foraging_v3/field_holdout/hunt_1922.npz",
+        "runs/demo/foraging_v3/holdout/eat_1729.npz",
+        "runs/demo/foraging_v3/holdout/hunt_1729.npz",
+        "runs/demo/foraging_v3/holdout/tools_1728.npz",
+        "runs/demo/foraging_v3/holdout/tools_1729.npz",
+        "runs/demo/foraging_v3/holdout/wood_1728.npz",
+        "runs/demo/foraging_v3/holdout/wood_1729.npz",
+        "runs/demo/foraging_v3/inland_holdout/eat_2121.npz",
+        "runs/demo/foraging_v3/inland_holdout/hunt_2121.npz",
+        "runs/demo/foraging_v3/tracking_holdout/eat_1824.npz"
+      ],
+      "seeds": [
+        1728,
+        1729,
+        1824,
+        1922,
+        2121
+      ],
+      "samples": 2969
+    }
+  },
+  "train_samples": 18667,
+  "train_class_counts": {
+    "noop": 0,
+    "forward": 3726,
+    "forward_jump": 2866,
+    "back": 14,
+    "turn_left": 927,
+    "turn_right": 974,
+    "turn_left_big": 1244,
+    "turn_right_big": 1797,
+    "look_up": 585,
+    "look_down": 230,
+    "look_level": 358,
+    "attack": 242,
+    "chop": 1308,
+    "use": 0,
+    "sneak": 783,
+    "craft_planks": 159,
+    "craft_stick": 53,
+    "craft_table": 53,
+    "craft_torch": 0,
+    "place_table": 99,
+    "craft_pickaxe": 20,
+    "craft_sword": 48,
+    "equip_sword": 40,
+    "equip_pickaxe": 3,
+    "equip_meat": 14,
+    "eat": 9,
+    "dig_down": 586,
+    "seal_above": 108,
+    "place_torch": 0,
+    "craft_furnace": 0,
+    "place_furnace": 0,
+    "smelt_meat": 0,
+    "sprint_jump": 2421
+  },
+  "config": {
+    "epochs": 20,
+    "batch_size": 256,
+    "lr": 0.0001,
+    "balance": 0.5,
+    "seed": 0,
+    "device": "cpu"
+  },
+  "selection": "0.5 * original-block accuracy + 0.25 * v1 validation accuracy + 0.25 * v1 validation macro-class accuracy",
+  "validation_note": "v1 validation used for selection; original block split may share episodes. v3 whole-seed set evaluated after selection."
+}

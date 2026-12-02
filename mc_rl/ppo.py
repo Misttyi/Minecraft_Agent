@@ -36,7 +36,8 @@ DEFAULTS = dict(
     bc_coef=0.5,
     bc_decay=0.97,
     bc_min=0.0,
-    total_ticks=2_000_000,
+    total_ticks=100_000,  # agent 决策次数，而非底层游戏刻
+    max_episodes=100,  # 所有结束的局（含崩溃）都占用预算
     tasks=",".join(TASK_NAMES),
     curriculum_floor=0.15,
     arch="cnn",
@@ -190,7 +191,17 @@ def compute_gae(rewards, values, dones, last_value, gamma, lam):
     rewards = np.asarray(rewards, dtype=np.float32)
     values = np.asarray(values, dtype=np.float32)
     dones = np.asarray(dones, dtype=np.float32)
-    raise NotImplementedError("TODO(学生)：按时间倒序计算 delta_t = r_t + γ V(s_{t+1})(1-done_t) - V(s_t)，A_t = delta_t + γλ(1-done_t)A_{t+1}；returns = A + V")
+    if rewards.ndim != 1 or rewards.shape != values.shape or rewards.shape != dones.shape:
+        raise ValueError("rewards/values/dones 必须是一维等长数组")
+    advantages = np.empty_like(rewards)
+    next_value, gae = float(last_value), 0.0
+    for t in range(len(rewards) - 1, -1, -1):
+        live = 1.0 - dones[t]
+        delta = rewards[t] + gamma * next_value * live - values[t]
+        gae = delta + gamma * lam * live * gae
+        advantages[t] = gae
+        next_value = values[t]
+    return advantages, advantages + values
 
 
 def ppo_loss(logits, value, mask, actions, old_logp, adv, ret, labels, clip, vf_coef, ent_coef, bc_coef):
@@ -200,7 +211,38 @@ def ppo_loss(logits, value, mask, actions, old_logp, adv, ret, labels, clip, vf_
     labels 是专家动作，-1 表示没有标签；bc_coef > 0 时加模仿交叉熵。
     统计字典至少要有 pg_loss / vf_loss / entropy / approx_kl / clip_frac，有模仿项时加 bc_loss / bc_acc。
     """
-    raise NotImplementedError("TODO(学生)：裁剪策略目标 + 价值 MSE − 熵（只对合法动作）+ 可选 BC 交叉熵；小批量只有 1 个样本时不要除以 std")
+    mask = mask.bool()
+    if not mask.any(dim=-1).all():
+        raise ValueError("每个状态必须至少有一个合法动作")
+    masked = logits.masked_fill(~mask, torch.finfo(logits.dtype).min)
+    dist = torch.distributions.Categorical(logits=masked)
+    logp = dist.log_prob(actions.long())
+    logratio = logp - old_logp.detach()
+    ratio = logratio.exp()
+    advantage = adv.detach()
+    if advantage.numel() > 1:
+        advantage = (advantage - advantage.mean()) / (advantage.std(unbiased=False) + 1e-8)
+    pg = -torch.minimum(ratio * advantage, ratio.clamp(1 - clip, 1 + clip) * advantage).mean()
+    vf = F.mse_loss(value, ret.detach())
+    entropy = dist.entropy().mean()
+    loss = pg + vf_coef * vf - ent_coef * entropy
+    with torch.no_grad():
+        kl = ((ratio - 1) - logratio).mean()
+        clip_frac = ((ratio - 1).abs() > clip).float().mean()
+    stats = dict(pg_loss=float(pg.detach()), vf_loss=float(vf.detach()),
+                 entropy=float(entropy.detach()), approx_kl=float(kl), clip_frac=float(clip_frac))
+    labelled = labels >= 0
+    if bc_coef > 0 and labelled.any():
+        targets = labels[labelled].long()
+        if (targets >= logits.shape[-1]).any() or not mask[labelled].gather(1, targets[:, None]).all():
+            raise ValueError("专家标签超出动作空间或被动作掩码禁止")
+        bc = F.cross_entropy(masked[labelled], targets)
+        loss = loss + bc_coef * bc
+        stats.update(bc_loss=float(bc.detach()),
+                     bc_acc=float((masked[labelled].argmax(-1) == targets).float().mean()))
+    else:
+        stats.update(bc_loss=0.0, bc_acc=0.0)
+    return loss, stats
 
 
 def ppo_update(model, optimizer, data, cfg, bc_coef, device, value_only=False):
@@ -214,8 +256,6 @@ def ppo_update(model, optimizer, data, cfg, bc_coef, device, value_only=False):
         stop = False
         for start in range(0, n, cfg["minibatch"]):
             mb = idx[start:start + cfg["minibatch"]]
-            if len(mb) < 2:
-                continue
             obs = to_tensors({k: data[k][mb] for k in ("vec", "pov", "mask")}, device)
             actions = torch.as_tensor(data["actions"][mb], device=device)
             old_logp = torch.as_tensor(data["logp"][mb], device=device)
@@ -234,6 +274,8 @@ def ppo_update(model, optimizer, data, cfg, bc_coef, device, value_only=False):
                 logits, value = model(obs)
                 loss, part = ppo_loss(logits, value, obs["mask"], actions, old_logp, adv, ret, labels,
                                       cfg["clip"], cfg["vf_coef"], cfg["ent_coef"], bc_coef)
+                if not torch.isfinite(loss):
+                    raise FloatingPointError("PPO loss 出现NaN/Inf，停止更新并检查日志/奖励尺度")
                 for key, val in part.items():
                     stats[key].append(val)
                 if cfg.get("target_kl") and part["approx_kl"] > 1.5 * cfg["target_kl"]:
@@ -241,7 +283,7 @@ def ppo_update(model, optimizer, data, cfg, bc_coef, device, value_only=False):
                     stop = True
                     break
                 loss.backward()
-            torch.nn.utils.clip_grad_norm_(model.parameters(), cfg["max_grad_norm"])
+            torch.nn.utils.clip_grad_norm_(model.parameters(), cfg["max_grad_norm"], error_if_nonfinite=True)
             optimizer.step()
         if stop:
             break
@@ -270,9 +312,13 @@ def train_ppo(vec, cfg, run_dir, init=None, device="cuda", log_fn=print):
     with open(os.path.join(run_dir, "config.json"), "w") as handle:
         json.dump(cfg, handle, indent=2, ensure_ascii=False)
     n_env, T = vec.num_envs, cfg["rollout_steps"]
+    if T < 1 or n_env < 1 or cfg["total_ticks"] < 1 or cfg["max_episodes"] < 1:
+        raise ValueError("rollout_steps、环境数和训练预算必须为正数")
     ret_std = RunningStd()
     running_ret = np.zeros(n_env)
     episodes_done = 0
+    episodes_finished = 0
+    game_ticks = 0
     env0_episodes = 0
     prev_ticks = np.zeros(n_env, dtype=np.int64)
 
@@ -287,13 +333,20 @@ def train_ppo(vec, cfg, run_dir, init=None, device="cuda", log_fn=print):
     start = time.time()
     obs = list(obs)
     labels = list(labels)
-    while total_ticks < cfg["total_ticks"]:
+    while total_ticks < cfg["total_ticks"] and episodes_finished < cfg["max_episodes"]:
         # ---- 异步采样：每个环境各采 T 步。谁先回来先算谁的动作，Minecraft 重置只卡住它自己。
         buf = [defaultdict(list) for _ in range(n_env)]
         pending = {}  # 环境 -> 发出动作时的 (vec, pov, mask, action, logp, value, label)
         counts = np.zeros(n_env, dtype=np.int64)
 
         def send(indices):
+            nonlocal total_ticks
+            # 每个在途 step 最多结束一局，预留局数槽位，避免异步采样越过100局。
+            slots = min(cfg["total_ticks"] - total_ticks,
+                        cfg["max_episodes"] - episodes_finished - len(pending))
+            indices = list(indices)[:max(0, slots)]
+            if not indices:
+                return
             batch = as_batch([obs[i] for i in indices])
             with torch.no_grad():
                 action, logp, value = model.act(to_tensors(batch, device))
@@ -303,6 +356,7 @@ def train_ppo(vec, cfg, run_dir, init=None, device="cuda", log_fn=print):
                               labels[i])
                 record = bool(cfg["replay_every"]) and i == 0 and (env0_episodes + 1) % cfg["replay_every"] == 0
                 vec.step_one(i, action[j], curriculum.sample(), int(rng.choice(seeds)), record)
+                total_ticks += 1
 
         send(list(range(n_env)))
         while pending:
@@ -310,7 +364,7 @@ def train_ppo(vec, cfg, run_dir, init=None, device="cuda", log_fn=print):
             for i, (new_obs, reward, done, info, new_label) in vec.poll(set(pending)):
                 vec_i, pov_i, mask_i, a_i, logp_i, v_i, label_i = pending.pop(i)
                 if "ticks" in info:
-                    total_ticks += max(0, int(info["ticks"]) - int(prev_ticks[i]))
+                    game_ticks += max(0, int(info["ticks"]) - int(prev_ticks[i]))
                     prev_ticks[i] = int(info["ticks"])
                 raw = float(reward)
                 running_ret[i] = running_ret[i] * cfg["gamma"] + raw
@@ -328,6 +382,7 @@ def train_ppo(vec, cfg, run_dir, init=None, device="cuda", log_fn=print):
                                    ("labels", label_i)):
                     b[key].append(value)
                 if done:
+                    episodes_finished += 1
                     prev_ticks[i] = 0
                     running_ret[i] = 0.0
                     if i == 0:
@@ -337,7 +392,8 @@ def train_ppo(vec, cfg, run_dir, init=None, device="cuda", log_fn=print):
                         episodes_done += 1
                         curriculum.update(ep["task"], ep["success"], ep["score"])
                         recent[ep["task"]].append(ep)
-                        logger.episode({"update": update, "ticks": total_ticks, **ep})
+                        logger.episode({"update": update, "ticks": total_ticks,
+                                        "decision_steps": total_ticks, "game_ticks": game_ticks, **ep})
                         if "replay" in info:
                             path = save_replay(run_dir, f"u{update:04d}_{ep['task']}_{int(ep['score'])}",
                                                info["replay"])
@@ -355,6 +411,8 @@ def train_ppo(vec, cfg, run_dir, init=None, device="cuda", log_fn=print):
         parts = defaultdict(list)
         for i in range(n_env):
             b = buf[i]
+            if not b["actions"]:
+                continue
             adv, ret = compute_gae(b["rewards"], b["values"], b["dones"], float(last_value[i]),
                                    cfg["gamma"], cfg["lam"])
             parts["adv"].append(adv)
@@ -373,6 +431,8 @@ def train_ppo(vec, cfg, run_dir, init=None, device="cuda", log_fn=print):
         acting_state = {k: v.detach().cpu().clone() for k, v in model.state_dict().items()}
         stats = ppo_update(model, optimizer, data, cfg, bc_coef, device, value_only=warm)
         stats["value_only"] = float(warm)
+        for key in ("pg_loss", "vf_loss", "entropy", "approx_kl", "clip_frac", "bc_loss", "bc_acc"):
+            stats.setdefault(key, 0.0)
         update += 1
         if not warm:
             bc_coef = max(cfg["bc_min"], bc_coef * cfg["bc_decay"])
@@ -390,6 +450,8 @@ def train_ppo(vec, cfg, run_dir, init=None, device="cuda", log_fn=print):
         mean_score = float(np.mean([v["score"] for v in per_task.values()])) if per_task else 0.0
         row = {
             "update": update, "ticks": total_ticks, "episodes": episodes_done,
+            "decision_steps": total_ticks, "game_ticks": game_ticks,
+            "episodes_finished": episodes_finished, "lr": optimizer.param_groups[0]["lr"],
             "elapsed": round(time.time() - start, 1), "bc_coef": bc_coef,
             "fps_ticks": round(total_ticks / max(time.time() - start, 1e-6), 1),
             "mean_score": mean_score, "tasks": per_task, "curriculum": curriculum.state(), **stats,
@@ -400,7 +462,9 @@ def train_ppo(vec, cfg, run_dir, init=None, device="cuda", log_fn=print):
             f"bc {stats.get('bc_acc', float('nan')):.2f} fps {row['fps_ticks']:.0f} | "
             + " ".join(f"{k}:{v['score']:.0f}/{v['success']:.2f}" for k, v in per_task.items())
         )
-        extra = {"update": update, "ticks": total_ticks, "cfg": cfg, "curriculum": curriculum.state()}
+        extra = {"update": update, "ticks": total_ticks, "decision_steps": total_ticks,
+                 "game_ticks": game_ticks, "episodes_finished": episodes_finished,
+                 "cfg": cfg, "curriculum": curriculum.state()}
         if update % cfg["save_every"] == 0:
             save_checkpoint(os.path.join(run_dir, "last.pt"), model, extra)
         select = selection_score(per_task, names, curriculum)
@@ -410,7 +474,15 @@ def train_ppo(vec, cfg, run_dir, init=None, device="cuda", log_fn=print):
             save_checkpoint(os.path.join(run_dir, "best.pt"), model,
                             {**extra, "mean_score": mean_score, "select_score": select}, state_dict=acting_state)
         logger.metric(row)
-    save_checkpoint(os.path.join(run_dir, "last.pt"), model, {"update": update, "ticks": total_ticks, "cfg": cfg})
+    stop_reason = "decision_budget" if total_ticks >= cfg["total_ticks"] else "episode_budget"
+    summary = {"update": update, "decision_steps": total_ticks, "game_ticks": game_ticks,
+               "episodes": episodes_done, "episodes_finished": episodes_finished,
+               "stop_reason": stop_reason, "best_eligible": best_score >= 0, "cfg": cfg}
+    save_checkpoint(os.path.join(run_dir, "last.pt"), model, summary)
+    with open(os.path.join(run_dir, "budget_summary.json"), "w", encoding="utf-8") as handle:
+        json.dump(summary, handle, ensure_ascii=False, indent=2)
+    logger.metrics.close()
+    logger.episodes.close()
     return model
 
 

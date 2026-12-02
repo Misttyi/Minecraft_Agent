@@ -1,0 +1,3394 @@
+{
+  "runs": {
+    "dapg_repair": {
+      "name": "DAPG + 本次修复",
+      "validation": {
+        "selected_epoch": 6,
+        "selection_score": 0.5856363604370518,
+        "checkpoint_sha256": "5998cc72bc5fa5fdf072f1944376cd6df9c3978ed6dc7823fc8233a5695e49e1",
+        "checkpoint_extra": {
+          "method": "offline_bc_rework_v3",
+          "source_checkpoint_sha256": "83e674aa9372a09fa9178ad335b6ff1f0f442422c0514503fe7d7c873de118ba",
+          "epoch": 6,
+          "selection_score": 0.5856363604370518,
+          "train_samples": 18667,
+          "online_decision_steps": 0,
+          "online_episodes": 0
+        },
+        "v3_validation": {
+          "initial": {
+            "samples": 2969,
+            "accuracy": 0.2081508925564163,
+            "rare_samples": 354,
+            "rare_accuracy": 0.14689265536723164,
+            "macro_class_accuracy": 0.32435843651204543,
+            "per_class": {
+              "forward": {
+                "count": 434,
+                "correct": 78,
+                "accuracy": 0.17972350230414746,
+                "predicted_as": {
+                  "forward": 78,
+                  "turn_right_big": 10,
+                  "turn_left_big": 28,
+                  "sprint_jump": 309,
+                  "look_level": 3,
+                  "chop": 2,
+                  "turn_right": 1,
+                  "dig_down": 3
+                }
+              },
+              "forward_jump": {
+                "count": 116,
+                "correct": 0,
+                "accuracy": 0.0,
+                "predicted_as": {
+                  "turn_left_big": 49,
+                  "forward": 34,
+                  "chop": 3,
+                  "turn_right_big": 25,
+                  "craft_planks": 1,
+                  "look_level": 1,
+                  "turn_right": 1,
+                  "dig_down": 1,
+                  "look_up": 1
+                }
+              },
+              "turn_left": {
+                "count": 363,
+                "correct": 0,
+                "accuracy": 0.0,
+                "predicted_as": {
+                  "chop": 5,
+                  "forward": 89,
+                  "turn_left_big": 61,
+                  "sprint_jump": 184,
+                  "turn_right_big": 22,
+                  "turn_right": 1,
+                  "dig_down": 1
+                }
+              },
+              "turn_right": {
+                "count": 362,
+                "correct": 1,
+                "accuracy": 0.0027624309392265192,
+                "predicted_as": {
+                  "turn_left_big": 52,
+                  "forward": 84,
+                  "sprint_jump": 178,
+                  "turn_right_big": 19,
+                  "look_level": 7,
+                  "chop": 17,
+                  "dig_down": 4,
+                  "turn_right": 1
+                }
+              },
+              "turn_left_big": {
+                "count": 302,
+                "correct": 25,
+                "accuracy": 0.08278145695364239,
+                "predicted_as": {
+                  "forward": 71,
+                  "forward_jump": 1,
+                  "sprint_jump": 183,
+                  "look_level": 7,
+                  "turn_left_big": 25,
+                  "turn_right_big": 11,
+                  "dig_down": 1,
+                  "craft_planks": 1,
+                  "turn_right": 2
+                }
+              },
+              "turn_right_big": {
+                "count": 331,
+                "correct": 13,
+                "accuracy": 0.03927492447129909,
+                "predicted_as": {
+                  "forward": 91,
+                  "look_level": 11,
+                  "turn_right_big": 13,
+                  "turn_left_big": 29,
+                  "sprint_jump": 179,
+                  "dig_down": 5,
+                  "turn_right": 2,
+                  "craft_planks": 1
+                }
+              },
+              "look_up": {
+                "count": 25,
+                "correct": 0,
+                "accuracy": 0.0,
+                "predicted_as": {
+                  "chop": 5,
+                  "craft_planks": 13,
+                  "forward": 1,
+                  "turn_left_big": 6
+                }
+              },
+              "look_down": {
+                "count": 74,
+                "correct": 0,
+                "accuracy": 0.0,
+                "predicted_as": {
+                  "chop": 6,
+                  "turn_left_big": 21,
+                  "forward": 25,
+                  "craft_planks": 5,
+                  "turn_right_big": 16,
+                  "look_up": 1
+                }
+              },
+              "look_level": {
+                "count": 23,
+                "correct": 7,
+                "accuracy": 0.30434782608695654,
+                "predicted_as": {
+                  "look_level": 7,
+                  "turn_left_big": 12,
+                  "forward": 2,
+                  "craft_planks": 1,
+                  "turn_right_big": 1
+                }
+              },
+              "attack": {
+                "count": 180,
+                "correct": 0,
+                "accuracy": 0.0,
+                "predicted_as": {
+                  "turn_left_big": 26,
+                  "forward": 18,
+                  "turn_right_big": 5,
+                  "look_level": 128,
+                  "dig_down": 1,
+                  "turn_right": 2
+                }
+              },
+              "chop": {
+                "count": 72,
+                "correct": 15,
+                "accuracy": 0.20833333333333334,
+                "predicted_as": {
+                  "forward": 11,
+                  "chop": 15,
+                  "turn_left_big": 5,
+                  "craft_planks": 13,
+                  "turn_right_big": 18,
+                  "look_up": 2,
+                  "look_level": 8
+                }
+              },
+              "craft_planks": {
+                "count": 22,
+                "correct": 16,
+                "accuracy": 0.7272727272727273,
+                "predicted_as": {
+                  "craft_planks": 16,
+                  "look_level": 3,
+                  "turn_right_big": 1,
+                  "craft_sword": 1,
+                  "chop": 1
+                }
+              },
+              "craft_stick": {
+                "count": 9,
+                "correct": 0,
+                "accuracy": 0.0,
+                "predicted_as": {
+                  "turn_right_big": 8,
+                  "craft_table": 1
+                }
+              },
+              "craft_table": {
+                "count": 9,
+                "correct": 8,
+                "accuracy": 0.8888888888888888,
+                "predicted_as": {
+                  "craft_table": 8,
+                  "look_level": 1
+                }
+              },
+              "place_table": {
+                "count": 9,
+                "correct": 5,
+                "accuracy": 0.5555555555555556,
+                "predicted_as": {
+                  "look_level": 2,
+                  "place_table": 5,
+                  "craft_table": 2
+                }
+              },
+              "craft_pickaxe": {
+                "count": 2,
+                "correct": 2,
+                "accuracy": 1.0,
+                "predicted_as": {
+                  "craft_pickaxe": 2
+                }
+              },
+              "craft_sword": {
+                "count": 9,
+                "correct": 6,
+                "accuracy": 0.6666666666666666,
+                "predicted_as": {
+                  "look_level": 1,
+                  "craft_sword": 6,
+                  "craft_pickaxe": 2
+                }
+              },
+              "equip_sword": {
+                "count": 9,
+                "correct": 4,
+                "accuracy": 0.4444444444444444,
+                "predicted_as": {
+                  "look_level": 4,
+                  "equip_sword": 4,
+                  "craft_sword": 1
+                }
+              },
+              "equip_meat": {
+                "count": 4,
+                "correct": 0,
+                "accuracy": 0.0,
+                "predicted_as": {
+                  "forward": 2,
+                  "chop": 1,
+                  "turn_left_big": 1
+                }
+              },
+              "eat": {
+                "count": 4,
+                "correct": 4,
+                "accuracy": 1.0,
+                "predicted_as": {
+                  "eat": 4
+                }
+              },
+              "sprint_jump": {
+                "count": 610,
+                "correct": 434,
+                "accuracy": 0.7114754098360656,
+                "predicted_as": {
+                  "turn_left_big": 43,
+                  "look_level": 24,
+                  "forward": 42,
+                  "sprint_jump": 434,
+                  "dig_down": 10,
+                  "turn_right_big": 27,
+                  "chop": 30
+                }
+              }
+            },
+            "per_task": {
+              "wood": {
+                "count": 77,
+                "correct": 8,
+                "accuracy": 0.1038961038961039
+              },
+              "tools": {
+                "count": 72,
+                "correct": 13,
+                "accuracy": 0.18055555555555555
+              },
+              "hunt": {
+                "count": 680,
+                "correct": 84,
+                "accuracy": 0.12352941176470589
+              },
+              "eat": {
+                "count": 2140,
+                "correct": 513,
+                "accuracy": 0.2397196261682243
+              }
+            }
+          },
+          "repaired": {
+            "samples": 2969,
+            "accuracy": 0.26103065005052206,
+            "rare_samples": 354,
+            "rare_accuracy": 0.3220338983050847,
+            "macro_class_accuracy": 0.44145200363471804,
+            "per_class": {
+              "forward": {
+                "count": 434,
+                "correct": 58,
+                "accuracy": 0.1336405529953917,
+                "predicted_as": {
+                  "turn_right_big": 3,
+                  "look_down": 9,
+                  "forward": 58,
+                  "turn_left": 28,
+                  "turn_right": 29,
+                  "forward_jump": 4,
+                  "sprint_jump": 290,
+                  "turn_left_big": 3,
+                  "look_up": 1,
+                  "chop": 8,
+                  "equip_meat": 1
+                }
+              },
+              "forward_jump": {
+                "count": 116,
+                "correct": 10,
+                "accuracy": 0.08620689655172414,
+                "predicted_as": {
+                  "forward_jump": 10,
+                  "forward": 22,
+                  "turn_left": 12,
+                  "chop": 11,
+                  "look_up": 5,
+                  "turn_right": 28,
+                  "sprint_jump": 3,
+                  "turn_right_big": 3,
+                  "turn_left_big": 9,
+                  "attack": 4,
+                  "look_level": 1,
+                  "equip_meat": 7,
+                  "look_down": 1
+                }
+              },
+              "turn_left": {
+                "count": 363,
+                "correct": 51,
+                "accuracy": 0.14049586776859505,
+                "predicted_as": {
+                  "look_down": 11,
+                  "attack": 16,
+                  "forward": 34,
+                  "chop": 3,
+                  "turn_right": 42,
+                  "turn_left": 51,
+                  "sprint_jump": 168,
+                  "turn_right_big": 8,
+                  "craft_planks": 1,
+                  "turn_left_big": 7,
+                  "forward_jump": 15,
+                  "look_level": 3,
+                  "equip_meat": 3,
+                  "look_up": 1
+                }
+              },
+              "turn_right": {
+                "count": 362,
+                "correct": 54,
+                "accuracy": 0.14917127071823205,
+                "predicted_as": {
+                  "turn_right_big": 9,
+                  "look_down": 7,
+                  "turn_left": 11,
+                  "turn_right": 54,
+                  "forward_jump": 20,
+                  "sprint_jump": 191,
+                  "attack": 4,
+                  "forward": 43,
+                  "chop": 7,
+                  "look_up": 7,
+                  "turn_left_big": 7,
+                  "craft_sword": 1,
+                  "equip_meat": 1
+                }
+              },
+              "turn_left_big": {
+                "count": 302,
+                "correct": 9,
+                "accuracy": 0.029801324503311258,
+                "predicted_as": {
+                  "forward": 42,
+                  "sprint_jump": 170,
+                  "turn_right": 24,
+                  "turn_left": 23,
+                  "attack": 10,
+                  "forward_jump": 9,
+                  "turn_left_big": 9,
+                  "look_level": 3,
+                  "chop": 2,
+                  "look_up": 1,
+                  "equip_meat": 1,
+                  "turn_right_big": 3,
+                  "look_down": 4,
+                  "craft_sword": 1
+                }
+              },
+              "turn_right_big": {
+                "count": 331,
+                "correct": 4,
+                "accuracy": 0.012084592145015106,
+                "predicted_as": {
+                  "forward": 65,
+                  "forward_jump": 14,
+                  "turn_right": 20,
+                  "sprint_jump": 167,
+                  "attack": 7,
+                  "look_down": 4,
+                  "turn_right_big": 4,
+                  "turn_left": 33,
+                  "look_up": 6,
+                  "look_level": 2,
+                  "turn_left_big": 5,
+                  "equip_meat": 2,
+                  "chop": 2
+                }
+              },
+              "look_up": {
+                "count": 25,
+                "correct": 12,
+                "accuracy": 0.48,
+                "predicted_as": {
+                  "look_up": 12,
+                  "craft_planks": 5,
+                  "forward": 1,
+                  "turn_left": 1,
+                  "chop": 2,
+                  "look_down": 1,
+                  "attack": 1,
+                  "forward_jump": 2
+                }
+              },
+              "look_down": {
+                "count": 74,
+                "correct": 35,
+                "accuracy": 0.47297297297297297,
+                "predicted_as": {
+                  "look_down": 35,
+                  "forward": 11,
+                  "attack": 5,
+                  "turn_right": 1,
+                  "turn_left": 7,
+                  "turn_left_big": 1,
+                  "chop": 10,
+                  "look_up": 3,
+                  "turn_right_big": 1
+                }
+              },
+              "look_level": {
+                "count": 23,
+                "correct": 1,
+                "accuracy": 0.043478260869565216,
+                "predicted_as": {
+                  "look_up": 2,
+                  "forward_jump": 7,
+                  "turn_left_big": 1,
+                  "turn_right": 5,
+                  "chop": 2,
+                  "look_level": 1,
+                  "turn_left": 2,
+                  "attack": 2,
+                  "sprint_jump": 1
+                }
+              },
+              "attack": {
+                "count": 180,
+                "correct": 24,
+                "accuracy": 0.13333333333333333,
+                "predicted_as": {
+                  "attack": 24,
+                  "forward": 9,
+                  "turn_right": 11,
+                  "turn_left": 1,
+                  "look_level": 126,
+                  "forward_jump": 3,
+                  "look_down": 1,
+                  "equip_meat": 2,
+                  "turn_left_big": 1,
+                  "turn_right_big": 2
+                }
+              },
+              "chop": {
+                "count": 72,
+                "correct": 55,
+                "accuracy": 0.7638888888888888,
+                "predicted_as": {
+                  "look_down": 5,
+                  "forward": 3,
+                  "chop": 55,
+                  "look_up": 4,
+                  "turn_right": 1,
+                  "turn_left": 1,
+                  "forward_jump": 1,
+                  "attack": 1,
+                  "look_level": 1
+                }
+              },
+              "craft_planks": {
+                "count": 22,
+                "correct": 12,
+                "accuracy": 0.5454545454545454,
+                "predicted_as": {
+                  "craft_planks": 12,
+                  "craft_sword": 2,
+                  "look_up": 3,
+                  "chop": 3,
+                  "craft_stick": 2
+                }
+              },
+              "craft_stick": {
+                "count": 9,
+                "correct": 6,
+                "accuracy": 0.6666666666666666,
+                "predicted_as": {
+                  "craft_stick": 6,
+                  "look_up": 2,
+                  "chop": 1
+                }
+              },
+              "craft_table": {
+                "count": 9,
+                "correct": 7,
+                "accuracy": 0.7777777777777778,
+                "predicted_as": {
+                  "craft_table": 7,
+                  "look_up": 2
+                }
+              },
+              "place_table": {
+                "count": 9,
+                "correct": 9,
+                "accuracy": 1.0,
+                "predicted_as": {
+                  "place_table": 9
+                }
+              },
+              "craft_pickaxe": {
+                "count": 2,
+                "correct": 1,
+                "accuracy": 0.5,
+                "predicted_as": {
+                  "equip_sword": 1,
+                  "craft_pickaxe": 1
+                }
+              },
+              "craft_sword": {
+                "count": 9,
+                "correct": 8,
+                "accuracy": 0.8888888888888888,
+                "predicted_as": {
+                  "craft_sword": 8,
+                  "craft_pickaxe": 1
+                }
+              },
+              "equip_sword": {
+                "count": 9,
+                "correct": 7,
+                "accuracy": 0.7777777777777778,
+                "predicted_as": {
+                  "craft_sword": 2,
+                  "equip_sword": 7
+                }
+              },
+              "equip_meat": {
+                "count": 4,
+                "correct": 0,
+                "accuracy": 0.0,
+                "predicted_as": {
+                  "forward": 2,
+                  "turn_right": 1,
+                  "forward_jump": 1
+                }
+              },
+              "eat": {
+                "count": 4,
+                "correct": 4,
+                "accuracy": 1.0,
+                "predicted_as": {
+                  "eat": 4
+                }
+              },
+              "sprint_jump": {
+                "count": 610,
+                "correct": 408,
+                "accuracy": 0.6688524590163935,
+                "predicted_as": {
+                  "forward": 21,
+                  "forward_jump": 17,
+                  "turn_left": 29,
+                  "sprint_jump": 408,
+                  "turn_right": 93,
+                  "attack": 9,
+                  "look_down": 4,
+                  "turn_right_big": 10,
+                  "turn_left_big": 6,
+                  "look_level": 1,
+                  "look_up": 1,
+                  "equip_meat": 10,
+                  "chop": 1
+                }
+              }
+            },
+            "per_task": {
+              "wood": {
+                "count": 77,
+                "correct": 30,
+                "accuracy": 0.38961038961038963
+              },
+              "tools": {
+                "count": 72,
+                "correct": 32,
+                "accuracy": 0.4444444444444444
+              },
+              "hunt": {
+                "count": 680,
+                "correct": 145,
+                "accuracy": 0.21323529411764705
+              },
+              "eat": {
+                "count": 2140,
+                "correct": 568,
+                "accuracy": 0.26542056074766357
+              }
+            }
+          }
+        },
+        "warning": "v3 seeds are disjoint from reviewed demonstration splits; previous online training drew from 1000-1999, so some seeds may have been seen."
+      },
+      "history": [
+        {
+          "epoch": 0,
+          "loss": null,
+          "selection_score": 0.31768620216619314,
+          "old_accuracy": 0.330078125,
+          "v1_accuracy": 0.3330670926517572,
+          "v1_macro": 0.2775214660130153
+        },
+        {
+          "epoch": 1,
+          "loss": 1.6727219542411909,
+          "selection_score": 0.5557717942280396,
+          "old_accuracy": 0.71875,
+          "v1_accuracy": 0.4225239616613419,
+          "v1_macro": 0.36306321525081653
+        },
+        {
+          "epoch": 2,
+          "loss": 1.3346141642087126,
+          "selection_score": 0.5521167147282452,
+          "old_accuracy": 0.689453125,
+          "v1_accuracy": 0.4225239616613419,
+          "v1_macro": 0.40703664725163885
+        },
+        {
+          "epoch": 3,
+          "loss": 1.2311900943925935,
+          "selection_score": 0.5584161438789041,
+          "old_accuracy": 0.7109375,
+          "v1_accuracy": 0.42864749733759316,
+          "v1_macro": 0.3831420781780235
+        },
+        {
+          "epoch": 4,
+          "loss": 1.1693297591927934,
+          "selection_score": 0.5678875968681854,
+          "old_accuracy": 0.73046875,
+          "v1_accuracy": 0.4257188498402556,
+          "v1_macro": 0.3848940376324857
+        },
+        {
+          "epoch": 5,
+          "loss": 1.124725198909028,
+          "selection_score": 0.5764626671089023,
+          "old_accuracy": 0.73828125,
+          "v1_accuracy": 0.4198615548455804,
+          "v1_macro": 0.40942661359002874
+        },
+        {
+          "epoch": 6,
+          "loss": 1.0837819666078645,
+          "selection_score": 0.5856363604370518,
+          "old_accuracy": 0.75390625,
+          "v1_accuracy": 0.4222577209797657,
+          "v1_macro": 0.4124752207684417
+        },
+        {
+          "epoch": 7,
+          "loss": 1.049413455675726,
+          "selection_score": 0.5710505289883033,
+          "old_accuracy": 0.7421875,
+          "v1_accuracy": 0.4156017039403621,
+          "v1_macro": 0.38422541201285126
+        },
+        {
+          "epoch": 8,
+          "loss": 1.0213528667410758,
+          "selection_score": 0.5793976413965886,
+          "old_accuracy": 0.73046875,
+          "v1_accuracy": 0.43450479233226835,
+          "v1_macro": 0.42214827325408616
+        },
+        {
+          "epoch": 9,
+          "loss": 0.9960967873873776,
+          "selection_score": 0.5678214489175972,
+          "old_accuracy": 0.73046875,
+          "v1_accuracy": 0.41373801916932906,
+          "v1_macro": 0.3966102765010597
+        },
+        {
+          "epoch": 10,
+          "loss": 0.970399605084772,
+          "selection_score": 0.5760551998282265,
+          "old_accuracy": 0.73828125,
+          "v1_accuracy": 0.4193290734824281,
+          "v1_macro": 0.40832922583047787
+        },
+        {
+          "epoch": 11,
+          "loss": 0.9483376594438945,
+          "selection_score": 0.5797018924896142,
+          "old_accuracy": 0.74609375,
+          "v1_accuracy": 0.4225239616613419,
+          "v1_macro": 0.4040961082971151
+        },
+        {
+          "epoch": 12,
+          "loss": 0.9266548262883539,
+          "selection_score": 0.5739659774579472,
+          "old_accuracy": 0.744140625,
+          "v1_accuracy": 0.4150692225772098,
+          "v1_macro": 0.3925134372545788
+        },
+        {
+          "epoch": 13,
+          "loss": 0.9038096290745147,
+          "selection_score": 0.5753871925654714,
+          "old_accuracy": 0.751953125,
+          "v1_accuracy": 0.4097444089456869,
+          "v1_macro": 0.38789811131619883
+        },
+        {
+          "epoch": 14,
+          "loss": 0.8869877669909229,
+          "selection_score": 0.5675910613071047,
+          "old_accuracy": 0.736328125,
+          "v1_accuracy": 0.4132055378061768,
+          "v1_macro": 0.384502457422242
+        },
+        {
+          "epoch": 15,
+          "loss": 0.8675497770309448,
+          "selection_score": 0.5711881163172156,
+          "old_accuracy": 0.734375,
+          "v1_accuracy": 0.4108093716719915,
+          "v1_macro": 0.4051930935968708
+        },
+        {
+          "epoch": 16,
+          "loss": 0.850305873237244,
+          "selection_score": 0.5753360599403163,
+          "old_accuracy": 0.74609375,
+          "v1_accuracy": 0.4068157614483493,
+          "v1_macro": 0.4023409783129161
+        },
+        {
+          "epoch": 17,
+          "loss": 0.8324813156911771,
+          "selection_score": 0.5623838258986458,
+          "old_accuracy": 0.728515625,
+          "v1_accuracy": 0.3985623003194888,
+          "v1_macro": 0.39394175327509406
+        },
+        {
+          "epoch": 18,
+          "loss": 0.8172793396531719,
+          "selection_score": 0.577165571203704,
+          "old_accuracy": 0.748046875,
+          "v1_accuracy": 0.4134717784877529,
+          "v1_macro": 0.3990967563270635
+        },
+        {
+          "epoch": 19,
+          "loss": 0.8014167726856388,
+          "selection_score": 0.572511926688413,
+          "old_accuracy": 0.748046875,
+          "v1_accuracy": 0.40228966986155484,
+          "v1_macro": 0.39166428689209704
+        },
+        {
+          "epoch": 20,
+          "loss": 0.7848571269479516,
+          "selection_score": 0.5717179492949149,
+          "old_accuracy": 0.748046875,
+          "v1_accuracy": 0.3977635782747604,
+          "v1_macro": 0.3930144689048994
+        }
+      ]
+    },
+    "dagger_refresh": {
+      "name": "DAgger + 本次修复",
+      "validation": {
+        "selected_epoch": 11,
+        "selection_score": 0.5742766695418783,
+        "checkpoint_sha256": "482bff70e128281727b86173a26abdc8c2401a59e5ff5a65326d5b6db7336536",
+        "checkpoint_extra": {
+          "method": "offline_bc_rework_v3",
+          "source_checkpoint_sha256": "96c93a245b3112e673aa2fa0c832c0a3e0ec68e984672949aa69b877d5626af3",
+          "epoch": 11,
+          "selection_score": 0.5742766695418783,
+          "train_samples": 18667,
+          "online_decision_steps": 0,
+          "online_episodes": 0
+        },
+        "v3_validation": {
+          "initial": {
+            "samples": 2969,
+            "accuracy": 0.2081508925564163,
+            "rare_samples": 354,
+            "rare_accuracy": 0.2033898305084746,
+            "macro_class_accuracy": 0.30739913752782366,
+            "per_class": {
+              "forward": {
+                "count": 434,
+                "correct": 69,
+                "accuracy": 0.15898617511520738,
+                "predicted_as": {
+                  "forward": 69,
+                  "turn_right": 19,
+                  "turn_left_big": 4,
+                  "forward_jump": 8,
+                  "turn_left": 13,
+                  "sprint_jump": 297,
+                  "turn_right_big": 3,
+                  "attack": 10,
+                  "chop": 6,
+                  "look_up": 3,
+                  "look_down": 2
+                }
+              },
+              "forward_jump": {
+                "count": 116,
+                "correct": 11,
+                "accuracy": 0.09482758620689655,
+                "predicted_as": {
+                  "forward_jump": 11,
+                  "forward": 35,
+                  "look_down": 1,
+                  "chop": 8,
+                  "look_up": 5,
+                  "turn_left_big": 7,
+                  "turn_left": 6,
+                  "sprint_jump": 10,
+                  "turn_right": 23,
+                  "attack": 1,
+                  "turn_right_big": 3,
+                  "equip_meat": 5,
+                  "dig_down": 1
+                }
+              },
+              "turn_left": {
+                "count": 363,
+                "correct": 31,
+                "accuracy": 0.08539944903581267,
+                "predicted_as": {
+                  "turn_left": 31,
+                  "forward": 73,
+                  "attack": 11,
+                  "chop": 4,
+                  "turn_right": 29,
+                  "forward_jump": 39,
+                  "sprint_jump": 153,
+                  "turn_right_big": 7,
+                  "turn_left_big": 4,
+                  "dig_down": 1,
+                  "look_down": 3,
+                  "look_up": 8
+                }
+              },
+              "turn_right": {
+                "count": 362,
+                "correct": 35,
+                "accuracy": 0.09668508287292818,
+                "predicted_as": {
+                  "turn_right": 35,
+                  "forward_jump": 40,
+                  "forward": 71,
+                  "turn_left": 26,
+                  "sprint_jump": 159,
+                  "turn_right_big": 5,
+                  "turn_left_big": 6,
+                  "attack": 4,
+                  "look_down": 5,
+                  "look_up": 8,
+                  "chop": 1,
+                  "look_level": 2
+                }
+              },
+              "turn_left_big": {
+                "count": 302,
+                "correct": 5,
+                "accuracy": 0.016556291390728478,
+                "predicted_as": {
+                  "forward": 66,
+                  "forward_jump": 23,
+                  "sprint_jump": 151,
+                  "turn_right": 15,
+                  "chop": 7,
+                  "attack": 6,
+                  "turn_left_big": 5,
+                  "turn_right_big": 8,
+                  "look_level": 3,
+                  "turn_left": 14,
+                  "look_down": 3,
+                  "craft_sword": 1
+                }
+              },
+              "turn_right_big": {
+                "count": 331,
+                "correct": 1,
+                "accuracy": 0.0030211480362537764,
+                "predicted_as": {
+                  "forward": 85,
+                  "forward_jump": 37,
+                  "turn_right": 14,
+                  "sprint_jump": 130,
+                  "attack": 5,
+                  "look_down": 3,
+                  "turn_left_big": 9,
+                  "chop": 7,
+                  "turn_left": 35,
+                  "look_up": 4,
+                  "turn_right_big": 1,
+                  "look_level": 1
+                }
+              },
+              "look_up": {
+                "count": 25,
+                "correct": 9,
+                "accuracy": 0.36,
+                "predicted_as": {
+                  "look_up": 9,
+                  "look_down": 1,
+                  "forward": 2,
+                  "chop": 2,
+                  "turn_left": 6,
+                  "craft_planks": 2,
+                  "attack": 1,
+                  "forward_jump": 1,
+                  "sprint_jump": 1
+                }
+              },
+              "look_down": {
+                "count": 74,
+                "correct": 17,
+                "accuracy": 0.22972972972972974,
+                "predicted_as": {
+                  "look_down": 17,
+                  "turn_left": 13,
+                  "attack": 4,
+                  "forward": 19,
+                  "turn_right": 10,
+                  "chop": 1,
+                  "look_up": 6,
+                  "sprint_jump": 1,
+                  "forward_jump": 1,
+                  "turn_right_big": 1,
+                  "turn_left_big": 1
+                }
+              },
+              "look_level": {
+                "count": 23,
+                "correct": 2,
+                "accuracy": 0.08695652173913043,
+                "predicted_as": {
+                  "look_up": 4,
+                  "forward_jump": 4,
+                  "turn_left_big": 2,
+                  "forward": 1,
+                  "turn_right": 3,
+                  "turn_left": 3,
+                  "look_down": 1,
+                  "look_level": 2,
+                  "attack": 2,
+                  "sprint_jump": 1
+                }
+              },
+              "attack": {
+                "count": 180,
+                "correct": 15,
+                "accuracy": 0.08333333333333333,
+                "predicted_as": {
+                  "attack": 15,
+                  "forward": 12,
+                  "forward_jump": 10,
+                  "turn_left": 1,
+                  "chop": 2,
+                  "turn_right": 10,
+                  "look_level": 124,
+                  "look_down": 1,
+                  "look_up": 2,
+                  "sprint_jump": 2,
+                  "turn_right_big": 1
+                }
+              },
+              "chop": {
+                "count": 72,
+                "correct": 13,
+                "accuracy": 0.18055555555555555,
+                "predicted_as": {
+                  "turn_right": 14,
+                  "forward": 7,
+                  "look_down": 16,
+                  "chop": 13,
+                  "look_up": 5,
+                  "forward_jump": 3,
+                  "turn_left": 6,
+                  "turn_right_big": 1,
+                  "attack": 7
+                }
+              },
+              "craft_planks": {
+                "count": 22,
+                "correct": 5,
+                "accuracy": 0.22727272727272727,
+                "predicted_as": {
+                  "craft_planks": 5,
+                  "craft_sword": 2,
+                  "look_up": 6,
+                  "turn_left": 3,
+                  "turn_right": 1,
+                  "chop": 3,
+                  "craft_stick": 2
+                }
+              },
+              "craft_stick": {
+                "count": 9,
+                "correct": 3,
+                "accuracy": 0.3333333333333333,
+                "predicted_as": {
+                  "craft_stick": 3,
+                  "look_up": 3,
+                  "turn_right": 1,
+                  "turn_left": 1,
+                  "chop": 1
+                }
+              },
+              "craft_table": {
+                "count": 9,
+                "correct": 2,
+                "accuracy": 0.2222222222222222,
+                "predicted_as": {
+                  "craft_table": 2,
+                  "look_up": 4,
+                  "turn_right": 1,
+                  "turn_left": 1,
+                  "chop": 1
+                }
+              },
+              "place_table": {
+                "count": 9,
+                "correct": 9,
+                "accuracy": 1.0,
+                "predicted_as": {
+                  "place_table": 9
+                }
+              },
+              "craft_pickaxe": {
+                "count": 2,
+                "correct": 0,
+                "accuracy": 0.0,
+                "predicted_as": {
+                  "craft_sword": 2
+                }
+              },
+              "craft_sword": {
+                "count": 9,
+                "correct": 9,
+                "accuracy": 1.0,
+                "predicted_as": {
+                  "craft_sword": 9
+                }
+              },
+              "equip_sword": {
+                "count": 9,
+                "correct": 6,
+                "accuracy": 0.6666666666666666,
+                "predicted_as": {
+                  "craft_sword": 2,
+                  "look_up": 1,
+                  "equip_sword": 6
+                }
+              },
+              "equip_meat": {
+                "count": 4,
+                "correct": 0,
+                "accuracy": 0.0,
+                "predicted_as": {
+                  "forward": 2,
+                  "turn_right": 1,
+                  "forward_jump": 1
+                }
+              },
+              "eat": {
+                "count": 4,
+                "correct": 4,
+                "accuracy": 1.0,
+                "predicted_as": {
+                  "eat": 4
+                }
+              },
+              "sprint_jump": {
+                "count": 610,
+                "correct": 372,
+                "accuracy": 0.6098360655737705,
+                "predicted_as": {
+                  "forward": 34,
+                  "forward_jump": 112,
+                  "sprint_jump": 372,
+                  "turn_right_big": 9,
+                  "turn_right": 35,
+                  "look_down": 3,
+                  "turn_left_big": 7,
+                  "turn_left": 19,
+                  "attack": 6,
+                  "chop": 2,
+                  "look_up": 7,
+                  "equip_meat": 4
+                }
+              }
+            },
+            "per_task": {
+              "wood": {
+                "count": 77,
+                "correct": 14,
+                "accuracy": 0.18181818181818182
+              },
+              "tools": {
+                "count": 72,
+                "correct": 26,
+                "accuracy": 0.3611111111111111
+              },
+              "hunt": {
+                "count": 680,
+                "correct": 96,
+                "accuracy": 0.1411764705882353
+              },
+              "eat": {
+                "count": 2140,
+                "correct": 482,
+                "accuracy": 0.2252336448598131
+              }
+            }
+          },
+          "repaired": {
+            "samples": 2969,
+            "accuracy": 0.25328393398450655,
+            "rare_samples": 354,
+            "rare_accuracy": 0.3050847457627119,
+            "macro_class_accuracy": 0.41729154475810376,
+            "per_class": {
+              "forward": {
+                "count": 434,
+                "correct": 37,
+                "accuracy": 0.08525345622119816,
+                "predicted_as": {
+                  "turn_right_big": 3,
+                  "turn_right": 23,
+                  "look_down": 4,
+                  "forward": 37,
+                  "turn_left": 37,
+                  "turn_left_big": 12,
+                  "sprint_jump": 305,
+                  "forward_jump": 1,
+                  "look_up": 2,
+                  "chop": 9,
+                  "equip_meat": 1
+                }
+              },
+              "forward_jump": {
+                "count": 116,
+                "correct": 4,
+                "accuracy": 0.034482758620689655,
+                "predicted_as": {
+                  "forward_jump": 4,
+                  "forward": 20,
+                  "sprint_jump": 6,
+                  "turn_left": 25,
+                  "chop": 9,
+                  "look_up": 5,
+                  "turn_right": 24,
+                  "turn_right_big": 6,
+                  "attack": 3,
+                  "turn_left_big": 6,
+                  "look_level": 1,
+                  "equip_meat": 6,
+                  "look_down": 1
+                }
+              },
+              "turn_left": {
+                "count": 363,
+                "correct": 67,
+                "accuracy": 0.18457300275482094,
+                "predicted_as": {
+                  "turn_left": 67,
+                  "forward": 29,
+                  "attack": 10,
+                  "chop": 4,
+                  "sprint_jump": 170,
+                  "turn_right_big": 12,
+                  "turn_right": 47,
+                  "turn_left_big": 7,
+                  "forward_jump": 5,
+                  "look_level": 2,
+                  "equip_meat": 3,
+                  "look_down": 4,
+                  "look_up": 3
+                }
+              },
+              "turn_right": {
+                "count": 362,
+                "correct": 49,
+                "accuracy": 0.13535911602209943,
+                "predicted_as": {
+                  "turn_right_big": 16,
+                  "look_down": 3,
+                  "turn_left": 45,
+                  "turn_right": 49,
+                  "forward_jump": 9,
+                  "sprint_jump": 173,
+                  "forward": 36,
+                  "attack": 6,
+                  "chop": 5,
+                  "look_up": 6,
+                  "turn_left_big": 12,
+                  "look_level": 1,
+                  "equip_meat": 1
+                }
+              },
+              "turn_left_big": {
+                "count": 302,
+                "correct": 11,
+                "accuracy": 0.03642384105960265,
+                "predicted_as": {
+                  "forward": 45,
+                  "turn_right_big": 10,
+                  "sprint_jump": 146,
+                  "turn_right": 27,
+                  "turn_left_big": 11,
+                  "turn_left": 41,
+                  "attack": 12,
+                  "forward_jump": 3,
+                  "look_level": 2,
+                  "look_up": 1,
+                  "equip_meat": 1,
+                  "look_down": 2,
+                  "craft_sword": 1
+                }
+              },
+              "turn_right_big": {
+                "count": 331,
+                "correct": 9,
+                "accuracy": 0.027190332326283987,
+                "predicted_as": {
+                  "forward": 32,
+                  "craft_pickaxe": 1,
+                  "turn_right_big": 9,
+                  "forward_jump": 8,
+                  "turn_right": 21,
+                  "sprint_jump": 165,
+                  "turn_left": 68,
+                  "look_down": 1,
+                  "turn_left_big": 10,
+                  "look_up": 6,
+                  "look_level": 2,
+                  "attack": 4,
+                  "equip_meat": 2,
+                  "chop": 2
+                }
+              },
+              "look_up": {
+                "count": 25,
+                "correct": 10,
+                "accuracy": 0.4,
+                "predicted_as": {
+                  "look_up": 10,
+                  "craft_planks": 6,
+                  "attack": 2,
+                  "turn_left": 1,
+                  "chop": 2,
+                  "look_down": 2,
+                  "sprint_jump": 1,
+                  "forward_jump": 1
+                }
+              },
+              "look_down": {
+                "count": 74,
+                "correct": 25,
+                "accuracy": 0.33783783783783783,
+                "predicted_as": {
+                  "look_down": 25,
+                  "forward": 8,
+                  "attack": 7,
+                  "turn_right": 2,
+                  "turn_left": 13,
+                  "turn_left_big": 2,
+                  "chop": 8,
+                  "craft_planks": 1,
+                  "look_up": 4,
+                  "sprint_jump": 2,
+                  "turn_right_big": 2
+                }
+              },
+              "look_level": {
+                "count": 23,
+                "correct": 3,
+                "accuracy": 0.13043478260869565,
+                "predicted_as": {
+                  "craft_sword": 1,
+                  "turn_right": 3,
+                  "turn_left_big": 1,
+                  "turn_right_big": 1,
+                  "look_up": 1,
+                  "forward_jump": 3,
+                  "attack": 4,
+                  "look_level": 3,
+                  "turn_left": 4,
+                  "chop": 1,
+                  "sprint_jump": 1
+                }
+              },
+              "attack": {
+                "count": 180,
+                "correct": 29,
+                "accuracy": 0.16111111111111112,
+                "predicted_as": {
+                  "attack": 29,
+                  "forward": 6,
+                  "turn_left_big": 2,
+                  "turn_left": 1,
+                  "turn_right": 10,
+                  "look_level": 126,
+                  "look_down": 1,
+                  "equip_meat": 2,
+                  "sprint_jump": 2,
+                  "turn_right_big": 1
+                }
+              },
+              "chop": {
+                "count": 72,
+                "correct": 43,
+                "accuracy": 0.5972222222222222,
+                "predicted_as": {
+                  "turn_right": 2,
+                  "forward": 4,
+                  "look_down": 6,
+                  "chop": 43,
+                  "look_up": 3,
+                  "turn_left": 8,
+                  "craft_planks": 3,
+                  "attack": 1,
+                  "look_level": 2
+                }
+              },
+              "craft_planks": {
+                "count": 22,
+                "correct": 10,
+                "accuracy": 0.45454545454545453,
+                "predicted_as": {
+                  "craft_planks": 10,
+                  "craft_sword": 2,
+                  "chop": 4,
+                  "craft_stick": 2,
+                  "look_up": 4
+                }
+              },
+              "craft_stick": {
+                "count": 9,
+                "correct": 6,
+                "accuracy": 0.6666666666666666,
+                "predicted_as": {
+                  "craft_stick": 6,
+                  "look_up": 2,
+                  "chop": 1
+                }
+              },
+              "craft_table": {
+                "count": 9,
+                "correct": 7,
+                "accuracy": 0.7777777777777778,
+                "predicted_as": {
+                  "craft_table": 7,
+                  "look_up": 1,
+                  "chop": 1
+                }
+              },
+              "place_table": {
+                "count": 9,
+                "correct": 9,
+                "accuracy": 1.0,
+                "predicted_as": {
+                  "place_table": 9
+                }
+              },
+              "craft_pickaxe": {
+                "count": 2,
+                "correct": 1,
+                "accuracy": 0.5,
+                "predicted_as": {
+                  "equip_sword": 1,
+                  "craft_pickaxe": 1
+                }
+              },
+              "craft_sword": {
+                "count": 9,
+                "correct": 7,
+                "accuracy": 0.7777777777777778,
+                "predicted_as": {
+                  "craft_sword": 7,
+                  "craft_pickaxe": 2
+                }
+              },
+              "equip_sword": {
+                "count": 9,
+                "correct": 7,
+                "accuracy": 0.7777777777777778,
+                "predicted_as": {
+                  "craft_sword": 2,
+                  "equip_sword": 7
+                }
+              },
+              "equip_meat": {
+                "count": 4,
+                "correct": 0,
+                "accuracy": 0.0,
+                "predicted_as": {
+                  "forward": 1,
+                  "turn_right": 2,
+                  "forward_jump": 1
+                }
+              },
+              "eat": {
+                "count": 4,
+                "correct": 4,
+                "accuracy": 1.0,
+                "predicted_as": {
+                  "eat": 4
+                }
+              },
+              "sprint_jump": {
+                "count": 610,
+                "correct": 414,
+                "accuracy": 0.6786885245901639,
+                "predicted_as": {
+                  "forward": 24,
+                  "forward_jump": 10,
+                  "turn_left": 34,
+                  "sprint_jump": 414,
+                  "turn_right": 89,
+                  "turn_left_big": 9,
+                  "attack": 5,
+                  "turn_right_big": 12,
+                  "look_level": 1,
+                  "look_up": 2,
+                  "equip_meat": 10
+                }
+              }
+            },
+            "per_task": {
+              "wood": {
+                "count": 77,
+                "correct": 30,
+                "accuracy": 0.38961038961038963
+              },
+              "tools": {
+                "count": 72,
+                "correct": 24,
+                "accuracy": 0.3333333333333333
+              },
+              "hunt": {
+                "count": 680,
+                "correct": 135,
+                "accuracy": 0.19852941176470587
+              },
+              "eat": {
+                "count": 2140,
+                "correct": 563,
+                "accuracy": 0.2630841121495327
+              }
+            }
+          }
+        },
+        "warning": "v3 seeds are disjoint from reviewed demonstration splits; previous online training drew from 1000-1999, so some seeds may have been seen."
+      },
+      "history": [
+        {
+          "epoch": 0,
+          "loss": null,
+          "selection_score": 0.5303441302456297,
+          "old_accuracy": 0.734375,
+          "v1_accuracy": 0.3599574014909478,
+          "v1_macro": 0.29266911949157076
+        },
+        {
+          "epoch": 1,
+          "loss": 1.5656381273922855,
+          "selection_score": 0.5361489072606084,
+          "old_accuracy": 0.701171875,
+          "v1_accuracy": 0.3796592119275825,
+          "v1_macro": 0.36259266711485094
+        },
+        {
+          "epoch": 2,
+          "loss": 1.3020136046083006,
+          "selection_score": 0.5539333504469978,
+          "old_accuracy": 0.689453125,
+          "v1_accuracy": 0.41613418530351437,
+          "v1_macro": 0.42069296648447685
+        },
+        {
+          "epoch": 3,
+          "loss": 1.2114244634157991,
+          "selection_score": 0.5513513075510887,
+          "old_accuracy": 0.69921875,
+          "v1_accuracy": 0.41879659211927583,
+          "v1_macro": 0.38817113808507897
+        },
+        {
+          "epoch": 4,
+          "loss": 1.158798240635493,
+          "selection_score": 0.5607873799314036,
+          "old_accuracy": 0.708984375,
+          "v1_accuracy": 0.4206602768903088,
+          "v1_macro": 0.40452049283530567
+        },
+        {
+          "epoch": 5,
+          "loss": 1.1187362180997247,
+          "selection_score": 0.5627334666299677,
+          "old_accuracy": 0.720703125,
+          "v1_accuracy": 0.41240681576144833,
+          "v1_macro": 0.39712080075842243
+        },
+        {
+          "epoch": 6,
+          "loss": 1.0797881002295506,
+          "selection_score": 0.5623042248135464,
+          "old_accuracy": 0.720703125,
+          "v1_accuracy": 0.41480298189563364,
+          "v1_macro": 0.39300766735855164
+        },
+        {
+          "epoch": 7,
+          "loss": 1.0472181316924423,
+          "selection_score": 0.5670717897269633,
+          "old_accuracy": 0.724609375,
+          "v1_accuracy": 0.4185303514376997,
+          "v1_macro": 0.40053805747015353
+        },
+        {
+          "epoch": 8,
+          "loss": 1.0218434170500872,
+          "selection_score": 0.5590476152283302,
+          "old_accuracy": 0.703125,
+          "v1_accuracy": 0.4222577209797657,
+          "v1_macro": 0.4076827399335553
+        },
+        {
+          "epoch": 9,
+          "loss": 0.9965285993602178,
+          "selection_score": 0.5574297984333005,
+          "old_accuracy": 0.71875,
+          "v1_accuracy": 0.4014909478168264,
+          "v1_macro": 0.39072824591637584
+        },
+        {
+          "epoch": 10,
+          "loss": 0.9735019958182557,
+          "selection_score": 0.5637204813295121,
+          "old_accuracy": 0.728515625,
+          "v1_accuracy": 0.40468583599574015,
+          "v1_macro": 0.3931648393223084
+        },
+        {
+          "epoch": 11,
+          "loss": 0.9516545542298931,
+          "selection_score": 0.5742766695418783,
+          "old_accuracy": 0.736328125,
+          "v1_accuracy": 0.41480298189563364,
+          "v1_macro": 0.4096474462718794
+        },
+        {
+          "epoch": 12,
+          "loss": 0.9301648499214485,
+          "selection_score": 0.5650568399527351,
+          "old_accuracy": 0.73046875,
+          "v1_accuracy": 0.40867944621938235,
+          "v1_macro": 0.39061041359155807
+        },
+        {
+          "epoch": 13,
+          "loss": 0.9092517250204739,
+          "selection_score": 0.5633743489922003,
+          "old_accuracy": 0.732421875,
+          "v1_accuracy": 0.4001597444089457,
+          "v1_macro": 0.3884939015598554
+        },
+        {
+          "epoch": 14,
+          "loss": 0.8925944558561665,
+          "selection_score": 0.5531952663701423,
+          "old_accuracy": 0.708984375,
+          "v1_accuracy": 0.40122470713525027,
+          "v1_macro": 0.3935876083453188
+        },
+        {
+          "epoch": 15,
+          "loss": 0.8737650799424681,
+          "selection_score": 0.5615473309093462,
+          "old_accuracy": 0.71875,
+          "v1_accuracy": 0.40814696485623003,
+          "v1_macro": 0.4005423587811549
+        },
+        {
+          "epoch": 16,
+          "loss": 0.8571404447294262,
+          "selection_score": 0.5633688101828856,
+          "old_accuracy": 0.71875,
+          "v1_accuracy": 0.40867944621938235,
+          "v1_macro": 0.40729579451216014
+        },
+        {
+          "epoch": 17,
+          "loss": 0.8410181419490135,
+          "selection_score": 0.5555962520811782,
+          "old_accuracy": 0.705078125,
+          "v1_accuracy": 0.4060170394036209,
+          "v1_macro": 0.4062117189210919
+        },
+        {
+          "epoch": 18,
+          "loss": 0.8275814431987397,
+          "selection_score": 0.5678533544076817,
+          "old_accuracy": 0.724609375,
+          "v1_accuracy": 0.41293929712460065,
+          "v1_macro": 0.409255370506126
+        },
+        {
+          "epoch": 19,
+          "loss": 0.8114897723067297,
+          "selection_score": 0.5633140965215843,
+          "old_accuracy": 0.720703125,
+          "v1_accuracy": 0.40415335463258784,
+          "v1_macro": 0.40769678145374916
+        },
+        {
+          "epoch": 20,
+          "loss": 0.7956473631401585,
+          "selection_score": 0.5542882026799801,
+          "old_accuracy": 0.705078125,
+          "v1_accuracy": 0.3943024494142705,
+          "v1_macro": 0.41269411130565015
+        }
+      ]
+    },
+    "dapg_balance08": {
+      "name": "较高平衡权重（探索）",
+      "validation": {
+        "selected_epoch": 15,
+        "selection_score": 0.577595982651101,
+        "checkpoint_sha256": "a17ec56812da6726382f3ae0afbdd773b01a5c8e8f1fdc90aebc54ea32999bc3",
+        "checkpoint_extra": {
+          "method": "offline_bc_rework_v3",
+          "source_checkpoint_sha256": "83e674aa9372a09fa9178ad335b6ff1f0f442422c0514503fe7d7c873de118ba",
+          "epoch": 15,
+          "selection_score": 0.577595982651101,
+          "train_samples": 18667,
+          "online_decision_steps": 0,
+          "online_episodes": 0
+        },
+        "v3_validation": {
+          "initial": {
+            "samples": 2969,
+            "accuracy": 0.2081508925564163,
+            "rare_samples": 354,
+            "rare_accuracy": 0.14689265536723164,
+            "macro_class_accuracy": 0.32435843651204543,
+            "per_class": {
+              "forward": {
+                "count": 434,
+                "correct": 78,
+                "accuracy": 0.17972350230414746,
+                "predicted_as": {
+                  "forward": 78,
+                  "turn_right_big": 10,
+                  "turn_left_big": 28,
+                  "sprint_jump": 309,
+                  "look_level": 3,
+                  "chop": 2,
+                  "turn_right": 1,
+                  "dig_down": 3
+                }
+              },
+              "forward_jump": {
+                "count": 116,
+                "correct": 0,
+                "accuracy": 0.0,
+                "predicted_as": {
+                  "turn_left_big": 49,
+                  "forward": 34,
+                  "chop": 3,
+                  "turn_right_big": 25,
+                  "craft_planks": 1,
+                  "look_level": 1,
+                  "turn_right": 1,
+                  "dig_down": 1,
+                  "look_up": 1
+                }
+              },
+              "turn_left": {
+                "count": 363,
+                "correct": 0,
+                "accuracy": 0.0,
+                "predicted_as": {
+                  "chop": 5,
+                  "forward": 89,
+                  "turn_left_big": 61,
+                  "sprint_jump": 184,
+                  "turn_right_big": 22,
+                  "turn_right": 1,
+                  "dig_down": 1
+                }
+              },
+              "turn_right": {
+                "count": 362,
+                "correct": 1,
+                "accuracy": 0.0027624309392265192,
+                "predicted_as": {
+                  "turn_left_big": 52,
+                  "forward": 84,
+                  "sprint_jump": 178,
+                  "turn_right_big": 19,
+                  "look_level": 7,
+                  "chop": 17,
+                  "dig_down": 4,
+                  "turn_right": 1
+                }
+              },
+              "turn_left_big": {
+                "count": 302,
+                "correct": 25,
+                "accuracy": 0.08278145695364239,
+                "predicted_as": {
+                  "forward": 71,
+                  "forward_jump": 1,
+                  "sprint_jump": 183,
+                  "look_level": 7,
+                  "turn_left_big": 25,
+                  "turn_right_big": 11,
+                  "dig_down": 1,
+                  "craft_planks": 1,
+                  "turn_right": 2
+                }
+              },
+              "turn_right_big": {
+                "count": 331,
+                "correct": 13,
+                "accuracy": 0.03927492447129909,
+                "predicted_as": {
+                  "forward": 91,
+                  "look_level": 11,
+                  "turn_right_big": 13,
+                  "turn_left_big": 29,
+                  "sprint_jump": 179,
+                  "dig_down": 5,
+                  "turn_right": 2,
+                  "craft_planks": 1
+                }
+              },
+              "look_up": {
+                "count": 25,
+                "correct": 0,
+                "accuracy": 0.0,
+                "predicted_as": {
+                  "chop": 5,
+                  "craft_planks": 13,
+                  "forward": 1,
+                  "turn_left_big": 6
+                }
+              },
+              "look_down": {
+                "count": 74,
+                "correct": 0,
+                "accuracy": 0.0,
+                "predicted_as": {
+                  "chop": 6,
+                  "turn_left_big": 21,
+                  "forward": 25,
+                  "craft_planks": 5,
+                  "turn_right_big": 16,
+                  "look_up": 1
+                }
+              },
+              "look_level": {
+                "count": 23,
+                "correct": 7,
+                "accuracy": 0.30434782608695654,
+                "predicted_as": {
+                  "look_level": 7,
+                  "turn_left_big": 12,
+                  "forward": 2,
+                  "craft_planks": 1,
+                  "turn_right_big": 1
+                }
+              },
+              "attack": {
+                "count": 180,
+                "correct": 0,
+                "accuracy": 0.0,
+                "predicted_as": {
+                  "turn_left_big": 26,
+                  "forward": 18,
+                  "turn_right_big": 5,
+                  "look_level": 128,
+                  "dig_down": 1,
+                  "turn_right": 2
+                }
+              },
+              "chop": {
+                "count": 72,
+                "correct": 15,
+                "accuracy": 0.20833333333333334,
+                "predicted_as": {
+                  "forward": 11,
+                  "chop": 15,
+                  "turn_left_big": 5,
+                  "craft_planks": 13,
+                  "turn_right_big": 18,
+                  "look_up": 2,
+                  "look_level": 8
+                }
+              },
+              "craft_planks": {
+                "count": 22,
+                "correct": 16,
+                "accuracy": 0.7272727272727273,
+                "predicted_as": {
+                  "craft_planks": 16,
+                  "look_level": 3,
+                  "turn_right_big": 1,
+                  "craft_sword": 1,
+                  "chop": 1
+                }
+              },
+              "craft_stick": {
+                "count": 9,
+                "correct": 0,
+                "accuracy": 0.0,
+                "predicted_as": {
+                  "turn_right_big": 8,
+                  "craft_table": 1
+                }
+              },
+              "craft_table": {
+                "count": 9,
+                "correct": 8,
+                "accuracy": 0.8888888888888888,
+                "predicted_as": {
+                  "craft_table": 8,
+                  "look_level": 1
+                }
+              },
+              "place_table": {
+                "count": 9,
+                "correct": 5,
+                "accuracy": 0.5555555555555556,
+                "predicted_as": {
+                  "look_level": 2,
+                  "place_table": 5,
+                  "craft_table": 2
+                }
+              },
+              "craft_pickaxe": {
+                "count": 2,
+                "correct": 2,
+                "accuracy": 1.0,
+                "predicted_as": {
+                  "craft_pickaxe": 2
+                }
+              },
+              "craft_sword": {
+                "count": 9,
+                "correct": 6,
+                "accuracy": 0.6666666666666666,
+                "predicted_as": {
+                  "look_level": 1,
+                  "craft_sword": 6,
+                  "craft_pickaxe": 2
+                }
+              },
+              "equip_sword": {
+                "count": 9,
+                "correct": 4,
+                "accuracy": 0.4444444444444444,
+                "predicted_as": {
+                  "look_level": 4,
+                  "equip_sword": 4,
+                  "craft_sword": 1
+                }
+              },
+              "equip_meat": {
+                "count": 4,
+                "correct": 0,
+                "accuracy": 0.0,
+                "predicted_as": {
+                  "forward": 2,
+                  "chop": 1,
+                  "turn_left_big": 1
+                }
+              },
+              "eat": {
+                "count": 4,
+                "correct": 4,
+                "accuracy": 1.0,
+                "predicted_as": {
+                  "eat": 4
+                }
+              },
+              "sprint_jump": {
+                "count": 610,
+                "correct": 434,
+                "accuracy": 0.7114754098360656,
+                "predicted_as": {
+                  "turn_left_big": 43,
+                  "look_level": 24,
+                  "forward": 42,
+                  "sprint_jump": 434,
+                  "dig_down": 10,
+                  "turn_right_big": 27,
+                  "chop": 30
+                }
+              }
+            },
+            "per_task": {
+              "wood": {
+                "count": 77,
+                "correct": 8,
+                "accuracy": 0.1038961038961039
+              },
+              "tools": {
+                "count": 72,
+                "correct": 13,
+                "accuracy": 0.18055555555555555
+              },
+              "hunt": {
+                "count": 680,
+                "correct": 84,
+                "accuracy": 0.12352941176470589
+              },
+              "eat": {
+                "count": 2140,
+                "correct": 513,
+                "accuracy": 0.2397196261682243
+              }
+            }
+          },
+          "repaired": {
+            "samples": 2969,
+            "accuracy": 0.23509599191647018,
+            "rare_samples": 354,
+            "rare_accuracy": 0.3361581920903955,
+            "macro_class_accuracy": 0.4379417748495904,
+            "per_class": {
+              "forward": {
+                "count": 434,
+                "correct": 30,
+                "accuracy": 0.06912442396313365,
+                "predicted_as": {
+                  "turn_right_big": 11,
+                  "look_down": 17,
+                  "forward": 30,
+                  "turn_left": 30,
+                  "turn_right": 63,
+                  "forward_jump": 2,
+                  "sprint_jump": 245,
+                  "turn_left_big": 24,
+                  "look_up": 3,
+                  "chop": 7,
+                  "attack": 1,
+                  "equip_meat": 1
+                }
+              },
+              "forward_jump": {
+                "count": 116,
+                "correct": 6,
+                "accuracy": 0.05172413793103448,
+                "predicted_as": {
+                  "forward_jump": 6,
+                  "forward": 16,
+                  "turn_right": 32,
+                  "look_down": 2,
+                  "chop": 11,
+                  "look_up": 4,
+                  "turn_left_big": 9,
+                  "turn_left": 19,
+                  "sprint_jump": 1,
+                  "turn_right_big": 5,
+                  "attack": 2,
+                  "look_level": 2,
+                  "equip_meat": 7
+                }
+              },
+              "turn_left": {
+                "count": 363,
+                "correct": 52,
+                "accuracy": 0.14325068870523416,
+                "predicted_as": {
+                  "look_down": 18,
+                  "forward": 29,
+                  "chop": 3,
+                  "turn_left": 52,
+                  "turn_right": 71,
+                  "turn_right_big": 14,
+                  "sprint_jump": 127,
+                  "turn_left_big": 20,
+                  "forward_jump": 8,
+                  "look_level": 3,
+                  "attack": 9,
+                  "equip_meat": 3,
+                  "look_up": 6
+                }
+              },
+              "turn_right": {
+                "count": 362,
+                "correct": 70,
+                "accuracy": 0.19337016574585636,
+                "predicted_as": {
+                  "turn_right_big": 16,
+                  "look_up": 11,
+                  "look_down": 14,
+                  "turn_left": 35,
+                  "turn_right": 70,
+                  "forward_jump": 12,
+                  "sprint_jump": 143,
+                  "forward": 27,
+                  "turn_left_big": 23,
+                  "attack": 6,
+                  "chop": 3,
+                  "look_level": 1,
+                  "equip_meat": 1
+                }
+              },
+              "turn_left_big": {
+                "count": 302,
+                "correct": 17,
+                "accuracy": 0.056291390728476824,
+                "predicted_as": {
+                  "forward": 46,
+                  "turn_left_big": 17,
+                  "sprint_jump": 140,
+                  "turn_right": 32,
+                  "turn_left": 29,
+                  "turn_right_big": 9,
+                  "attack": 7,
+                  "forward_jump": 7,
+                  "look_level": 4,
+                  "chop": 2,
+                  "look_up": 2,
+                  "equip_meat": 1,
+                  "look_down": 5,
+                  "craft_sword": 1
+                }
+              },
+              "turn_right_big": {
+                "count": 331,
+                "correct": 10,
+                "accuracy": 0.030211480362537766,
+                "predicted_as": {
+                  "forward": 34,
+                  "look_down": 7,
+                  "turn_left": 69,
+                  "forward_jump": 8,
+                  "turn_right": 35,
+                  "sprint_jump": 127,
+                  "turn_left_big": 25,
+                  "turn_right_big": 10,
+                  "attack": 5,
+                  "look_up": 3,
+                  "look_level": 3,
+                  "chop": 3,
+                  "equip_meat": 2
+                }
+              },
+              "look_up": {
+                "count": 25,
+                "correct": 12,
+                "accuracy": 0.48,
+                "predicted_as": {
+                  "look_up": 12,
+                  "craft_planks": 5,
+                  "attack": 1,
+                  "turn_left": 1,
+                  "chop": 2,
+                  "look_down": 1,
+                  "turn_right": 1,
+                  "forward_jump": 2
+                }
+              },
+              "look_down": {
+                "count": 74,
+                "correct": 43,
+                "accuracy": 0.581081081081081,
+                "predicted_as": {
+                  "look_down": 43,
+                  "forward": 6,
+                  "attack": 3,
+                  "turn_right": 3,
+                  "turn_left": 8,
+                  "look_level": 1,
+                  "chop": 7,
+                  "look_up": 2,
+                  "turn_left_big": 1
+                }
+              },
+              "look_level": {
+                "count": 23,
+                "correct": 3,
+                "accuracy": 0.13043478260869565,
+                "predicted_as": {
+                  "craft_sword": 1,
+                  "forward_jump": 5,
+                  "turn_left_big": 2,
+                  "turn_right": 3,
+                  "look_up": 1,
+                  "attack": 3,
+                  "chop": 1,
+                  "look_level": 3,
+                  "turn_left": 2,
+                  "look_down": 1,
+                  "sprint_jump": 1
+                }
+              },
+              "attack": {
+                "count": 180,
+                "correct": 24,
+                "accuracy": 0.13333333333333333,
+                "predicted_as": {
+                  "attack": 24,
+                  "forward": 5,
+                  "chop": 3,
+                  "turn_left": 2,
+                  "turn_right": 9,
+                  "look_level": 127,
+                  "forward_jump": 2,
+                  "look_down": 2,
+                  "equip_meat": 2,
+                  "sprint_jump": 2,
+                  "look_up": 1,
+                  "turn_right_big": 1
+                }
+              },
+              "chop": {
+                "count": 72,
+                "correct": 41,
+                "accuracy": 0.5694444444444444,
+                "predicted_as": {
+                  "turn_right": 2,
+                  "look_down": 14,
+                  "chop": 41,
+                  "look_up": 4,
+                  "turn_right_big": 1,
+                  "sprint_jump": 1,
+                  "forward": 3,
+                  "turn_left_big": 1,
+                  "craft_planks": 3,
+                  "look_level": 1,
+                  "turn_left": 1
+                }
+              },
+              "craft_planks": {
+                "count": 22,
+                "correct": 5,
+                "accuracy": 0.22727272727272727,
+                "predicted_as": {
+                  "craft_planks": 5,
+                  "craft_sword": 2,
+                  "look_up": 8,
+                  "chop": 4,
+                  "craft_stick": 1,
+                  "craft_table": 2
+                }
+              },
+              "craft_stick": {
+                "count": 9,
+                "correct": 6,
+                "accuracy": 0.6666666666666666,
+                "predicted_as": {
+                  "craft_stick": 6,
+                  "look_up": 2,
+                  "chop": 1
+                }
+              },
+              "craft_table": {
+                "count": 9,
+                "correct": 7,
+                "accuracy": 0.7777777777777778,
+                "predicted_as": {
+                  "craft_table": 7,
+                  "look_up": 2
+                }
+              },
+              "place_table": {
+                "count": 9,
+                "correct": 9,
+                "accuracy": 1.0,
+                "predicted_as": {
+                  "place_table": 9
+                }
+              },
+              "craft_pickaxe": {
+                "count": 2,
+                "correct": 1,
+                "accuracy": 0.5,
+                "predicted_as": {
+                  "equip_sword": 1,
+                  "craft_pickaxe": 1
+                }
+              },
+              "craft_sword": {
+                "count": 9,
+                "correct": 9,
+                "accuracy": 1.0,
+                "predicted_as": {
+                  "craft_sword": 9
+                }
+              },
+              "equip_sword": {
+                "count": 9,
+                "correct": 7,
+                "accuracy": 0.7777777777777778,
+                "predicted_as": {
+                  "craft_sword": 2,
+                  "equip_sword": 7
+                }
+              },
+              "equip_meat": {
+                "count": 4,
+                "correct": 1,
+                "accuracy": 0.25,
+                "predicted_as": {
+                  "forward": 1,
+                  "turn_right": 2,
+                  "equip_meat": 1
+                }
+              },
+              "eat": {
+                "count": 4,
+                "correct": 4,
+                "accuracy": 1.0,
+                "predicted_as": {
+                  "eat": 4
+                }
+              },
+              "sprint_jump": {
+                "count": 610,
+                "correct": 341,
+                "accuracy": 0.559016393442623,
+                "predicted_as": {
+                  "forward": 24,
+                  "forward_jump": 15,
+                  "turn_left": 27,
+                  "sprint_jump": 341,
+                  "look_down": 6,
+                  "turn_right": 120,
+                  "turn_left_big": 32,
+                  "attack": 6,
+                  "turn_right_big": 24,
+                  "look_level": 2,
+                  "look_up": 3,
+                  "equip_meat": 10
+                }
+              }
+            },
+            "per_task": {
+              "wood": {
+                "count": 77,
+                "correct": 29,
+                "accuracy": 0.37662337662337664
+              },
+              "tools": {
+                "count": 72,
+                "correct": 27,
+                "accuracy": 0.375
+              },
+              "hunt": {
+                "count": 680,
+                "correct": 132,
+                "accuracy": 0.19411764705882353
+              },
+              "eat": {
+                "count": 2140,
+                "correct": 510,
+                "accuracy": 0.2383177570093458
+              }
+            }
+          }
+        },
+        "warning": "v3 seeds are disjoint from reviewed demonstration splits; previous online training drew from 1000-1999, so some seeds may have been seen."
+      },
+      "history": [
+        {
+          "epoch": 0,
+          "loss": null,
+          "selection_score": 0.31768620216619314,
+          "old_accuracy": 0.330078125,
+          "v1_accuracy": 0.3330670926517572,
+          "v1_macro": 0.2775214660130153
+        },
+        {
+          "epoch": 1,
+          "loss": 1.6604073684509486,
+          "selection_score": 0.545427422728224,
+          "old_accuracy": 0.708984375,
+          "v1_accuracy": 0.3610223642172524,
+          "v1_macro": 0.4027185766956434
+        },
+        {
+          "epoch": 2,
+          "loss": 1.2739247720535487,
+          "selection_score": 0.5424733891108044,
+          "old_accuracy": 0.681640625,
+          "v1_accuracy": 0.3903088391906283,
+          "v1_macro": 0.41630346725258977
+        },
+        {
+          "epoch": 3,
+          "loss": 1.149561543987222,
+          "selection_score": 0.5542292322826488,
+          "old_accuracy": 0.70703125,
+          "v1_accuracy": 0.3908413205537806,
+          "v1_macro": 0.4120131085768142
+        },
+        {
+          "epoch": 4,
+          "loss": 1.0815589027862027,
+          "selection_score": 0.5603807513957505,
+          "old_accuracy": 0.71484375,
+          "v1_accuracy": 0.40388711395101173,
+          "v1_macro": 0.40794839163199
+        },
+        {
+          "epoch": 5,
+          "loss": 1.0296449448964367,
+          "selection_score": 0.5669222852476182,
+          "old_accuracy": 0.728515625,
+          "v1_accuracy": 0.3889776357827476,
+          "v1_macro": 0.42168025520772545
+        },
+        {
+          "epoch": 6,
+          "loss": 0.9801483056316637,
+          "selection_score": 0.5713922611649872,
+          "old_accuracy": 0.728515625,
+          "v1_accuracy": 0.3972310969116081,
+          "v1_macro": 0.4313066977483407
+        },
+        {
+          "epoch": 7,
+          "loss": 0.9381524495882531,
+          "selection_score": 0.5575687931520285,
+          "old_accuracy": 0.724609375,
+          "v1_accuracy": 0.3929712460063898,
+          "v1_macro": 0.3880851766017241
+        },
+        {
+          "epoch": 8,
+          "loss": 0.9098309413210987,
+          "selection_score": 0.5702490374606254,
+          "old_accuracy": 0.720703125,
+          "v1_accuracy": 0.4014909478168264,
+          "v1_macro": 0.43809895202567495
+        },
+        {
+          "epoch": 9,
+          "loss": 0.8884433801860026,
+          "selection_score": 0.5623292427794417,
+          "old_accuracy": 0.724609375,
+          "v1_accuracy": 0.3871139510117146,
+          "v1_macro": 0.4129842701060525
+        },
+        {
+          "epoch": 10,
+          "loss": 0.858170306845887,
+          "selection_score": 0.5676925807541853,
+          "old_accuracy": 0.732421875,
+          "v1_accuracy": 0.39882854100106496,
+          "v1_macro": 0.4070980320156759
+        },
+        {
+          "epoch": 11,
+          "loss": 0.8353925355493206,
+          "selection_score": 0.5690790003647729,
+          "old_accuracy": 0.734375,
+          "v1_accuracy": 0.3951011714589989,
+          "v1_macro": 0.41246483000009276
+        },
+        {
+          "epoch": 12,
+          "loss": 0.8116671042899563,
+          "selection_score": 0.5675570878122123,
+          "old_accuracy": 0.74609375,
+          "v1_accuracy": 0.38578274760383385,
+          "v1_macro": 0.3922581036450153
+        },
+        {
+          "epoch": 13,
+          "loss": 0.7896826512193027,
+          "selection_score": 0.5746011281011207,
+          "old_accuracy": 0.751953125,
+          "v1_accuracy": 0.3929712460063898,
+          "v1_macro": 0.40152701639809313
+        },
+        {
+          "epoch": 14,
+          "loss": 0.7760103426567496,
+          "selection_score": 0.5644695724809354,
+          "old_accuracy": 0.736328125,
+          "v1_accuracy": 0.3943024494142705,
+          "v1_macro": 0.3909195905094713
+        },
+        {
+          "epoch": 15,
+          "loss": 0.7570962313919851,
+          "selection_score": 0.577595982651101,
+          "old_accuracy": 0.75,
+          "v1_accuracy": 0.39696485623003197,
+          "v1_macro": 0.413419074374372
+        },
+        {
+          "epoch": 16,
+          "loss": 0.7394485873718785,
+          "selection_score": 0.5683310765448084,
+          "old_accuracy": 0.736328125,
+          "v1_accuracy": 0.3900425985090522,
+          "v1_macro": 0.4106254576701813
+        },
+        {
+          "epoch": 17,
+          "loss": 0.7268814901783042,
+          "selection_score": 0.5646853405288419,
+          "old_accuracy": 0.73828125,
+          "v1_accuracy": 0.38391906283280086,
+          "v1_macro": 0.3982597992825668
+        },
+        {
+          "epoch": 18,
+          "loss": 0.7139499603885494,
+          "selection_score": 0.5758147466980083,
+          "old_accuracy": 0.75,
+          "v1_accuracy": 0.40042598509052185,
+          "v1_macro": 0.402833001701511
+        },
+        {
+          "epoch": 19,
+          "loss": 0.6982160798490864,
+          "selection_score": 0.5717601856179022,
+          "old_accuracy": 0.74609375,
+          "v1_accuracy": 0.3911075612353568,
+          "v1_macro": 0.40374568123625193
+        },
+        {
+          "epoch": 20,
+          "loss": 0.6830197797246176,
+          "selection_score": 0.5567917296285737,
+          "old_accuracy": 0.728515625,
+          "v1_accuracy": 0.37726304579339726,
+          "v1_macro": 0.3928726227208977
+        }
+      ]
+    }
+  },
+  "episodes": {
+    "dapg_original": {
+      "wood_2301": {
+        "checkpoint": "checkpoints/dapg_original.pt",
+        "checkpoint_sha256": "83e674aa9372a09fa9178ad335b6ff1f0f442422c0514503fe7d7c873de118ba",
+        "environment": "minerl",
+        "action_repeat": 8,
+        "deterministic": true,
+        "episode": {
+          "task": "wood",
+          "score": 0,
+          "success": false,
+          "milestones": {},
+          "collected": {
+            "log": 0.0
+          },
+          "events": {},
+          "reward_parts": {
+            "alive": 0.0,
+            "damage": 0.0,
+            "death": 0.0,
+            "hunger": 0.0,
+            "night_exposed": 0.0,
+            "night_sheltered": 0.0,
+            "approach": 0.0,
+            "milestone": 0.0,
+            "achievement": 2.0
+          },
+          "shaft_depth": 0.0,
+          "max_dist": 11.213200589889995,
+          "achievements": {
+            "unhurt": 2400
+          },
+          "seed": 2301,
+          "survival_steps": 2400,
+          "decisions": 300,
+          "died": false,
+          "death_cause": null,
+          "life": 20.0,
+          "food": 20.0,
+          "return_": 2.0
+        },
+        "replay": "runs/eval/rework_v3/dapg_original/replays/wood_2301.npz",
+        "wall_seconds": 103.9,
+        "replay_sha256": "de82af6e3327bc807d6c9a315f7cb378ca02677943443a31f7e99884dbe44163"
+      },
+      "wood_2302": {
+        "checkpoint": "checkpoints/dapg_original.pt",
+        "checkpoint_sha256": "83e674aa9372a09fa9178ad335b6ff1f0f442422c0514503fe7d7c873de118ba",
+        "environment": "minerl",
+        "action_repeat": 8,
+        "deterministic": true,
+        "episode": {
+          "task": "wood",
+          "score": 0,
+          "success": false,
+          "milestones": {},
+          "collected": {
+            "log": 0.0
+          },
+          "events": {},
+          "reward_parts": {
+            "alive": 0.0,
+            "damage": 0.0,
+            "death": 0.0,
+            "hunger": 0.0,
+            "night_exposed": 0.0,
+            "night_sheltered": 0.0,
+            "approach": 0.0,
+            "milestone": 0.0,
+            "achievement": 2.0
+          },
+          "shaft_depth": 0.0,
+          "max_dist": 1.199999988079071,
+          "achievements": {
+            "unhurt": 2400
+          },
+          "seed": 2302,
+          "survival_steps": 2400,
+          "decisions": 300,
+          "died": false,
+          "death_cause": null,
+          "life": 20.0,
+          "food": 20.0,
+          "return_": 2.0
+        },
+        "replay": "runs/eval/rework_v3/dapg_original/replays/wood_2302.npz",
+        "wall_seconds": 107.21,
+        "replay_sha256": "221ff848e123bc252adc976b963509183c7dd77c149f22b38b6903202f0ade5a"
+      },
+      "craft_2301": {
+        "checkpoint": "checkpoints/dapg_original.pt",
+        "checkpoint_sha256": "83e674aa9372a09fa9178ad335b6ff1f0f442422c0514503fe7d7c873de118ba",
+        "environment": "minerl",
+        "action_repeat": 8,
+        "deterministic": true,
+        "episode": {
+          "task": "craft",
+          "score": 0,
+          "success": false,
+          "milestones": {},
+          "collected": {
+            "log": 0.0
+          },
+          "events": {},
+          "reward_parts": {
+            "alive": 0.0,
+            "damage": 0.0,
+            "death": 0.0,
+            "hunger": 0.0,
+            "night_exposed": 0.0,
+            "night_sheltered": 0.0,
+            "approach": 0.0,
+            "milestone": 0.0,
+            "achievement": 0.0
+          },
+          "shaft_depth": 0.0,
+          "max_dist": 8.202438649555898,
+          "achievements": {},
+          "seed": 2301,
+          "survival_steps": 3600,
+          "decisions": 450,
+          "died": false,
+          "death_cause": null,
+          "life": 20.0,
+          "food": 20.0,
+          "return_": 0.0
+        },
+        "replay": "runs/eval/rework_v3/dapg_original/replays/craft_2301.npz",
+        "wall_seconds": 134.19,
+        "replay_sha256": "34f2150f1c3a22d9d6695aa0dfe75b5f025d8086b8d90528cefb7d6ebc636f99"
+      },
+      "craft_2302": {
+        "checkpoint": "checkpoints/dapg_original.pt",
+        "checkpoint_sha256": "83e674aa9372a09fa9178ad335b6ff1f0f442422c0514503fe7d7c873de118ba",
+        "environment": "minerl",
+        "action_repeat": 8,
+        "deterministic": true,
+        "episode": {
+          "task": "craft",
+          "score": 0,
+          "success": false,
+          "milestones": {},
+          "collected": {
+            "log": 0.0
+          },
+          "events": {},
+          "reward_parts": {
+            "alive": 0.0,
+            "damage": 0.0,
+            "death": 0.0,
+            "hunger": 0.0,
+            "night_exposed": 0.0,
+            "night_sheltered": 0.0,
+            "approach": 0.0,
+            "milestone": 0.0,
+            "achievement": 0.0
+          },
+          "shaft_depth": 0.0,
+          "max_dist": 28.2856854128587,
+          "achievements": {},
+          "seed": 2302,
+          "survival_steps": 3600,
+          "decisions": 450,
+          "died": false,
+          "death_cause": null,
+          "life": 20.0,
+          "food": 20.0,
+          "return_": 0.0
+        },
+        "replay": "runs/eval/rework_v3/dapg_original/replays/craft_2302.npz",
+        "wall_seconds": 134.02,
+        "replay_sha256": "a006ffc72311dd0a4010aef29cf51ffc394961e0fdacd6f6da6c6f9c906285b0"
+      },
+      "tools_2301": {
+        "checkpoint": "checkpoints/dapg_original.pt",
+        "checkpoint_sha256": "83e674aa9372a09fa9178ad335b6ff1f0f442422c0514503fe7d7c873de118ba",
+        "environment": "minerl",
+        "action_repeat": 8,
+        "deterministic": true,
+        "episode": {
+          "task": "tools",
+          "score": 0,
+          "success": false,
+          "milestones": {},
+          "collected": {
+            "log": 0.0
+          },
+          "events": {},
+          "reward_parts": {
+            "alive": 0.0,
+            "damage": 0.0,
+            "death": 0.0,
+            "hunger": 0.0,
+            "night_exposed": 0.0,
+            "night_sheltered": 0.0,
+            "approach": 0.0,
+            "milestone": 0.0,
+            "achievement": 0.0
+          },
+          "shaft_depth": 0.0,
+          "max_dist": 0.0,
+          "achievements": {},
+          "seed": 2301,
+          "survival_steps": 6000,
+          "decisions": 750,
+          "died": false,
+          "death_cause": null,
+          "life": 20.0,
+          "food": 20.0,
+          "return_": 0.0
+        },
+        "replay": "runs/eval/rework_v3/dapg_original/replays/tools_2301.npz",
+        "wall_seconds": 212.71,
+        "replay_sha256": "6e470ef5a8d17725a67be478bb2c63046f2c2fb118c1c8be40fe95439947d33d"
+      },
+      "tools_2302": {
+        "checkpoint": "checkpoints/dapg_original.pt",
+        "checkpoint_sha256": "83e674aa9372a09fa9178ad335b6ff1f0f442422c0514503fe7d7c873de118ba",
+        "environment": "minerl",
+        "action_repeat": 8,
+        "deterministic": true,
+        "episode": {
+          "task": "tools",
+          "score": 0,
+          "success": false,
+          "milestones": {},
+          "collected": {
+            "log": 0.0
+          },
+          "events": {},
+          "reward_parts": {
+            "alive": 0.0,
+            "damage": 0.0,
+            "death": 0.0,
+            "hunger": 0.0,
+            "night_exposed": 0.0,
+            "night_sheltered": 0.0,
+            "approach": 0.0,
+            "milestone": 0.0,
+            "achievement": 0.0
+          },
+          "shaft_depth": 0.0,
+          "max_dist": 0.0,
+          "achievements": {},
+          "seed": 2302,
+          "survival_steps": 6000,
+          "decisions": 750,
+          "died": false,
+          "death_cause": null,
+          "life": 20.0,
+          "food": 20.0,
+          "return_": 0.0
+        },
+        "replay": "runs/eval/rework_v3/dapg_original/replays/tools_2302.npz",
+        "wall_seconds": 193.36,
+        "replay_sha256": "4c53d4784896724dad5032eb004d61849b298a1e8fae2e79bff7f1bb9fc93b75"
+      },
+      "hunt_2301": {
+        "checkpoint": "checkpoints/dapg_original.pt",
+        "checkpoint_sha256": "83e674aa9372a09fa9178ad335b6ff1f0f442422c0514503fe7d7c873de118ba",
+        "environment": "minerl",
+        "action_repeat": 8,
+        "deterministic": true,
+        "episode": {
+          "task": "hunt",
+          "score": 0,
+          "success": false,
+          "milestones": {},
+          "collected": {
+            "meat": 0.0
+          },
+          "events": {},
+          "reward_parts": {
+            "alive": 0.0,
+            "damage": 0.0,
+            "death": 0.0,
+            "hunger": 0.0,
+            "night_exposed": 0.0,
+            "night_sheltered": 0.0,
+            "approach": 0.0,
+            "milestone": 0.0,
+            "achievement": 0.0
+          },
+          "shaft_depth": 0.0,
+          "max_dist": 0.0,
+          "achievements": {},
+          "seed": 2301,
+          "survival_steps": 6000,
+          "decisions": 750,
+          "died": false,
+          "death_cause": null,
+          "life": 20.0,
+          "food": 20.0,
+          "return_": 0.0
+        },
+        "replay": "runs/eval/rework_v3/dapg_original/replays/hunt_2301.npz",
+        "wall_seconds": 195.42,
+        "replay_sha256": "5baab6befe70d025063e9673d0a2e38b96b334587d92d7bb5e784cf734f13ce9"
+      },
+      "hunt_2302": {
+        "checkpoint": "checkpoints/dapg_original.pt",
+        "checkpoint_sha256": "83e674aa9372a09fa9178ad335b6ff1f0f442422c0514503fe7d7c873de118ba",
+        "environment": "minerl",
+        "action_repeat": 8,
+        "deterministic": true,
+        "episode": {
+          "task": "hunt",
+          "score": 0,
+          "success": false,
+          "milestones": {},
+          "collected": {
+            "meat": 0.0
+          },
+          "events": {},
+          "reward_parts": {
+            "alive": 0.0,
+            "damage": 0.0,
+            "death": 0.0,
+            "hunger": 0.0,
+            "night_exposed": 0.0,
+            "night_sheltered": 0.0,
+            "approach": 0.0,
+            "milestone": 0.0,
+            "achievement": 0.0
+          },
+          "shaft_depth": 0.0,
+          "max_dist": 0.0,
+          "achievements": {},
+          "seed": 2302,
+          "survival_steps": 6000,
+          "decisions": 750,
+          "died": false,
+          "death_cause": null,
+          "life": 20.0,
+          "food": 20.0,
+          "return_": 0.0
+        },
+        "replay": "runs/eval/rework_v3/dapg_original/replays/hunt_2302.npz",
+        "wall_seconds": 192.29,
+        "replay_sha256": "c9c225b9437f38172c4ab35cdb904a6b7b53a214b756cf8d0260360cb58e1be6"
+      },
+      "eat_2301": {
+        "checkpoint": "checkpoints/dapg_original.pt",
+        "checkpoint_sha256": "83e674aa9372a09fa9178ad335b6ff1f0f442422c0514503fe7d7c873de118ba",
+        "environment": "minerl",
+        "action_repeat": 8,
+        "deterministic": true,
+        "episode": {
+          "task": "eat",
+          "score": 0,
+          "success": false,
+          "milestones": {},
+          "collected": {
+            "meat": 0.0
+          },
+          "events": {},
+          "reward_parts": {
+            "alive": 0.0,
+            "damage": 0.0,
+            "death": 0.0,
+            "hunger": 0.0,
+            "night_exposed": 0.0,
+            "night_sheltered": 0.0,
+            "approach": 0.0,
+            "milestone": 0.0,
+            "achievement": 0.0
+          },
+          "shaft_depth": 0.0,
+          "max_dist": 0.0,
+          "achievements": {},
+          "seed": 2301,
+          "survival_steps": 7200,
+          "decisions": 900,
+          "died": false,
+          "death_cause": null,
+          "life": 20.0,
+          "food": 20.0,
+          "return_": 0.0
+        },
+        "replay": "runs/eval/rework_v3/dapg_original/replays/eat_2301.npz",
+        "wall_seconds": 244.74,
+        "replay_sha256": "f4f1bd73f3821f12454b054164b68bef833e5660847cd3c34dddacb569e08111"
+      },
+      "eat_2302": {
+        "checkpoint": "checkpoints/dapg_original.pt",
+        "checkpoint_sha256": "83e674aa9372a09fa9178ad335b6ff1f0f442422c0514503fe7d7c873de118ba",
+        "environment": "minerl",
+        "action_repeat": 8,
+        "deterministic": true,
+        "episode": {
+          "task": "eat",
+          "score": 0,
+          "success": false,
+          "milestones": {},
+          "collected": {
+            "meat": 0.0
+          },
+          "events": {},
+          "reward_parts": {
+            "alive": 0.0,
+            "damage": 0.0,
+            "death": 0.0,
+            "hunger": 0.0,
+            "night_exposed": 0.0,
+            "night_sheltered": 0.0,
+            "approach": 0.0,
+            "milestone": 0.0,
+            "achievement": 0.0
+          },
+          "shaft_depth": 0.0,
+          "max_dist": 4.721282749172073,
+          "achievements": {},
+          "seed": 2302,
+          "survival_steps": 7200,
+          "decisions": 900,
+          "died": false,
+          "death_cause": null,
+          "life": 20.0,
+          "food": 20.0,
+          "return_": 0.0
+        },
+        "replay": "runs/eval/rework_v3/dapg_original/replays/eat_2302.npz",
+        "wall_seconds": 222.14,
+        "replay_sha256": "027957c2e00f55aad7289a1dd35b1532568459f538efcbaff0bb8b9ff1a43831"
+      }
+    },
+    "dapg_repair": {
+      "wood_2301": {
+        "checkpoint": "checkpoints/dapg_repair.pt",
+        "checkpoint_sha256": "5998cc72bc5fa5fdf072f1944376cd6df9c3978ed6dc7823fc8233a5695e49e1",
+        "environment": "minerl",
+        "action_repeat": 8,
+        "deterministic": true,
+        "episode": {
+          "task": "wood",
+          "score": 100.0,
+          "success": true,
+          "milestones": {
+            "log1": 144,
+            "log3": 560,
+            "log5": 1720
+          },
+          "collected": {
+            "log": 7.0
+          },
+          "events": {},
+          "reward_parts": {
+            "alive": 0.0,
+            "damage": 0.0,
+            "death": 0.0,
+            "hunger": 0.0,
+            "night_exposed": 0.0,
+            "night_sheltered": 0.0,
+            "approach": 0.0,
+            "milestone": 24.0,
+            "achievement": 2.0
+          },
+          "shaft_depth": 0.0,
+          "max_dist": 8.807870978991929,
+          "achievements": {
+            "unhurt": 1720
+          },
+          "seed": 2301,
+          "survival_steps": 1720,
+          "decisions": 45,
+          "died": false,
+          "death_cause": null,
+          "life": 20.0,
+          "food": 20.0,
+          "return_": 26.0
+        },
+        "replay": "runs/eval/rework_v3/dapg_repair/replays/wood_2301.npz",
+        "wall_seconds": 98.76,
+        "replay_sha256": "3255ef81e396f688f3086f17fc8c8813a8fd02ebc5b06f517a7c67813a029577"
+      },
+      "wood_2302": {
+        "checkpoint": "checkpoints/dapg_repair.pt",
+        "checkpoint_sha256": "5998cc72bc5fa5fdf072f1944376cd6df9c3978ed6dc7823fc8233a5695e49e1",
+        "environment": "minerl",
+        "action_repeat": 8,
+        "deterministic": true,
+        "episode": {
+          "task": "wood",
+          "score": 0,
+          "success": false,
+          "milestones": {},
+          "collected": {
+            "log": 0.0
+          },
+          "events": {},
+          "reward_parts": {
+            "alive": 0.0,
+            "damage": 0.0,
+            "death": 0.0,
+            "hunger": 0.0,
+            "night_exposed": 0.0,
+            "night_sheltered": 0.0,
+            "approach": 0.0,
+            "milestone": 0.0,
+            "achievement": 2.0
+          },
+          "shaft_depth": 0.0,
+          "max_dist": 1.7231465750890322,
+          "achievements": {
+            "unhurt": 2440
+          },
+          "seed": 2302,
+          "survival_steps": 2440,
+          "decisions": 55,
+          "died": false,
+          "death_cause": null,
+          "life": 20.0,
+          "food": 20.0,
+          "return_": 2.0
+        },
+        "replay": "runs/eval/rework_v3/dapg_repair/replays/wood_2302.npz",
+        "wall_seconds": 105.81,
+        "replay_sha256": "475942c2d2c3ad50e095b523181f1535f20e2b195f500794ca70d75f7396cc09"
+      },
+      "craft_2301": {
+        "checkpoint": "checkpoints/dapg_repair.pt",
+        "checkpoint_sha256": "5998cc72bc5fa5fdf072f1944376cd6df9c3978ed6dc7823fc8233a5695e49e1",
+        "environment": "minerl",
+        "action_repeat": 8,
+        "deterministic": true,
+        "episode": {
+          "task": "craft",
+          "score": 75.0,
+          "success": true,
+          "milestones": {
+            "log1": 224,
+            "planks": 536,
+            "table": 544,
+            "placed": 560
+          },
+          "collected": {
+            "log": 1.0,
+            "planks": 4.0,
+            "stick": 0.0,
+            "crafting_table": 1.0,
+            "dirt": 4.0
+          },
+          "events": {
+            "table_placed": 1
+          },
+          "reward_parts": {
+            "alive": 0.0,
+            "damage": 0.0,
+            "death": 0.0,
+            "hunger": 0.0,
+            "night_exposed": 0.0,
+            "night_sheltered": 0.0,
+            "approach": 0.0,
+            "milestone": 21.0,
+            "achievement": 2.0
+          },
+          "shaft_depth": 0.0,
+          "max_dist": 23.19999998807907,
+          "achievements": {
+            "speed": 560
+          },
+          "seed": 2301,
+          "survival_steps": 3600,
+          "decisions": 218,
+          "died": false,
+          "death_cause": null,
+          "life": 20.0,
+          "food": 20.0,
+          "return_": 23.0
+        },
+        "replay": "runs/eval/rework_v3/dapg_repair/replays/craft_2301.npz",
+        "wall_seconds": 135.16,
+        "replay_sha256": "b70daf0a6b86ed6da380e5d3a6a5d5b024047f7cb58e54544374a04739d3aeae"
+      },
+      "craft_2302": {
+        "checkpoint": "checkpoints/dapg_repair.pt",
+        "checkpoint_sha256": "5998cc72bc5fa5fdf072f1944376cd6df9c3978ed6dc7823fc8233a5695e49e1",
+        "environment": "minerl",
+        "action_repeat": 8,
+        "deterministic": true,
+        "episode": {
+          "task": "craft",
+          "score": 0,
+          "success": false,
+          "milestones": {},
+          "collected": {
+            "log": 0.0
+          },
+          "events": {},
+          "reward_parts": {
+            "alive": 0.0,
+            "damage": 0.0,
+            "death": 0.0,
+            "hunger": 0.0,
+            "night_exposed": 0.0,
+            "night_sheltered": 0.0,
+            "approach": 0.0,
+            "milestone": 0.0,
+            "achievement": 0.0
+          },
+          "shaft_depth": 0.0,
+          "max_dist": 1.189065643465625,
+          "achievements": {},
+          "seed": 2302,
+          "survival_steps": 3616,
+          "decisions": 77,
+          "died": false,
+          "death_cause": null,
+          "life": 20.0,
+          "food": 20.0,
+          "return_": 0.0
+        },
+        "replay": "runs/eval/rework_v3/dapg_repair/replays/craft_2302.npz",
+        "wall_seconds": 128.94,
+        "replay_sha256": "b50a1c4407065e5b4e02430eb2edbc0a3ce3987a2740b1597d9b65c0bef25e54"
+      },
+      "tools_2301": {
+        "checkpoint": "checkpoints/dapg_repair.pt",
+        "checkpoint_sha256": "5998cc72bc5fa5fdf072f1944376cd6df9c3978ed6dc7823fc8233a5695e49e1",
+        "environment": "minerl",
+        "action_repeat": 8,
+        "deterministic": true,
+        "episode": {
+          "task": "tools",
+          "score": 0,
+          "success": false,
+          "milestones": {},
+          "collected": {
+            "log": 1.0
+          },
+          "events": {},
+          "reward_parts": {
+            "alive": 0.0,
+            "damage": 0.0,
+            "death": 0.0,
+            "hunger": 0.0,
+            "night_exposed": 0.0,
+            "night_sheltered": 0.0,
+            "approach": 0.0,
+            "milestone": 0.0,
+            "achievement": 0.0
+          },
+          "shaft_depth": 0.0,
+          "max_dist": 25.29584944900513,
+          "achievements": {},
+          "seed": 2301,
+          "survival_steps": 6000,
+          "decisions": 675,
+          "died": false,
+          "death_cause": null,
+          "life": 20.0,
+          "food": 20.0,
+          "return_": 0.0
+        },
+        "replay": "runs/eval/rework_v3/dapg_repair/replays/tools_2301.npz",
+        "wall_seconds": 220.17,
+        "replay_sha256": "fcdecab9e0a5a7940a7590d893b63a04d733d6e367357d2c1c3e29aed24f9f47"
+      },
+      "tools_2302": {
+        "checkpoint": "checkpoints/dapg_repair.pt",
+        "checkpoint_sha256": "5998cc72bc5fa5fdf072f1944376cd6df9c3978ed6dc7823fc8233a5695e49e1",
+        "environment": "minerl",
+        "action_repeat": 8,
+        "deterministic": true,
+        "episode": {
+          "task": "tools",
+          "score": 0,
+          "success": false,
+          "milestones": {},
+          "collected": {
+            "log": 1.0,
+            "planks": 4.0,
+            "crafting_table": 21.0
+          },
+          "events": {
+            "table_placed": 21
+          },
+          "reward_parts": {
+            "alive": 0.0,
+            "damage": 0.0,
+            "death": 0.0,
+            "hunger": 0.0,
+            "night_exposed": 0.0,
+            "night_sheltered": 0.0,
+            "approach": 0.0,
+            "milestone": 0.0,
+            "achievement": 0.0
+          },
+          "shaft_depth": 0.0,
+          "max_dist": 4.47502452114312,
+          "achievements": {},
+          "seed": 2302,
+          "survival_steps": 6008,
+          "decisions": 145,
+          "died": false,
+          "death_cause": null,
+          "life": 20.0,
+          "food": 20.0,
+          "return_": 0.0
+        },
+        "replay": "runs/eval/rework_v3/dapg_repair/replays/tools_2302.npz",
+        "wall_seconds": 187.97,
+        "replay_sha256": "7e04d588732a5fefcba1aaad01ad5bc8ee7235361b99e13c0d344ae23bf40c3b"
+      },
+      "hunt_2301": {
+        "checkpoint": "checkpoints/dapg_repair.pt",
+        "checkpoint_sha256": "5998cc72bc5fa5fdf072f1944376cd6df9c3978ed6dc7823fc8233a5695e49e1",
+        "environment": "minerl",
+        "action_repeat": 8,
+        "deterministic": true,
+        "episode": {
+          "task": "hunt",
+          "score": 0,
+          "success": false,
+          "milestones": {},
+          "collected": {
+            "meat": 0.0,
+            "log": 5.0,
+            "planks": 20.0,
+            "stick": 40.0,
+            "dirt": 7.0
+          },
+          "events": {},
+          "reward_parts": {
+            "alive": 0.0,
+            "damage": 0.0,
+            "death": 0.0,
+            "hunger": 0.0,
+            "night_exposed": 0.0,
+            "night_sheltered": 0.0,
+            "approach": 0.0,
+            "milestone": 0.0,
+            "achievement": 0.0
+          },
+          "shaft_depth": 2.0,
+          "max_dist": 33.19999998807907,
+          "achievements": {},
+          "seed": 2301,
+          "survival_steps": 6008,
+          "decisions": 196,
+          "died": false,
+          "death_cause": null,
+          "life": 20.0,
+          "food": 20.0,
+          "return_": 0.0
+        },
+        "replay": "runs/eval/rework_v3/dapg_repair/replays/hunt_2301.npz",
+        "wall_seconds": 200.66,
+        "replay_sha256": "4c04b933fe4ff7ffa4e0b8a8d83e08b3944600af644543e1736fef704998ec63"
+      },
+      "hunt_2302": {
+        "checkpoint": "checkpoints/dapg_repair.pt",
+        "checkpoint_sha256": "5998cc72bc5fa5fdf072f1944376cd6df9c3978ed6dc7823fc8233a5695e49e1",
+        "environment": "minerl",
+        "action_repeat": 8,
+        "deterministic": true,
+        "episode": {
+          "task": "hunt",
+          "score": 0,
+          "success": false,
+          "milestones": {},
+          "collected": {
+            "meat": 0.0
+          },
+          "events": {},
+          "reward_parts": {
+            "alive": 0.0,
+            "damage": 0.0,
+            "death": 0.0,
+            "hunger": 0.0,
+            "night_exposed": 0.0,
+            "night_sheltered": 0.0,
+            "approach": 0.0,
+            "milestone": 0.0,
+            "achievement": 0.0
+          },
+          "shaft_depth": 0.0,
+          "max_dist": 0.0,
+          "achievements": {},
+          "seed": 2302,
+          "survival_steps": 6000,
+          "decisions": 125,
+          "died": false,
+          "death_cause": null,
+          "life": 20.0,
+          "food": 20.0,
+          "return_": 0.0
+        },
+        "replay": "runs/eval/rework_v3/dapg_repair/replays/hunt_2302.npz",
+        "wall_seconds": 188.05,
+        "replay_sha256": "33c6baa7cee784edee02882713cb2fd80b2abc25002a715a30efdc9c36866784"
+      },
+      "eat_2301": {
+        "checkpoint": "checkpoints/dapg_repair.pt",
+        "checkpoint_sha256": "5998cc72bc5fa5fdf072f1944376cd6df9c3978ed6dc7823fc8233a5695e49e1",
+        "environment": "minerl",
+        "action_repeat": 8,
+        "deterministic": true,
+        "episode": {
+          "task": "eat",
+          "score": 0,
+          "success": false,
+          "milestones": {},
+          "collected": {
+            "meat": 0.0
+          },
+          "events": {},
+          "reward_parts": {
+            "alive": 0.0,
+            "damage": 0.0,
+            "death": 0.0,
+            "hunger": 0.0,
+            "night_exposed": 0.0,
+            "night_sheltered": 0.0,
+            "approach": 0.0,
+            "milestone": 0.0,
+            "achievement": 0.0
+          },
+          "shaft_depth": 0.0,
+          "max_dist": 17.04253183613909,
+          "achievements": {},
+          "seed": 2301,
+          "survival_steps": 7240,
+          "decisions": 160,
+          "died": false,
+          "death_cause": null,
+          "life": 20.0,
+          "food": 20.0,
+          "return_": 0.0
+        },
+        "replay": "runs/eval/rework_v3/dapg_repair/replays/eat_2301.npz",
+        "wall_seconds": 248.64,
+        "replay_sha256": "d20ac7d1eb747ec17634697f5c1221c3a1fc86a1dc2eae29ae85aca26ab7efc2"
+      },
+      "eat_2302": {
+        "checkpoint": "checkpoints/dapg_repair.pt",
+        "checkpoint_sha256": "5998cc72bc5fa5fdf072f1944376cd6df9c3978ed6dc7823fc8233a5695e49e1",
+        "environment": "minerl",
+        "action_repeat": 8,
+        "deterministic": true,
+        "episode": {
+          "task": "eat",
+          "score": 0,
+          "success": false,
+          "milestones": {},
+          "collected": {
+            "meat": 0.0,
+            "log": 2.0,
+            "planks": 8.0,
+            "crafting_table": 17.0,
+            "stick": 8.0
+          },
+          "events": {
+            "table_placed": 17
+          },
+          "reward_parts": {
+            "alive": 0.0,
+            "damage": 0.0,
+            "death": 0.0,
+            "hunger": 0.0,
+            "night_exposed": 0.0,
+            "night_sheltered": 0.0,
+            "approach": 0.0,
+            "milestone": 0.0,
+            "achievement": 0.0
+          },
+          "shaft_depth": 0.0,
+          "max_dist": 13.193938010650264,
+          "achievements": {},
+          "seed": 2302,
+          "survival_steps": 7200,
+          "decisions": 678,
+          "died": false,
+          "death_cause": null,
+          "life": 20.0,
+          "food": 20.0,
+          "return_": 0.0
+        },
+        "replay": "runs/eval/rework_v3/dapg_repair/replays/eat_2302.npz",
+        "wall_seconds": 224.77,
+        "replay_sha256": "0207f6aa2ec5d320a8a6fc9a2d530730416b8395863c46b7bebaf64090a4fcd6"
+      }
+    }
+  },
+  "dataset": {
+    "original_train": 8008,
+    "repair_v1_train": 5197,
+    "v3_train": 5462,
+    "v3_validation": 2969
+  },
+  "budget": {
+    "prior_training_decisions": 77261,
+    "prior_training_episodes": 99,
+    "new_training_decisions": 0,
+    "new_training_episodes": 0,
+    "evaluation_episodes": 20,
+    "evaluation_decisions": 8674
+  }
+}
