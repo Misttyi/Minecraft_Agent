@@ -1,0 +1,11 @@
+runs/demo/foraging_v3/field_holdout/eat_1922.npz
+runs/demo/foraging_v3/field_holdout/hunt_1922.npz
+runs/demo/foraging_v3/holdout/eat_1729.npz
+runs/demo/foraging_v3/holdout/hunt_1729.npz
+runs/demo/foraging_v3/holdout/tools_1728.npz
+runs/demo/foraging_v3/holdout/tools_1729.npz
+runs/demo/foraging_v3/holdout/wood_1728.npz
+runs/demo/foraging_v3/holdout/wood_1729.npz
+runs/demo/foraging_v3/inland_holdout/eat_2121.npz
+runs/demo/foraging_v3/inland_holdout/hunt_2121.npz
+runs/demo/foraging_v3/tracking_holdout/eat_1824.npz
