@@ -52,6 +52,38 @@ def load_split(name, split):
     return data, {"files": paths, "seeds": sorted(seeds), "samples": len(data["labels"])}
 
 
+def recovery_indices(info):
+    """Index audited actions in the exact order of the concatenated v4 shards."""
+    index_path = ROOT / "runs/demo/recovery_v4/episodes.jsonl"
+    records = {row["path"]: row for row in map(json.loads, index_path.read_text(encoding="utf-8").splitlines())}
+    groups = {}
+    offset = 0
+    for path in info["files"]:
+        row = records[path]
+        size = len(load_demos([str(ROOT / path)])["labels"])
+        if size != row["decisions"]:
+            raise ValueError(f"Unexpected number of decisions: {path}")
+        events = row["event_actions"]
+        windows = {name: (action, action + 1) for name, action in events.items()}
+        if "bench_resupply" in row["skills"]:
+            windows["bench_resupply"] = events["bench_place"], events["bench_tool"] + 1
+        if "full_to_meal" in row["skills"]:
+            windows["full_to_meal"] = events["full"], events["meal"] + 1
+        for interval in row["returns"]:
+            start, stop = interval["start"], interval["stop"]
+            windows[f"reacquisition_{start}_{stop}"] = start, stop
+        for name, (start, stop) in windows.items():
+            if not 0 <= start < stop <= size:
+                raise ValueError(f"Invalid event range for {name}: {path}")
+            if name.startswith("reacquisition_"):
+                name = "reacquisition"
+            groups.setdefault(name, set()).update(range(offset + start, offset + stop))
+        offset += size
+    if offset != info["samples"]:
+        raise ValueError("Recovery index does not cover the v4 split")
+    return {name: np.asarray(sorted(indices), dtype=np.int64) for name, indices in groups.items()}
+
+
 def validate(data, name):
     labels = data["labels"]
     n = len(labels)
@@ -124,6 +156,7 @@ def main():
     parser.add_argument("--balance", type=float, default=0.5)
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--device", default="cpu")
+    parser.add_argument("--recovery-v4", action="store_true", help="Add the audited recovery split and evaluate it after model selection.")
     args = parser.parse_args()
     if args.epochs <= 0 or args.batch_size <= 0 or not 0 <= args.balance <= 1:
         parser.error("epochs/batch-size must be positive and balance must be between 0 and 1")
@@ -148,7 +181,9 @@ def main():
 
     splits = {}
     descriptions = {}
-    for name in ("repair_v1", "foraging_v3"):
+    names = ("repair_v1", "foraging_v3") + (("recovery_v4",) if args.recovery_v4 else ())
+    seen_seeds = set()
+    for name in names:
         for group in ("train", "validation"):
             key = f"{name}_{group}"
             splits[key], descriptions[key] = load_split(name, group)
@@ -156,13 +191,22 @@ def main():
         valid_seeds = set(descriptions[f"{name}_validation"]["seeds"])
         if train_seeds & valid_seeds:
             raise ValueError(f"Overlapping train/validation seeds in {name}")
-    new_seeds = set(descriptions["foraging_v3_train"]["seeds"]) | set(descriptions["foraging_v3_validation"]["seeds"])
-    old_seeds = set(descriptions["repair_v1_train"]["seeds"]) | set(descriptions["repair_v1_validation"]["seeds"])
-    if new_seeds & old_seeds:
-        raise ValueError("Foraging v3 seed overlaps repair v1")
+        if seen_seeds & (train_seeds | valid_seeds):
+            raise ValueError(f"Seed in {name} also appears in another demonstration collection")
+        seen_seeds.update(train_seeds | valid_seeds)
 
-    train = combine([old_train, splits["repair_v1_train"], splits["foraging_v3_train"]])
+    train = combine([old_train] + [splits[f"{name}_train"] for name in names])
     labels = train["labels"]
+    training_indices = np.arange(len(labels))
+    groups = {}
+    if args.recovery_v4:
+        v4_info = descriptions["recovery_v4_train"]
+        groups = recovery_indices(v4_info)
+        # Emphasize verified recovery transitions, excluding long full-food movement windows.
+        focus_names = ("hit", "pickup", "equipped", "meal", "bench_resupply", "reacquisition")
+        focus = np.unique(np.concatenate([groups[name] for name in focus_names]))
+        v4_offset = len(labels) - v4_info["samples"]
+        training_indices = np.concatenate([training_indices, np.tile(focus + v4_offset, 2)])
     counts = np.bincount(labels, minlength=NUM_MACROS).astype(np.float64)
     freq = counts / counts.sum()
     weights = np.where(counts > 0, (1 / np.maximum(freq, 1e-6)) ** args.balance, 0.0)
@@ -182,6 +226,17 @@ def main():
         "selection": "0.5 * original-block accuracy + 0.25 * v1 validation accuracy + 0.25 * v1 validation macro-class accuracy",
         "validation_note": "v1 validation used for selection; original block split may share episodes. v3 whole-seed set evaluated after selection.",
     }
+    if args.recovery_v4:
+        manifest.update({
+            "weighted_sample_draws_per_epoch": len(training_indices),
+            "recovery_train_event_rows": {k: len(v) for k, v in groups.items()},
+            "recovery_extra_repeats": 2,
+            "recovery_extra_groups": list(focus_names),
+            "selection": "0.25 * original-block accuracy + 0.25 * v1 macro accuracy + 0.25 * v3 accuracy + 0.25 * v3 macro accuracy; select among trained epochs",
+            "validation_note": "Original, v1 and v3 are development data. Recovery v4 validation is evaluated only after checkpoint selection.",
+        })
+    else:
+        manifest["weighted_sample_draws_per_epoch"] = len(training_indices)
     write_json(args.run / "manifest.json", manifest)
 
     history = []
@@ -191,7 +246,7 @@ def main():
         losses = []
         if epoch:
             model.train()
-            order = rng.permutation(len(labels))
+            order = rng.permutation(training_indices)
             for start in range(0, len(order), args.batch_size):
                 idx = order[start:start + args.batch_size]
                 obs = to_tensors({key: train[key][idx] for key in ("vec", "pov", "mask")}, args.device)
@@ -204,10 +259,15 @@ def main():
         score = 0.5 * old["accuracy"] + 0.25 * dev["accuracy"] + 0.25 * dev["macro_class_accuracy"]
         record = {"epoch": epoch, "loss": float(np.mean(losses)) if losses else None,
                   "selection_score": score, "original_validation": old, "repair_v1_validation": dev}
-        if score > best_score:
+        if args.recovery_v4:
+            v3 = evaluate(model, splits["foraging_v3_validation"], counts, args.device)
+            score = (old["accuracy"] + dev["macro_class_accuracy"] + v3["accuracy"] + v3["macro_class_accuracy"]) / 4
+            record.update(selection_score=score, foraging_v3_development=v3)
+        if score > best_score and (epoch or not args.recovery_v4):
             best_score, best_epoch = score, epoch
             save_checkpoint(str(args.run / "bc.pt"), model, {
-                "method": "offline_bc_rework_v3", "source_checkpoint_sha256": manifest["initial_sha256"],
+                "method": "offline_bc_recovery_v4" if args.recovery_v4 else "offline_bc_rework_v3",
+                "source_checkpoint_sha256": manifest["initial_sha256"],
                 "epoch": epoch, "selection_score": score, "train_samples": len(labels),
                 "online_decision_steps": 0, "online_episodes": 0,
             })
@@ -228,6 +288,18 @@ def main():
                           "repaired": evaluate(selected, holdout, counts, args.device)},
         "warning": "v3 seeds are disjoint from reviewed demonstration splits; previous online training drew from 1000-1999, so some seeds may have been seen.",
     }
+    if args.recovery_v4:
+        v4 = splits["recovery_v4_validation"]
+        validation_groups = recovery_indices(descriptions["recovery_v4_validation"])
+        result["v4_validation"] = {}
+        for key, policy in (("initial", before), ("repaired", selected)):
+            result["v4_validation"][key] = {
+                **evaluate(policy, v4, counts, args.device),
+                "event_agreement": {
+                    name: {"samples": len(indices), "accuracy": evaluate(policy, subset(v4, indices), counts, args.device)["accuracy"]}
+                    for name, indices in validation_groups.items()
+                },
+            }
     write_json(args.run / "validation.json", result)
     print(f"selected epoch={best_epoch}, holdout initial={result['v3_validation']['initial']['accuracy']:.4f}, "
           f"repaired={result['v3_validation']['repaired']['accuracy']:.4f}", flush=True)

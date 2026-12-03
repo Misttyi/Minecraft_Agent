@@ -1,3 +1,4 @@
+import argparse
 import json
 import re
 from pathlib import Path
@@ -14,6 +15,9 @@ from reportlab.platypus import Image, PageBreak, Paragraph, SimpleDocTemplate, S
 
 root = Path(__file__).resolve().parents[1]
 target = root / "deliverables"
+parser = argparse.ArgumentParser(description="Render the v3 or v4 Agent 3 report source.")
+parser.add_argument("--v4", action="store_true")
+report_name = "report_agent3_rework_v4" if parser.parse_args().v4 else "report_agent3_rework"
 font_file = Path("C:/Windows/Fonts/simhei.ttf")
 FONT = "SimHei" if font_file.is_file() else "STSong-Light"
 if font_file.is_file():
@@ -110,7 +114,7 @@ def decorate(canvas, doc):
 
 
 story, rows = [], []
-for raw in (target / "report_agent3_rework.md").read_text(encoding="utf-8").splitlines():
+for raw in ((target / f"{report_name}.md").read_text(encoding="utf-8") + "\n").splitlines():
     line = raw.strip()
     if line.startswith("|"):
         cells = [c.strip() for c in line.strip("|").split("|")]
@@ -140,6 +144,6 @@ for raw in (target / "report_agent3_rework.md").read_text(encoding="utf-8").spli
     elif line:
         story.append(text(line))
 
-doc = SimpleDocTemplate(str(target / "report_agent3_rework.pdf"), pagesize=A4, leftMargin=53, rightMargin=53,
+doc = SimpleDocTemplate(str(target / f"{report_name}.pdf"), pagesize=A4, leftMargin=53, rightMargin=53,
                         topMargin=44, bottomMargin=41, title="Minecraft 生存智能体：3号返工阶段报告")
 doc.build(story, onFirstPage=decorate, onLaterPages=decorate)

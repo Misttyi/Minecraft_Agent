@@ -5,7 +5,8 @@ import unittest
 import numpy as np
 import torch
 
-from scripts.train_agent3_rework import evaluate, load_split
+from scripts.train_agent3_rework import evaluate, load_split, recovery_indices
+from mc_rl.macros import MACRO_INDEX
 
 
 class ConstantPolicy(torch.nn.Module):
@@ -33,13 +34,22 @@ class ReworkTest(unittest.TestCase):
         self.assertEqual(sum(v["count"] for v in result["per_task"].values()), 4)
 
     def test_handoff_splits_are_seed_disjoint_and_have_expected_rows(self):
-        for name, expected in (("repair_v1", (5197, 3756)), ("foraging_v3", (5462, 2969))):
+        for name, expected in (("repair_v1", (5197, 3756)), ("foraging_v3", (5462, 2969)),
+                               ("recovery_v4", (2949, 1163))):
             with self.subTest(name=name):
                 train, train_info = load_split(name, "train")
                 valid, valid_info = load_split(name, "validation")
                 self.assertEqual((len(train["labels"]), len(valid["labels"])), expected)
                 self.assertTrue(set(train_info["seeds"]).isdisjoint(valid_info["seeds"]))
                 self.assertTrue(set(train_info["files"]).isdisjoint(valid_info["files"]))
+
+    def test_v4_event_indices_match_the_concatenated_shards(self):
+        for split, meal_count in (("train", 3), ("validation", 1)):
+            data, info = load_split("recovery_v4", split)
+            groups = recovery_indices(info)
+            self.assertEqual(len(groups["meal"]), meal_count)
+            np.testing.assert_array_equal(data["labels"][groups["meal"]], [MACRO_INDEX["eat"]] * meal_count)
+            self.assertTrue(np.all(data["labels"][groups["equipped"]] == MACRO_INDEX["equip_meat"]))
 
 
 if __name__ == "__main__":

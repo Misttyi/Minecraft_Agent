@@ -1,0 +1,1454 @@
+{
+  "selected_epoch": 9,
+  "selection_score": 0.48486511055628567,
+  "checkpoint_sha256": "ecb8aa4a887a36e50baf621da05beed2063263843104957c953cd837ec38617c",
+  "checkpoint_extra": {
+    "method": "offline_bc_recovery_v4",
+    "source_checkpoint_sha256": "5998cc72bc5fa5fdf072f1944376cd6df9c3978ed6dc7823fc8233a5695e49e1",
+    "epoch": 9,
+    "selection_score": 0.48486511055628567,
+    "train_samples": 21616,
+    "online_decision_steps": 0,
+    "online_episodes": 0
+  },
+  "v3_validation": {
+    "initial": {
+      "samples": 2969,
+      "accuracy": 0.26103065005052206,
+      "rare_samples": 354,
+      "rare_accuracy": 0.3220338983050847,
+      "macro_class_accuracy": 0.44145200363471804,
+      "per_class": {
+        "forward": {
+          "count": 434,
+          "correct": 58,
+          "accuracy": 0.1336405529953917,
+          "predicted_as": {
+            "turn_right_big": 3,
+            "look_down": 9,
+            "forward": 58,
+            "turn_left": 28,
+            "turn_right": 29,
+            "forward_jump": 4,
+            "sprint_jump": 290,
+            "turn_left_big": 3,
+            "look_up": 1,
+            "chop": 8,
+            "equip_meat": 1
+          }
+        },
+        "forward_jump": {
+          "count": 116,
+          "correct": 10,
+          "accuracy": 0.08620689655172414,
+          "predicted_as": {
+            "forward_jump": 10,
+            "forward": 22,
+            "turn_left": 12,
+            "chop": 11,
+            "look_up": 5,
+            "turn_right": 28,
+            "sprint_jump": 3,
+            "turn_right_big": 3,
+            "turn_left_big": 9,
+            "attack": 4,
+            "look_level": 1,
+            "equip_meat": 7,
+            "look_down": 1
+          }
+        },
+        "turn_left": {
+          "count": 363,
+          "correct": 51,
+          "accuracy": 0.14049586776859505,
+          "predicted_as": {
+            "look_down": 11,
+            "attack": 16,
+            "forward": 34,
+            "chop": 3,
+            "turn_right": 42,
+            "turn_left": 51,
+            "sprint_jump": 168,
+            "turn_right_big": 8,
+            "craft_planks": 1,
+            "turn_left_big": 7,
+            "forward_jump": 15,
+            "look_level": 3,
+            "equip_meat": 3,
+            "look_up": 1
+          }
+        },
+        "turn_right": {
+          "count": 362,
+          "correct": 54,
+          "accuracy": 0.14917127071823205,
+          "predicted_as": {
+            "turn_right_big": 9,
+            "look_down": 7,
+            "turn_left": 11,
+            "turn_right": 54,
+            "forward_jump": 20,
+            "sprint_jump": 191,
+            "attack": 4,
+            "forward": 43,
+            "chop": 7,
+            "look_up": 7,
+            "turn_left_big": 7,
+            "craft_sword": 1,
+            "equip_meat": 1
+          }
+        },
+        "turn_left_big": {
+          "count": 302,
+          "correct": 9,
+          "accuracy": 0.029801324503311258,
+          "predicted_as": {
+            "forward": 42,
+            "sprint_jump": 170,
+            "turn_right": 24,
+            "turn_left": 23,
+            "attack": 10,
+            "forward_jump": 9,
+            "turn_left_big": 9,
+            "look_level": 3,
+            "chop": 2,
+            "look_up": 1,
+            "equip_meat": 1,
+            "turn_right_big": 3,
+            "look_down": 4,
+            "craft_sword": 1
+          }
+        },
+        "turn_right_big": {
+          "count": 331,
+          "correct": 4,
+          "accuracy": 0.012084592145015106,
+          "predicted_as": {
+            "forward": 65,
+            "forward_jump": 14,
+            "turn_right": 20,
+            "sprint_jump": 167,
+            "attack": 7,
+            "look_down": 4,
+            "turn_right_big": 4,
+            "turn_left": 33,
+            "look_up": 6,
+            "look_level": 2,
+            "turn_left_big": 5,
+            "equip_meat": 2,
+            "chop": 2
+          }
+        },
+        "look_up": {
+          "count": 25,
+          "correct": 12,
+          "accuracy": 0.48,
+          "predicted_as": {
+            "look_up": 12,
+            "craft_planks": 5,
+            "forward": 1,
+            "turn_left": 1,
+            "chop": 2,
+            "look_down": 1,
+            "attack": 1,
+            "forward_jump": 2
+          }
+        },
+        "look_down": {
+          "count": 74,
+          "correct": 35,
+          "accuracy": 0.47297297297297297,
+          "predicted_as": {
+            "look_down": 35,
+            "forward": 11,
+            "attack": 5,
+            "turn_right": 1,
+            "turn_left": 7,
+            "turn_left_big": 1,
+            "chop": 10,
+            "look_up": 3,
+            "turn_right_big": 1
+          }
+        },
+        "look_level": {
+          "count": 23,
+          "correct": 1,
+          "accuracy": 0.043478260869565216,
+          "predicted_as": {
+            "look_up": 2,
+            "forward_jump": 7,
+            "turn_left_big": 1,
+            "turn_right": 5,
+            "chop": 2,
+            "look_level": 1,
+            "turn_left": 2,
+            "attack": 2,
+            "sprint_jump": 1
+          }
+        },
+        "attack": {
+          "count": 180,
+          "correct": 24,
+          "accuracy": 0.13333333333333333,
+          "predicted_as": {
+            "attack": 24,
+            "forward": 9,
+            "turn_right": 11,
+            "turn_left": 1,
+            "look_level": 126,
+            "forward_jump": 3,
+            "look_down": 1,
+            "equip_meat": 2,
+            "turn_left_big": 1,
+            "turn_right_big": 2
+          }
+        },
+        "chop": {
+          "count": 72,
+          "correct": 55,
+          "accuracy": 0.7638888888888888,
+          "predicted_as": {
+            "look_down": 5,
+            "forward": 3,
+            "chop": 55,
+            "look_up": 4,
+            "turn_right": 1,
+            "turn_left": 1,
+            "forward_jump": 1,
+            "attack": 1,
+            "look_level": 1
+          }
+        },
+        "craft_planks": {
+          "count": 22,
+          "correct": 12,
+          "accuracy": 0.5454545454545454,
+          "predicted_as": {
+            "craft_planks": 12,
+            "craft_sword": 2,
+            "look_up": 3,
+            "chop": 3,
+            "craft_stick": 2
+          }
+        },
+        "craft_stick": {
+          "count": 9,
+          "correct": 6,
+          "accuracy": 0.6666666666666666,
+          "predicted_as": {
+            "craft_stick": 6,
+            "look_up": 2,
+            "chop": 1
+          }
+        },
+        "craft_table": {
+          "count": 9,
+          "correct": 7,
+          "accuracy": 0.7777777777777778,
+          "predicted_as": {
+            "craft_table": 7,
+            "look_up": 2
+          }
+        },
+        "place_table": {
+          "count": 9,
+          "correct": 9,
+          "accuracy": 1.0,
+          "predicted_as": {
+            "place_table": 9
+          }
+        },
+        "craft_pickaxe": {
+          "count": 2,
+          "correct": 1,
+          "accuracy": 0.5,
+          "predicted_as": {
+            "equip_sword": 1,
+            "craft_pickaxe": 1
+          }
+        },
+        "craft_sword": {
+          "count": 9,
+          "correct": 8,
+          "accuracy": 0.8888888888888888,
+          "predicted_as": {
+            "craft_sword": 8,
+            "craft_pickaxe": 1
+          }
+        },
+        "equip_sword": {
+          "count": 9,
+          "correct": 7,
+          "accuracy": 0.7777777777777778,
+          "predicted_as": {
+            "craft_sword": 2,
+            "equip_sword": 7
+          }
+        },
+        "equip_meat": {
+          "count": 4,
+          "correct": 0,
+          "accuracy": 0.0,
+          "predicted_as": {
+            "forward": 2,
+            "turn_right": 1,
+            "forward_jump": 1
+          }
+        },
+        "eat": {
+          "count": 4,
+          "correct": 4,
+          "accuracy": 1.0,
+          "predicted_as": {
+            "eat": 4
+          }
+        },
+        "sprint_jump": {
+          "count": 610,
+          "correct": 408,
+          "accuracy": 0.6688524590163935,
+          "predicted_as": {
+            "forward": 21,
+            "forward_jump": 17,
+            "turn_left": 29,
+            "sprint_jump": 408,
+            "turn_right": 93,
+            "attack": 9,
+            "look_down": 4,
+            "turn_right_big": 10,
+            "turn_left_big": 6,
+            "look_level": 1,
+            "look_up": 1,
+            "equip_meat": 10,
+            "chop": 1
+          }
+        }
+      },
+      "per_task": {
+        "wood": {
+          "count": 77,
+          "correct": 30,
+          "accuracy": 0.38961038961038963
+        },
+        "tools": {
+          "count": 72,
+          "correct": 32,
+          "accuracy": 0.4444444444444444
+        },
+        "hunt": {
+          "count": 680,
+          "correct": 145,
+          "accuracy": 0.21323529411764705
+        },
+        "eat": {
+          "count": 2140,
+          "correct": 568,
+          "accuracy": 0.26542056074766357
+        }
+      }
+    },
+    "repaired": {
+      "samples": 2969,
+      "accuracy": 0.2825867295385652,
+      "rare_samples": 354,
+      "rare_accuracy": 0.3785310734463277,
+      "macro_class_accuracy": 0.4835508618503402,
+      "per_class": {
+        "forward": {
+          "count": 434,
+          "correct": 39,
+          "accuracy": 0.08986175115207373,
+          "predicted_as": {
+            "turn_right_big": 5,
+            "look_down": 13,
+            "forward": 39,
+            "turn_left": 30,
+            "turn_left_big": 17,
+            "sprint_jump": 297,
+            "turn_right": 23,
+            "look_up": 1,
+            "chop": 7,
+            "attack": 1,
+            "equip_meat": 1
+          }
+        },
+        "forward_jump": {
+          "count": 116,
+          "correct": 4,
+          "accuracy": 0.034482758620689655,
+          "predicted_as": {
+            "forward_jump": 4,
+            "forward": 17,
+            "turn_left": 16,
+            "chop": 9,
+            "look_up": 6,
+            "turn_left_big": 14,
+            "sprint_jump": 3,
+            "turn_right": 27,
+            "turn_right_big": 5,
+            "attack": 4,
+            "look_level": 2,
+            "equip_meat": 7,
+            "look_down": 2
+          }
+        },
+        "turn_left": {
+          "count": 363,
+          "correct": 56,
+          "accuracy": 0.15426997245179064,
+          "predicted_as": {
+            "look_down": 12,
+            "attack": 14,
+            "forward": 40,
+            "chop": 3,
+            "turn_left": 56,
+            "sprint_jump": 149,
+            "turn_right": 52,
+            "turn_right_big": 7,
+            "craft_planks": 1,
+            "turn_left_big": 13,
+            "forward_jump": 6,
+            "look_level": 3,
+            "equip_meat": 3,
+            "look_up": 4
+          }
+        },
+        "turn_right": {
+          "count": 362,
+          "correct": 52,
+          "accuracy": 0.143646408839779,
+          "predicted_as": {
+            "turn_right_big": 14,
+            "look_down": 9,
+            "turn_left": 37,
+            "turn_right": 52,
+            "turn_left_big": 22,
+            "sprint_jump": 171,
+            "forward": 28,
+            "attack": 6,
+            "look_level": 2,
+            "forward_jump": 8,
+            "chop": 7,
+            "look_up": 4,
+            "craft_planks": 1,
+            "equip_meat": 1
+          }
+        },
+        "turn_left_big": {
+          "count": 302,
+          "correct": 22,
+          "accuracy": 0.0728476821192053,
+          "predicted_as": {
+            "forward": 38,
+            "turn_left_big": 22,
+            "sprint_jump": 150,
+            "turn_left": 34,
+            "turn_right": 30,
+            "attack": 10,
+            "turn_right_big": 6,
+            "forward_jump": 3,
+            "look_level": 4,
+            "look_up": 1,
+            "equip_meat": 1,
+            "look_down": 2,
+            "craft_sword": 1
+          }
+        },
+        "turn_right_big": {
+          "count": 331,
+          "correct": 7,
+          "accuracy": 0.021148036253776436,
+          "predicted_as": {
+            "forward": 36,
+            "forward_jump": 7,
+            "sprint_jump": 144,
+            "turn_right": 21,
+            "turn_left": 62,
+            "attack": 9,
+            "look_down": 4,
+            "turn_left_big": 30,
+            "turn_right_big": 7,
+            "look_up": 3,
+            "look_level": 4,
+            "equip_meat": 2,
+            "chop": 2
+          }
+        },
+        "look_up": {
+          "count": 25,
+          "correct": 11,
+          "accuracy": 0.44,
+          "predicted_as": {
+            "look_up": 11,
+            "craft_planks": 6,
+            "attack": 2,
+            "turn_left": 1,
+            "chop": 2,
+            "look_down": 1,
+            "forward_jump": 2
+          }
+        },
+        "look_down": {
+          "count": 74,
+          "correct": 41,
+          "accuracy": 0.5540540540540541,
+          "predicted_as": {
+            "look_down": 41,
+            "forward": 8,
+            "attack": 4,
+            "turn_right": 2,
+            "turn_left": 6,
+            "look_level": 1,
+            "chop": 7,
+            "look_up": 1,
+            "craft_planks": 2,
+            "turn_right_big": 1,
+            "turn_left_big": 1
+          }
+        },
+        "look_level": {
+          "count": 23,
+          "correct": 3,
+          "accuracy": 0.13043478260869565,
+          "predicted_as": {
+            "craft_sword": 1,
+            "turn_left": 3,
+            "turn_left_big": 2,
+            "turn_right": 6,
+            "forward_jump": 3,
+            "attack": 3,
+            "look_level": 3,
+            "chop": 1,
+            "sprint_jump": 1
+          }
+        },
+        "attack": {
+          "count": 180,
+          "correct": 30,
+          "accuracy": 0.16666666666666666,
+          "predicted_as": {
+            "attack": 30,
+            "forward": 5,
+            "turn_left_big": 2,
+            "turn_left": 1,
+            "turn_right": 9,
+            "look_level": 127,
+            "look_down": 1,
+            "equip_meat": 2,
+            "sprint_jump": 2,
+            "turn_right_big": 1
+          }
+        },
+        "chop": {
+          "count": 72,
+          "correct": 55,
+          "accuracy": 0.7638888888888888,
+          "predicted_as": {
+            "look_down": 6,
+            "forward": 2,
+            "chop": 55,
+            "look_up": 3,
+            "sprint_jump": 2,
+            "turn_left": 1,
+            "craft_planks": 2,
+            "look_level": 1
+          }
+        },
+        "craft_planks": {
+          "count": 22,
+          "correct": 14,
+          "accuracy": 0.6363636363636364,
+          "predicted_as": {
+            "craft_planks": 14,
+            "craft_sword": 2,
+            "look_up": 3,
+            "chop": 3
+          }
+        },
+        "craft_stick": {
+          "count": 9,
+          "correct": 8,
+          "accuracy": 0.8888888888888888,
+          "predicted_as": {
+            "craft_stick": 8,
+            "chop": 1
+          }
+        },
+        "craft_table": {
+          "count": 9,
+          "correct": 9,
+          "accuracy": 1.0,
+          "predicted_as": {
+            "craft_table": 9
+          }
+        },
+        "place_table": {
+          "count": 9,
+          "correct": 9,
+          "accuracy": 1.0,
+          "predicted_as": {
+            "place_table": 9
+          }
+        },
+        "craft_pickaxe": {
+          "count": 2,
+          "correct": 1,
+          "accuracy": 0.5,
+          "predicted_as": {
+            "equip_sword": 1,
+            "craft_pickaxe": 1
+          }
+        },
+        "craft_sword": {
+          "count": 9,
+          "correct": 7,
+          "accuracy": 0.7777777777777778,
+          "predicted_as": {
+            "craft_pickaxe": 2,
+            "craft_sword": 7
+          }
+        },
+        "equip_sword": {
+          "count": 9,
+          "correct": 7,
+          "accuracy": 0.7777777777777778,
+          "predicted_as": {
+            "craft_sword": 2,
+            "equip_sword": 7
+          }
+        },
+        "equip_meat": {
+          "count": 4,
+          "correct": 1,
+          "accuracy": 0.25,
+          "predicted_as": {
+            "forward": 2,
+            "turn_right": 1,
+            "equip_meat": 1
+          }
+        },
+        "eat": {
+          "count": 4,
+          "correct": 4,
+          "accuracy": 1.0,
+          "predicted_as": {
+            "eat": 4
+          }
+        },
+        "sprint_jump": {
+          "count": 610,
+          "correct": 459,
+          "accuracy": 0.7524590163934426,
+          "predicted_as": {
+            "forward": 24,
+            "forward_jump": 10,
+            "turn_left": 30,
+            "sprint_jump": 459,
+            "turn_left_big": 26,
+            "turn_right": 36,
+            "turn_right_big": 7,
+            "look_level": 1,
+            "look_down": 2,
+            "attack": 3,
+            "look_up": 1,
+            "equip_meat": 10,
+            "chop": 1
+          }
+        }
+      },
+      "per_task": {
+        "wood": {
+          "count": 77,
+          "correct": 30,
+          "accuracy": 0.38961038961038963
+        },
+        "tools": {
+          "count": 72,
+          "correct": 31,
+          "accuracy": 0.4305555555555556
+        },
+        "hunt": {
+          "count": 680,
+          "correct": 141,
+          "accuracy": 0.2073529411764706
+        },
+        "eat": {
+          "count": 2140,
+          "correct": 637,
+          "accuracy": 0.2976635514018692
+        }
+      }
+    }
+  },
+  "warning": "v3 seeds are disjoint from reviewed demonstration splits; previous online training drew from 1000-1999, so some seeds may have been seen.",
+  "v4_validation": {
+    "initial": {
+      "samples": 1163,
+      "accuracy": 0.17798796216680998,
+      "rare_samples": 82,
+      "rare_accuracy": 0.2682926829268293,
+      "macro_class_accuracy": 0.26907162502831644,
+      "per_class": {
+        "forward": {
+          "count": 105,
+          "correct": 19,
+          "accuracy": 0.18095238095238095,
+          "predicted_as": {
+            "forward": 19,
+            "look_down": 6,
+            "turn_right_big": 3,
+            "chop": 7,
+            "turn_left": 4,
+            "sprint_jump": 55,
+            "turn_right": 5,
+            "attack": 1,
+            "craft_planks": 2,
+            "turn_left_big": 3
+          }
+        },
+        "forward_jump": {
+          "count": 213,
+          "correct": 4,
+          "accuracy": 0.018779342723004695,
+          "predicted_as": {
+            "turn_right_big": 44,
+            "forward": 67,
+            "look_down": 7,
+            "chop": 18,
+            "turn_left_big": 31,
+            "look_up": 6,
+            "turn_left": 13,
+            "forward_jump": 4,
+            "turn_right": 2,
+            "sprint_jump": 8,
+            "attack": 4,
+            "look_level": 1,
+            "craft_stick": 8
+          }
+        },
+        "back": {
+          "count": 1,
+          "correct": 0,
+          "accuracy": 0.0,
+          "predicted_as": {
+            "place_table": 1
+          }
+        },
+        "turn_left": {
+          "count": 148,
+          "correct": 10,
+          "accuracy": 0.06756756756756757,
+          "predicted_as": {
+            "turn_right": 5,
+            "turn_right_big": 14,
+            "forward": 25,
+            "turn_left": 10,
+            "turn_left_big": 22,
+            "look_down": 9,
+            "look_up": 3,
+            "forward_jump": 10,
+            "sprint_jump": 41,
+            "craft_planks": 1,
+            "attack": 3,
+            "chop": 5
+          }
+        },
+        "turn_right": {
+          "count": 138,
+          "correct": 12,
+          "accuracy": 0.08695652173913043,
+          "predicted_as": {
+            "forward": 19,
+            "turn_right_big": 10,
+            "turn_left": 15,
+            "turn_right": 12,
+            "look_up": 6,
+            "chop": 7,
+            "attack": 10,
+            "turn_left_big": 8,
+            "forward_jump": 7,
+            "sprint_jump": 30,
+            "look_level": 7,
+            "look_down": 2,
+            "craft_table": 4,
+            "craft_stick": 1
+          }
+        },
+        "turn_left_big": {
+          "count": 118,
+          "correct": 10,
+          "accuracy": 0.0847457627118644,
+          "predicted_as": {
+            "turn_left": 9,
+            "forward": 35,
+            "turn_right_big": 14,
+            "look_down": 5,
+            "chop": 9,
+            "turn_left_big": 10,
+            "forward_jump": 4,
+            "turn_right": 4,
+            "sprint_jump": 19,
+            "look_level": 1,
+            "attack": 2,
+            "craft_stick": 6
+          }
+        },
+        "turn_right_big": {
+          "count": 120,
+          "correct": 23,
+          "accuracy": 0.19166666666666668,
+          "predicted_as": {
+            "turn_right_big": 23,
+            "turn_right": 7,
+            "forward": 22,
+            "look_down": 4,
+            "turn_left_big": 10,
+            "turn_left": 16,
+            "sprint_jump": 18,
+            "craft_planks": 1,
+            "look_up": 6,
+            "craft_sword": 1,
+            "look_level": 5,
+            "attack": 2,
+            "forward_jump": 1,
+            "chop": 4
+          }
+        },
+        "look_up": {
+          "count": 12,
+          "correct": 3,
+          "accuracy": 0.25,
+          "predicted_as": {
+            "chop": 5,
+            "look_up": 3,
+            "look_down": 2,
+            "craft_stick": 1,
+            "craft_table": 1
+          }
+        },
+        "look_down": {
+          "count": 18,
+          "correct": 5,
+          "accuracy": 0.2777777777777778,
+          "predicted_as": {
+            "look_down": 5,
+            "turn_left_big": 2,
+            "forward": 5,
+            "turn_left": 2,
+            "turn_right": 2,
+            "turn_right_big": 2
+          }
+        },
+        "look_level": {
+          "count": 12,
+          "correct": 1,
+          "accuracy": 0.08333333333333333,
+          "predicted_as": {
+            "turn_right": 2,
+            "turn_right_big": 3,
+            "forward": 1,
+            "look_up": 1,
+            "sprint_jump": 1,
+            "look_level": 1,
+            "turn_left_big": 2,
+            "look_down": 1
+          }
+        },
+        "attack": {
+          "count": 14,
+          "correct": 4,
+          "accuracy": 0.2857142857142857,
+          "predicted_as": {
+            "forward": 2,
+            "turn_left": 2,
+            "chop": 1,
+            "look_up": 4,
+            "attack": 4,
+            "turn_right": 1
+          }
+        },
+        "chop": {
+          "count": 62,
+          "correct": 26,
+          "accuracy": 0.41935483870967744,
+          "predicted_as": {
+            "chop": 26,
+            "turn_left": 6,
+            "look_down": 6,
+            "forward": 8,
+            "look_up": 4,
+            "turn_left_big": 2,
+            "sprint_jump": 1,
+            "forward_jump": 1,
+            "attack": 1,
+            "turn_right_big": 5,
+            "craft_stick": 2
+          }
+        },
+        "craft_planks": {
+          "count": 11,
+          "correct": 0,
+          "accuracy": 0.0,
+          "predicted_as": {
+            "look_up": 3,
+            "chop": 6,
+            "look_down": 1,
+            "turn_left": 1
+          }
+        },
+        "craft_stick": {
+          "count": 4,
+          "correct": 0,
+          "accuracy": 0.0,
+          "predicted_as": {
+            "look_up": 2,
+            "chop": 1,
+            "turn_left": 1
+          }
+        },
+        "craft_table": {
+          "count": 4,
+          "correct": 0,
+          "accuracy": 0.0,
+          "predicted_as": {
+            "look_up": 1,
+            "chop": 2,
+            "turn_left": 1
+          }
+        },
+        "place_table": {
+          "count": 6,
+          "correct": 6,
+          "accuracy": 1.0,
+          "predicted_as": {
+            "place_table": 6
+          }
+        },
+        "craft_pickaxe": {
+          "count": 2,
+          "correct": 1,
+          "accuracy": 0.5,
+          "predicted_as": {
+            "craft_pickaxe": 1,
+            "equip_sword": 1
+          }
+        },
+        "craft_sword": {
+          "count": 4,
+          "correct": 2,
+          "accuracy": 0.5,
+          "predicted_as": {
+            "craft_sword": 2,
+            "forward": 1,
+            "turn_left_big": 1
+          }
+        },
+        "equip_sword": {
+          "count": 4,
+          "correct": 2,
+          "accuracy": 0.5,
+          "predicted_as": {
+            "equip_sword": 2,
+            "turn_right": 1,
+            "chop": 1
+          }
+        },
+        "equip_meat": {
+          "count": 1,
+          "correct": 0,
+          "accuracy": 0.0,
+          "predicted_as": {
+            "sprint_jump": 1
+          }
+        },
+        "eat": {
+          "count": 1,
+          "correct": 1,
+          "accuracy": 1.0,
+          "predicted_as": {
+            "eat": 1
+          }
+        },
+        "sprint_jump": {
+          "count": 165,
+          "correct": 78,
+          "accuracy": 0.4727272727272727,
+          "predicted_as": {
+            "turn_right_big": 6,
+            "turn_left_big": 9,
+            "forward": 36,
+            "turn_left": 19,
+            "turn_right": 9,
+            "attack": 4,
+            "sprint_jump": 78,
+            "forward_jump": 4
+          }
+        }
+      },
+      "per_task": {
+        "tools": {
+          "count": 185,
+          "correct": 34,
+          "accuracy": 0.1837837837837838
+        },
+        "hunt": {
+          "count": 443,
+          "correct": 40,
+          "accuracy": 0.09029345372460497
+        },
+        "eat": {
+          "count": 535,
+          "correct": 133,
+          "accuracy": 0.2485981308411215
+        }
+      },
+      "event_agreement": {
+        "hit": {
+          "samples": 3,
+          "accuracy": 0.3333333333333333
+        },
+        "pickup": {
+          "samples": 3,
+          "accuracy": 0.3333333333333333
+        },
+        "equipped": {
+          "samples": 1,
+          "accuracy": 0.0
+        },
+        "full": {
+          "samples": 1,
+          "accuracy": 0.0
+        },
+        "edible": {
+          "samples": 1,
+          "accuracy": 1.0
+        },
+        "meal": {
+          "samples": 1,
+          "accuracy": 1.0
+        },
+        "full_to_meal": {
+          "samples": 325,
+          "accuracy": 0.30153846153846153
+        },
+        "reacquisition": {
+          "samples": 40,
+          "accuracy": 0.05
+        },
+        "bench_place": {
+          "samples": 2,
+          "accuracy": 1.0
+        },
+        "bench_away": {
+          "samples": 2,
+          "accuracy": 0.0
+        },
+        "bench_wood": {
+          "samples": 2,
+          "accuracy": 1.0
+        },
+        "bench_sticks": {
+          "samples": 2,
+          "accuracy": 0.0
+        },
+        "bench_back": {
+          "samples": 2,
+          "accuracy": 0.0
+        },
+        "bench_tool": {
+          "samples": 2,
+          "accuracy": 0.0
+        },
+        "bench_resupply": {
+          "samples": 129,
+          "accuracy": 0.18604651162790697
+        }
+      }
+    },
+    "repaired": {
+      "samples": 1163,
+      "accuracy": 0.1943250214961307,
+      "rare_samples": 82,
+      "rare_accuracy": 0.2804878048780488,
+      "macro_class_accuracy": 0.3017225568360047,
+      "per_class": {
+        "forward": {
+          "count": 105,
+          "correct": 24,
+          "accuracy": 0.22857142857142856,
+          "predicted_as": {
+            "turn_left_big": 4,
+            "sprint_jump": 50,
+            "forward": 24,
+            "turn_right_big": 5,
+            "look_down": 5,
+            "turn_left": 3,
+            "chop": 6,
+            "turn_right": 4,
+            "attack": 1,
+            "craft_planks": 2,
+            "craft_stick": 1
+          }
+        },
+        "forward_jump": {
+          "count": 213,
+          "correct": 4,
+          "accuracy": 0.018779342723004695,
+          "predicted_as": {
+            "turn_right_big": 44,
+            "look_down": 6,
+            "chop": 15,
+            "turn_left_big": 50,
+            "sprint_jump": 6,
+            "turn_right": 8,
+            "forward": 22,
+            "turn_left": 33,
+            "forward_jump": 4,
+            "look_up": 6,
+            "look_level": 4,
+            "attack": 8,
+            "craft_stick": 7
+          }
+        },
+        "back": {
+          "count": 1,
+          "correct": 0,
+          "accuracy": 0.0,
+          "predicted_as": {
+            "place_table": 1
+          }
+        },
+        "turn_left": {
+          "count": 148,
+          "correct": 13,
+          "accuracy": 0.08783783783783784,
+          "predicted_as": {
+            "turn_right": 8,
+            "turn_right_big": 17,
+            "forward": 16,
+            "turn_left": 13,
+            "turn_left_big": 27,
+            "look_up": 5,
+            "look_level": 1,
+            "attack": 6,
+            "forward_jump": 7,
+            "sprint_jump": 37,
+            "craft_planks": 1,
+            "look_down": 9,
+            "chop": 1
+          }
+        },
+        "turn_right": {
+          "count": 138,
+          "correct": 14,
+          "accuracy": 0.10144927536231885,
+          "predicted_as": {
+            "sprint_jump": 33,
+            "forward": 17,
+            "turn_right_big": 11,
+            "turn_right": 14,
+            "turn_left_big": 11,
+            "chop": 5,
+            "look_up": 5,
+            "attack": 11,
+            "turn_left": 13,
+            "look_level": 12,
+            "forward_jump": 4,
+            "look_down": 1,
+            "craft_stick": 1
+          }
+        },
+        "turn_left_big": {
+          "count": 118,
+          "correct": 17,
+          "accuracy": 0.1440677966101695,
+          "predicted_as": {
+            "turn_left_big": 17,
+            "forward": 23,
+            "sprint_jump": 19,
+            "turn_right_big": 18,
+            "look_down": 5,
+            "chop": 6,
+            "turn_left": 11,
+            "forward_jump": 4,
+            "turn_right": 4,
+            "look_up": 2,
+            "look_level": 6,
+            "attack": 2,
+            "craft_stick": 1
+          }
+        },
+        "turn_right_big": {
+          "count": 120,
+          "correct": 21,
+          "accuracy": 0.175,
+          "predicted_as": {
+            "turn_right_big": 21,
+            "turn_right": 12,
+            "forward": 15,
+            "sprint_jump": 21,
+            "look_down": 4,
+            "turn_left_big": 17,
+            "turn_left": 12,
+            "look_up": 4,
+            "craft_planks": 1,
+            "craft_sword": 1,
+            "look_level": 5,
+            "forward_jump": 2,
+            "attack": 1,
+            "craft_stick": 1,
+            "chop": 3
+          }
+        },
+        "look_up": {
+          "count": 12,
+          "correct": 3,
+          "accuracy": 0.25,
+          "predicted_as": {
+            "chop": 5,
+            "look_up": 3,
+            "look_down": 2,
+            "craft_table": 1,
+            "look_level": 1
+          }
+        },
+        "look_down": {
+          "count": 18,
+          "correct": 5,
+          "accuracy": 0.2777777777777778,
+          "predicted_as": {
+            "look_down": 5,
+            "forward": 3,
+            "turn_left": 2,
+            "turn_left_big": 1,
+            "turn_right": 3,
+            "attack": 1,
+            "forward_jump": 1,
+            "turn_right_big": 2
+          }
+        },
+        "look_level": {
+          "count": 12,
+          "correct": 0,
+          "accuracy": 0.0,
+          "predicted_as": {
+            "turn_right": 2,
+            "turn_right_big": 4,
+            "turn_left_big": 3,
+            "sprint_jump": 1,
+            "look_down": 2
+          }
+        },
+        "attack": {
+          "count": 14,
+          "correct": 3,
+          "accuracy": 0.21428571428571427,
+          "predicted_as": {
+            "forward": 2,
+            "turn_left": 3,
+            "chop": 1,
+            "look_down": 1,
+            "look_up": 3,
+            "turn_right": 1,
+            "attack": 3
+          }
+        },
+        "chop": {
+          "count": 62,
+          "correct": 24,
+          "accuracy": 0.3870967741935484,
+          "predicted_as": {
+            "chop": 24,
+            "look_down": 7,
+            "turn_left": 6,
+            "forward": 4,
+            "craft_planks": 1,
+            "turn_right_big": 5,
+            "turn_left_big": 5,
+            "sprint_jump": 1,
+            "look_up": 3,
+            "attack": 2,
+            "turn_right": 2,
+            "look_level": 2
+          }
+        },
+        "craft_planks": {
+          "count": 11,
+          "correct": 0,
+          "accuracy": 0.0,
+          "predicted_as": {
+            "look_up": 3,
+            "chop": 6,
+            "look_down": 1,
+            "turn_left": 1
+          }
+        },
+        "craft_stick": {
+          "count": 4,
+          "correct": 0,
+          "accuracy": 0.0,
+          "predicted_as": {
+            "look_up": 2,
+            "chop": 1,
+            "turn_left": 1
+          }
+        },
+        "craft_table": {
+          "count": 4,
+          "correct": 1,
+          "accuracy": 0.25,
+          "predicted_as": {
+            "look_up": 1,
+            "chop": 2,
+            "craft_table": 1
+          }
+        },
+        "place_table": {
+          "count": 6,
+          "correct": 6,
+          "accuracy": 1.0,
+          "predicted_as": {
+            "place_table": 6
+          }
+        },
+        "craft_pickaxe": {
+          "count": 2,
+          "correct": 1,
+          "accuracy": 0.5,
+          "predicted_as": {
+            "craft_pickaxe": 1,
+            "equip_sword": 1
+          }
+        },
+        "craft_sword": {
+          "count": 4,
+          "correct": 3,
+          "accuracy": 0.75,
+          "predicted_as": {
+            "craft_sword": 3,
+            "turn_left_big": 1
+          }
+        },
+        "equip_sword": {
+          "count": 4,
+          "correct": 3,
+          "accuracy": 0.75,
+          "predicted_as": {
+            "equip_sword": 3,
+            "turn_right_big": 1
+          }
+        },
+        "equip_meat": {
+          "count": 1,
+          "correct": 0,
+          "accuracy": 0.0,
+          "predicted_as": {
+            "sprint_jump": 1
+          }
+        },
+        "eat": {
+          "count": 1,
+          "correct": 1,
+          "accuracy": 1.0,
+          "predicted_as": {
+            "eat": 1
+          }
+        },
+        "sprint_jump": {
+          "count": 165,
+          "correct": 83,
+          "accuracy": 0.503030303030303,
+          "predicted_as": {
+            "turn_right_big": 7,
+            "turn_left_big": 11,
+            "forward": 35,
+            "turn_left": 12,
+            "turn_right": 10,
+            "attack": 4,
+            "sprint_jump": 83,
+            "forward_jump": 3
+          }
+        }
+      },
+      "per_task": {
+        "tools": {
+          "count": 185,
+          "correct": 35,
+          "accuracy": 0.1891891891891892
+        },
+        "hunt": {
+          "count": 443,
+          "correct": 43,
+          "accuracy": 0.09706546275395034
+        },
+        "eat": {
+          "count": 535,
+          "correct": 148,
+          "accuracy": 0.2766355140186916
+        }
+      },
+      "event_agreement": {
+        "hit": {
+          "samples": 3,
+          "accuracy": 0.0
+        },
+        "pickup": {
+          "samples": 3,
+          "accuracy": 0.3333333333333333
+        },
+        "equipped": {
+          "samples": 1,
+          "accuracy": 0.0
+        },
+        "full": {
+          "samples": 1,
+          "accuracy": 0.0
+        },
+        "edible": {
+          "samples": 1,
+          "accuracy": 1.0
+        },
+        "meal": {
+          "samples": 1,
+          "accuracy": 1.0
+        },
+        "full_to_meal": {
+          "samples": 325,
+          "accuracy": 0.3323076923076923
+        },
+        "reacquisition": {
+          "samples": 40,
+          "accuracy": 0.075
+        },
+        "bench_place": {
+          "samples": 2,
+          "accuracy": 1.0
+        },
+        "bench_away": {
+          "samples": 2,
+          "accuracy": 0.0
+        },
+        "bench_wood": {
+          "samples": 2,
+          "accuracy": 1.0
+        },
+        "bench_sticks": {
+          "samples": 2,
+          "accuracy": 0.0
+        },
+        "bench_back": {
+          "samples": 2,
+          "accuracy": 0.0
+        },
+        "bench_tool": {
+          "samples": 2,
+          "accuracy": 0.5
+        },
+        "bench_resupply": {
+          "samples": 129,
+          "accuracy": 0.20155038759689922
+        }
+      }
+    }
+  }
+}
