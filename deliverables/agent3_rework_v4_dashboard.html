@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3号 v4 返工</title><style>
+.viz-root{color-scheme:light;--surface-0:#f4f3ef;--surface-1:#fcfcfb;--border:#dcdad3;
+--text-primary:#0b0b0b;--text-secondary:#52514e;--text-muted:#7a7873;--grid:#e8e6e0;
+--s1:#2a78d6;--s2:#eb6834;--s3:#1baf7a;--s4:#eda100;--s5:#e87ba4;--s6:#008300;--s7:#6250d6;--s8:#e34948;
+--good:#1f8a4c;--bad:#c23b3a;--accent:#2a78d6}
+@media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])) .viz-root{color-scheme:dark;
+--surface-0:#121211;--surface-1:#1a1a19;--border:#34332f;--text-primary:#f0efec;--text-secondary:#c3c2b7;
+--text-muted:#8f8d86;--grid:#2a2a27;--s1:#3987e5;--s2:#d95926;--s3:#199e70;--s4:#c98500;--s5:#d55181;
+--s6:#008300;--s7:#9085e9;--s8:#e66767;--good:#3fb46e;--bad:#e66767;--accent:#3987e5}}
+:root[data-theme="dark"] .viz-root{color-scheme:dark;--surface-0:#121211;--surface-1:#1a1a19;--border:#34332f;
+--text-primary:#f0efec;--text-secondary:#c3c2b7;--text-muted:#8f8d86;--grid:#2a2a27;--s1:#3987e5;--s2:#d95926;
+--s3:#199e70;--s4:#c98500;--s5:#d55181;--s6:#008300;--s7:#9085e9;--s8:#e66767;--good:#3fb46e;--bad:#e66767;--accent:#3987e5}
+*{box-sizing:border-box}body{margin:0}
+.viz-root{background:var(--surface-0);color:var(--text-primary);min-height:100vh;
+font-family:system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif;font-size:14px;line-height:1.55}
+.wrap{max-width:1240px;margin:0 auto;padding:20px 24px 60px}
+h1{font-size:22px;margin:4px 0 2px}h2{font-size:17px;margin:28px 0 10px}h3{font-size:14px;margin:0 0 6px}
+.sub{color:var(--text-secondary)}.muted{color:var(--text-muted)}
+.card{background:var(--surface-1);border:1px solid var(--border);border-radius:8px;padding:14px 16px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+table{border-collapse:collapse;width:100%;font-size:13px}th,td{text-align:left;padding:5px 8px;border-bottom:1px solid var(--grid)}
+th{color:var(--text-secondary);font-weight:600}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.tag{display:inline-block;padding:0 6px;border-radius:4px;border:1px solid var(--border);font-size:12px;color:var(--text-secondary)}
+.ok{color:var(--good);font-weight:600}.no{color:var(--text-muted)}.bad{color:var(--bad);font-weight:600}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:12px 0}
+.stat{background:var(--surface-1);border:1px solid var(--border);border-radius:8px;padding:10px 12px}
+.stat b{display:block;font-size:22px;font-variant-numeric:tabular-nums}.stat span{font-size:12px;color:var(--text-secondary)}
+svg text{fill:var(--text-secondary);font-size:11px}
+.tip{position:fixed;pointer-events:none;background:var(--surface-1);border:1px solid var(--border);border-radius:6px;
+padding:6px 9px;font-size:12px;box-shadow:0 4px 14px #0002;display:none;z-index:9;min-width:120px}
+.tip .row{display:flex;align-items:center;gap:6px}.tip .key{width:12px;height:2px;display:inline-block}
+.tip strong{font-variant-numeric:tabular-nums}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--text-secondary);margin:4px 0 6px}
+.legend i{display:inline-block;width:14px;height:2px;vertical-align:middle;margin-right:5px}
+button,select,input[type=range]{font:inherit}button{background:var(--surface-1);color:var(--text-primary);
+border:1px solid var(--border);border-radius:6px;padding:4px 12px;cursor:pointer}
+.toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+details summary{cursor:pointer;color:var(--text-secondary)}
+a{color:var(--accent)}
+</style></head>
+<body><div class="viz-root"><div class="wrap"><h1>3号 v4 返工 · 恢复技能</h1>
+<p class='sub'>基于 v3 修复权重继续做离线 BC。将 2 号 recovery_v4 的 2,949 条训练样本与原有 18,667 条合并。训练样本共 21,616 条。对确认命中、拾取、装备、吃下、找回及工具补料区间额外抽取两次，每轮共 21,996 次抽取。学习率 5e-5，批量 256，训练 12 轮。采用旧留出块准确率、v1 类别平均准确率、v3 准确率和 v3 类别平均准确率等权选点，选中第 9 轮。</p>
+<h2>开发集选点曲线</h2><div class='card'><div id='curve'></div></div>
+<h2>v4 留出示范</h2><div class='card'><table><tr><th>v4 留出指标</th><th>样本数或类别数</th><th>上一版 v3</th><th>本轮 v4</th></tr><tr><td>全部动作</td><td>1163</td><td>17.80%</td><td>19.43%</td></tr><tr><td>稀有动作</td><td>82</td><td>26.83%</td><td>28.05%</td></tr><tr><td>按类别平均</td><td>22</td><td>26.91%</td><td>30.17%</td></tr><tr><td>主动找回动作区间</td><td>40</td><td>5.00%</td><td>7.50%</td></tr><tr><td>缺料补回原台区间</td><td>129</td><td>18.60%</td><td>20.16%</td></tr><tr><td>满饱食到吃下区间</td><td>325</td><td>30.15%</td><td>33.23%</td></tr><tr><td>装备肉事件</td><td>1</td><td>0.00%</td><td>0.00%</td></tr><tr><td>吃下事件</td><td>1</td><td>100.00%</td><td>100.00%</td></tr></table></div><p class='muted'>本轮 v4 的验证标签来自 5 个文件、4 个世界种子，包含经过筛选的成功轨迹和定向恢复片段。示范动作一致率无法衡量学生能否在游戏中走完全程。长区间可能由少量轨迹主导，装备和吃下各仅 1 条验证标签。</p>
+<h2>真实 MineRL 对照</h2><div class='card'><table><tr><th>任务</th><th>上一版 v3</th><th>本轮 v4</th></tr><tr><td>工具</td><td>0/2</td><td>0/2</td></tr><tr><td>狩猎</td><td>0/2</td><td>0/2</td></tr><tr><td>进食</td><td>0/2</td><td>0/2</td></tr></table></div><p class='muted'>两个冻结模型在 2800、2801 两个新种子上分别测试工具、狩猎、进食。已记录 12/12 局、2,792 次评测决策。使用标准观测、贪心策略、动作重复 8。两次同种子运行中的出生点或实体仍可能不同，正式十种子生存成绩由 1 号验收。</p>
+<div class='card'><table><tr><th>任务</th><th>种子</th><th>上一版 v3</th><th>本轮 v4</th></tr><tr><td>工具</td><td>2800</td><td>失败 · 0分 · 原木 2，木棍 0，木剑 0，木镐 0，放台 0 次</td><td>失败 · 10分 · 原木 3，木棍 24，木剑 0，木镐 0，放台 0 次</td></tr><tr><td>工具</td><td>2801</td><td>失败 · 0分 · 原木 2，木棍 0，木剑 0，木镐 0，放台 0 次</td><td>失败 · 0分 · 原木 0，木棍 0，木剑 0，木镐 0，放台 0 次</td></tr><tr><td>狩猎</td><td>2800</td><td>失败 · 0分 · 肉 0</td><td>失败 · 0分 · 肉 0</td></tr><tr><td>狩猎</td><td>2801</td><td>失败 · 0分 · 肉 0</td><td>失败 · 0分 · 肉 0</td></tr><tr><td>进食</td><td>2800</td><td>失败 · 0分 · 肉 0，未吃下</td><td>失败 · 0分 · 肉 0，未吃下</td></tr><tr><td>进食</td><td>2801</td><td>失败 · 0分 · 肉 0，未吃下</td><td>失败 · 0分 · 肉 0，未吃下</td></tr></table></div><p class='muted'>已有策略训练 77,261 次决策、99 局。本轮新训练全部离线，新增在线训练 0 回合。真实测试单列。</p></div></div>
+<script>const DATA={"curve": [[0, 0.4672160311134204], [1, 0.47341015943107334], [2, 0.47220598361270316], [3, 0.47039966528049393], [4, 0.4688062277674325], [5, 0.4786821716828965], [6, 0.46619738847649844], [7, 0.4708699073777505], [8, 0.4765637434546166], [9, 0.48486511055628567], [10, 0.47331808866437786], [11, 0.4746108090148587], [12, 0.4692828288356874]], "selected": 9};</script>
+<script>
+const SERIES=['--s1','--s2','--s3','--s4','--s5','--s6','--s7','--s8'];
+function cssVar(name){return getComputedStyle(document.querySelector('.viz-root')).getPropertyValue(name).trim();}
+function el(tag,attrs,parent){const e=document.createElementNS('http://www.w3.org/2000/svg',tag);
+ for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e;}
+function niceMax(v){if(v<=0)return 1;const p=Math.pow(10,Math.floor(Math.log10(v)));const m=v/p;
+ return (m<=1?1:m<=2?2:m<=5?5:10)*p;}
+function fmt(v){if(v==null||isNaN(v))return '—';const a=Math.abs(v);
+ return a>=1e6?(v/1e6).toFixed(2)+'M':a>=1e4?(v/1e3).toFixed(0)+'k':a>=100?v.toFixed(0):a>=10?v.toFixed(1):v.toFixed(2);}
+const tip=document.createElement('div');tip.className='tip';document.addEventListener('DOMContentLoaded',()=>document.querySelector('.viz-root').appendChild(tip));
+function showTip(ev,title,rows){tip.textContent='';const t=document.createElement('div');t.className='muted';t.textContent=title;tip.appendChild(t);
+ rows.forEach(r=>{const d=document.createElement('div');d.className='row';const k=document.createElement('span');k.className='key';k.style.background=r.color;
+ const s=document.createElement('strong');s.textContent=r.value;const l=document.createElement('span');l.className='muted';l.textContent=r.label;
+ d.append(k,s,l);tip.appendChild(d);});tip.style.display='block';
+ const x=Math.min(ev.clientX+14,window.innerWidth-tip.offsetWidth-8);tip.style.left=x+'px';tip.style.top=(ev.clientY+12)+'px';}
+function hideTip(){tip.style.display='none';}
+/* 折线图：series=[{name,color,points:[[x,y],...]}]，单一 y 轴；opts={xLabel,yMax,yMin,height,markers:[{x,label}],onHover} */
+function lineChart(host,series,opts){opts=opts||{};host.textContent='';const W=Math.max(Math.round(host.getBoundingClientRect().width),240)||520,H=opts.height||200;
+ const m={l:44,r:opts.right||70,t:10,b:28};const svg=el('svg',{viewBox:`0 0 ${W} ${H}`,width:'100%',preserveAspectRatio:'xMinYMin meet',role:'img'},host);svg.style.display='block';svg.style.maxWidth='100%';
+ let xs=[],ys=[];series.forEach(s=>s.points.forEach(p=>{xs.push(p[0]);if(p[1]!=null)ys.push(p[1]);}));
+ if(!xs.length){const t=el('text',{x:10,y:20},svg);t.textContent='暂无数据';return;}
+ const x0=opts.xMin!=null?opts.xMin:Math.min(...xs),x1=Math.max(...xs,x0+1e-9);
+ const y0=opts.yMin!=null?opts.yMin:Math.min(0,...ys),y1=opts.yMax!=null?opts.yMax:niceMax(Math.max(...ys,1e-9));
+ const X=v=>m.l+(v-x0)/(x1-x0||1)*(W-m.l-m.r),Y=v=>H-m.b-(v-y0)/(y1-y0||1)*(H-m.t-m.b);
+ for(let i=0;i<=4;i++){const v=y0+(y1-y0)*i/4;el('line',{x1:m.l,x2:W-m.r,y1:Y(v),y2:Y(v),stroke:cssVar('--grid')},svg);
+  const t=el('text',{x:m.l-6,y:Y(v)+4,'text-anchor':'end'},svg);t.textContent=fmt(v);}
+ for(let i=0;i<=4;i++){const v=x0+(x1-x0)*i/4;const t=el('text',{x:X(v),y:H-8,'text-anchor':'middle'},svg);t.textContent=fmt(v);}
+ if(opts.xLabel){const t=el('text',{x:W-m.r,y:H-8,'text-anchor':'start',dx:22},svg);t.textContent=opts.xLabel;}
+ (opts.markers||[]).forEach(mk=>{el('line',{x1:X(mk.x),x2:X(mk.x),y1:m.t,y2:H-m.b,stroke:cssVar('--text-muted'),'stroke-dasharray':'2 3'},svg);});
+ const ends=[];series.forEach(s=>{const pts=s.points.filter(p=>p[1]!=null);if(!pts.length)return;
+  el('path',{d:pts.map((p,i)=>(i?'L':'M')+X(p[0]).toFixed(1)+' '+Y(p[1]).toFixed(1)).join(''),fill:'none',stroke:s.color,'stroke-width':2,'stroke-linejoin':'round'},svg);
+  if(opts.directLabels!==false&&series.length<=4){const p=pts[pts.length-1];ends.push({x:X(p[0])+6,y:Y(p[1])+4,name:s.name});}});
+ ends.sort((a,b)=>a.y-b.y);for(let k=1;k<ends.length;k++)if(ends[k].y-ends[k-1].y<13)ends[k].y=ends[k-1].y+13;
+ ends.forEach(e=>{const t=el('text',{x:e.x,y:e.y},svg);t.textContent=e.name;});
+ const cross=el('line',{y1:m.t,y2:H-m.b,stroke:cssVar('--text-muted'),visibility:'hidden'},svg);
+ const hit=el('rect',{x:m.l,y:m.t,width:W-m.l-m.r,height:H-m.t-m.b,fill:'transparent'},svg);
+ const toX=ev=>{const r=svg.getBoundingClientRect();return x0+((ev.clientX-r.left)*W/r.width-m.l)/(W-m.l-m.r)*(x1-x0);};
+ hit.addEventListener('pointermove',ev=>{const xv=toX(ev);
+  const rows=[];let snap=null;series.forEach(s=>{let best=null;s.points.forEach(p=>{if(best==null||Math.abs(p[0]-xv)<Math.abs(best[0]-xv))best=p;});
+   if(best){snap=snap==null?best[0]:snap;rows.push({color:s.color,value:fmt(best[1]),label:s.name});}});
+  if(snap==null)return;cross.setAttribute('x1',X(snap));cross.setAttribute('x2',X(snap));cross.setAttribute('visibility','visible');
+  showTip(ev,(opts.xLabel||'x')+' '+fmt(snap),rows);if(opts.onHover)opts.onHover(snap);});
+ hit.addEventListener('pointerleave',()=>{cross.setAttribute('visibility','hidden');hideTip();});
+ hit.addEventListener('click',ev=>{if(opts.onClick)opts.onClick(toX(ev));});
+ return {svg,X,Y,setCursor:v=>{cross.setAttribute('x1',X(v));cross.setAttribute('x2',X(v));cross.setAttribute('visibility','visible');}};}
+function legend(host,series){host.textContent='';host.className='legend';series.forEach(s=>{const sp=document.createElement('span');
+ const i=document.createElement('i');i.style.background=s.color;sp.append(i,document.createTextNode(s.name));host.appendChild(sp);});}
+</script>
+<script>lineChart(document.getElementById('curve'),
+    [{name:'开发集选点分数',color:cssVar('--s1'),points:DATA.curve}],
+    {xLabel:'epoch',yMin:0,yMax:1,markers:[{x:DATA.selected,label:'选中'}],directLabels:false});</script>
+</body></html>

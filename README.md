@@ -2,18 +2,18 @@
 
 小组采用路线 3：用脚本老师采集真实 MineRL 示范，以 BC 和 DAgger 训练学生策略，再用带持续模仿损失的 PPO（DAPG）微调。环境安装、预算与评分口径见[课程说明](大作业2-Minecraft.md)，文件所有权与验收顺序见[四人分工](handoff/team-plan.md)。
 
-## 3 号返工交接入口
+## 3 号 v4 返工交接入口
 
-[3 号返工结果与复现步骤](handoff/agent3_rework_v3.md) · [离线实验看板](deliverables/agent3_rework_dashboard.html) · [阶段报告](deliverables/report_agent3_rework.pdf)
+[3 号 v4 返工结果与复现步骤](handoff/agent3_rework_v4.md) · [v4 看板](deliverables/agent3_rework_v4_dashboard.html) · [v4 阶段报告](deliverables/report_agent3_rework_v4.pdf)
 
-本分支从 2 号的 `agent2-handoff-v3` 开始，包含其 v1/v3 示范，并从 4 号已训练 DAPG 权重进行离线 BC 修复。主候选为 `runs/bc/rework_v3/dapg_repair/bc.pt`，课程格式的另存文件为 `bc_v1.2.0.pt`。它们是待集成和正式评测的候选，不是已经验收的最终模型。训练、验证和真实技能小样本测试的口径与限制见交接文档。
+本轮使用 2 号的 [v4 恢复示范](handoff/agent2_recovery_v4.md)，从上一版学生继续做离线 BC。新候选与课程格式另存件位于 `runs/bc/rework_v4/`，真实测试与回放位于 `runs/eval/rework_v4/`。上一版权重和[交接](handoff/agent3_rework_v3.md)仍可作为对照。
 
 ## 成员交接
 
 | 成员 | 读取 | 交付给下一位 |
 | --- | --- | --- |
 | 2 号 lwy · 老师与示范 | 原版训练环境和任务规格 | 已交付 [8520 条真实示范](runs/demo/demo_0.npz)、[逐局记录](runs/demo/demo_0_episodes.jsonl)、[动作分布与采集命令](handoff/agent2.md)。3 号可以开始训练 |
-| 3 号 lqr · BC 与 DAgger | 2 号的示范和 4 号的已有候选 | 本轮交付离线修复权重、训练记录、技能测试及[返工交接](handoff/agent3_rework_v3.md) |
+| 3 号 lqr · BC 与 DAgger | 2 号的示范和 4 号的已有候选 | 本轮交付离线修复权重、训练记录、技能测试及[返工交接](handoff/agent3_rework_v4.md) |
 | 4 号 hyw · DAPG 与消融 | 3 号的 DAgger 权重 | 向 1 号交付最终的 `weights/best.pt`，向 3 号交付训练日志与消融结果 |
 | 1 号 xky · 评测与集成 | 4 号的最终权重 | [白天基线与提交入口已就绪](handoff/agent1.md)。正式结果写入 `results/policy.json`，同权重的 CLI 结果写入 `runs/eval/policy.json`，10 个种子的原始回放保存在 `runs/eval/replays/` |
 

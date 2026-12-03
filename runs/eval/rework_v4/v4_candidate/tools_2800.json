@@ -1,0 +1,46 @@
+{
+  "checkpoint": "checkpoints/v4_candidate.pt",
+  "checkpoint_sha256": "ecb8aa4a887a36e50baf621da05beed2063263843104957c953cd837ec38617c",
+  "environment": "minerl",
+  "action_repeat": 8,
+  "deterministic": true,
+  "episode": {
+    "task": "tools",
+    "score": 10.0,
+    "success": false,
+    "milestones": {
+      "log3": 1864
+    },
+    "collected": {
+      "log": 3.0,
+      "crafting_table": 0.0,
+      "planks": 12.0,
+      "stick": 24.0
+    },
+    "events": {},
+    "reward_parts": {
+      "alive": 0.0,
+      "damage": -4.0,
+      "death": 0.0,
+      "hunger": 0.0,
+      "night_exposed": 0.0,
+      "night_sheltered": 0.0,
+      "approach": 0.0,
+      "milestone": 3.0,
+      "achievement": 0.0
+    },
+    "shaft_depth": 0.0,
+    "max_dist": 4.559021886303939,
+    "achievements": {},
+    "seed": 2800,
+    "survival_steps": 6000,
+    "decisions": 515,
+    "died": false,
+    "death_cause": null,
+    "life": 20.0,
+    "food": 20.0,
+    "return_": -1.0
+  },
+  "replay": "runs/eval/rework_v4/v4_candidate/replays/tools_2800.npz",
+  "wall_seconds": 255.03
+}
