@@ -4,6 +4,8 @@
 
 ## 3 号 v4 返工交接入口
 
+[全部交付索引](handoff/agent3_delivery_v4.md) · [给 1 号的正式评测与打包清单](handoff/agent3_to_agent1_v4.md) · [给 4 号的模型与展示清单](handoff/agent3_to_agent4_v4.md)
+
 [3 号 v4 返工结果与复现步骤](handoff/agent3_rework_v4.md) · [v4 看板](deliverables/agent3_rework_v4_dashboard.html) · [v4 阶段报告](deliverables/report_agent3_rework_v4.pdf)
 
 本轮使用 2 号的 [v4 恢复示范](handoff/agent2_recovery_v4.md)，从上一版学生继续做离线 BC。新候选与课程格式另存件位于 `runs/bc/rework_v4/`，真实测试与回放位于 `runs/eval/rework_v4/`。上一版权重和[交接](handoff/agent3_rework_v3.md)仍可作为对照。
@@ -17,7 +19,7 @@
 | 4 号 hyw · DAPG 与消融 | 3 号的 DAgger 权重 | 向 1 号交付最终的 `weights/best.pt`，向 3 号交付训练日志与消融结果 |
 | 1 号 xky · 评测与集成 | 4 号的最终权重 | [白天基线与提交入口已就绪](handoff/agent1.md)。正式结果写入 `results/policy.json`，同权重的 CLI 结果写入 `runs/eval/policy.json`，10 个种子的原始回放保存在 `runs/eval/replays/` |
 
-1 号交付真实十种子评测后，2 号据此更新[技能与失败分析](evidence/agent2/skill_analysis.md)。3 号汇总报告与看板，4 号制作展示，1 号集成提交包。当前证据页中的真实回放均来自训练老师。
+1 号交付真实十种子评测后，2 号据此更新[技能与失败分析](evidence/agent2/skill_analysis.md)。3 号汇总报告与看板，4 号制作展示，1 号集成提交包。学生 v3/v4 的 12 局真实技能调试回放在 [runs/eval/rework_v4](runs/eval/rework_v4/)。
 
 ## 读取示范与启动 BC
 

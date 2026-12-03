@@ -1,0 +1,22 @@
+{
+  "samples": 107,
+  "source_sha256": "96c93a245b3112e673aa2fa0c832c0a3e0ec68e984672949aa69b877d5626af3",
+  "export_sha256": "0a99de02f9f965c98b3cf2f53ecfdbe9428dd1178d0cca7560d9361b8e47e74d",
+  "course_models_py_sha256": "f6f934afe5c53df3842e91eedd63388789dede3559ee3809ebb2bc15796b1394",
+  "observations": "107 evenly-spaced samples from foraging_v3 validation",
+  "note": "Newer course input dimensions are zero-padded and additional actions are masked; does not verify evaluate(agent).",
+  "upgrade_false": {
+    "max_abs_logits_difference": 0.0,
+    "max_abs_value_difference": 0.0,
+    "same_argmax": 107,
+    "samples": 107,
+    "course_output_actions": 33
+  },
+  "upgrade_true": {
+    "max_abs_logits_difference": 0.0,
+    "max_abs_value_difference": 0.0,
+    "same_argmax": 107,
+    "samples": 107,
+    "course_output_actions": 33
+  }
+}
