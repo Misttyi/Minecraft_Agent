@@ -2,6 +2,8 @@
 
 直接从 [模型清单](checkpoints/README.md) 取候选。它包含真实 DAgger、原 DAPG、原无持续 BC 对照、v3 修复和 v4 修复。每份都区分团队格式与课程 v1.2.0 格式。旧版团队 checkout 使用团队格式。独立课程 v1.2.0 checkout 使用转换版。换格式时核对 SHA-256。
 
+可以先准备提交目录、用候选测试导入和真实启动。最终权重等统一评测后确定。换机需要 MineRL 时查阅[环境交接](minerl_environment_v4.md)。
+
 ## 1. 统一评测
 
 - 已经跑过真实正式协议并且权重、配置、种子完全一致的成绩可以复用。mock 基线只用于冒烟。尚缺的 `noop`、`daytime`、`random_macro`、DAgger、原 DAPG、无持续 BC 对照及 v3/v4 候选，按同一协议补测并保留原始记录。

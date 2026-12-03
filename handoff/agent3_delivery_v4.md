@@ -5,6 +5,7 @@
 | 内容 | GitHub 中的位置 |
 | --- | --- |
 | 五个候选、两种框架格式、校验值 | [模型清单](checkpoints/README.md) · [SHA-256](checkpoints/SHA256SUMS) |
+| MineRL wheel 与构建包状态、文件哈希和换机安装 | [环境交接](minerl_environment_v4.md) |
 | v4 训练设置和选点 | [manifest.json](../runs/bc/rework_v4/manifest.json) · [history.json](../runs/bc/rework_v4/history.json) |
 | v4 留出动作指标 | [validation.json](../runs/bc/rework_v4/validation.json) |
 | 12 局真实技能测试、逐局 JSON 和回放 | [runs/eval/rework_v4](../runs/eval/rework_v4/) · [结果汇总](../runs/bc/rework_v4/summary.json) |
