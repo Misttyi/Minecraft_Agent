@@ -1,0 +1,27 @@
+从 handoff/checkpoints/dagger.pt 初始化
+[   1] ticks      1024 eps     4 score  92.5 ent 0.00 kl 0.000 bc 0.00 fps 338 | explore:92/0.75
+[   2] ticks      2048 eps    12 score  47.0 ent 0.00 kl 0.000 bc 0.00 fps 369 | explore:94/0.80 wood:0/0.00
+[   3] ticks      3072 eps    19 score  47.0 ent 0.00 kl 0.000 bc 0.00 fps 379 | explore:94/0.80 wood:0/0.00
+[   4] ticks      4096 eps    25 score  46.1 ent 1.16 kl 0.027 bc 0.47 fps 396 | explore:92/0.74 wood:0/0.00
+[   5] ticks      5120 eps    37 score  47.1 ent 1.02 kl 0.021 bc 0.71 fps 404 | explore:94/0.81 wood:0/0.00
+[   6] ticks      6144 eps    40 score  47.3 ent 0.78 kl 0.023 bc 0.07 fps 408 | explore:95/0.82 wood:0/0.00
+[   7] ticks      7168 eps    47 score  47.5 ent 1.22 kl 0.044 bc 0.20 fps 414 | explore:95/0.83 wood:0/0.00
+[   8] ticks      8192 eps    50 score  47.5 ent 1.42 kl 0.044 bc 0.31 fps 413 | explore:95/0.83 wood:0/0.00
+[   9] ticks      9216 eps    55 score  45.6 ent 1.24 kl 0.018 bc 0.23 fps 412 | explore:91/0.79 wood:0/0.00
+[  10] ticks     10240 eps    59 score  59.6 ent 1.49 kl 0.026 bc 0.19 fps 414 | explore:89/0.75 wood:0/0.00 shelter:90/1.00
+[  11] ticks     11264 eps    62 score  57.8 ent 1.61 kl 0.026 bc 0.28 fps 417 | explore:87/0.71 wood:0/0.00 shelter:87/1.00
+[  12] ticks     12288 eps    68 score  42.9 ent 1.63 kl 0.028 bc 0.34 fps 407 | explore:85/0.67 wood:0/0.00 craft:0/0.00 shelter:87/1.00
+[  13] ticks     13312 eps    73 score  45.2 ent 1.39 kl 0.024 bc 0.50 fps 408 | explore:84/0.62 wood:0/0.00 craft:7/0.00 shelter:90/1.00
+[  14] ticks     14336 eps    75 score  45.8 ent 1.32 kl 0.022 bc 0.33 fps 410 | explore:84/0.63 wood:0/0.00 craft:7/0.00 shelter:92/1.00
+[  15] ticks     15360 eps    78 score  45.0 ent 1.55 kl 0.035 bc 0.39 fps 412 | explore:84/0.63 wood:0/0.00 craft:3/0.00 shelter:92/1.00
+[  16] ticks     16384 eps    80 score  44.3 ent 1.41 kl 0.012 bc 0.43 fps 404 | explore:84/0.62 wood:0/0.00 craft:3/0.00 shelter:90/1.00
+[  17] ticks     17408 eps    82 score  35.2 ent 1.52 kl 0.017 bc 0.24 fps 405 | explore:83/0.60 wood:0/0.00 craft:3/0.00 eat:0/0.00 shelter:90/1.00
+[  18] ticks     18432 eps    85 score  29.1 ent 1.45 kl 0.041 bc 0.12 fps 407 | explore:82/0.58 wood:0/0.00 craft:3/0.00 tools:0/0.00 eat:0/0.00 shelter:90/1.00
+[  19] ticks     19456 eps    87 score  29.8 ent 1.68 kl 0.030 bc 0.23 fps 408 | explore:80/0.56 wood:0/0.00 craft:3/0.00 tools:5/0.00 eat:0/0.00 shelter:90/1.00
+[  20] ticks     20480 eps    90 score  30.2 ent 1.67 kl 0.020 bc 0.33 fps 406 | explore:79/0.56 wood:4/0.05 craft:3/0.00 tools:5/0.00 eat:0/0.00 shelter:90/1.00
+[  21] ticks     21504 eps    91 score  25.9 ent 1.69 kl 0.015 bc 0.37 fps 404 | explore:79/0.56 wood:4/0.05 craft:3/0.00 tools:5/0.00 hunt:0/0.00 eat:0/0.00 shelter:90/1.00
+[  22] ticks     22528 eps    95 score  25.7 ent 1.71 kl 0.018 bc 0.33 fps 405 | explore:78/0.54 wood:4/0.05 craft:3/0.00 tools:5/0.00 hunt:0/0.00 eat:0/0.00 shelter:90/1.00
+[  23] ticks     23229 eps    98 score  25.8 ent 1.68 kl 0.021 bc 0.34 fps 401 | explore:76/0.52 wood:7/0.10 craft:3/0.00 tools:5/0.00 hunt:0/0.00 eat:0/0.00 shelter:90/1.00
+[  24] ticks     23510 eps    99 score  25.8 ent 1.63 kl 0.019 bc 0.46 fps 396 | explore:76/0.52 wood:7/0.09 craft:3/0.00 tools:5/0.00 hunt:0/0.00 eat:0/0.00 shelter:90/1.00
+[  25] ticks     23766 eps    99 score  25.8 ent 1.58 kl 0.007 bc 0.36 fps 391 | explore:76/0.52 wood:7/0.09 craft:3/0.00 tools:5/0.00 hunt:0/0.00 eat:0/0.00 shelter:90/1.00
+[  26] ticks     23859 eps   100 score  25.6 ent 1.47 kl 0.014 bc 0.25 fps 389 | explore:76/0.52 wood:7/0.09 craft:3/0.00 tools:3/0.00 hunt:0/0.00 eat:0/0.00 shelter:90/1.00

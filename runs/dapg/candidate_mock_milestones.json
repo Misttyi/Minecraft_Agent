@@ -1,0 +1,1607 @@
+{
+  "environment": "mock",
+  "action_repeat": 1,
+  "evaluated_policy": "SurvivalPolicyAgent",
+  "checkpoint": "handoff/checkpoints/dapg.pt",
+  "checkpoint_sha256": "83e674aa9372a09fa9178ad335b6ff1f0f442422c0514503fe7d7c873de118ba",
+  "seed_list": [
+    11,
+    23,
+    47,
+    83,
+    149,
+    211,
+    307,
+    401,
+    503,
+    607
+  ],
+  "scoring_scope": "The course TaskTracker scores all 10 core task rubrics on the same full-day trajectory for each seed. Original per-task time caps are not imposed and end-of-task conditions use the end of the full day. State and events are settled at macro boundaries.",
+  "summary": {
+    "explore": {
+      "mean_score": 80.0,
+      "success_key_completed": 10,
+      "milestones": {
+        "dist8": {
+          "points": 25.0,
+          "completed": 10,
+          "median_tick": 580.0,
+          "first_tick": 520,
+          "last_tick": 880
+        },
+        "dist16": {
+          "points": 25.0,
+          "completed": 10,
+          "median_tick": 1736.0,
+          "first_tick": 704,
+          "last_tick": 2920
+        },
+        "dist32": {
+          "points": 30.0,
+          "completed": 10,
+          "median_tick": 1816.0,
+          "first_tick": 784,
+          "last_tick": 3152
+        },
+        "unhurt": {
+          "points": 20.0,
+          "completed": 0,
+          "median_tick": null,
+          "first_tick": null,
+          "last_tick": null
+        }
+      }
+    },
+    "wood": {
+      "mean_score": 100.0,
+      "success_key_completed": 10,
+      "milestones": {
+        "log1": {
+          "points": 40.0,
+          "completed": 10,
+          "median_tick": 736.0,
+          "first_tick": 112,
+          "last_tick": 1048
+        },
+        "log3": {
+          "points": 35.0,
+          "completed": 10,
+          "median_tick": 832.0,
+          "first_tick": 208,
+          "last_tick": 1144
+        },
+        "log5": {
+          "points": 25.0,
+          "completed": 10,
+          "median_tick": 1624.0,
+          "first_tick": 584,
+          "last_tick": 3024
+        }
+      }
+    },
+    "craft": {
+      "mean_score": 100.0,
+      "success_key_completed": 10,
+      "milestones": {
+        "log1": {
+          "points": 10.0,
+          "completed": 10,
+          "median_tick": 736.0,
+          "first_tick": 112,
+          "last_tick": 1048
+        },
+        "log3": {
+          "points": 10.0,
+          "completed": 10,
+          "median_tick": 832.0,
+          "first_tick": 208,
+          "last_tick": 1144
+        },
+        "planks": {
+          "points": 15.0,
+          "completed": 10,
+          "median_tick": 1824.0,
+          "first_tick": 792,
+          "last_tick": 3160
+        },
+        "stick": {
+          "points": 15.0,
+          "completed": 10,
+          "median_tick": 1872.0,
+          "first_tick": 840,
+          "last_tick": 3208
+        },
+        "table": {
+          "points": 20.0,
+          "completed": 10,
+          "median_tick": 1848.0,
+          "first_tick": 816,
+          "last_tick": 3184
+        },
+        "placed": {
+          "points": 30.0,
+          "completed": 10,
+          "median_tick": 1864.0,
+          "first_tick": 832,
+          "last_tick": 3200
+        }
+      }
+    },
+    "tools": {
+      "mean_score": 100.0,
+      "success_key_completed": 10,
+      "milestones": {
+        "log3": {
+          "points": 10.0,
+          "completed": 10,
+          "median_tick": 832.0,
+          "first_tick": 208,
+          "last_tick": 1144
+        },
+        "table": {
+          "points": 10.0,
+          "completed": 10,
+          "median_tick": 1848.0,
+          "first_tick": 816,
+          "last_tick": 3184
+        },
+        "placed": {
+          "points": 10.0,
+          "completed": 10,
+          "median_tick": 1864.0,
+          "first_tick": 832,
+          "last_tick": 3200
+        },
+        "sword": {
+          "points": 25.0,
+          "completed": 10,
+          "median_tick": 1888.0,
+          "first_tick": 856,
+          "last_tick": 3224
+        },
+        "pickaxe": {
+          "points": 25.0,
+          "completed": 10,
+          "median_tick": 1904.0,
+          "first_tick": 872,
+          "last_tick": 3240
+        },
+        "wield": {
+          "points": 20.0,
+          "completed": 10,
+          "median_tick": 1920.0,
+          "first_tick": 888,
+          "last_tick": 3256
+        }
+      }
+    },
+    "hunt": {
+      "mean_score": 0,
+      "success_key_completed": 0,
+      "milestones": {
+        "meat1": {
+          "points": 50.0,
+          "completed": 0,
+          "median_tick": null,
+          "first_tick": null,
+          "last_tick": null
+        },
+        "meat3": {
+          "points": 25.0,
+          "completed": 0,
+          "median_tick": null,
+          "first_tick": null,
+          "last_tick": null
+        },
+        "healthy": {
+          "points": 25.0,
+          "completed": 0,
+          "median_tick": null,
+          "first_tick": null,
+          "last_tick": null
+        }
+      }
+    },
+    "eat": {
+      "mean_score": 0,
+      "success_key_completed": 0,
+      "milestones": {
+        "meat1": {
+          "points": 30.0,
+          "completed": 0,
+          "median_tick": null,
+          "first_tick": null,
+          "last_tick": null
+        },
+        "hold": {
+          "points": 15.0,
+          "completed": 0,
+          "median_tick": null,
+          "first_tick": null,
+          "last_tick": null
+        },
+        "ate": {
+          "points": 35.0,
+          "completed": 0,
+          "median_tick": null,
+          "first_tick": null,
+          "last_tick": null
+        },
+        "fed": {
+          "points": 20.0,
+          "completed": 0,
+          "median_tick": null,
+          "first_tick": null,
+          "last_tick": null
+        }
+      }
+    },
+    "shelter": {
+      "mean_score": 80.0,
+      "success_key_completed": 10,
+      "milestones": {
+        "dig1": {
+          "points": 15.0,
+          "completed": 10,
+          "median_tick": 10848.0,
+          "first_tick": 10848,
+          "last_tick": 10848
+        },
+        "dig2": {
+          "points": 15.0,
+          "completed": 10,
+          "median_tick": 10848.0,
+          "first_tick": 10848,
+          "last_tick": 10848
+        },
+        "dig3": {
+          "points": 20.0,
+          "completed": 0,
+          "median_tick": null,
+          "first_tick": null,
+          "last_tick": null
+        },
+        "sealed": {
+          "points": 30.0,
+          "completed": 10,
+          "median_tick": 10864.0,
+          "first_tick": 10864,
+          "last_tick": 10864
+        },
+        "stay": {
+          "points": 20.0,
+          "completed": 10,
+          "median_tick": 11248.0,
+          "first_tick": 11248,
+          "last_tick": 11248
+        }
+      }
+    },
+    "nightfall": {
+      "mean_score": 100.0,
+      "success_key_completed": 10,
+      "milestones": {
+        "log3": {
+          "points": 5.0,
+          "completed": 10,
+          "median_tick": 832.0,
+          "first_tick": 208,
+          "last_tick": 1144
+        },
+        "table": {
+          "points": 5.0,
+          "completed": 10,
+          "median_tick": 1848.0,
+          "first_tick": 816,
+          "last_tick": 3184
+        },
+        "shelter": {
+          "points": 35.0,
+          "completed": 10,
+          "median_tick": 10864.0,
+          "first_tick": 10864,
+          "last_tick": 10864
+        },
+        "dusk": {
+          "points": 20.0,
+          "completed": 10,
+          "median_tick": 13000.0,
+          "first_tick": 13000,
+          "last_tick": 13000
+        },
+        "night": {
+          "points": 35.0,
+          "completed": 10,
+          "median_tick": 16000.0,
+          "first_tick": 16000,
+          "last_tick": 16000
+        }
+      }
+    },
+    "survive_day": {
+      "mean_score": 90.0,
+      "success_key_completed": 10,
+      "milestones": {
+        "log1": {
+          "points": 5.0,
+          "completed": 10,
+          "median_tick": 736.0,
+          "first_tick": 112,
+          "last_tick": 1048
+        },
+        "table": {
+          "points": 5.0,
+          "completed": 10,
+          "median_tick": 1848.0,
+          "first_tick": 816,
+          "last_tick": 3184
+        },
+        "shelter": {
+          "points": 10.0,
+          "completed": 10,
+          "median_tick": 10864.0,
+          "first_tick": 10864,
+          "last_tick": 10864
+        },
+        "t6000": {
+          "points": 10.0,
+          "completed": 10,
+          "median_tick": 6000.0,
+          "first_tick": 6000,
+          "last_tick": 6000
+        },
+        "t12000": {
+          "points": 15.0,
+          "completed": 10,
+          "median_tick": 12000.0,
+          "first_tick": 12000,
+          "last_tick": 12000
+        },
+        "t18000": {
+          "points": 20.0,
+          "completed": 10,
+          "median_tick": 18000.0,
+          "first_tick": 18000,
+          "last_tick": 18000
+        },
+        "t24000": {
+          "points": 25.0,
+          "completed": 10,
+          "median_tick": 23800.0,
+          "first_tick": 23800,
+          "last_tick": 23800
+        },
+        "fed": {
+          "points": 10.0,
+          "completed": 0,
+          "median_tick": null,
+          "first_tick": null,
+          "last_tick": null
+        }
+      }
+    },
+    "torch": {
+      "mean_score": 20.0,
+      "success_key_completed": 0,
+      "milestones": {
+        "pickaxe": {
+          "points": 20.0,
+          "completed": 10,
+          "median_tick": 1904.0,
+          "first_tick": 872,
+          "last_tick": 3240
+        },
+        "cobble": {
+          "points": 20.0,
+          "completed": 0,
+          "median_tick": null,
+          "first_tick": null,
+          "last_tick": null
+        },
+        "coal": {
+          "points": 25.0,
+          "completed": 0,
+          "median_tick": null,
+          "first_tick": null,
+          "last_tick": null
+        },
+        "torch": {
+          "points": 20.0,
+          "completed": 0,
+          "median_tick": null,
+          "first_tick": null,
+          "last_tick": null
+        },
+        "light": {
+          "points": 15.0,
+          "completed": 0,
+          "median_tick": null,
+          "first_tick": null,
+          "last_tick": null
+        }
+      }
+    }
+  },
+  "episodes": [
+    {
+      "seed": 11,
+      "survival_steps": 24000,
+      "life": 1.0,
+      "food": 0.0,
+      "final_logs": 3,
+      "first_dig_tick": 10800,
+      "skills": {
+        "explore": {
+          "score": 80.0,
+          "success_key_completed": true,
+          "milestones": {
+            "dist8": 624,
+            "dist16": 2008,
+            "dist32": 2088
+          }
+        },
+        "wood": {
+          "score": 100.0,
+          "success_key_completed": true,
+          "milestones": {
+            "log1": 1048,
+            "log3": 1144,
+            "log5": 1840
+          }
+        },
+        "craft": {
+          "score": 100.0,
+          "success_key_completed": true,
+          "milestones": {
+            "log1": 1048,
+            "log3": 1144,
+            "planks": 2096,
+            "table": 2120,
+            "placed": 2136,
+            "stick": 2144
+          }
+        },
+        "tools": {
+          "score": 100.0,
+          "success_key_completed": true,
+          "milestones": {
+            "log3": 1144,
+            "table": 2120,
+            "placed": 2136,
+            "sword": 2160,
+            "pickaxe": 2176,
+            "wield": 2192
+          }
+        },
+        "hunt": {
+          "score": 0,
+          "success_key_completed": false,
+          "milestones": {}
+        },
+        "eat": {
+          "score": 0,
+          "success_key_completed": false,
+          "milestones": {}
+        },
+        "shelter": {
+          "score": 80.0,
+          "success_key_completed": true,
+          "milestones": {
+            "dig1": 10848,
+            "dig2": 10848,
+            "sealed": 10864,
+            "stay": 11248
+          }
+        },
+        "nightfall": {
+          "score": 100.0,
+          "success_key_completed": true,
+          "milestones": {
+            "log3": 1144,
+            "table": 2120,
+            "shelter": 10864,
+            "dusk": 13000,
+            "night": 16000
+          }
+        },
+        "survive_day": {
+          "score": 90.0,
+          "success_key_completed": true,
+          "milestones": {
+            "log1": 1048,
+            "table": 2120,
+            "t6000": 6000,
+            "shelter": 10864,
+            "t12000": 12000,
+            "t18000": 18000,
+            "t24000": 23800
+          }
+        },
+        "torch": {
+          "score": 20.0,
+          "success_key_completed": false,
+          "milestones": {
+            "pickaxe": 2176
+          }
+        }
+      },
+      "observed_events": {
+        "torch_sealed": 0,
+        "table_placed": 1,
+        "hold_sword": 2721
+      },
+      "total_item_gains": {
+        "log": 6.0,
+        "crafting_table": 1.0,
+        "planks": 12.0,
+        "stick": 4.0,
+        "wooden_sword": 1.0,
+        "wooden_pickaxe": 1.0,
+        "dirt": 2.0
+      },
+      "shaft_depth": 2.0
+    },
+    {
+      "seed": 23,
+      "survival_steps": 24000,
+      "life": 1.0,
+      "food": 0.0,
+      "final_logs": 3,
+      "first_dig_tick": 10800,
+      "skills": {
+        "explore": {
+          "score": 80.0,
+          "success_key_completed": true,
+          "milestones": {
+            "dist8": 520,
+            "dist16": 1128,
+            "dist32": 1216
+          }
+        },
+        "wood": {
+          "score": 100.0,
+          "success_key_completed": true,
+          "milestones": {
+            "log1": 720,
+            "log3": 816,
+            "log5": 984
+          }
+        },
+        "craft": {
+          "score": 100.0,
+          "success_key_completed": true,
+          "milestones": {
+            "log1": 720,
+            "log3": 816,
+            "planks": 1224,
+            "table": 1248,
+            "placed": 1264,
+            "stick": 1272
+          }
+        },
+        "tools": {
+          "score": 100.0,
+          "success_key_completed": true,
+          "milestones": {
+            "log3": 816,
+            "table": 1248,
+            "placed": 1264,
+            "sword": 1288,
+            "pickaxe": 1304,
+            "wield": 1320
+          }
+        },
+        "hunt": {
+          "score": 0,
+          "success_key_completed": false,
+          "milestones": {}
+        },
+        "eat": {
+          "score": 0,
+          "success_key_completed": false,
+          "milestones": {}
+        },
+        "shelter": {
+          "score": 80.0,
+          "success_key_completed": true,
+          "milestones": {
+            "dig1": 10848,
+            "dig2": 10848,
+            "sealed": 10864,
+            "stay": 11248
+          }
+        },
+        "nightfall": {
+          "score": 100.0,
+          "success_key_completed": true,
+          "milestones": {
+            "log3": 816,
+            "table": 1248,
+            "shelter": 10864,
+            "dusk": 13000,
+            "night": 16000
+          }
+        },
+        "survive_day": {
+          "score": 90.0,
+          "success_key_completed": true,
+          "milestones": {
+            "log1": 720,
+            "table": 1248,
+            "t6000": 6000,
+            "shelter": 10864,
+            "t12000": 12000,
+            "t18000": 18000,
+            "t24000": 23800
+          }
+        },
+        "torch": {
+          "score": 20.0,
+          "success_key_completed": false,
+          "milestones": {
+            "pickaxe": 1304
+          }
+        }
+      },
+      "observed_events": {
+        "torch_sealed": 0,
+        "table_placed": 1,
+        "hold_sword": 2830
+      },
+      "total_item_gains": {
+        "log": 6.0,
+        "crafting_table": 1.0,
+        "planks": 12.0,
+        "stick": 4.0,
+        "wooden_sword": 1.0,
+        "wooden_pickaxe": 1.0,
+        "dirt": 2.0
+      },
+      "shaft_depth": 2.0
+    },
+    {
+      "seed": 47,
+      "survival_steps": 24000,
+      "life": 1.0,
+      "food": 0.0,
+      "final_logs": 3,
+      "first_dig_tick": 10800,
+      "skills": {
+        "explore": {
+          "score": 80.0,
+          "success_key_completed": true,
+          "milestones": {
+            "dist8": 536,
+            "dist16": 1464,
+            "dist32": 1544
+          }
+        },
+        "wood": {
+          "score": 100.0,
+          "success_key_completed": true,
+          "milestones": {
+            "log1": 736,
+            "log3": 832,
+            "log5": 1408
+          }
+        },
+        "craft": {
+          "score": 100.0,
+          "success_key_completed": true,
+          "milestones": {
+            "log1": 736,
+            "log3": 832,
+            "planks": 1552,
+            "table": 1576,
+            "placed": 1592,
+            "stick": 1600
+          }
+        },
+        "tools": {
+          "score": 100.0,
+          "success_key_completed": true,
+          "milestones": {
+            "log3": 832,
+            "table": 1576,
+            "placed": 1592,
+            "sword": 1616,
+            "pickaxe": 1632,
+            "wield": 1648
+          }
+        },
+        "hunt": {
+          "score": 0,
+          "success_key_completed": false,
+          "milestones": {}
+        },
+        "eat": {
+          "score": 0,
+          "success_key_completed": false,
+          "milestones": {}
+        },
+        "shelter": {
+          "score": 80.0,
+          "success_key_completed": true,
+          "milestones": {
+            "dig1": 10848,
+            "dig2": 10848,
+            "sealed": 10864,
+            "stay": 11248
+          }
+        },
+        "nightfall": {
+          "score": 100.0,
+          "success_key_completed": true,
+          "milestones": {
+            "log3": 832,
+            "table": 1576,
+            "shelter": 10864,
+            "dusk": 13000,
+            "night": 16000
+          }
+        },
+        "survive_day": {
+          "score": 90.0,
+          "success_key_completed": true,
+          "milestones": {
+            "log1": 736,
+            "table": 1576,
+            "t6000": 6000,
+            "shelter": 10864,
+            "t12000": 12000,
+            "t18000": 18000,
+            "t24000": 23800
+          }
+        },
+        "torch": {
+          "score": 20.0,
+          "success_key_completed": false,
+          "milestones": {
+            "pickaxe": 1632
+          }
+        }
+      },
+      "observed_events": {
+        "torch_sealed": 0,
+        "table_placed": 1,
+        "hold_sword": 2789
+      },
+      "total_item_gains": {
+        "log": 6.0,
+        "crafting_table": 1.0,
+        "planks": 12.0,
+        "stick": 4.0,
+        "wooden_sword": 1.0,
+        "wooden_pickaxe": 1.0,
+        "dirt": 2.0
+      },
+      "shaft_depth": 2.0
+    },
+    {
+      "seed": 83,
+      "survival_steps": 24000,
+      "life": 1.0,
+      "food": 0.0,
+      "final_logs": 3,
+      "first_dig_tick": 10800,
+      "skills": {
+        "explore": {
+          "score": 80.0,
+          "success_key_completed": true,
+          "milestones": {
+            "dist8": 664,
+            "dist16": 704,
+            "dist32": 784
+          }
+        },
+        "wood": {
+          "score": 100.0,
+          "success_key_completed": true,
+          "milestones": {
+            "log1": 112,
+            "log3": 208,
+            "log5": 584
+          }
+        },
+        "craft": {
+          "score": 100.0,
+          "success_key_completed": true,
+          "milestones": {
+            "log1": 112,
+            "log3": 208,
+            "planks": 792,
+            "table": 816,
+            "placed": 832,
+            "stick": 840
+          }
+        },
+        "tools": {
+          "score": 100.0,
+          "success_key_completed": true,
+          "milestones": {
+            "log3": 208,
+            "table": 816,
+            "placed": 832,
+            "sword": 856,
+            "pickaxe": 872,
+            "wield": 888
+          }
+        },
+        "hunt": {
+          "score": 0,
+          "success_key_completed": false,
+          "milestones": {}
+        },
+        "eat": {
+          "score": 0,
+          "success_key_completed": false,
+          "milestones": {}
+        },
+        "shelter": {
+          "score": 80.0,
+          "success_key_completed": true,
+          "milestones": {
+            "dig1": 10848,
+            "dig2": 10848,
+            "sealed": 10864,
+            "stay": 11248
+          }
+        },
+        "nightfall": {
+          "score": 100.0,
+          "success_key_completed": true,
+          "milestones": {
+            "log3": 208,
+            "table": 816,
+            "shelter": 10864,
+            "dusk": 13000,
+            "night": 16000
+          }
+        },
+        "survive_day": {
+          "score": 90.0,
+          "success_key_completed": true,
+          "milestones": {
+            "log1": 112,
+            "table": 816,
+            "t6000": 6000,
+            "shelter": 10864,
+            "t12000": 12000,
+            "t18000": 18000,
+            "t24000": 23800
+          }
+        },
+        "torch": {
+          "score": 20.0,
+          "success_key_completed": false,
+          "milestones": {
+            "pickaxe": 872
+          }
+        }
+      },
+      "observed_events": {
+        "torch_sealed": 0,
+        "table_placed": 1,
+        "hold_sword": 2884
+      },
+      "total_item_gains": {
+        "log": 6.0,
+        "crafting_table": 1.0,
+        "planks": 12.0,
+        "stick": 4.0,
+        "wooden_sword": 1.0,
+        "wooden_pickaxe": 1.0,
+        "dirt": 2.0
+      },
+      "shaft_depth": 2.0
+    },
+    {
+      "seed": 149,
+      "survival_steps": 24000,
+      "life": 1.0,
+      "food": 0.0,
+      "final_logs": 3,
+      "first_dig_tick": 10800,
+      "skills": {
+        "explore": {
+          "score": 80.0,
+          "success_key_completed": true,
+          "milestones": {
+            "dist8": 792,
+            "dist16": 2136,
+            "dist32": 2216
+          }
+        },
+        "wood": {
+          "score": 100.0,
+          "success_key_completed": true,
+          "milestones": {
+            "log1": 640,
+            "log3": 736,
+            "log5": 2072
+          }
+        },
+        "craft": {
+          "score": 100.0,
+          "success_key_completed": true,
+          "milestones": {
+            "log1": 640,
+            "log3": 736,
+            "planks": 2224,
+            "table": 2248,
+            "placed": 2264,
+            "stick": 2272
+          }
+        },
+        "tools": {
+          "score": 100.0,
+          "success_key_completed": true,
+          "milestones": {
+            "log3": 736,
+            "table": 2248,
+            "placed": 2264,
+            "sword": 2288,
+            "pickaxe": 2304,
+            "wield": 2320
+          }
+        },
+        "hunt": {
+          "score": 0,
+          "success_key_completed": false,
+          "milestones": {}
+        },
+        "eat": {
+          "score": 0,
+          "success_key_completed": false,
+          "milestones": {}
+        },
+        "shelter": {
+          "score": 80.0,
+          "success_key_completed": true,
+          "milestones": {
+            "dig1": 10848,
+            "dig2": 10848,
+            "sealed": 10864,
+            "stay": 11248
+          }
+        },
+        "nightfall": {
+          "score": 100.0,
+          "success_key_completed": true,
+          "milestones": {
+            "log3": 736,
+            "table": 2248,
+            "shelter": 10864,
+            "dusk": 13000,
+            "night": 16000
+          }
+        },
+        "survive_day": {
+          "score": 90.0,
+          "success_key_completed": true,
+          "milestones": {
+            "log1": 640,
+            "table": 2248,
+            "t6000": 6000,
+            "shelter": 10864,
+            "t12000": 12000,
+            "t18000": 18000,
+            "t24000": 23800
+          }
+        },
+        "torch": {
+          "score": 20.0,
+          "success_key_completed": false,
+          "milestones": {
+            "pickaxe": 2304
+          }
+        }
+      },
+      "observed_events": {
+        "torch_sealed": 0,
+        "table_placed": 1,
+        "hold_sword": 2705
+      },
+      "total_item_gains": {
+        "log": 6.0,
+        "crafting_table": 1.0,
+        "planks": 12.0,
+        "stick": 4.0,
+        "wooden_sword": 1.0,
+        "wooden_pickaxe": 1.0,
+        "dirt": 2.0
+      },
+      "shaft_depth": 2.0
+    },
+    {
+      "seed": 211,
+      "survival_steps": 24000,
+      "life": 1.0,
+      "food": 0.0,
+      "final_logs": 3,
+      "first_dig_tick": 10800,
+      "skills": {
+        "explore": {
+          "score": 80.0,
+          "success_key_completed": true,
+          "milestones": {
+            "dist8": 880,
+            "dist16": 1464,
+            "dist32": 1544
+          }
+        },
+        "wood": {
+          "score": 100.0,
+          "success_key_completed": true,
+          "milestones": {
+            "log1": 312,
+            "log3": 408,
+            "log5": 1408
+          }
+        },
+        "craft": {
+          "score": 100.0,
+          "success_key_completed": true,
+          "milestones": {
+            "log1": 312,
+            "log3": 408,
+            "planks": 1552,
+            "table": 1576,
+            "placed": 1592,
+            "stick": 1600
+          }
+        },
+        "tools": {
+          "score": 100.0,
+          "success_key_completed": true,
+          "milestones": {
+            "log3": 408,
+            "table": 1576,
+            "placed": 1592,
+            "sword": 1616,
+            "pickaxe": 1632,
+            "wield": 1648
+          }
+        },
+        "hunt": {
+          "score": 0,
+          "success_key_completed": false,
+          "milestones": {}
+        },
+        "eat": {
+          "score": 0,
+          "success_key_completed": false,
+          "milestones": {}
+        },
+        "shelter": {
+          "score": 80.0,
+          "success_key_completed": true,
+          "milestones": {
+            "dig1": 10848,
+            "dig2": 10848,
+            "sealed": 10864,
+            "stay": 11248
+          }
+        },
+        "nightfall": {
+          "score": 100.0,
+          "success_key_completed": true,
+          "milestones": {
+            "log3": 408,
+            "table": 1576,
+            "shelter": 10864,
+            "dusk": 13000,
+            "night": 16000
+          }
+        },
+        "survive_day": {
+          "score": 90.0,
+          "success_key_completed": true,
+          "milestones": {
+            "log1": 312,
+            "table": 1576,
+            "t6000": 6000,
+            "shelter": 10864,
+            "t12000": 12000,
+            "t18000": 18000,
+            "t24000": 23800
+          }
+        },
+        "torch": {
+          "score": 20.0,
+          "success_key_completed": false,
+          "milestones": {
+            "pickaxe": 1632
+          }
+        }
+      },
+      "observed_events": {
+        "torch_sealed": 0,
+        "table_placed": 1,
+        "hold_sword": 2789
+      },
+      "total_item_gains": {
+        "log": 6.0,
+        "crafting_table": 1.0,
+        "planks": 12.0,
+        "stick": 4.0,
+        "wooden_sword": 1.0,
+        "wooden_pickaxe": 1.0,
+        "dirt": 2.0
+      },
+      "shaft_depth": 2.0
+    },
+    {
+      "seed": 307,
+      "survival_steps": 24000,
+      "life": 1.0,
+      "food": 0.0,
+      "final_logs": 3,
+      "first_dig_tick": 10800,
+      "skills": {
+        "explore": {
+          "score": 80.0,
+          "success_key_completed": true,
+          "milestones": {
+            "dist8": 536,
+            "dist16": 1168,
+            "dist32": 1248
+          }
+        },
+        "wood": {
+          "score": 100.0,
+          "success_key_completed": true,
+          "milestones": {
+            "log1": 744,
+            "log3": 840,
+            "log5": 1088
+          }
+        },
+        "craft": {
+          "score": 100.0,
+          "success_key_completed": true,
+          "milestones": {
+            "log1": 744,
+            "log3": 840,
+            "planks": 1256,
+            "table": 1280,
+            "placed": 1296,
+            "stick": 1304
+          }
+        },
+        "tools": {
+          "score": 100.0,
+          "success_key_completed": true,
+          "milestones": {
+            "log3": 840,
+            "table": 1280,
+            "placed": 1296,
+            "sword": 1320,
+            "pickaxe": 1336,
+            "wield": 1352
+          }
+        },
+        "hunt": {
+          "score": 0,
+          "success_key_completed": false,
+          "milestones": {}
+        },
+        "eat": {
+          "score": 0,
+          "success_key_completed": false,
+          "milestones": {}
+        },
+        "shelter": {
+          "score": 80.0,
+          "success_key_completed": true,
+          "milestones": {
+            "dig1": 10848,
+            "dig2": 10848,
+            "sealed": 10864,
+            "stay": 11248
+          }
+        },
+        "nightfall": {
+          "score": 100.0,
+          "success_key_completed": true,
+          "milestones": {
+            "log3": 840,
+            "table": 1280,
+            "shelter": 10864,
+            "dusk": 13000,
+            "night": 16000
+          }
+        },
+        "survive_day": {
+          "score": 90.0,
+          "success_key_completed": true,
+          "milestones": {
+            "log1": 744,
+            "table": 1280,
+            "t6000": 6000,
+            "shelter": 10864,
+            "t12000": 12000,
+            "t18000": 18000,
+            "t24000": 23800
+          }
+        },
+        "torch": {
+          "score": 20.0,
+          "success_key_completed": false,
+          "milestones": {
+            "pickaxe": 1336
+          }
+        }
+      },
+      "observed_events": {
+        "torch_sealed": 0,
+        "table_placed": 1,
+        "hold_sword": 2826
+      },
+      "total_item_gains": {
+        "log": 6.0,
+        "crafting_table": 1.0,
+        "planks": 12.0,
+        "stick": 4.0,
+        "wooden_sword": 1.0,
+        "wooden_pickaxe": 1.0,
+        "dirt": 2.0
+      },
+      "shaft_depth": 2.0
+    },
+    {
+      "seed": 401,
+      "survival_steps": 24000,
+      "life": 1.0,
+      "food": 0.0,
+      "final_logs": 3,
+      "first_dig_tick": 10800,
+      "skills": {
+        "explore": {
+          "score": 80.0,
+          "success_key_completed": true,
+          "milestones": {
+            "dist8": 536,
+            "dist16": 2008,
+            "dist32": 2096
+          }
+        },
+        "wood": {
+          "score": 100.0,
+          "success_key_completed": true,
+          "milestones": {
+            "log1": 736,
+            "log3": 832,
+            "log5": 1936
+          }
+        },
+        "craft": {
+          "score": 100.0,
+          "success_key_completed": true,
+          "milestones": {
+            "log1": 736,
+            "log3": 832,
+            "planks": 2104,
+            "table": 2128,
+            "placed": 2144,
+            "stick": 2152
+          }
+        },
+        "tools": {
+          "score": 100.0,
+          "success_key_completed": true,
+          "milestones": {
+            "log3": 832,
+            "table": 2128,
+            "placed": 2144,
+            "sword": 2168,
+            "pickaxe": 2184,
+            "wield": 2200
+          }
+        },
+        "hunt": {
+          "score": 0,
+          "success_key_completed": false,
+          "milestones": {}
+        },
+        "eat": {
+          "score": 0,
+          "success_key_completed": false,
+          "milestones": {}
+        },
+        "shelter": {
+          "score": 80.0,
+          "success_key_completed": true,
+          "milestones": {
+            "dig1": 10848,
+            "dig2": 10848,
+            "sealed": 10864,
+            "stay": 11248
+          }
+        },
+        "nightfall": {
+          "score": 100.0,
+          "success_key_completed": true,
+          "milestones": {
+            "log3": 832,
+            "table": 2128,
+            "shelter": 10864,
+            "dusk": 13000,
+            "night": 16000
+          }
+        },
+        "survive_day": {
+          "score": 90.0,
+          "success_key_completed": true,
+          "milestones": {
+            "log1": 736,
+            "table": 2128,
+            "t6000": 6000,
+            "shelter": 10864,
+            "t12000": 12000,
+            "t18000": 18000,
+            "t24000": 23800
+          }
+        },
+        "torch": {
+          "score": 20.0,
+          "success_key_completed": false,
+          "milestones": {
+            "pickaxe": 2184
+          }
+        }
+      },
+      "observed_events": {
+        "torch_sealed": 0,
+        "table_placed": 1,
+        "hold_sword": 2720
+      },
+      "total_item_gains": {
+        "log": 6.0,
+        "crafting_table": 1.0,
+        "planks": 12.0,
+        "stick": 4.0,
+        "wooden_sword": 1.0,
+        "wooden_pickaxe": 1.0,
+        "dirt": 2.0
+      },
+      "shaft_depth": 2.0
+    },
+    {
+      "seed": 503,
+      "survival_steps": 24000,
+      "life": 1.0,
+      "food": 0.0,
+      "final_logs": 3,
+      "first_dig_tick": 10800,
+      "skills": {
+        "explore": {
+          "score": 80.0,
+          "success_key_completed": true,
+          "milestones": {
+            "dist8": 528,
+            "dist16": 2168,
+            "dist32": 2248
+          }
+        },
+        "wood": {
+          "score": 100.0,
+          "success_key_completed": true,
+          "milestones": {
+            "log1": 832,
+            "log3": 928,
+            "log5": 2048
+          }
+        },
+        "craft": {
+          "score": 100.0,
+          "success_key_completed": true,
+          "milestones": {
+            "log1": 832,
+            "log3": 928,
+            "planks": 2256,
+            "table": 2280,
+            "placed": 2296,
+            "stick": 2304
+          }
+        },
+        "tools": {
+          "score": 100.0,
+          "success_key_completed": true,
+          "milestones": {
+            "log3": 928,
+            "table": 2280,
+            "placed": 2296,
+            "sword": 2320,
+            "pickaxe": 2336,
+            "wield": 2352
+          }
+        },
+        "hunt": {
+          "score": 0,
+          "success_key_completed": false,
+          "milestones": {}
+        },
+        "eat": {
+          "score": 0,
+          "success_key_completed": false,
+          "milestones": {}
+        },
+        "shelter": {
+          "score": 80.0,
+          "success_key_completed": true,
+          "milestones": {
+            "dig1": 10848,
+            "dig2": 10848,
+            "sealed": 10864,
+            "stay": 11248
+          }
+        },
+        "nightfall": {
+          "score": 100.0,
+          "success_key_completed": true,
+          "milestones": {
+            "log3": 928,
+            "table": 2280,
+            "shelter": 10864,
+            "dusk": 13000,
+            "night": 16000
+          }
+        },
+        "survive_day": {
+          "score": 90.0,
+          "success_key_completed": true,
+          "milestones": {
+            "log1": 832,
+            "table": 2280,
+            "t6000": 6000,
+            "shelter": 10864,
+            "t12000": 12000,
+            "t18000": 18000,
+            "t24000": 23800
+          }
+        },
+        "torch": {
+          "score": 20.0,
+          "success_key_completed": false,
+          "milestones": {
+            "pickaxe": 2336
+          }
+        }
+      },
+      "observed_events": {
+        "torch_sealed": 0,
+        "table_placed": 1,
+        "hold_sword": 2701
+      },
+      "total_item_gains": {
+        "log": 6.0,
+        "crafting_table": 1.0,
+        "planks": 12.0,
+        "stick": 4.0,
+        "wooden_sword": 1.0,
+        "wooden_pickaxe": 1.0,
+        "dirt": 2.0
+      },
+      "shaft_depth": 2.0
+    },
+    {
+      "seed": 607,
+      "survival_steps": 24000,
+      "life": 1.0,
+      "food": 0.0,
+      "final_logs": 3,
+      "first_dig_tick": 10800,
+      "skills": {
+        "explore": {
+          "score": 80.0,
+          "success_key_completed": true,
+          "milestones": {
+            "dist8": 648,
+            "dist16": 2920,
+            "dist32": 3152
+          }
+        },
+        "wood": {
+          "score": 100.0,
+          "success_key_completed": true,
+          "milestones": {
+            "log1": 848,
+            "log3": 944,
+            "log5": 3024
+          }
+        },
+        "craft": {
+          "score": 100.0,
+          "success_key_completed": true,
+          "milestones": {
+            "log1": 848,
+            "log3": 944,
+            "planks": 3160,
+            "table": 3184,
+            "placed": 3200,
+            "stick": 3208
+          }
+        },
+        "tools": {
+          "score": 100.0,
+          "success_key_completed": true,
+          "milestones": {
+            "log3": 944,
+            "table": 3184,
+            "placed": 3200,
+            "sword": 3224,
+            "pickaxe": 3240,
+            "wield": 3256
+          }
+        },
+        "hunt": {
+          "score": 0,
+          "success_key_completed": false,
+          "milestones": {}
+        },
+        "eat": {
+          "score": 0,
+          "success_key_completed": false,
+          "milestones": {}
+        },
+        "shelter": {
+          "score": 80.0,
+          "success_key_completed": true,
+          "milestones": {
+            "dig1": 10848,
+            "dig2": 10848,
+            "sealed": 10864,
+            "stay": 11248
+          }
+        },
+        "nightfall": {
+          "score": 100.0,
+          "success_key_completed": true,
+          "milestones": {
+            "log3": 944,
+            "table": 3184,
+            "shelter": 10864,
+            "dusk": 13000,
+            "night": 16000
+          }
+        },
+        "survive_day": {
+          "score": 90.0,
+          "success_key_completed": true,
+          "milestones": {
+            "log1": 848,
+            "table": 3184,
+            "t6000": 6000,
+            "shelter": 10864,
+            "t12000": 12000,
+            "t18000": 18000,
+            "t24000": 23800
+          }
+        },
+        "torch": {
+          "score": 20.0,
+          "success_key_completed": false,
+          "milestones": {
+            "pickaxe": 3240
+          }
+        }
+      },
+      "observed_events": {
+        "torch_sealed": 0,
+        "table_placed": 1,
+        "hold_sword": 2588
+      },
+      "total_item_gains": {
+        "log": 6.0,
+        "crafting_table": 1.0,
+        "planks": 12.0,
+        "stick": 4.0,
+        "wooden_sword": 1.0,
+        "wooden_pickaxe": 1.0,
+        "dirt": 2.0
+      },
+      "shaft_depth": 2.0
+    }
+  ]
+}
