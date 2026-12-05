@@ -1,0 +1,125 @@
+{
+  "episodes": [
+    {
+      "seed": 11,
+      "survival_steps": 14360,
+      "survived_day": false,
+      "life": -1.0,
+      "food": 10.0,
+      "death_cause": "night_monster",
+      "macro_hist": {},
+      "wall_seconds": 1.1
+    },
+    {
+      "seed": 23,
+      "survival_steps": 13921,
+      "survived_day": false,
+      "life": -1.0,
+      "food": 10.0,
+      "death_cause": "night_monster",
+      "macro_hist": {},
+      "wall_seconds": 1.0
+    },
+    {
+      "seed": 47,
+      "survival_steps": 13780,
+      "survived_day": false,
+      "life": -1.0,
+      "food": 10.0,
+      "death_cause": "night_monster",
+      "macro_hist": {},
+      "wall_seconds": 1.0
+    },
+    {
+      "seed": 83,
+      "survival_steps": 13613,
+      "survived_day": false,
+      "life": -1.0,
+      "food": 10.0,
+      "death_cause": "night_monster",
+      "macro_hist": {},
+      "wall_seconds": 1.0
+    },
+    {
+      "seed": 149,
+      "survival_steps": 13692,
+      "survived_day": false,
+      "life": -1.0,
+      "food": 10.0,
+      "death_cause": "night_monster",
+      "macro_hist": {},
+      "wall_seconds": 1.0
+    },
+    {
+      "seed": 211,
+      "survival_steps": 14726,
+      "survived_day": false,
+      "life": -1.0,
+      "food": 9.0,
+      "death_cause": "night_monster",
+      "macro_hist": {},
+      "wall_seconds": 1.1
+    },
+    {
+      "seed": 307,
+      "survival_steps": 14133,
+      "survived_day": false,
+      "life": -1.0,
+      "food": 10.0,
+      "death_cause": "night_monster",
+      "macro_hist": {},
+      "wall_seconds": 1.0
+    },
+    {
+      "seed": 401,
+      "survival_steps": 13884,
+      "survived_day": false,
+      "life": -1.0,
+      "food": 10.0,
+      "death_cause": "night_monster",
+      "macro_hist": {},
+      "wall_seconds": 1.0
+    },
+    {
+      "seed": 503,
+      "survival_steps": 13841,
+      "survived_day": false,
+      "life": -1.0,
+      "food": 10.0,
+      "death_cause": "night_monster",
+      "macro_hist": {},
+      "wall_seconds": 1.0
+    },
+    {
+      "seed": 607,
+      "survival_steps": 14014,
+      "survived_day": false,
+      "life": -1.0,
+      "food": 10.0,
+      "death_cause": "night_monster",
+      "macro_hist": {},
+      "wall_seconds": 1.0
+    }
+  ],
+  "median_survival_steps": 13902.5,
+  "survived_day_count": 0,
+  "max_episode_steps": 24000,
+  "seeds": [
+    11,
+    23,
+    47,
+    83,
+    149,
+    211,
+    307,
+    401,
+    503,
+    607
+  ],
+  "death_causes": {
+    "night_monster": 10
+  },
+  "agent": "noop",
+  "checkpoint": null,
+  "action_repeat": 8
+}
