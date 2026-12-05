@@ -105,9 +105,9 @@ requirements.txt
 
 ### 3.4 分支、参考与从零启动
 
-从 `agent3-rework-v4@7d65dba` 开新工作分支，沿用已有框架和通过检查的实现。2 号先提交新老师与新示范，3 号以 2 号交付的提交为起点，4 号再接 3 号的提交及检查点。1 号的评测工作可并行，最后集成已验收的产物。各人只提交自己的文件。 [训练底座](https://github.com/Misttyi/Minecraft_Agent/tree/7d65dbab5d2a7d65ea27f495616579556d10856f)
+全员从 `new` 分支开始工作，以当前项目目录中的代码框架、目录结构和接口为基础。2 号先提交新老师与新示范，3 号接续 2 号交付的提交，4 号再接续 3 号的提交及检查点。1 号的评测工作可并行，最后集成已验收的产物。各人只提交自己负责的文件。 [工作分支](https://github.com/Misttyi/Minecraft_Agent/tree/new)
 
-`test@16cd36b` 的候选只提供行为参考。将其中的资源目标、狩猎、避水和日落行为落到训练老师里，保留来源并用现有专家技能实现。正式学生入口使用 `PolicyAgent`。 [候选行为参考](https://github.com/Misttyi/Minecraft_Agent/blob/16cd36b2778c0ca3ab7f90b36d64c70446cee815/mc_rl/agents.py)
+`test` 分支的候选策略仅供行为参考。训练老师使用当前框架的专家技能实现资源目标、狩猎、避水和日落行为，并记录参考来源。正式学生入口使用 `PolicyAgent`。 [候选行为参考](https://github.com/Misttyi/Minecraft_Agent/blob/16cd36b2778c0ca3ab7f90b36d64c70446cee815/mc_rl/agents.py)
 
 本轮使用新的示范、随机初始化的学生和新的优化器状态。使用独立运行目录，例如各阶段目录下的 `route3_fresh/`。训练、验证、预算和结果以本轮实际生成的文件为准。历史实验独立保留，不纳入本轮预算和结果。
 
