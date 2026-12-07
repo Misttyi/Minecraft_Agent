@@ -62,6 +62,8 @@ class Expert:
         self.run_heading = None
         self.run_until = 0
         self.run_attempted = set()
+        self.running_strip = None
+        self.strip_retry = 0
         self.run_origin = None
         self.blocked_runs = {}
         self.mine_heading = None
@@ -147,11 +149,66 @@ class Expert:
             return "look_level"
         return "sprint_jump"
 
+    def follow_running_strip(self, state, grid):
+        """Use a measured level stretch in both directions; abandon it if position stops changing."""
+        x,y,z = (state[k] for k in ("x","y","z"))
+        tick=state["ticks"]
+        if not self.running_strip and tick>=self.strip_retry and abs(y-round(y))<0.12:
+            best = None
+            for dx,dz in ((1,0),(0,1),(1,1),(1,-1)):
+                ends=[]
+                for side in (-1,1):
+                    length=0
+                    for step in range(1,10):
+                        nx,nz=dx*side*step,dz*side*step
+                        col=grid[:,10+nz,10+nx]
+                        if col[2] in (1,7,8,3) or any(col[h]!=1 for h in (3,4,5)):
+                            break
+                        if dx and dz:
+                            cross=grid[:,10+nz,10+nx-dx*side]
+                            if cross[2] in (1,7,8,3) or any(cross[h]!=1 for h in (3,4)):
+                                break
+                        length=step
+                    ends.append(max(0,length-1)*side)
+                width=(ends[1]-ends[0])*math.hypot(dx,dz)
+                if width>=7 and (not best or width>best[0]):
+                    best=(width,[(math.floor(x)+0.5+dx*n,math.floor(z)+0.5+dz*n) for n in ends])
+            if best:
+                a,b=best[1]
+                self.running_strip=dict(points=(a,b),side=int(math.dist((x,z),b)>math.dist((x,z),a)),
+                                        nearest=float("inf"),since=tick)
+            else:
+                self.strip_retry=tick+48
+        route=self.running_strip
+        if route:
+            tx,tz=route["points"][route["side"]]
+            dist=math.hypot(tx-x,tz-z)
+            if dist<1.6:
+                route["side"]=1-route["side"]
+                route["nearest"],route["since"]=float("inf"),tick
+                tx,tz=route["points"][route["side"]]
+            elif dist<route["nearest"]-0.4:
+                route["nearest"],route["since"]=dist,tick
+            elif tick-route["since"]>88:
+                self.running_strip=None
+                self.strip_retry=tick+160
+                return None
+            turn=self._turn_towards(state,math.degrees(math.atan2(x-tx,tz-z)))
+            if turn:
+                return turn
+            if abs(state["pitch"])>16:
+                return "look_level"
+            return "forward" if self.mem.last_macro=="sprint_jump" else "sprint_jump"
+        return None
+
     def run_with_meat(self, state, priv):
         """Choose a stretch of traversable ground and verify that sprinting moves the player."""
         if (priv or {}).get("grid") is None:
             return self.sprint_jump(state, priv)
         grid = np.asarray(priv["grid"]).reshape(9, 21, 21)
+        move = self.follow_running_strip(state,grid)
+        if move:
+            return move
         x, z, tick = state["x"], state["z"], state["ticks"]
         cell = (math.floor(x / 4), math.floor(z / 4))
         if self.run_origin:
