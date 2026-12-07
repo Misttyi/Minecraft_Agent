@@ -27,7 +27,8 @@ def observed_factory(packet):
 
     class Entities(base_entities):
         def from_hero(self, info):
-            packet[:] = [dict(id=str(e["id"]), name=e["name"], life=float(e["life"]))
+            packet[:] = [dict(id=str(e["id"]), name=e["name"], life=float(e["life"]),
+                              x=float(e["x"]), y=float(e["y"]), z=float(e["z"]))
                          for e in info.get("priv_entities", []) if e.get("id")
                          and e.get("name") in ("Cow", "Pig") and e.get("life") is not None]
             return super().from_hero(info)
@@ -47,7 +48,7 @@ def extras(env, packet):
     priv = env.priv or {}
     names = ("cobblestone", "sealed", "air", "table_near", "dist", "raw_meat")
     frame = {k: float(st[k]) for k in names}
-    frame.update(livestock=list(packet), shaft=env.expert.shaft_depth(st),
+    frame.update(livestock=list(packet), remembered_prey=env.expert.sighting, shaft=env.expert.shaft_depth(st),
                  table_pos=env.mem.table_pos, targets=priv.get("entities", []))
     return frame
 

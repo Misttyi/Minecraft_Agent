@@ -310,6 +310,34 @@ class Expert:
                 return "craft_pickaxe"
         return None
 
+    def resupply_at_table(self, state, priv, tracker):
+        """Independent tool lesson: establish the table early, replenish and return."""
+        if not tracker.events.get("table_placed"):
+            if state["crafting_table"]:
+                return self.craft_chain(state, tracker=tracker)
+            if state["planks"] >= 4:
+                return "craft_table"
+            return "craft_planks" if state["log"] else self.chop_toward(state, priv)
+        missing_sword = state["wooden_sword"] == 0
+        missing_pick = state["wooden_pickaxe"] == 0
+        if not (missing_pick or missing_sword):
+            return "equip_sword" if state["hand"] != "wooden_sword" else "noop"
+        sticks = int(missing_sword) + 2 * int(missing_pick)
+        boards = 2 * int(missing_sword) + 3 * int(missing_pick) + 2 * int(state["stick"] < sticks)
+        if state["planks"] < boards:
+            if state["log"]:
+                return "craft_planks"
+            return self.chop_toward(state, priv)
+        if state["stick"] < sticks:
+            return "craft_stick"
+        if state["table_offset"]:
+            yaw, _, distance = target_angles(*state["table_offset"])
+            if not state["table_near"] or (self.place_tries > 3 and distance > 2):
+                self.place_tries = 0
+                return self._turn_towards(state, yaw) or self._go(state, priv)
+        self.place_tries += 1
+        return "craft_sword" if missing_sword else "craft_pickaxe"
+
     def shaft_depth(self, state):
         """当前所在竖井的深度：离自己开挖点水平 1.2 格以内才算在井里。"""
         a = self.shaft_anchor
@@ -475,14 +503,7 @@ class Expert:
                 return self.chop_toward(state, priv)
             return self.craft_chain(state, tracker=tracker) or self.chop_toward(state, priv)
         if name == "tools":
-            if tracker.collected["log"] < 3 and state["wooden_pickaxe"] < 1:
-                return self.chop_toward(state, priv)
-            step = self.craft_chain(state, want_tools=True, tracker=tracker)
-            if step:
-                return step
-            if state["wooden_sword"] >= 1 and state["wooden_pickaxe"] >= 1:
-                return "equip_sword" if state["hand"] != "wooden_sword" else "noop"
-            return self.chop_toward(state, priv)
+            return self.resupply_at_table(state, priv, tracker)
         if name == "hunt":
             return self.get_sword(state, priv, tracker) or self.hunt(state, priv)
         if name == "eat":
