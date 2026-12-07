@@ -53,6 +53,32 @@ class TeacherBoundaries(unittest.TestCase):
             self.choose(11000, wooden_pickaxe=1, hand="wooden_pickaxe", dirt=4, pitch=85), "dig_down"
         )
 
+    def test_hunt_takes_connected_ground_around_a_wall(self):
+        self.env.reset("hunt", 42)
+        grid = np.ones((9, 21, 21), dtype=np.int8)
+        grid[:3] = 4
+        grid[3:6, 11, 9:12] = 5
+        self.env.priv = dict(self.env.priv, grid=grid.ravel(), entities=[], ray=None)
+        action = self.choose(800, wooden_sword=1, hand="wooden_sword", x=0.5, z=0.5, yaw=0)
+        self.assertIn(action, ("turn_right_big", "turn_left_big", "turn_left", "turn_right"))
+        self.assertTrue(self.teacher.search_path)
+
+    def test_torch_starts_mining_only_after_equipping_pickaxe(self):
+        self.env.reset("torch", 42)
+        self.env.tracker.collected["log"] = 3
+        self.assertEqual(self.choose(700, wooden_pickaxe=1, hand="wooden_sword"), "equip_pickaxe")
+
+    def test_swimmer_faces_a_low_bank(self):
+        self.env.reset("eat", 42)
+        grid = np.ones((9, 21, 21), dtype=np.int8)
+        grid[:4] = 7
+        grid[:4, :, 13:] = 4
+        self.env.priv = dict(self.env.priv, grid=grid.ravel())
+        action = self.choose(600, x=0.5, z=0.5, air=270, yaw=0)
+        self.assertIn(action, ("turn_left", "turn_left_big"))
+        self.assertLess(self.teacher.swim_mark[3], 360)
+        self.assertGreater(self.teacher.swim_mark[3], 180)
+
     def test_food_reserve_and_urgency(self):
         self.assertEqual(self.choose(14000, food=16, meat=2, hand="beef", beef=2), "eat")
         self.assertEqual(self.choose(10400, food=11, meat=1, hand="beef", beef=1), "eat")

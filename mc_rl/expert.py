@@ -59,17 +59,17 @@ class Expert:
         self.sighting = None
         self.dig_progress = None
         self.bad_sites = set()
-        self.run_heading = None
-        self.run_until = 0
-        self.run_attempted = set()
         self.running_strip = None
         self.strip_retry = 0
-        self.run_origin = None
-        self.blocked_runs = {}
         self.mine_heading = None
         self.mine_mark = None
         self.coal_sites = {}
         self.ore_pickup = None
+        self.search_path = deque()
+        self.search_visits = {}
+        self.search_progress = None
+        self.swim_mark = None
+        self.swim_avoid = {}
 
     # ------------------------------------------------------------ 基础动作
     def _turn_towards(self, state, yaw_target):
@@ -142,6 +142,47 @@ class Expert:
             return "look_level"
         return "forward_jump"
 
+    def swim_to_shore(self, state, grid):
+        """Swim up toward a low dry bank; change direction when a bank is impassable."""
+        x, z, tick = state["x"], state["z"], state["ticks"]
+        yaw = state["yaw"]
+        if self.swim_mark:
+            px, pz, since, heading = self.swim_mark
+            if math.hypot(x - px, z - pz) >= 1.5:
+                self.swim_mark = None
+            elif tick - since >= 88:
+                self.swim_avoid[heading] = tick + 280
+                self.swim_mark = None
+        if self.swim_mark is None:
+            choices = []
+            for heading in range(0, 360, 30):
+                angle = math.radians(heading)
+                score = -14.0 - abs(wrap(heading - yaw)) / 180
+                for dist in range(1, 10):
+                    dx = math.floor(x - math.sin(angle) * dist) - math.floor(x)
+                    dz = math.floor(z + math.cos(angle) * dist) - math.floor(z)
+                    col = grid[:, 10 + dz, 10 + dx]
+                    if 8 in col[2:7]:
+                        score -= 20
+                        break
+                    surface = next((h for h in range(2, 7) if col[h] == 1 and col[h + 1] == 1
+                                    and col[h - 1] not in (1, 3, 7, 8)), None)
+                    if surface is not None:
+                        score = -dist - 2.5 * abs(surface - 3) - abs(wrap(heading - yaw)) / 180
+                        break
+                if self.swim_avoid.get(heading, 0) > tick:
+                    score -= 30
+                choices.append((score, heading))
+            heading = max(choices)[1]
+            self.swim_mark = x, z, tick, heading
+        heading = self.swim_mark[3]
+        turn = self._turn_towards(state, heading)
+        if turn and state["air"] > 80:
+            return turn
+        if state["pitch"] > 20:
+            return "look_level"
+        return "forward_jump"
+
     def sprint_jump(self, state, priv):
         if self.in_danger(state) or self._hazard_ahead(state, priv):
             return self.go_home(state, self.mem) if self.in_danger(state) else "turn_right_big"
@@ -205,7 +246,7 @@ class Expert:
                 return turn
             if abs(state["pitch"]) > 16:
                 return "look_level"
-            return "forward" if self.mem.last_macro == "sprint_jump" else "sprint_jump"
+            return "sprint_jump" if math.hypot(tx - x, tz - z) > 4.5 else "forward"
         return None
 
     def run_with_meat(self, state, priv):
@@ -216,73 +257,7 @@ class Expert:
         move = self.follow_running_strip(state, grid)
         if move:
             return move
-        x, z, tick = state["x"], state["z"], state["ticks"]
-        cell = (math.floor(x / 4), math.floor(z / 4))
-        if self.run_origin:
-            ox, oz, since = self.run_origin
-            if tick - since >= 64:
-                if math.hypot(x - ox, z - oz) < 1.8:
-                    for angle in self.run_attempted:
-                        self.blocked_runs[cell, angle] = tick + 400
-                    self.run_until = 0
-                    ray = priv.get("ray") or {}
-                    if (
-                        ray.get("type") in ("leaves", "dirt", "log")
-                        and ray.get("distance", 9) < 2
-                        and abs(state["pitch"]) < 35
-                    ):
-                        self.run_origin = None
-                        return "chop"
-                self.run_attempted.clear()
-                self.run_origin = None
-        if self.run_origin is None:
-            self.run_origin = (x, z, tick)
-        if self.run_heading is not None and tick < self.run_until:
-            turn = self._turn_towards(state, self.run_heading)
-            if turn:
-                return turn
-            if abs(state["pitch"]) > 16:
-                return "look_level"
-            return "forward" if self.mem.last_macro == "sprint_jump" else "sprint_jump"
-        best = None
-        for heading in range(0, 360, 30):
-            angle = math.radians(heading)
-            height, length, steps = 3, 0, 0
-            for dist in range(1, 9):
-                dx = math.floor(x - math.sin(angle) * dist) - math.floor(x)
-                dz = math.floor(z + math.cos(angle) * dist) - math.floor(z)
-                col = grid[:, 10 + dz, 10 + dx]
-                next_h = next(
-                    (
-                        h
-                        for h in (height, height + 1, height - 1)
-                        if 1 <= h <= 6 and col[h - 1] not in (1, 7, 8) and col[h] == 1 and col[h + 1] == 1
-                    ),
-                    None,
-                )
-                if next_h is None:
-                    break
-                steps += abs(next_h - height)
-                height, length = next_h, dist
-            score = length - 0.55 * steps - abs(wrap(heading - state["yaw"])) / 110
-            if heading == self.run_heading:
-                score += 1.5
-            if self.blocked_runs.get((cell, heading), 0) > tick:
-                score -= 12
-            if best is None or score > best[0]:
-                best = (score, heading, length)
-        _, heading, length = best
-        if length == 0:
-            return self.wander(state, priv)
-        self.run_heading = heading
-        self.run_until = tick + min(56, 12 + length * 5)
-        self.run_attempted.add(heading)
-        turn = self._turn_towards(state, heading)
-        if turn:
-            return turn
-        if abs(state["pitch"]) > 16:
-            return "look_level"
-        return "sprint_jump"
+        return self.explore_land(state, priv)
 
     def in_danger(self, state):
         return state["air"] < 290 or state["dy"] < -8
@@ -325,6 +300,8 @@ class Expert:
         points = (priv or {}).get("logs") if kinds == ("log",) else self._blocks(priv, kinds)
         reachable = [p for p in (points or []) if -0.5 <= p[1] <= 3.6 and self._key(state, p) not in self.blacklist]
         if not reachable:
+            if self.task.name in ("eat", "hunt", "torch"):
+                return self.explore_land(state, priv)
             return self.wander(state, priv)
         best = min(reachable, key=lambda p: math.hypot(p[0], p[2]) + 0.6 * abs(p[1] - 1.0))
         key = self._key(state, best)
@@ -452,6 +429,88 @@ class Expert:
             return self.chop_toward(state, priv)
         return self.craft_chain(state, want_tools=True, tracker=tracker) or self.chop_toward(state, priv)
 
+    def explore_land(self, state, priv):
+        """Follow connected walkable cells, giving recently visited ground a lower priority."""
+        if not priv or priv.get("grid") is None:
+            return self.wander(state, priv)
+        x, y, z = (state[k] for k in ("x", "y", "z"))
+        tick = state["ticks"]
+        bx, by, bz = map(math.floor, (x, y, z))
+        self.search_visits[bx // 4, bz // 4] = tick
+        while self.search_path:
+            tx, ty, tz = self.search_path[0]
+            if math.hypot(tx - x, tz - z) > 0.85:
+                break
+            self.search_path.popleft()
+            self.search_progress = None
+        if self.search_path:
+            distance = math.hypot(tx - x, tz - z)
+            if self.search_progress is None or distance < self.search_progress[0] - 0.25:
+                self.search_progress = distance, tick
+            elif tick - self.search_progress[1] >= 80 or abs(ty - y) > 2.2:
+                self.search_visits[int(math.floor(tx)) // 4, int(math.floor(tz)) // 4] = tick
+                self.search_path.clear()
+        if not self.search_path:
+            self.search_progress = None
+            grid = np.asarray(priv["grid"]).reshape(9, 21, 21)
+            start = (0, 3, 0)
+            parent = {start: None}
+            queue = deque([(start, 0)])
+            angle = math.radians(state["yaw"])
+            best, highest = None, -float("inf")
+            while queue:
+                pos, steps = queue.popleft()
+                cx, h, cz = pos
+                if steps:
+                    last = self.search_visits.get(((bx + cx) // 4, (bz + cz) // 4), -10000)
+                    score = (math.hypot(cx, cz) - 0.3 * steps
+                             + 0.22 * (cz * math.cos(angle) - cx * math.sin(angle))
+                             - max(0, 10 - (tick - last) / 80))
+                    if score > highest:
+                        best, highest = pos, score
+                for dx, dz in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                    nx, nz = cx + dx, cz + dz
+                    if abs(nx) > 8 or abs(nz) > 8:
+                        continue
+                    col = grid[:, 10 + nz, 10 + nx]
+                    for nh in (h, h + 1, h - 1):
+                        if not (1 <= nh <= 6 and col[nh - 1] not in (1, 7, 8)
+                                and col[nh] == 1 and col[nh + 1] == 1):
+                            continue
+                        node = nx, nh, nz
+                        if node not in parent:
+                            parent[node] = pos
+                            queue.append((node, steps + 1))
+                        break
+            if best is None:
+                ray = priv.get("ray") or {}
+                if ray.get("type") in ("dirt", "leaves", "sand", "log") and ray.get("distance", 9) < 2.7:
+                    return "chop"
+                return self._go(state, priv)
+            chain = []
+            while best != start:
+                chain.append(best)
+                best = parent[best]
+            previous = start
+            direction = None
+            for node in reversed(chain):
+                delta = tuple(b - a for a, b in zip(previous, node))
+                if delta == direction:
+                    self.search_path.pop()
+                nx, nh, nz = node
+                self.search_path.append((bx + nx + 0.5, by + nh - 3, bz + nz + 0.5))
+                previous, direction = node, delta
+        tx, ty, tz = self.search_path[0]
+        distance = math.hypot(tx - x, tz - z)
+        turn = self._turn_towards(state, math.degrees(math.atan2(x - tx, tz - z)))
+        if turn:
+            return turn
+        if abs(state["pitch"]) > 24:
+            return "look_level"
+        if ty > y + 0.4:
+            return "forward_jump"
+        return "sprint_jump" if distance > 4.8 else "forward"
+
     def hunt(self, state, priv):
         if state["wooden_sword"] >= 1 and state["hand"] != "wooden_sword":
             return "equip_sword"
@@ -470,9 +529,10 @@ class Expert:
                 dx, dz = x - state["x"], z - state["z"]
                 if state["ticks"] - when < 480 and math.hypot(dx, dz) > 2:
                     turn = self._turn_towards(state, math.degrees(math.atan2(-dx, dz)))
-                    return turn or self.wander(state, priv)
+                    path = self.approach_on_land(state, priv, dx, 0, dz)
+                    return path or turn or self._go(state, priv)
                 self.sighting = None
-            return self.wander(state, priv)
+            return self.explore_land(state, priv)
         target = min(targets, key=lambda e: math.hypot(e["dx"], e["dz"]))
         self.sighting = (state["x"] + target["dx"], state["z"] + target["dz"], state["ticks"])
         yaw, pitch, horiz = target_angles(target["dx"], target["dy"] + 0.6, target["dz"])
@@ -488,6 +548,8 @@ class Expert:
                 return "look_level"
             if self._hazard_ahead(state, priv) and horiz > 3:
                 return "turn_right_big" if self.turn_dir > 0 else "turn_left_big"
+            if horiz > 5 and state["stuck"] < 2 and target in animals:
+                return "sprint_jump"
             return self._go(state, priv)
         look = self._pitch_towards(state, pitch, tolerance=15)
         return look or "attack"
@@ -822,15 +884,21 @@ class Expert:
         if deposits:
             point = min(deposits, key=lambda p: p[0] ** 2 + p[2] ** 2 + 1.5 * (p[1] - 1) ** 2)
             yaw, pitch, horiz = target_angles(*point)
+            if horiz < 1.1 and point[1] < -0.8 and self._ground(priv) not in (1, 7, 8):
+                return "dig_down"
             if horiz < 3.2 and abs(point[1] - 1) < 3.6:
                 turn = self._turn_towards(state, yaw) if horiz > 0.45 else None
-                aim = self._pitch_towards(state, pitch, 7)
+                aim = self._pitch_towards(state, pitch, 9)
                 if not turn and not aim and mineral == "coal_ore":
                     self.ore_pickup = (x + point[0], y + point[1], z + point[2], state["ticks"] + 240)
                 return turn or aim or "chop"
         else:
             yaw = self.mine_heading
-            if not state["cobblestone"] and self._ground(priv) not in (1, 7, 8):
+            # Inspect successive fresh layers until a vein enters the local grid.
+            # Below this level continue with a horizontal tunnel.
+            column = grid[:, 10, 10]
+            if (y > 18 and column[2] not in (1, 7, 8) and all(v not in (1, 7, 8) for v in column[:2])
+                    and (not mark or state["ticks"] - mark[3] < 144)):
                 return "dig_down"
         turn = self._turn_towards(state, yaw)
         if turn:
@@ -860,6 +928,11 @@ class Expert:
     def act(self, state, priv, mem, tracker):
         name = self.task.name
         self.mem = mem
+        if name in ("hunt", "eat", "torch") and (priv or {}).get("grid") is not None:
+            grid = np.asarray(priv["grid"]).reshape(9, 21, 21)
+            if state["air"] < 290 or grid[3, 10, 10] == 7:
+                return self.swim_to_shore(state, grid)
+            self.swim_mark = None
         if state["air"] < 290 and name != "shelter":
             return self.go_home(state, mem)
         hungry = state["food"] < self.eat_below and state["meat"] >= 1
@@ -874,6 +947,11 @@ class Expert:
             return self.craft_chain(state, tracker=tracker) or self.chop_toward(state, priv)
         if name == "tools":
             return self.resupply_at_table(state, priv, tracker)
+        if name in ("hunt", "eat") and state["wooden_sword"] < 1 and not state["meat"]:
+            animals = [e for e in (priv or {}).get("entities", []) if e["name"] in ("Cow", "Pig")]
+            if animals:
+                prey = min(animals, key=lambda e: math.hypot(e["dx"], e["dz"]))
+                self.sighting = (state["x"] + prey["dx"], state["z"] + prey["dz"], state["ticks"])
         if name == "hunt":
             return self.get_sword(state, priv, tracker) or self.hunt(state, priv)
         if name == "eat":
