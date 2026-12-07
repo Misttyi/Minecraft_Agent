@@ -56,6 +56,7 @@ class Expert:
         self.shaft_anchor = None
         self.committed = False
         self.ground_search = 0
+        self.sighting = None
 
     # ------------------------------------------------------------ 基础动作
     def _turn_towards(self, state, yaw_target):
@@ -255,8 +256,16 @@ class Expert:
             return "attack"
         targets = drops or animals
         if not targets:
+            if self.sighting:
+                x, z, when = self.sighting
+                dx, dz = x - state["x"], z - state["z"]
+                if state["ticks"] - when < 480 and math.hypot(dx, dz) > 2:
+                    turn = self._turn_towards(state, math.degrees(math.atan2(-dx, dz)))
+                    return turn or self.wander(state, priv)
+                self.sighting = None
             return self.wander(state, priv)
         target = min(targets, key=lambda e: math.hypot(e["dx"], e["dz"]))
+        self.sighting = (state["x"] + target["dx"], state["z"] + target["dz"], state["ticks"])
         yaw, pitch, horiz = target_angles(target["dx"], target["dy"] + 0.6, target["dz"])
         turn = self._turn_towards(state, yaw)
         if turn:
@@ -321,7 +330,7 @@ class Expert:
         seal_blocks = state["dirt"] + state["cobblestone"]
         if depth is None:
             ground = self._ground(priv)
-            if ground is not None and ground != 4 and seal_blocks < 2 and self.ground_search < 40:
+            if ground is not None and (ground in (1, 7, 8, 9) or (ground != 4 and seal_blocks < 1)):
                 self.ground_search += 1
                 return self.wander(state, priv)
             self.shaft_anchor = (state["x"], state["y"], state["z"])
@@ -333,12 +342,11 @@ class Expert:
             if state["food"] < self.eat_below and state["meat"] >= 1:
                 return self.eat(state)
             return "sneak"
-        if depth < 3 or seal_blocks < 1:
+        if depth < 2.95:
             return "dig_down"
         self.seal_tries += 1
-        if self.seal_tries > 8:
-            self.seal_tries = 0
-            return "dig_down"
+        if not seal_blocks or self.seal_tries % 9 == 0:
+            return "back"
         return "seal_above"
 
     # ------------------------------------------------------------ 扩展任务的技能
@@ -476,6 +484,8 @@ class Expert:
             if state["meat"] >= 1 and state["food"] < 20:
                 return self.eat(state)
             if state["meat"] >= 1:
+                if state["hand"] not in MEAT_ITEMS:
+                    return "equip_meat"
                 return self.sprint_jump(state, priv)  # 满饥饿值吃不下：疾跑跳跃消耗饥饿值
             return self.get_sword(state, priv, tracker) or self.hunt(state, priv)
         if name == "shelter":
@@ -498,8 +508,15 @@ class Expert:
                 return "place_torch"
             if state["hand"] != "wooden_pickaxe":
                 return "equip_pickaxe"
-            if self._blocks(priv, ("coal_ore",)):
-                return self.chop_toward(state, priv, kinds=("coal_ore",))
+            mineral = "stone" if not tracker.collected["cobblestone"] else "coal_ore"
+            reachable = [p for p in self._blocks(priv, (mineral,)) if -0.5 <= p[1] <= 3.6
+                         and self._key(state, p) not in self.blacklist]
+            if reachable:
+                return self.chop_toward(state, priv, kinds=(mineral,))
+            if state["dy"] < -4 and (priv or {}).get("grid") is not None:
+                if abs(state["pitch"]) > 15:
+                    return "look_level"
+                return "chop" if (priv.get("ray") or {}).get("distance", 9) < 3 else self._go(state, priv)
             return "dig_down"
         # nightfall / survive_day
         return self.survival_strategy(state, priv, mem, tracker, hungry)
@@ -511,4 +528,35 @@ class Expert:
         有用的量：mem.ticks（当前刻）、state["dist"]（离出生点）、priv["nearest_log"/"nearest_animal"]、
         tracker.collected / tracker.events、self.committed（已经挖下去了）。
         """
-        raise NotImplementedError("TODO(学生)：设计老师的生存策略：白天在哪里做什么、什么时候躲、躲在哪里、饿了怎么办")
+        if state["meat"] and (state["food"] <= 12 or
+                              (state["food"] <= 17 and state["meat"] >= 2)):
+            return self.eat(state)
+        if mem.ticks >= self.shelter_tick or self.committed:
+            return self.shelter(state, tracker, priv)
+        if self.in_danger(state):
+            return self.go_home(state, mem)
+        if not state["wooden_sword"] or not state["wooden_pickaxe"]:
+            placed = tracker.events.get("table_placed", 0)
+            planks = (2 * int(not state["wooden_sword"]) + 3 * int(not state["wooden_pickaxe"])
+                      + 4 * int(not placed and not state["crafting_table"]))
+            sticks = int(not state["wooden_sword"]) + 2 * int(not state["wooden_pickaxe"])
+            if state["stick"] < sticks:
+                planks += 2
+            if state["planks"] < planks:
+                if state["log"] > 3:
+                    return "craft_planks"
+                return self.chop_toward(state, priv)
+            if state["stick"] < sticks:
+                return "craft_stick"
+            if placed and not state["table_near"] and state["table_offset"]:
+                yaw, _, _ = target_angles(*state["table_offset"])
+                return self._turn_towards(state, yaw) or self._go(state, priv)
+            # Keep the three reserved logs intact while using the existing recipes.
+            step = self.craft_chain(dict(state, log=0), want_tools=True, tracker=tracker)
+            return step or self.chop_toward(state, priv)
+        goal = 5 if mem.ticks >= 6000 else 2
+        if state["meat"] < goal:
+            return self.hunt(state, priv)
+        if tracker.max_dist < 32 or state["food"] == 20:
+            return self.sprint_jump(state, priv)
+        return self.wander(state, priv)
