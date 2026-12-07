@@ -247,6 +247,24 @@ def review(marker):
     )
 
 
+def verified_subgoal(row):
+    """End a short sample at an observed outcome from an otherwise excluded episode."""
+    tasks = {
+        "eat": ("hold_meat", "meat", "hit_with_health_loss"),
+        "hunt": ("hit_with_health_loss",),
+        "torch": ("torch", "coal", "cobblestone"),
+    }
+    for skill in tasks.get(row["task"], ()):
+        event = row["events"].get(skill)
+        if event is None:
+            continue
+        stop = event["observation"]
+        if skill == "hold_meat" and "meat" not in row["events"]:
+            continue
+        return skill, max(0, stop - 24), stop
+    return None
+
+
 def main():
     rows = [review(p) for p in sorted(DATA.glob("*_[0-9]*.jsonl"))]
     for r in rows:
@@ -289,10 +307,14 @@ def main():
                     to_tick=int(tr[stop]["ticks"]),
                 )
             )
+        subgoal = verified_subgoal(r)
         if r["selected"]:
+            skill = "complete"
             path, start, stop, actions = source, 0, r["decisions"], r["actions"]
-        elif clip:
-            path = DATA / "segments" / (source.stem + "_water.npz")
+        elif clip or subgoal:
+            skill, start, stop = ("water", *clip) if clip else subgoal
+            assert 0 <= start < stop <= r["decisions"]
+            path = DATA / "segments" / (source.stem + "_" + skill + ".npz")
             path.parent.mkdir(exist_ok=True)
             with np.load(source) as original:
                 np.savez_compressed(path, **{k: original[k][start:stop] for k in original.files})
@@ -306,6 +328,7 @@ def main():
                 path=path.relative_to(ROOT).as_posix(),
                 sha256=hashlib.sha256(path.read_bytes()).hexdigest(),
                 source=r["path"],
+                selection=skill,
                 start=start,
                 stop=stop,
                 decisions=stop - start,

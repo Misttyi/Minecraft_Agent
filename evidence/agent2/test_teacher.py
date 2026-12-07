@@ -78,6 +78,35 @@ class TeacherBoundaries(unittest.TestCase):
         self.env.tracker.collected["log"] = 3
         self.assertEqual(self.choose(700, wooden_pickaxe=1, hand="wooden_sword"), "equip_pickaxe")
 
+    def test_miner_leaves_a_blocked_approach(self):
+        self.env.reset("torch", 42)
+        grid = np.ones((9, 21, 21), dtype=np.int8)
+        grid[:3] = 5
+        grid[3, 15, 15] = 6
+        self.env.priv = dict(self.env.priv, grid=grid.ravel(), entities=[])
+        self.teacher.mine_mark = 0.5, 78, 0.5, 2000
+        state = dict(x=0.5, y=78, z=0.5, hand="wooden_pickaxe", wooden_pickaxe=1, cobblestone=2)
+        self.assertEqual(self.choose(2256, **state), "dig_down")
+        self.assertEqual(self.choose(2304, **state), "dig_down")
+
+    def test_shelter_tries_a_solid_dry_floor_after_waiting(self):
+        grid = np.ones((9, 21, 21), dtype=np.int8)
+        grid[:3] = 9
+        self.env.priv = dict(self.env.priv, grid=grid.ravel(), ray=None)
+        self.teacher.bank_wait = (0, 0), 10800
+        state = dict(x=0.5, z=0.5, wooden_pickaxe=1, hand="wooden_pickaxe", cobblestone=2, pitch=85)
+        self.assertEqual(self.choose(11000, **state), "dig_down")
+
+    def test_airborne_runner_extends_lane_after_passing_endpoint(self):
+        grid = np.ones((9, 21, 21), dtype=np.int8)
+        grid[:2] = 4  # player's feet are now one block above the known running floor
+        self.teacher.running_strip = dict(origin=(0.5, 0.5), floor=64, direction=(0, 1),
+                                          bounds=[-8, 8], sign=1, last=5, since=100)
+        state = dict(x=0.5, y=65.1, z=9.5, yaw=0, pitch=0, ticks=116)
+        self.assertEqual(self.teacher.follow_running_strip(state, grid), "sprint_jump")
+        self.assertGreater(self.teacher.running_strip["bounds"][1], 10)
+        self.assertEqual(self.teacher.running_strip["sign"], 1)
+
     def test_swimmer_faces_a_low_bank(self):
         self.env.reset("eat", 42)
         grid = np.ones((9, 21, 21), dtype=np.int8)
