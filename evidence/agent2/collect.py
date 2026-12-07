@@ -48,12 +48,16 @@ def observed_factory(packet):
             return super().create_observables() + [grid(), Entities(), ray()]
 
     def factory(seed):
-        return SurviveDayWrapper(
+        env = SurviveDayWrapper(
             ObservedSpec(world_seed=seed).make(),
             action_repeat=8,
             strip_reward=False,
             max_episode_steps=MAX_EPISODE_STEPS,
         )
+
+        from mc_rl.privileged import set_world_seed
+        env.set_seed = lambda number: set_world_seed(env, number)
+        return env
 
     return factory
 
@@ -77,6 +81,33 @@ def extras(env, packet):
     return frame
 
 
+def record_episode(env, packet, obs, kind, folder, stem, marker, revision):
+    seed = env.seed
+    env.trace[-1].update(extras(env, packet))
+    rows = {k: [] for k in ("labels", "pov", "vec", "mask")}
+    done = False
+    while not done:
+        name = env.expert.act(env.state, env.priv, env.mem, env.tracker)
+        index = MACROS.index(name)
+        if not obs["mask"][index]:
+            raise ValueError((stem, env.mem.ticks, name))
+        for key in ("pov", "vec", "mask"):
+            rows[key].append(obs[key].copy())
+        rows["labels"].append(index)
+        obs, _, done, info = env.step(index)
+        env.trace[-1].update(extras(env, packet))
+    ep = dict(info["episode"], teacher_sha256=revision)
+    if kind == "minerl":
+        np.savez_compressed(folder / (stem + ".npz"), **{k: np.stack(v) for k, v in rows.items()})
+    save_replay(
+        str(EVIDENCE if kind == "minerl" else folder),
+        stem,
+        dict(trace=env.trace, frames=np.stack(env.frames), episode=ep, seed=seed),
+    )
+    marker.write_text(json.dumps(ep) + "\n", encoding="utf8")
+    print(stem, ep["success"], ep["survival_steps"], ep["score"], ep["milestones"], flush=True)
+
+
 def collect(kind, seed, tasks, take=None):
     revision = hashlib.sha256((ROOT / "mc_rl/expert.py").read_bytes()).hexdigest()
     if take and not take.isalnum():
@@ -95,29 +126,7 @@ def collect(kind, seed, tasks, take=None):
             if marker.exists():
                 continue
             obs = env.reset(task, seed)
-            env.trace[-1].update(extras(env, packet))
-            rows = {k: [] for k in ("labels", "pov", "vec", "mask")}
-            done = False
-            while not done:
-                name = env.expert.act(env.state, env.priv, env.mem, env.tracker)
-                index = MACROS.index(name)
-                if not obs["mask"][index]:
-                    raise ValueError((stem, env.mem.ticks, name))
-                for key in ("pov", "vec", "mask"):
-                    rows[key].append(obs[key].copy())
-                rows["labels"].append(index)
-                obs, _, done, info = env.step(index)
-                env.trace[-1].update(extras(env, packet))
-            ep = dict(info["episode"], teacher_sha256=revision)
-            if kind == "minerl":
-                np.savez_compressed(folder / (stem + ".npz"), **{k: np.stack(v) for k, v in rows.items()})
-            save_replay(
-                str(EVIDENCE if kind == "minerl" else folder),
-                stem,
-                dict(trace=env.trace, frames=np.stack(env.frames), episode=ep, seed=seed),
-            )
-            marker.write_text(json.dumps(ep) + "\n", encoding="utf8")
-            print(stem, ep["success"], ep["survival_steps"], ep["score"], ep["milestones"], flush=True)
+            record_episode(env, packet, obs, kind, folder, stem, marker, revision)
     finally:
         env.close()
 

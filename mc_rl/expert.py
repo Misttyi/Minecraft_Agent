@@ -441,7 +441,10 @@ class Expert:
                     return "equip_pickaxe"
         if depth is None:
             ground = self._ground(priv)
-            if ground is not None and (ground != 4 or cell in self.bad_sites):
+            stone_site = ground == 5 and state["wooden_pickaxe"] and seal_blocks > 0
+            if stone_site and state["hand"] != "wooden_pickaxe":
+                return "equip_pickaxe"
+            if ground is not None and ((ground != 4 and not stone_site) or cell in self.bad_sites):
                 grid = np.asarray(priv["grid"]).reshape(9,21,21)
                 sites = []
                 for dz in range(-8,9):
@@ -462,7 +465,11 @@ class Expert:
                     if abs(state["pitch"])>25:
                         return "look_level"
                     return self._go(state,priv)
-                return self.wander(state, priv)
+                ray = priv.get("ray") or {}
+                if ray.get("type") == "stone" and ray["distance"] < 2 and state["wooden_pickaxe"]:
+                    return "chop" if state["hand"] == "wooden_pickaxe" else "equip_pickaxe"
+                # Seek a new foothold even if the current position is below spawn.
+                return self._go(state,priv) if state["stuck"] < 3 else "back"
             # Aim before holding attack so the six-pulse macro starts on the floor.
             if state["pitch"] < 77:
                 return "look_down"
@@ -718,6 +725,9 @@ class Expert:
         if mem.ticks >= self.shelter_tick or self.committed:
             return self.shelter(state, tracker, priv)
         if self.in_danger(state):
+            ray = (priv or {}).get("ray") or {}
+            if state["air"] >= 290 and ray.get("type") == "stone" and ray["distance"] < 2 and state["wooden_pickaxe"]:
+                return "chop" if state["hand"] == "wooden_pickaxe" else "equip_pickaxe"
             return self.go_home(state, mem)
         if not state["wooden_sword"] or not state["wooden_pickaxe"]:
             placed = tracker.events.get("table_placed", 0)
