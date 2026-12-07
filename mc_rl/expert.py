@@ -60,6 +60,8 @@ class Expert:
         self.dig_progress = None
         self.bad_sites = set()
         self.run_heading = None
+        self.run_until = 0
+        self.run_attempted = set()
         self.run_origin = None
         self.blocked_runs = {}
         self.mine_heading = None
@@ -156,8 +158,24 @@ class Expert:
             ox, oz, since = self.run_origin
             if tick - since >= 64:
                 if math.hypot(x - ox, z - oz) < 1.8:
-                    self.blocked_runs[cell, self.run_heading] = tick + 320
+                    for angle in self.run_attempted:
+                        self.blocked_runs[cell, angle] = tick + 400
+                    self.run_until = 0
+                    ray = priv.get("ray") or {}
+                    if ray.get("type") in ("leaves","dirt","log") and ray.get("distance",9)<2 and abs(state["pitch"])<35:
+                        self.run_origin = None
+                        return "chop"
+                self.run_attempted.clear()
                 self.run_origin = None
+        if self.run_origin is None:
+            self.run_origin = (x,z,tick)
+        if self.run_heading is not None and tick < self.run_until:
+            turn = self._turn_towards(state,self.run_heading)
+            if turn:
+                return turn
+            if abs(state["pitch"])>16:
+                return "look_level"
+            return "forward" if self.mem.last_macro == "sprint_jump" else "sprint_jump"
         best = None
         for heading in range(0, 360, 30):
             angle = math.radians(heading)
@@ -182,9 +200,9 @@ class Expert:
         _, heading, length = best
         if length == 0:
             return self.wander(state,priv)
-        if heading != self.run_heading or self.run_origin is None:
-            self.run_heading = heading
-            self.run_origin = (x,z,tick)
+        self.run_heading = heading
+        self.run_until = tick + min(56, 12+length*5)
+        self.run_attempted.add(heading)
         turn = self._turn_towards(state, heading)
         if turn:
             return turn
