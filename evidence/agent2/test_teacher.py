@@ -1,6 +1,7 @@
 """Check the teacher's control decisions at required skill boundaries, without Minecraft."""
 
 import unittest
+from unittest.mock import patch
 import numpy as np
 
 from mc_rl.expert import Expert
@@ -62,6 +63,15 @@ class TeacherBoundaries(unittest.TestCase):
         action = self.choose(800, wooden_sword=1, hand="wooden_sword", x=0.5, z=0.5, yaw=0)
         self.assertIn(action, ("turn_right_big", "turn_left_big", "turn_left", "turn_right"))
         self.assertTrue(self.teacher.search_path)
+
+    def test_returns_to_a_herd_seen_before_crafting(self):
+        self.env.reset("hunt", 42)
+        grid = np.ones((9, 21, 21), dtype=np.int8)
+        self.env.priv = dict(self.env.priv, grid=grid.ravel(), entities=[], ray=None)
+        self.teacher.sighting = (15, -9, 100)
+        with patch.object(self.teacher, "explore_land", return_value="forward") as route:
+            self.assertEqual(self.choose(1200, wooden_sword=1, hand="wooden_sword", x=0, z=0), "forward")
+        self.assertEqual(route.call_args.args[-1], (15, -9))
 
     def test_torch_starts_mining_only_after_equipping_pickaxe(self):
         self.env.reset("torch", 42)

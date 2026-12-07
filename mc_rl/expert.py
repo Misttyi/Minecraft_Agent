@@ -63,6 +63,7 @@ class Expert:
         self.strip_retry = 0
         self.mine_heading = None
         self.mine_mark = None
+        self.mine_relief_until = 0
         self.coal_sites = {}
         self.ore_pickup = None
         self.search_path = deque()
@@ -889,7 +890,7 @@ class Expert:
                 dx, dy, dz = (point[j] - state[k] for j, k in enumerate(("x", "y", "z")))
                 if abs(dx) < 9 and abs(dz) < 9 and -2 < dy < 4:
                     del self.coal_sites[point]
-                elif state["ticks"] - self.coal_sites[point] < 6000:
+                elif dy <= 4 and state["ticks"] - self.coal_sites[point] < 6000:
                     deposits.append((dx, dy, dz))
         if self.ore_pickup and not state["coal"]:
             ox, oy, oz, until = self.ore_pickup
@@ -919,16 +920,23 @@ class Expert:
             if state["ticks"] >= until:
                 self.ore_pickup = None
         x, y, z = (state[k] for k in ("x", "y", "z"))
+        column = grid[:, 10, 10]
+        can_descend = y > 18 and all(v not in (1, 7, 8) for v in column[:3])
+        if state["ticks"] < self.mine_relief_until and can_descend:
+            return "dig_down"
         if self.mine_heading is None:
-            self.mine_heading = state["yaw"]
+            self.mine_heading = round(state["yaw"] / 90) * 90
         mark = self.mine_mark
         if not mark or math.dist(mark[:3], (x, y, z)) > 1.2:
             self.mine_mark = (x, y, z, state["ticks"])
         elif state["ticks"] - mark[3] >= 192:
             self.mine_heading = wrap(self.mine_heading + 90)
             self.mine_mark = (x, y, z, state["ticks"])
-            # Step into the excavated square when the player is perched on its edge.
-            return "forward_jump"
+            # A diagonal edge can block movement while the centre ray sees only air.
+            if can_descend:
+                self.mine_relief_until = state["ticks"] + 144
+                return "dig_down"
+            return "back"
         if deposits:
             point = min(deposits, key=lambda p: p[0] ** 2 + p[2] ** 2 + 1.5 * (p[1] - 1) ** 2)
             yaw, pitch, horiz = target_angles(*point)
@@ -940,13 +948,16 @@ class Expert:
                 if not turn and not aim and mineral == "coal_ore":
                     self.ore_pickup = (x + point[0], y + point[1], z + point[2], state["ticks"] + 240)
                 return turn or aim or "chop"
+            # Excavate one face at a time instead of looking through a diagonal gap.
+            if abs(point[0]) >= abs(point[2]):
+                yaw = -90 if point[0] > 0 else 90
+            else:
+                yaw = 0 if point[2] > 0 else 180
         else:
             yaw = self.mine_heading
             # Inspect successive fresh layers until a vein enters the local grid.
             # Below this level continue with a horizontal tunnel.
-            column = grid[:, 10, 10]
-            if (y > 18 and column[2] not in (1, 7, 8) and all(v not in (1, 7, 8) for v in column[:2])
-                    and (not mark or state["ticks"] - mark[3] < 144)):
+            if can_descend and (not mark or state["ticks"] - mark[3] < 144):
                 return "dig_down"
         turn = self._turn_towards(state, yaw)
         if turn:
