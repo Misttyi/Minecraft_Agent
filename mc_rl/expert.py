@@ -64,6 +64,8 @@ class Expert:
         self.blocked_runs = {}
         self.mine_heading = None
         self.mine_mark = None
+        self.coal_sites = {}
+        self.ore_pickup = None
 
     # ------------------------------------------------------------ 基础动作
     def _turn_towards(self, state, yaw_target):
@@ -587,13 +589,16 @@ class Expert:
 
     def mine_for_light(self, state, priv, tracker):
         """Pursue nearby ore through the tunnel face instead of repeatedly mining an empty shaft."""
+        ores = self._blocks(priv, ("coal_ore",))
+        for p in ores:
+            self.coal_sites[self._key(state,p)] = state["ticks"]
         if state["wooden_pickaxe"] < 1:
             if tracker.collected["log"] < 3:
                 return self.chop_toward(state, priv)
             return self.craft_chain(state, want_tools=True, tracker=tracker) or self.chop_toward(state, priv)
         if state["torch"]:
             return "place_torch"
-        if state["coal"] and state["stick"]:
+        if state["coal"] and state["stick"] and tracker.collected["cobblestone"]:
             return "craft_torch"
         if state["hand"] != "wooden_pickaxe":
             return "equip_pickaxe"
@@ -601,7 +606,21 @@ class Expert:
             return "dig_down"
         grid = np.asarray(priv["grid"]).reshape(9,21,21)
         mineral = "coal_ore" if state["cobblestone"] else "stone"
-        deposits = self._blocks(priv, (mineral,))
+        deposits = ores if mineral == "coal_ore" else self._blocks(priv, ("stone",))
+        if mineral == "coal_ore" and not ores:
+            for point in list(self.coal_sites):
+                dx,dy,dz = (point[j]-state[k] for j,k in enumerate(("x","y","z")))
+                if abs(dx)<9 and abs(dz)<9 and -2<dy<4:
+                    del self.coal_sites[point]
+                elif state["ticks"]-self.coal_sites[point]<6000:
+                    deposits.append((dx,dy,dz))
+        if self.ore_pickup and not state["coal"]:
+            ox,oz,until=self.ore_pickup
+            if state["ticks"]<until and math.hypot(ox-state["x"],oz-state["z"])>1.2 and not ores:
+                yaw=math.degrees(math.atan2(state["x"]-ox,oz-state["z"]))
+                return self._turn_towards(state,yaw) or self._go(state,priv)
+            if state["ticks"]>=until:
+                self.ore_pickup=None
         x,y,z = (state[k] for k in ("x","y","z"))
         if self.mine_heading is None:
             self.mine_heading = state["yaw"]
@@ -619,6 +638,8 @@ class Expert:
             if horiz<3.2 and abs(point[1]-1)<3.6:
                 turn = self._turn_towards(state,yaw) if horiz>0.45 else None
                 aim = self._pitch_towards(state,pitch,7)
+                if not turn and not aim and mineral=="coal_ore":
+                    self.ore_pickup=(x+point[0],z+point[2],state["ticks"]+104)
                 return turn or aim or "chop"
         else:
             yaw=self.mine_heading
