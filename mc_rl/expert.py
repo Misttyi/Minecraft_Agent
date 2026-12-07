@@ -554,8 +554,9 @@ class Expert:
         有用的量：mem.ticks（当前刻）、state["dist"]（离出生点）、priv["nearest_log"/"nearest_animal"]、
         tracker.collected / tracker.events、self.committed（已经挖下去了）。
         """
+        meal_threshold = 19 if mem.ticks >= 22600 else 17
         if state["meat"] and (state["food"] <= 12 or
-                              (state["food"] <= 17 and state["meat"] >= 2)):
+                              (state["food"] <= meal_threshold and state["meat"] >= 2)):
             return self.eat(state)
         if mem.ticks >= self.shelter_tick or self.committed:
             return self.shelter(state, tracker, priv)
@@ -580,9 +581,10 @@ class Expert:
             # Keep the three reserved logs intact while using the existing recipes.
             step = self.craft_chain(dict(state, log=0), want_tools=True, tracker=tracker)
             return step or self.chop_toward(state, priv)
-        goal = 5 if mem.ticks >= 6000 else 2
+        herd_in_reach = any(e["name"] in ("Cow", "Pig") for e in (priv or {}).get("entities", []))
+        goal = 5 if mem.ticks >= 6000 or herd_in_reach else 2
         if state["meat"] < goal:
             return self.hunt(state, priv)
-        if tracker.max_dist < 32 or state["food"] == 20:
+        if tracker.max_dist < 32:
             return self.sprint_jump(state, priv)
         return self.wander(state, priv)

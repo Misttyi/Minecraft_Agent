@@ -1,4 +1,5 @@
 """Collect complete natural episodes with the project TaskEnv, one file per world and task."""
+
 import argparse
 import json
 from pathlib import Path
@@ -27,10 +28,18 @@ def observed_factory(packet):
 
     class Entities(base_entities):
         def from_hero(self, info):
-            packet[:] = [dict(id=str(e["id"]), name=e["name"], life=float(e["life"]),
-                              x=float(e["x"]), y=float(e["y"]), z=float(e["z"]))
-                         for e in info.get("priv_entities", []) if e.get("id")
-                         and e.get("name") in ("Cow", "Pig") and e.get("life") is not None]
+            packet[:] = [
+                dict(
+                    id=str(e["id"]),
+                    name=e["name"],
+                    life=float(e["life"]),
+                    x=float(e["x"]),
+                    y=float(e["y"]),
+                    z=float(e["z"]),
+                )
+                for e in info.get("priv_entities", [])
+                if e.get("id") and e.get("name") in ("Cow", "Pig") and e.get("life") is not None
+            ]
             return super().from_hero(info)
 
     class ObservedSpec(SurviveDayEnvSpec):
@@ -38,8 +47,13 @@ def observed_factory(packet):
             return super().create_observables() + [grid(), Entities(), ray()]
 
     def factory(seed):
-        return SurviveDayWrapper(ObservedSpec(world_seed=seed).make(), action_repeat=8,
-                                 strip_reward=False, max_episode_steps=MAX_EPISODE_STEPS)
+        return SurviveDayWrapper(
+            ObservedSpec(world_seed=seed).make(),
+            action_repeat=8,
+            strip_reward=False,
+            max_episode_steps=MAX_EPISODE_STEPS,
+        )
+
     return factory
 
 
@@ -48,8 +62,17 @@ def extras(env, packet):
     priv = env.priv or {}
     names = ("cobblestone", "sealed", "air", "table_near", "dist", "raw_meat")
     frame = {k: float(st[k]) for k in names}
-    frame.update(livestock=list(packet), remembered_prey=env.expert.sighting, shaft=env.expert.shaft_depth(st),
-                 table_pos=env.mem.table_pos, targets=priv.get("entities", []))
+    if priv.get("grid") is not None:
+        from mc_rl.privileged import grid_index
+
+        frame["overhead"] = [int(priv["grid"][grid_index(0, h, 0)]) for h in (2, 3, 4)]
+    frame.update(
+        livestock=list(packet),
+        remembered_prey=env.expert.sighting,
+        shaft=env.expert.shaft_depth(st),
+        table_pos=env.mem.table_pos,
+        targets=priv.get("entities", []),
+    )
     return frame
 
 
@@ -83,9 +106,12 @@ def collect(kind, seed, tasks):
                 env.trace[-1].update(extras(env, packet))
             ep = info["episode"]
             if kind == "minerl":
-                np.savez_compressed(folder / (stem + ".npz"), **{k: np.stack(v) for k,v in rows.items()})
-            save_replay(str(EVIDENCE if kind == "minerl" else folder), stem,
-                        dict(trace=env.trace, frames=np.stack(env.frames), episode=ep, seed=seed))
+                np.savez_compressed(folder / (stem + ".npz"), **{k: np.stack(v) for k, v in rows.items()})
+            save_replay(
+                str(EVIDENCE if kind == "minerl" else folder),
+                stem,
+                dict(trace=env.trace, frames=np.stack(env.frames), episode=ep, seed=seed),
+            )
             marker.write_text(json.dumps(ep) + "\n", encoding="utf8")
             print(stem, ep["success"], ep["survival_steps"], ep["score"], ep["milestones"], flush=True)
     finally:
@@ -99,4 +125,3 @@ if __name__ == "__main__":
     p.add_argument("tasks", nargs="+")
     args = p.parse_args()
     collect(args.kind, args.seed, args.tasks)
-
