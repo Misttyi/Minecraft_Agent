@@ -718,12 +718,26 @@ class Expert:
                 elif state["ticks"] - self.coal_sites[point] < 6000:
                     deposits.append((dx, dy, dz))
         if self.ore_pickup and not state["coal"]:
-            ox, oz, until = self.ore_pickup
-            if state["ticks"] < until and math.hypot(ox - state["x"], oz - state["z"]) > 1.2 and not ores:
-                yaw = math.degrees(math.atan2(state["x"] - ox, oz - state["z"]))
-                return self._turn_towards(state, yaw) or self._go(state, priv)
-            if state["ticks"] >= until:
-                self.ore_pickup = None
+            ox, oy, oz, until = self.ore_pickup
+            drops = [e for e in priv["entities"] if e["name"] == "item" and
+                     math.dist((state["x"]+e["dx"],state["y"]+e["dy"],state["z"]+e["dz"]),
+                               (ox,oy,oz)) < 2.6]
+            if state["ticks"] < until and drops:
+                target=min(drops,key=lambda e:e["dx"]**2+e["dz"]**2+e["dy"]**2)
+                dx,dy,dz=(target[k] for k in ("dx","dy","dz"))
+                yaw,_,dist=target_angles(dx,dy,dz)
+                turn=self._turn_towards(state,yaw)
+                if turn and dist>0.5:
+                    return turn
+                ray=priv.get("ray") or {}
+                if self.mem.last_macro in ("forward","forward_jump") and state["stuck"]>=2:
+                    if ray.get("type") in ("stone","dirt","coal_ore") and ray["distance"]<3:
+                        return "chop"
+                    if state["pitch"]<25 and dy<0.75:
+                        return "look_down"
+                return "forward_jump" if dy>0.6 else "forward"
+            if state["ticks"]>=until:
+                self.ore_pickup=None
         x, y, z = (state[k] for k in ("x", "y", "z"))
         if self.mine_heading is None:
             self.mine_heading = state["yaw"]
@@ -742,7 +756,7 @@ class Expert:
                 turn = self._turn_towards(state, yaw) if horiz > 0.45 else None
                 aim = self._pitch_towards(state, pitch, 7)
                 if not turn and not aim and mineral == "coal_ore":
-                    self.ore_pickup = (x + point[0], z + point[2], state["ticks"] + 104)
+                    self.ore_pickup = (x + point[0], y + point[1], z + point[2], state["ticks"] + 240)
                 return turn or aim or "chop"
         else:
             yaw = self.mine_heading
