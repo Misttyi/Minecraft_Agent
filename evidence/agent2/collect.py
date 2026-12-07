@@ -105,7 +105,7 @@ def record_episode(env, packet, obs, kind, folder, stem, marker, revision):
         stem,
         dict(trace=env.trace, frames=np.stack(env.frames), episode=ep, seed=seed),
     )
-    marker.write_text(json.dumps(ep) + "\n", encoding="utf8")
+    marker.write_bytes((json.dumps(ep) + "\n").encode("utf8"))
     print(stem, ep["success"], ep["survival_steps"], ep["score"], ep["milestones"], flush=True)
 
 

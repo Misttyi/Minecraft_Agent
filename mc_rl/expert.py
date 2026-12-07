@@ -151,54 +151,61 @@ class Expert:
 
     def follow_running_strip(self, state, grid):
         """Use a measured level stretch in both directions; abandon it if position stops changing."""
-        x,y,z = (state[k] for k in ("x","y","z"))
-        tick=state["ticks"]
-        if not self.running_strip and tick>=self.strip_retry and abs(y-round(y))<0.12:
+        x, y, z = (state[k] for k in ("x", "y", "z"))
+        tick = state["ticks"]
+        if not self.running_strip and tick >= self.strip_retry and abs(y - round(y)) < 0.12:
             best = None
-            for dx,dz in ((1,0),(0,1),(1,1),(1,-1)):
-                ends=[]
-                for side in (-1,1):
-                    length=0
-                    for step in range(1,10):
-                        nx,nz=dx*side*step,dz*side*step
-                        col=grid[:,10+nz,10+nx]
-                        if col[2] in (1,7,8,3) or any(col[h]!=1 for h in (3,4,5)):
+            for dx, dz in ((1, 0), (0, 1), (1, 1), (1, -1)):
+                ends = []
+                for side in (-1, 1):
+                    length = 0
+                    for step in range(1, 10):
+                        nx, nz = dx * side * step, dz * side * step
+                        col = grid[:, 10 + nz, 10 + nx]
+                        if col[2] in (1, 7, 8, 3) or any(col[h] != 1 for h in (3, 4, 5)):
                             break
                         if dx and dz:
-                            cross=grid[:,10+nz,10+nx-dx*side]
-                            if cross[2] in (1,7,8,3) or any(cross[h]!=1 for h in (3,4)):
+                            cross = grid[:, 10 + nz, 10 + nx - dx * side]
+                            if cross[2] in (1, 7, 8, 3) or any(cross[h] != 1 for h in (3, 4)):
                                 break
-                        length=step
-                    ends.append(max(0,length-1)*side)
-                width=(ends[1]-ends[0])*math.hypot(dx,dz)
-                if width>=7 and (not best or width>best[0]):
-                    best=(width,[(math.floor(x)+0.5+dx*n,math.floor(z)+0.5+dz*n) for n in ends])
+                        length = step
+                    ends.append(max(0, length - 1) * side)
+                width = (ends[1] - ends[0]) * math.hypot(dx, dz)
+                if width >= 7 and (not best or width > best[0]):
+                    best = (
+                        width,
+                        [(math.floor(x) + 0.5 + dx * n, math.floor(z) + 0.5 + dz * n) for n in ends],
+                    )
             if best:
-                a,b=best[1]
-                self.running_strip=dict(points=(a,b),side=int(math.dist((x,z),b)>math.dist((x,z),a)),
-                                        nearest=float("inf"),since=tick)
+                a, b = best[1]
+                self.running_strip = dict(
+                    points=(a, b),
+                    side=int(math.dist((x, z), b) > math.dist((x, z), a)),
+                    nearest=float("inf"),
+                    since=tick,
+                )
             else:
-                self.strip_retry=tick+48
-        route=self.running_strip
+                self.strip_retry = tick + 48
+        route = self.running_strip
         if route:
-            tx,tz=route["points"][route["side"]]
-            dist=math.hypot(tx-x,tz-z)
-            if dist<1.6:
-                route["side"]=1-route["side"]
-                route["nearest"],route["since"]=float("inf"),tick
-                tx,tz=route["points"][route["side"]]
-            elif dist<route["nearest"]-0.4:
-                route["nearest"],route["since"]=dist,tick
-            elif tick-route["since"]>88:
-                self.running_strip=None
-                self.strip_retry=tick+160
+            tx, tz = route["points"][route["side"]]
+            dist = math.hypot(tx - x, tz - z)
+            if dist < 1.6:
+                route["side"] = 1 - route["side"]
+                route["nearest"], route["since"] = float("inf"), tick
+                tx, tz = route["points"][route["side"]]
+            elif dist < route["nearest"] - 0.4:
+                route["nearest"], route["since"] = dist, tick
+            elif tick - route["since"] > 88:
+                self.running_strip = None
+                self.strip_retry = tick + 160
                 return None
-            turn=self._turn_towards(state,math.degrees(math.atan2(x-tx,tz-z)))
+            turn = self._turn_towards(state, math.degrees(math.atan2(x - tx, tz - z)))
             if turn:
                 return turn
-            if abs(state["pitch"])>16:
+            if abs(state["pitch"]) > 16:
                 return "look_level"
-            return "forward" if self.mem.last_macro=="sprint_jump" else "sprint_jump"
+            return "forward" if self.mem.last_macro == "sprint_jump" else "sprint_jump"
         return None
 
     def run_with_meat(self, state, priv):
@@ -206,7 +213,7 @@ class Expert:
         if (priv or {}).get("grid") is None:
             return self.sprint_jump(state, priv)
         grid = np.asarray(priv["grid"]).reshape(9, 21, 21)
-        move = self.follow_running_strip(state,grid)
+        move = self.follow_running_strip(state, grid)
         if move:
             return move
         x, z, tick = state["x"], state["z"], state["ticks"]
@@ -776,25 +783,31 @@ class Expert:
                     deposits.append((dx, dy, dz))
         if self.ore_pickup and not state["coal"]:
             ox, oy, oz, until = self.ore_pickup
-            drops = [e for e in priv["entities"] if e["name"] == "item" and
-                     math.dist((state["x"]+e["dx"],state["y"]+e["dy"],state["z"]+e["dz"]),
-                               (ox,oy,oz)) < 2.6]
+            drops = [
+                e
+                for e in priv["entities"]
+                if e["name"] == "item"
+                and math.dist(
+                    (state["x"] + e["dx"], state["y"] + e["dy"], state["z"] + e["dz"]), (ox, oy, oz)
+                )
+                < 2.6
+            ]
             if state["ticks"] < until and drops:
-                target=min(drops,key=lambda e:e["dx"]**2+e["dz"]**2+e["dy"]**2)
-                dx,dy,dz=(target[k] for k in ("dx","dy","dz"))
-                yaw,_,dist=target_angles(dx,dy,dz)
-                turn=self._turn_towards(state,yaw)
-                if turn and dist>0.5:
+                target = min(drops, key=lambda e: e["dx"] ** 2 + e["dz"] ** 2 + e["dy"] ** 2)
+                dx, dy, dz = (target[k] for k in ("dx", "dy", "dz"))
+                yaw, _, dist = target_angles(dx, dy, dz)
+                turn = self._turn_towards(state, yaw)
+                if turn and dist > 0.5:
                     return turn
-                ray=priv.get("ray") or {}
-                if self.mem.last_macro in ("forward","forward_jump") and state["stuck"]>=2:
-                    if ray.get("type") in ("stone","dirt","coal_ore") and ray["distance"]<3:
+                ray = priv.get("ray") or {}
+                if self.mem.last_macro in ("forward", "forward_jump") and state["stuck"] >= 2:
+                    if ray.get("type") in ("stone", "dirt", "coal_ore") and ray["distance"] < 3:
                         return "chop"
-                    if state["pitch"]<25 and dy<0.75:
+                    if state["pitch"] < 25 and dy < 0.75:
                         return "look_down"
-                return "forward_jump" if dy>0.6 else "forward"
-            if state["ticks"]>=until:
-                self.ore_pickup=None
+                return "forward_jump" if dy > 0.6 else "forward"
+            if state["ticks"] >= until:
+                self.ore_pickup = None
         x, y, z = (state[k] for k in ("x", "y", "z"))
         if self.mine_heading is None:
             self.mine_heading = state["yaw"]
