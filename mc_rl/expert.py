@@ -28,6 +28,46 @@ def target_angles(dx, dy, dz):
     return yaw, pitch, horiz
 
 
+def block_at(grid, state, cell):
+    x, y, z = (v - math.floor(state[k]) for v, k in zip(cell, ("x", "y", "z")))
+    if -10 <= x <= 10 and -3 <= y <= 5 and -10 <= z <= 10:
+        return int(grid[y + 3, z + 10, x + 10])
+    return None
+
+
+def sight_cells(state, yaw, pitch, reach=REACH):
+    """Traverse actual voxels from the eye, in order, including their entry distances."""
+    yaw, pitch = math.radians(yaw), math.radians(pitch)
+    direction = (-math.sin(yaw) * math.cos(pitch), -math.sin(pitch), math.cos(yaw) * math.cos(pitch))
+    eye = (state["x"], state["y"] + EYE, state["z"])
+    cell = [math.floor(v) for v in eye]
+    step = [1 if v > 0 else -1 for v in direction]
+    stride = [1 / abs(v) if abs(v) > 1e-9 else math.inf for v in direction]
+    edges = [(cell[i] + int(step[i] > 0) - eye[i]) / v if abs(v) > 1e-9 else math.inf
+             for i, v in enumerate(direction)]
+    distance = 0.0
+    while distance <= reach:
+        yield tuple(cell), distance
+        distance = min(edges)
+        for i in range(3):
+            if edges[i] <= distance + 1e-9:
+                cell[i] += step[i]
+                edges[i] += stride[i]
+
+
+def aimed_block(state, priv):
+    ray = (priv or {}).get("ray") or {}
+    if ray.get("hit") != "block" or ray["distance"] > REACH or priv.get("grid") is None:
+        return None
+    from mc_rl.privileged import CODE_NAMES
+    grid = np.asarray(priv["grid"]).reshape(9, 21, 21)
+    for cell, _ in sight_cells(state, state["yaw"], state["pitch"]):
+        code = block_at(grid, state, cell)
+        if code != 1:
+            return cell if CODE_NAMES.get(code) == ray["type"] else None
+    return None
+
+
 class Expert:
     def __init__(self, seed=0, eat_below=15, shelter_tick=10800, hunt_until=9000, safe_shelter_tick=2400):
         self.rng = np.random.default_rng(seed)
@@ -70,6 +110,11 @@ class Expert:
         self.last_mine_stall = None
         self.coal_sites = {}
         self.ore_pickup = None
+        self.torch_attempt = None
+        self.meal_attempt = None
+        self.meal_failures = 0
+        self.ore_target = None
+        self.shaft_ledge = None
         self.search_path = deque()
         self.search_visits = {}
         self.blocked_steps = {}
@@ -301,26 +346,35 @@ class Expert:
 
     # ------------------------------------------------------------ 技能
     def _key(self, state, point):
-        return (round(state["x"] + point[0]), round(state["y"] + point[1]), round(state["z"] + point[2]))
+        return tuple(math.floor(state[k] + v) for k, v in zip(("x", "y", "z"), point))
 
     def chop_toward(self, state, priv, kinds=("log",)):
         """走到最近的可达目标方块前，对准并砍。没有进展的目标拉黑，被挡住就砍掉挡路的方块。"""
         ray = (priv or {}).get("ray")
-        if ray and ray["hit"] == "block" and ray["type"] in kinds and ray["distance"] <= REACH:
-            self.chops += 1
-            if self.chops > 10 and self.target is not None:
-                self.blacklist.add(self.target)
-                self.target = None
-                self.chops = 0
-                return "turn_right_big"
-            return "chop"
         gained = state["log"] + state["cobblestone"] + state["coal"]
         if gained > self.last_gain:
-            self.attempts.clear()  # 拿到东西了：之前的尝试计数清零
+            self.attempts.clear()
+            self.chops = 0
         self.last_gain = gained
-        points = (priv or {}).get("logs") if kinds == ("log",) else self._blocks(priv, kinds)
+        if ray and ray["hit"] == "block" and ray["type"] in kinds and ray["distance"] <= REACH:
+            key = aimed_block(state, priv)
+            if key is None:
+                # The mock and gridless observations still provide a ray distance.
+                cells = sight_cells(state, state["yaw"], state["pitch"], ray["distance"] + 0.02)
+                key = list(cells)[-1][0]
+            if self.target != key:
+                self.target, self.chops, self.no_progress = key, 0, 0
+                self.best_dist = ray["distance"]
+            self.chops += 1
+            self.attempts[key] += 1
+            if self.chops <= 10 and self.attempts[key] <= 30 and key not in self.blacklist:
+                return "chop"
+            self.blacklist.add(key)
+        points = (priv or {}).get("logs") if kinds == ("log",) else self._blocks(priv, kinds, state)
         reachable = [p for p in (points or []) if -0.5 <= p[1] <= 3.6 and self._key(state, p) not in self.blacklist]
         if not reachable:
+            if ray and ray.get("type") in kinds and self.target in self.blacklist:
+                return "turn_right_big"
             if self.task.name in ("eat", "hunt", "torch"):
                 return self.explore_land(state, priv)
             return self.wander(state, priv)
@@ -368,7 +422,7 @@ class Expert:
             return "chop"
         return "forward" if self.chops % 5 == 4 else "chop"
 
-    def _blocks(self, priv, kinds):
+    def _blocks(self, priv, kinds, state=None):
         from mc_rl.privileged import CODE_NAMES, GRID_MIN, GRID_SHAPE
 
         grid = (priv or {}).get("grid")
@@ -376,12 +430,14 @@ class Expert:
             return []
         codes = [code for code, name in CODE_NAMES.items() if name in kinds]
         out = []
-        for flat in np.nonzero(np.isin(grid, codes))[0]:
+        off = priv.get("grid_offset")
+        if off is None:
+            off = tuple(math.floor(state[k]) - state[k] for k in ("x", "y", "z")) if state else (0, 0, 0)
+        for flat in np.flatnonzero(np.isin(grid, codes)):
             flat = int(flat)
             x = flat % GRID_SHAPE[0]
             z = (flat // GRID_SHAPE[0]) % GRID_SHAPE[2]
             y = flat // (GRID_SHAPE[0] * GRID_SHAPE[2])
-            off = (priv or {}).get("grid_offset", (0.0, 0.0, 0.0))
             out.append((x + GRID_MIN[0] + 0.5 + off[0], y + GRID_MIN[1] + 0.5 + off[1], z + GRID_MIN[2] + 0.5 + off[2]))
         return out
 
@@ -564,10 +620,16 @@ class Expert:
         drops = [e for e in entities if e["name"] in ("beef", "porkchop")]
         animals = [e for e in entities if e["name"] in ("Cow", "Pig")]
         ray = (priv or {}).get("ray")
-        if ray and ray["hit"] == "entity" and ray["type"] in ("Cow", "Pig") and ray["distance"] <= 3.2:
+        if not drops and ray and ray["hit"] == "entity" and ray["type"] in ("Cow", "Pig") and ray["distance"] <= 3.2:
+            seen = [e for e in animals if e["name"] == ray["type"]]
+            if seen:
+                prey = min(seen, key=lambda e: math.hypot(e["dx"], e["dz"]))
+                self.sighting = state["x"] + prey["dx"], state["z"] + prey["dz"], state["ticks"]
             return "attack"
         if self.sighting and state["ticks"] - self.sighting[2] < 180:
-            drops += [e for e in entities if e["name"] == "item" and math.hypot(e["dx"], e["dz"]) < 6]
+            sx, sz, _ = self.sighting
+            drops += [e for e in entities if e["name"] == "item" and math.hypot(e["dx"], e["dz"]) < 6
+                      and math.hypot(state["x"] + e["dx"] - sx, state["z"] + e["dz"] - sz) < 3]
         targets = drops or animals
         if not targets:
             self.chase_progress = None
@@ -584,7 +646,8 @@ class Expert:
                 self.sighting = None
             return self.explore_land(state, priv)
         target = min(targets, key=lambda e: math.hypot(e["dx"], e["dz"]))
-        self.sighting = (state["x"] + target["dx"], state["z"] + target["dz"], state["ticks"])
+        if target in animals:
+            self.sighting = (state["x"] + target["dx"], state["z"] + target["dz"], state["ticks"])
         yaw, pitch, horiz = target_angles(target["dx"], target["dy"] + 0.6, target["dz"])
         if target in animals and (priv or {}).get("grid") is not None and horiz > 3:
             # Keep a moving prey's position current, but measure progress toward it over time.
@@ -624,6 +687,18 @@ class Expert:
     def eat(self, state):
         if state["hand"] not in MEAT_ITEMS or state.get(state["hand"], 0) < 1:
             return "equip_meat"
+        if self.meal_attempt:
+            tick, meat, food = self.meal_attempt
+            if self.mem.last_macro == "eat" and 0 < state["ticks"] - tick <= 40:
+                unchanged = state["meat"] >= meat and state["food"] <= food
+                self.meal_failures = self.meal_failures + 1 if unchanged else 0
+            elif state["ticks"] != tick:
+                self.meal_failures = 0
+        if self.meal_failures >= 2:
+            self.meal_failures = 0
+            self.meal_attempt = None
+            return "look_up" if state["pitch"] > -75 else "turn_right_big"
+        self.meal_attempt = state["ticks"], state["meat"], state["food"]
         return "eat"
 
     def craft_chain(self, state, want_tools=False, want_table_placed=True, tracker=None):
@@ -708,11 +783,131 @@ class Expert:
             return None
         return int(grid[grid_index(0, -1, 0)])
 
+    def chip_from_ledge(self, state, priv, grid, target, protected):
+        """Aim from a stationary ledge. Even after the target breaks, the beam must miss both floors."""
+        desired, _, _ = target_angles(target[0] + .5 - state["x"], target[1] + .5 - state["y"],
+                                      target[2] + .5 - state["z"])
+        center = round(wrap(desired - state["yaw"]) / 15)
+        choices = []
+        for offset in (0, 1, -1, 2, -2, 3, -3):
+            yaw = state["yaw"] + 15 * (center + offset)
+            for step in range(-12, 13):
+                pitch = state["pitch"] + 15 * step
+                if not -90 <= pitch <= 90:
+                    continue
+                cells = list(sight_cells(state, yaw, pitch, 5.5))
+                if any(cell in protected for cell, _ in cells):
+                    continue
+                for i, (cell, dist) in enumerate(cells):
+                    if dist > REACH or block_at(grid, state, cell) != 1:
+                        break
+                if cell != target or dist > REACH or i + 1 >= len(cells):
+                    continue
+                length = cells[i + 1][1] - dist
+                if length < 0.18:
+                    continue
+                effort = abs(wrap(yaw - state["yaw"])) + abs(pitch - state["pitch"])
+                choices.append((effort, -length, yaw, pitch))
+        if not choices:
+            return None
+        _, _, yaw, pitch = min(choices)
+        turn = self._turn_towards(state, yaw) or self._pitch_towards(state, pitch, 7)
+        if turn:
+            return turn
+        return "chop" if aimed_block(state, priv) == target else None
+
+    def finish_shaft(self, state, priv, grid):
+        """Stand beside the original shaft to clear its last layers without falling while attacking."""
+        plan = self.shaft_ledge
+        sx, floor, sz = plan["start"]
+        bottom = plan["bottom"]
+        cell = math.floor(state["x"]), math.floor(state["z"])
+        origin = sx, sz
+
+        def walk_to(x, z):
+            yaw, _, _ = target_angles(x + .5 - state["x"], 0, z + .5 - state["z"])
+            return self._turn_towards(state, yaw) or "forward"
+
+        def safe_stop():
+            if cell != origin:
+                if any(block_at(grid, state, (sx, h, sz)) in (2, 4, 5, 6, 9)
+                       for h in range(bottom - 1, floor)):
+                    return walk_to(sx, sz)
+                return "sneak"
+            if state["dirt"] + state["cobblestone"] and not (state["sealed"] and state["sky"] < .5):
+                return "seal_above"
+            return "sneak"
+
+        if block_at(grid, state, (sx, bottom - 1, sz)) not in (2, 4, 5, 6, 9):
+            return safe_stop()
+        if all(block_at(grid, state, (sx, h, sz)) == 1 for h in range(bottom, floor)):
+            if cell != origin:
+                return walk_to(sx, sz)
+            if state["y"] > bottom + .05:
+                return "sneak"  # let the player land before attempting the cap
+            self.shaft_ledge = None
+            return None
+        if state["ticks"] - plan["since"] >= 720:
+            return safe_stop()
+        for dx, dz in plan["directions"]:
+            px, pz = sx + dx, sz + dz
+            if (px, pz) in plan["unusable"]:
+                continue
+            platform = (px, floor - 1, pz)
+            protected = (platform, (sx, bottom - 1, sz))
+            if block_at(grid, state, platform) not in (2, 4, 5, 6, 9):
+                plan["unusable"].add((px, pz))
+                continue
+            if cell == origin:
+                for h in (floor + 1, floor):
+                    target = px, h, pz
+                    code = block_at(grid, state, target)
+                    if code == 1:
+                        continue
+                    if code in (2, 3, 4, 5, 6, 9):
+                        move = self.chip_from_ledge(state, priv, grid, target, protected)
+                        if move:
+                            return move
+                    plan["unusable"].add((px, pz))
+                    break
+                else:
+                    return walk_to(px, pz)
+            elif cell == (px, pz):
+                for h in range(floor - 1, bottom - 1, -1):
+                    target = sx, h, sz
+                    code = block_at(grid, state, target)
+                    if code != 1:
+                        if code in (2, 3, 4, 5, 6, 9):
+                            move = self.chip_from_ledge(state, priv, grid, target, protected)
+                            if move:
+                                return move
+                        plan["unusable"].add((px, pz))
+                        return walk_to(sx, sz)
+            else:
+                return walk_to(sx, sz)
+        return safe_stop()
+
     def shelter(self, state, tracker, priv=None):
         """原地挖 3 格竖井并封顶。脚下是沙子、石头、水时先走到泥土地上（徒手挖不出能封顶的方块）。"""
         depth = self.shaft_depth(state)
         seal_blocks = state["dirt"] + state["cobblestone"]
         cell = (math.floor(state["x"]), math.floor(state["z"]))
+        if self.shaft_anchor and (priv or {}).get("grid") is not None:
+            grid = np.asarray(priv["grid"]).reshape(9, 21, 21)
+            sx, top, sz = (math.floor(v + 1e-7) for v in self.shaft_anchor)
+            bottom = top - 3
+            if (not self.shaft_ledge and cell == (sx, sz) and depth is not None
+                    and 0.95 <= depth < 2.95 and abs(state["y"] - round(state["y"])) < .05):
+                support = block_at(grid, state, (sx, bottom - 1, sz))
+                if support not in (5, 6) or state["hand"] == "wooden_pickaxe":
+                    directions = sorted(((1, 0), (-1, 0), (0, 1), (0, -1)), key=lambda d:
+                                        abs(wrap(target_angles(d[0], 0, d[1])[0] - state["yaw"])))
+                    self.shaft_ledge = dict(start=(sx, round(state["y"]), sz), bottom=bottom,
+                                            directions=directions, unusable=set(), since=state["ticks"])
+            if self.shaft_ledge:
+                move = self.finish_shaft(state, priv, grid)
+                if move:
+                    return move
         if depth is not None and depth < 2.95:
             old, since = self.dig_progress or (0.0, state["ticks"])
             if depth > old + 0.25:
@@ -738,6 +933,10 @@ class Expert:
             stone_site = solid_site and state["wooden_pickaxe"] and seal_blocks > 0
             if stone_site and state["hand"] != "wooden_pickaxe":
                 return "equip_pickaxe"
+            if ground is not None:
+                column = np.asarray(priv["grid"]).reshape(9, 21, 21)[:3, 10, 10]
+                if any(v in (1, 7, 8) for v in column):
+                    self.bad_sites.add(cell)
             if ground is not None and ((ground != 4 and not stone_site) or cell in self.bad_sites):
                 grid = np.asarray(priv["grid"]).reshape(9, 21, 21)
                 if stalled:
@@ -753,7 +952,8 @@ class Expert:
                             continue
                         for foot in (3, 4, 2):
                             col = grid[:, 10 + dz, 10 + dx]
-                            if col[foot - 1] == 4 and col[foot] == 1 and col[foot + 1] == 1:
+                            if (col[foot - 1] == 4 and col[foot] == 1 and col[foot + 1] == 1
+                                    and all(v not in (1, 7, 8) for v in col[max(0, foot - 3):foot])):
                                 sites.append((dx * dx + dz * dz + 4 * abs(foot - 3), dx, foot, dz))
                                 break
                 if sites:
@@ -866,7 +1066,7 @@ class Expert:
             if state["cobblestone"] < 8:
                 if state["hand"] != "wooden_pickaxe":
                     return "equip_pickaxe"
-                reachable = [p for p in self._blocks(priv, ("stone",))
+                reachable = [p for p in self._blocks(priv, ("stone",), state)
                              if -0.5 <= p[1] <= 3.6 and math.hypot(p[0], p[2]) < 4
                              and self._key(state, p) not in self.blacklist]
                 if reachable:
@@ -900,32 +1100,65 @@ class Expert:
             return turn
         return self._go(state, priv)
 
+    def coal_observation(self, state, priv, last_macro):
+        """Compare the aimed ore voxel after an executed action. Item entities have no coal ID."""
+        if self.ore_target is None or (priv or {}).get("grid") is None:
+            return {}
+        cell, tick, inventory = self.ore_target
+        if last_macro not in ("dig_down", "chop") or not 0 < state["ticks"] - tick <= 48:
+            return {}
+        grid = np.asarray(priv["grid"]).reshape(9, 21, 21)
+        code = block_at(grid, state, cell)
+        center = tuple(v + 0.5 for v in cell)
+        drops = sum(e["name"] == "item" and math.dist(
+            tuple(state[k] + e["d" + k] for k in ("x", "y", "z")), center) < 2.6
+            for e in priv.get("entities", []))
+        return dict(cell=cell, block_after=code, ore_removed=code == 1,
+                    nearby_items=drops, coal_delta=int(state["coal"] - inventory))
+
     def mine_for_light(self, state, priv, tracker):
         """Pursue nearby ore through the tunnel face instead of repeatedly mining an empty shaft."""
-        ores = self._blocks(priv, ("coal_ore",))
+        observed = self.coal_observation(state, priv, self.mem.last_macro)
+        if observed.get("ore_removed") and not state["coal"]:
+            self.ore_pickup = tuple(v + 0.5 for v in observed["cell"]) + (state["ticks"] + 144,)
+        self.ore_target = None
+        if state["coal"]:
+            self.ore_pickup = None
+        ores = self._blocks(priv, ("coal_ore",), state)
         for p in ores:
             self.coal_sites[self._key(state, p)] = state["ticks"]
+        if state["torch"]:
+            if self.torch_attempt:
+                tick, stock = self.torch_attempt
+                if (self.mem.last_macro == "place_torch" and 0 < state["ticks"] - tick <= 16
+                        and state["torch"] >= stock):
+                    self.torch_attempt = None
+                    return "turn_right_big"
+            self.torch_attempt = state["ticks"], state["torch"]
+            return "place_torch"
         if state["wooden_pickaxe"] < 1:
             if tracker.collected["log"] < 3:
                 return self.chop_toward(state, priv)
             return self.craft_chain(state, want_tools=True, tracker=tracker) or self.chop_toward(
                 state, priv
             )
-        if state["torch"]:
-            return "place_torch"
         if state["coal"] and state["stick"] and tracker.collected["cobblestone"]:
             return "craft_torch"
+        if state["coal"] and not state["stick"]:
+            if state["planks"] >= 2:
+                return "craft_stick"
+            return "craft_planks" if state["log"] else self.chop_toward(state, priv)
         if state["hand"] != "wooden_pickaxe":
             return "equip_pickaxe"
         if not priv or priv.get("grid") is None:
             return "dig_down"
         grid = np.asarray(priv["grid"]).reshape(9, 21, 21)
         mineral = "coal_ore" if state["cobblestone"] else "stone"
-        deposits = ores if mineral == "coal_ore" else self._blocks(priv, ("stone",))
+        deposits = ores if mineral == "coal_ore" else self._blocks(priv, ("stone",), state)
         if mineral == "coal_ore" and not ores:
             for point in list(self.coal_sites):
-                dx, dy, dz = (point[j] - state[k] for j, k in enumerate(("x", "y", "z")))
-                if abs(dx) < 9 and abs(dz) < 9 and -2 < dy < 4:
+                dx, dy, dz = (point[j] + 0.5 - state[k] for j, k in enumerate(("x", "y", "z")))
+                if block_at(grid, state, point) is not None or state["ticks"] - self.coal_sites[point] >= 6000:
                     del self.coal_sites[point]
                 elif dy <= 4 and state["ticks"] - self.coal_sites[point] < 6000:
                     deposits.append((dx, dy, dz))
@@ -940,6 +1173,11 @@ class Expert:
                 )
                 < 2.6
             ]
+            if state["ticks"] < until and not drops and abs(oy - state["y"]) < 1.5:
+                dx, dz = ox - state["x"], oz - state["z"]
+                if 0.8 < math.hypot(dx, dz) <= 3.5 and not self._hazard_ahead(state, priv):
+                    yaw, _, _ = target_angles(dx, 0, dz)
+                    return self._turn_towards(state, yaw) or self._go(state, priv)
             if state["ticks"] < until and drops:
                 target = min(drops, key=lambda e: e["dx"] ** 2 + e["dz"] ** 2 + e["dy"] ** 2)
                 dx, dy, dz = (target[k] for k in ("dx", "dy", "dz"))
@@ -983,15 +1221,22 @@ class Expert:
         if state["ticks"] < self.mine_bypass_until:
             yaw = self.mine_heading
         elif deposits:
-            point = min(deposits, key=lambda p: p[0] ** 2 + p[2] ** 2 + 1.5 * (p[1] - 1) ** 2)
+            def mining_cost(p):
+                cost = p[0] ** 2 + p[2] ** 2 + 1.5 * (p[1] - 1) ** 2
+                if mineral == "coal_ore":
+                    cx, cy, cz = self._key(state, p)
+                    faces = ((1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1), (0, 0, -1))
+                    exposed = any(block_at(grid, state, (cx+i, cy+j, cz+k)) == 1 for i, j, k in faces)
+                    if not exposed:
+                        cost += 12
+                return cost
+            point = min(deposits, key=mining_cost)
             yaw, pitch, horiz = target_angles(*point)
             if horiz < 1.1 and point[1] < -0.8 and self._ground(priv) not in (1, 7, 8):
                 return "dig_down"
             if horiz < 3.2 and abs(point[1] - 1) < 3.6:
                 turn = self._turn_towards(state, yaw) if horiz > 0.45 else None
                 aim = self._pitch_towards(state, pitch, 9)
-                if not turn and not aim and mineral == "coal_ore":
-                    self.ore_pickup = (x + point[0], y + point[1], z + point[2], state["ticks"] + 240)
                 return turn or aim or "chop"
             # Excavate one face at a time instead of looking through a diagonal gap.
             if abs(point[0]) >= abs(point[2]):
@@ -1032,7 +1277,7 @@ class Expert:
     def act(self, state, priv, mem, tracker):
         name = self.task.name
         self.mem = mem
-        if name in ("hunt", "eat", "torch") and (priv or {}).get("grid") is not None:
+        if name in ("hunt", "eat", "torch", "survive_day", "nightfall", "shelter") and (priv or {}).get("grid") is not None:
             grid = np.asarray(priv["grid"]).reshape(9, 21, 21)
             if state["air"] < 290 or grid[3, 10, 10] == 7:
                 return self.swim_to_shore(state, grid)
@@ -1075,7 +1320,14 @@ class Expert:
         if name == "cook":
             return self.cook(state, priv, tracker)
         if name == "torch":
-            return self.mine_for_light(state, priv, tracker)
+            action = self.mine_for_light(state, priv, tracker)
+            if action in ("chop", "dig_down") and state["hand"] == "wooden_pickaxe":
+                ray = (priv or {}).get("ray") or {}
+                if ray.get("type") == "coal_ore" and (action == "chop" or state["pitch"] >= 77):
+                    cell = aimed_block(state, priv)
+                    if cell is not None:
+                        self.ore_target = cell, state["ticks"], state["coal"]
+            return action
         # nightfall / survive_day
         return self.survival_strategy(state, priv, mem, tracker, hungry)
 

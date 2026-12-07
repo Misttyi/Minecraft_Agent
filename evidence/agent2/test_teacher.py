@@ -4,7 +4,7 @@ import unittest
 from unittest.mock import patch
 import numpy as np
 
-from mc_rl.expert import Expert
+from mc_rl.expert import Expert, block_at, sight_cells
 from mc_rl.task_env import TaskEnv, make_base_factory
 
 
@@ -146,6 +146,105 @@ class TeacherBoundaries(unittest.TestCase):
         state = dict(hand="beef", beef=1, meat=1)
         self.assertNotEqual(self.choose(3000, food=20, **state), "eat")
         self.assertEqual(self.choose(3008, food=19, **state), "eat")
+
+    def test_visible_log_without_yield_is_abandoned(self):
+        self.env.reset("wood", 42)
+        grid = np.ones((9, 21, 21), dtype=np.int8)
+        grid[4, 12, 10] = 2
+        self.env.priv = dict(grid=grid.ravel(), logs=[(0, 1.5, 2)], entities=[],
+                             ray=dict(hit="block", type="log", distance=1.5))
+        st = dict(x=-0.5, y=70, z=0.5, yaw=0, pitch=0)
+        self.assertEqual(self.choose(400, **st), "chop")
+        for tick in range(448, 881, 48):
+            action = self.choose(tick, **st)
+        self.assertEqual(action, "turn_right_big")
+        self.assertIn((-1, 71, 2), self.teacher.blacklist)
+
+    def test_failed_torch_placement_changes_direction(self):
+        self.env.reset("torch", 42)
+        self.assertEqual(self.choose(800, torch=4), "place_torch")
+        self.env.mem.last_macro = "place_torch"
+        self.assertEqual(self.choose(816, torch=4), "turn_right_big")
+        self.assertEqual(self.choose(824, torch=4), "place_torch")
+
+    def test_ore_contact_requires_removal_of_the_aimed_block(self):
+        self.env.reset("torch", 42)
+        grid = np.ones((9, 21, 21), dtype=np.int8)
+        grid[:3] = 5
+        grid[4, 12, 10] = 6
+        self.env.priv = dict(grid=grid.ravel(), entities=[dict(name="item", dx=0, dy=1, dz=2)],
+                             ray=dict(hit="block", type="coal_ore", distance=1.5))
+        st = dict(x=-0.5, y=70, z=0.5, hand="wooden_pickaxe", wooden_pickaxe=1, cobblestone=1,
+                  yaw=0, pitch=0)
+        self.assertEqual(self.choose(800, **st), "chop")
+        self.assertEqual(self.teacher.ore_target[0], (-1, 71, 2))
+        self.env.mem.last_macro = "chop"
+        self.assertEqual(self.choose(848, **st), "chop")
+        self.assertIsNone(self.teacher.ore_pickup)
+        grid[4, 12, 10] = 1
+        self.env.priv["ray"] = None
+        state = dict(self.env.state, **st, ticks=896)
+        result = self.teacher.coal_observation(state, self.env.priv, "chop")
+        self.assertTrue(result["ore_removed"])
+        self.assertEqual((result["nearby_items"], result["coal_delta"]), (1, 0))
+        self.assertEqual(self.teacher.coal_observation(state, self.env.priv, "forward"), {})
+        self.choose(896, **st)
+        self.assertIsNotNone(self.teacher.ore_pickup)
+        self.choose(904, coal=1, stick=1, **st)
+        self.assertIsNone(self.teacher.ore_pickup)
+
+    def test_unchanged_meal_retries_then_changes_aim(self):
+        self.env.reset("eat", 42)
+        st = dict(meat=1, beef=1, hand="beef", food=19)
+        self.assertEqual(self.choose(400, **st), "eat")
+        self.env.mem.last_macro = "eat"
+        self.assertEqual(self.choose(440, **st), "eat")
+        self.assertEqual(self.choose(480, **st), "look_up")
+        self.env.mem.last_macro = "look_up"
+        self.assertEqual(self.choose(488, **st), "eat")
+
+    def test_final_shaft_block_is_cut_from_a_supported_side(self):
+        # Hand-built two-deep shaft. Model the worst case: a long strike clears every
+        # dirt block along its ray. Check the actual original floor after each strike.
+        import math
+        grid = np.full((9, 21, 21), 4, dtype=np.int8)
+        grid[3:, 10, 10] = 1
+        state = dict(self.env.state, x=.5, y=64., z=.5, yaw=0., pitch=85., ticks=10848, dirt=3)
+        self.teacher.shaft_anchor = (.5, 66., .5)
+        for _ in range(60):
+            priv = dict(grid=grid.ravel(), entities=[], ray=None)
+            beam = list(sight_cells(state, state["yaw"], state["pitch"]))
+            solid = next(((cell, d) for cell, d in beam if block_at(grid, state, cell) == 4), None)
+            if solid:
+                priv["ray"] = dict(hit="block", type="dirt", distance=solid[1])
+            move = self.teacher.shelter(state, self.env.tracker, priv)
+            if move == "seal_above":
+                break
+            if move == "chop":
+                for (x, y, z), _ in beam:
+                    ix, iy, iz = x - math.floor(state["x"]) + 10, y - 64 + 3, z - math.floor(state["z"]) + 10
+                    if 0 <= iy < 9:
+                        grid[iy, iz, ix] = 1
+            elif move == "forward":
+                dx = round(-math.sin(math.radians(state["yaw"])))
+                dz = round(math.cos(math.radians(state["yaw"])))
+                state["x"] += dx
+                state["z"] += dz
+                grid = np.roll(grid, (-dz, -dx), axis=(1, 2))
+                if (state["x"], state["z"]) == (.5, .5) and grid[2, 10, 10] == 1:
+                    state["y"] = 63.
+                    grid = np.roll(grid, 1, axis=0)
+            elif move in ("look_down", "look_up"):
+                state["pitch"] += 15 if move == "look_down" else -15
+            elif move.startswith("turn_"):
+                angle = 60 if move.endswith("_big") else 15
+                state["yaw"] += angle if "right" in move else -angle
+            else:
+                self.fail(move)
+            state["ticks"] += 48 if move == "chop" else 8
+            self.assertEqual(block_at(grid, state, (0, 62, 0)), 4)
+        self.assertEqual(move, "seal_above")
+        self.assertEqual((state["x"], state["y"], state["z"]), (.5, 63., .5))
 
     def test_food_reserve_and_urgency(self):
         self.assertEqual(self.choose(14000, food=16, meat=2, hand="beef", beef=2), "eat")

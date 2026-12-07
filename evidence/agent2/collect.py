@@ -72,8 +72,12 @@ def extras(env, packet):
         from mc_rl.privileged import grid_index
 
         if env.expert.task.name == "torch":
+            frame["coal_contact"] = env.expert.coal_observation(st, priv, env.mem.last_macro)
             frame["local_coal_blocks"] = int(np.count_nonzero(priv["grid"] == 6))
         frame["overhead"] = [int(priv["grid"][grid_index(0, h, 0)]) for h in (2, 3, 4)]
+    if env.mem.last_macro == "eat" and env.expert.meal_attempt:
+        _, meat, food = env.expert.meal_attempt
+        frame["meal_result"] = dict(meat_used=int(meat - st["meat"]), food_gain=float(st["food"] - food))
     frame.update(
         livestock=list(packet),
         remembered_prey=env.expert.sighting,
