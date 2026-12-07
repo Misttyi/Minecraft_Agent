@@ -327,6 +327,17 @@ class Expert:
         if state["planks"] < boards:
             if state["log"]:
                 return "craft_planks"
+            # When other timber is visible, move to that stand before resupplying.
+            offset = state["table_offset"]
+            if state["table_near"] and offset and priv:
+                trees = [p for p in priv["logs"] if -0.5 <= p[1] <= 3.6 and
+                         math.hypot(p[0]-offset[0], p[2]-offset[2]) > 6]
+                if trees:
+                    point = min(trees, key=lambda p: math.hypot(p[0], p[2]))
+                    yaw, _, _ = target_angles(*point)
+                    if self._hazard_ahead(state, priv):
+                        return "turn_right_big"
+                    return self._turn_towards(state, yaw) or self._go(state, priv)
             return self.chop_toward(state, priv)
         if state["stick"] < sticks:
             return "craft_stick"
