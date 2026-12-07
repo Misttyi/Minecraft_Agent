@@ -67,6 +67,7 @@ class Expert:
         self.ore_pickup = None
         self.search_path = deque()
         self.search_visits = {}
+        self.blocked_steps = {}
         self.search_progress = None
         self.swim_mark = None
         self.swim_avoid = {}
@@ -448,7 +449,9 @@ class Expert:
             if self.search_progress is None or distance < self.search_progress[0] - 0.25:
                 self.search_progress = distance, tick
             elif tick - self.search_progress[1] >= 80 or abs(ty - y) > 2.2:
-                self.search_visits[int(math.floor(tx)) // 4, int(math.floor(tz)) // 4] = tick
+                dx, dz = tx - x, tz - z
+                step = (int(math.copysign(1, dx)), 0) if abs(dx) >= abs(dz) else (0, int(math.copysign(1, dz)))
+                self.blocked_steps[bx, bz, step] = tick + 400
                 self.search_path.clear()
         if not self.search_path:
             self.search_progress = None
@@ -472,10 +475,14 @@ class Expert:
                     nx, nz = cx + dx, cz + dz
                     if abs(nx) > 8 or abs(nz) > 8:
                         continue
+                    if self.blocked_steps.get((bx + cx, bz + cz, (dx, dz)), 0) > tick:
+                        continue
                     col = grid[:, 10 + nz, 10 + nx]
                     for nh in (h, h + 1, h - 1):
                         if not (1 <= nh <= 6 and col[nh - 1] not in (1, 7, 8)
                                 and col[nh] == 1 and col[nh + 1] == 1):
+                            continue
+                        if nh > h and grid[h + 2, 10 + cz, 10 + cx] != 1:
                             continue
                         node = nx, nh, nz
                         if node not in parent:
