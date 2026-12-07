@@ -5,7 +5,7 @@
 """
 
 import math
-from collections import defaultdict
+from collections import defaultdict, deque
 
 import numpy as np
 
@@ -311,10 +311,57 @@ class Expert:
             out.append((x + GRID_MIN[0] + 0.5 + off[0], y + GRID_MIN[1] + 0.5 + off[1], z + GRID_MIN[2] + 0.5 + off[2]))
         return out
 
+    def approach_on_land(self, state, priv, dx, dy, dz):
+        """Choose the first traversable step toward a visible goal in the local grid."""
+        if not priv or priv.get("grid") is None:
+            return None
+        grid=np.asarray(priv["grid"]).reshape(9,21,21)
+        x,z=state["x"],state["z"]
+        tx,tz=x-math.floor(x)+dx,z-math.floor(z)+dz
+        start=(0,3,0)
+        queue=deque([(start,None,0)])
+        seen={start}
+        best=(float("inf"),None)
+        while queue:
+            (cx,h,cz),first,cost=queue.popleft()
+            if first:
+                remaining=math.hypot(cx+0.5-tx,cz+0.5-tz)
+                score=remaining+0.4*abs(h-3-dy)+0.2*cost
+                if score<best[0]:
+                    best=(score,first)
+                if remaining<0.8 and abs(h-3-dy)<1.5:
+                    break
+            for ax,az in ((1,0),(-1,0),(0,1),(0,-1)):
+                nx,nz=cx+ax,cz+az
+                if abs(nx)>8 or abs(nz)>8:
+                    continue
+                col=grid[:,10+nz,10+nx]
+                nh=next((v for v in (h,h+1,h-1) if 1<=v<=6 and col[v-1] not in (1,7,8)
+                         and col[v]==1 and col[v+1]==1),None)
+                key=(nx,nh,nz)
+                if nh is None or key in seen:
+                    continue
+                seen.add(key)
+                queue.append((key,first or key,cost+1))
+        if best[1] is None:
+            return None
+        nx,nh,nz=best[1]
+        heading=math.degrees(math.atan2(-(nx+0.5-(x%1)),nz+0.5-(z%1)))
+        turn=self._turn_towards(state,heading)
+        if turn:
+            return turn
+        if abs(state["pitch"])>23:
+            return "look_level"
+        return "forward_jump" if nh>3 else "forward"
+
     def get_sword(self, state, priv, tracker):
         """打猎前先做木剑：徒手一下只掉 1 点血，被打的动物还会被击退、逃跑；木剑约 4 点，3 下就够。"""
         if state["wooden_sword"] >= 1:
             return None
+        if tracker.events.get("table_placed") and not state["table_near"] and state.get("table_offset") and state["planks"]>=2 and state["stick"]:
+            dx,dy,dz=state["table_offset"]
+            path=self.approach_on_land(state,priv,dx,dy,dz)
+            return path or self._turn_towards(state,target_angles(dx,dy,dz)[0]) or self._go(state,priv)
         if tracker.collected["log"] < 3 and state["planks"] < 6:
             return self.chop_toward(state, priv)
         return self.craft_chain(state, want_tools=True, tracker=tracker) or self.chop_toward(state, priv)
@@ -343,6 +390,10 @@ class Expert:
         target = min(targets, key=lambda e: math.hypot(e["dx"], e["dz"]))
         self.sighting = (state["x"] + target["dx"], state["z"] + target["dz"], state["ticks"])
         yaw, pitch, horiz = target_angles(target["dx"], target["dy"] + 0.6, target["dz"])
+        if horiz>2.4 and (state["stuck"]>=2 or abs(target["dy"])>1.1):
+            path=self.approach_on_land(state,priv,target["dx"],target["dy"],target["dz"])
+            if path:
+                return path
         turn = self._turn_towards(state, yaw)
         if turn:
             return turn
@@ -684,6 +735,10 @@ class Expert:
             if col[h]!=1:
                 _,pitch,_=target_angles(math.floor(x)+dx+0.5-x,h-3+0.5,math.floor(z)+dz+0.5-z)
                 return self._pitch_towards(state,pitch,9) or "chop"
+        ray=priv.get("ray") or {}
+        if state["stuck"]>=2 and ray.get("hit")=="block" and ray["distance"]<=3.2:
+            if ray["type"] in ("stone","coal_ore","dirt","leaves"):
+                return "chop"
         if abs(state["pitch"])>20:
             return "look_level"
         return "forward"
