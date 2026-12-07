@@ -56,6 +56,7 @@ class Expert:
         self.shaft_anchor = None
         self.committed = False
         self.ground_search = 0
+        self.bank_wait = None
         self.sighting = None
         self.dig_progress = None
         self.bad_sites = set()
@@ -710,11 +711,24 @@ class Expert:
                     return "equip_pickaxe"
         if depth is None:
             ground = self._ground(priv)
-            stone_site = ground == 5 and state["wooden_pickaxe"] and seal_blocks > 0
+            if not self.bank_wait or self.bank_wait[0] != cell:
+                self.bank_wait = cell, state["ticks"]
+            stalled = state["ticks"] - self.bank_wait[1] >= 128
+            solid_site = ground in (5, 6) or (stalled and ground in (0, 9))
+            if solid_site and ground != 5:
+                column = np.asarray(priv["grid"]).reshape(9, 21, 21)[:3, 10, 10]
+                solid_site = all(v not in (1, 7, 8) for v in column)
+            stone_site = solid_site and state["wooden_pickaxe"] and seal_blocks > 0
             if stone_site and state["hand"] != "wooden_pickaxe":
                 return "equip_pickaxe"
             if ground is not None and ((ground != 4 and not stone_site) or cell in self.bad_sites):
                 grid = np.asarray(priv["grid"]).reshape(9, 21, 21)
+                if stalled:
+                    ray = priv.get("ray") or {}
+                    if ray.get("type") in ("stone", "coal_ore", "dirt", "sand", "leaves", "log") and ray.get("distance", 9) < 2.8:
+                        if ray["type"] in ("stone", "coal_ore") and state["wooden_pickaxe"] and state["hand"] != "wooden_pickaxe":
+                            return "equip_pickaxe"
+                        return "chop"
                 sites = []
                 for dz in range(-8, 9):
                     for dx in range(-8, 9):
@@ -723,11 +737,17 @@ class Expert:
                         for foot in (3, 4, 2):
                             col = grid[:, 10 + dz, 10 + dx]
                             if col[foot - 1] == 4 and col[foot] == 1 and col[foot + 1] == 1:
-                                sites.append((dx * dx + dz * dz + 4 * abs(foot - 3), dx, dz))
+                                sites.append((dx * dx + dz * dz + 4 * abs(foot - 3), dx, foot, dz))
                                 break
                 if sites:
-                    _, dx, dz = min(sites)
-                    yaw = math.degrees(math.atan2(-dx, dz))
+                    _, dx, foot, dz = min(sites)
+                    gx = cell[0] + dx + 0.5 - state["x"]
+                    gz = cell[1] + dz + 0.5 - state["z"]
+                    if stalled:
+                        path = self.approach_on_land(state, priv, gx, foot - 3, gz)
+                        if path:
+                            return path
+                    yaw = math.degrees(math.atan2(-gx, gz))
                     turn = self._turn_towards(state, yaw)
                     if turn:
                         return turn
