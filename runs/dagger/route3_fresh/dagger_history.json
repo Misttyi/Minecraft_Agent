@@ -1,0 +1,1029 @@
+[
+  {
+    "round": 1,
+    "beta": 0.5,
+    "window": [
+      650,
+      3
+    ],
+    "decisions": 650,
+    "episodes": 3,
+    "episode_status": {
+      "completed": 2,
+      "cutoff": 1
+    },
+    "confirmed_sent": 650,
+    "uncertain_charged": 0,
+    "observed": 650,
+    "student_fraction": 0.536923076923077,
+    "disagreement": 0.8461538461538461,
+    "new_samples": 343,
+    "common_correction": {
+      "task": "survive_day",
+      "seed": 3841,
+      "student": "forward_jump",
+      "teacher": "chop",
+      "count": 13
+    },
+    "bc": [
+      {
+        "epoch": 1,
+        "loss": 0.7310187380488326,
+        "updates": 82,
+        "draws": 10426,
+        "val_acc": 0.5755998189225894,
+        "val_rare_acc": 0.21287128712871287,
+        "val_rare_count": 404,
+        "val_unseen_count": 0,
+        "per_class": {
+          "forward": 0.32461873638344224,
+          "forward_jump": 0.3249370277078086,
+          "back": 0.0,
+          "turn_left": 0.1037037037037037,
+          "turn_right": 0.20279720279720279,
+          "turn_left_big": 0.08917197452229299,
+          "turn_right_big": 0.07432432432432433,
+          "look_up": 0.10476190476190476,
+          "look_down": 0.20833333333333334,
+          "look_level": 0.05434782608695652,
+          "attack": 0.46153846153846156,
+          "chop": 0.4793814432989691,
+          "sneak": 1.0,
+          "craft_planks": 0.19230769230769232,
+          "craft_stick": 0.0,
+          "craft_table": 0.0,
+          "craft_torch": 1.0,
+          "place_table": 0.9545454545454546,
+          "craft_pickaxe": 0.5,
+          "craft_sword": 0.5714285714285714,
+          "equip_sword": 0.6666666666666666,
+          "equip_pickaxe": 0.0,
+          "equip_meat": 0.375,
+          "eat": 0.5,
+          "dig_down": 0.0,
+          "seal_above": 0.25,
+          "place_torch": 1.0,
+          "sprint_jump": 0.5990338164251208
+        },
+        "per_class_count": {
+          "forward": 459,
+          "forward_jump": 397,
+          "back": 4,
+          "turn_left": 135,
+          "turn_right": 143,
+          "turn_left_big": 314,
+          "turn_right_big": 296,
+          "look_up": 105,
+          "look_down": 72,
+          "look_level": 92,
+          "attack": 26,
+          "chop": 194,
+          "sneak": 1869,
+          "craft_planks": 26,
+          "craft_stick": 8,
+          "craft_table": 8,
+          "craft_torch": 1,
+          "place_table": 22,
+          "craft_pickaxe": 4,
+          "craft_sword": 7,
+          "equip_sword": 6,
+          "equip_pickaxe": 1,
+          "equip_meat": 8,
+          "eat": 2,
+          "dig_down": 7,
+          "seal_above": 4,
+          "place_torch": 1,
+          "sprint_jump": 207
+        },
+        "per_task": {
+          "wood": {
+            "samples": 60,
+            "accuracy": 0.21666666666666667
+          },
+          "craft": {
+            "samples": 31,
+            "accuracy": 0.5483870967741935
+          },
+          "tools": {
+            "samples": 115,
+            "accuracy": 0.3130434782608696
+          },
+          "hunt": {
+            "samples": 101,
+            "accuracy": 0.44554455445544555
+          },
+          "eat": {
+            "samples": 1006,
+            "accuracy": 0.2644135188866799
+          },
+          "shelter": {
+            "samples": 289,
+            "accuracy": 0.972318339100346
+          },
+          "survive_day": {
+            "samples": 2554,
+            "accuracy": 0.7184808144087705
+          },
+          "torch": {
+            "samples": 262,
+            "accuracy": 0.19083969465648856
+          }
+        },
+        "best": true
+      },
+      {
+        "epoch": 2,
+        "loss": 0.6798765764730733,
+        "updates": 82,
+        "draws": 10426,
+        "val_acc": 0.5613399728383884,
+        "val_rare_acc": 0.20297029702970298,
+        "val_rare_count": 404,
+        "val_unseen_count": 0,
+        "per_class": {
+          "forward": 0.25272331154684097,
+          "forward_jump": 0.1889168765743073,
+          "back": 0.0,
+          "turn_left": 0.0962962962962963,
+          "turn_right": 0.3706293706293706,
+          "turn_left_big": 0.07961783439490445,
+          "turn_right_big": 0.05067567567567568,
+          "look_up": 0.09523809523809523,
+          "look_down": 0.2361111111111111,
+          "look_level": 0.043478260869565216,
+          "attack": 0.46153846153846156,
+          "chop": 0.6288659793814433,
+          "sneak": 1.0,
+          "craft_planks": 0.11538461538461539,
+          "craft_stick": 0.0,
+          "craft_table": 0.0,
+          "craft_torch": 1.0,
+          "place_table": 0.8636363636363636,
+          "craft_pickaxe": 0.5,
+          "craft_sword": 0.5714285714285714,
+          "equip_sword": 0.6666666666666666,
+          "equip_pickaxe": 0.0,
+          "equip_meat": 0.375,
+          "eat": 0.5,
+          "dig_down": 0.0,
+          "seal_above": 0.25,
+          "place_torch": 1.0,
+          "sprint_jump": 0.5314009661835749
+        },
+        "per_class_count": {
+          "forward": 459,
+          "forward_jump": 397,
+          "back": 4,
+          "turn_left": 135,
+          "turn_right": 143,
+          "turn_left_big": 314,
+          "turn_right_big": 296,
+          "look_up": 105,
+          "look_down": 72,
+          "look_level": 92,
+          "attack": 26,
+          "chop": 194,
+          "sneak": 1869,
+          "craft_planks": 26,
+          "craft_stick": 8,
+          "craft_table": 8,
+          "craft_torch": 1,
+          "place_table": 22,
+          "craft_pickaxe": 4,
+          "craft_sword": 7,
+          "equip_sword": 6,
+          "equip_pickaxe": 1,
+          "equip_meat": 8,
+          "eat": 2,
+          "dig_down": 7,
+          "seal_above": 4,
+          "place_torch": 1,
+          "sprint_jump": 207
+        },
+        "per_task": {
+          "wood": {
+            "samples": 60,
+            "accuracy": 0.23333333333333334
+          },
+          "craft": {
+            "samples": 31,
+            "accuracy": 0.5161290322580645
+          },
+          "tools": {
+            "samples": 115,
+            "accuracy": 0.26956521739130435
+          },
+          "hunt": {
+            "samples": 101,
+            "accuracy": 0.4158415841584158
+          },
+          "eat": {
+            "samples": 1006,
+            "accuracy": 0.24552683896620278
+          },
+          "shelter": {
+            "samples": 289,
+            "accuracy": 0.972318339100346
+          },
+          "survive_day": {
+            "samples": 2554,
+            "accuracy": 0.7032106499608457
+          },
+          "torch": {
+            "samples": 262,
+            "accuracy": 0.20229007633587787
+          }
+        }
+      },
+      {
+        "epoch": 3,
+        "loss": 0.6554103431905188,
+        "updates": 82,
+        "draws": 10426,
+        "val_acc": 0.5642824807605251,
+        "val_rare_acc": 0.2004950495049505,
+        "val_rare_count": 404,
+        "val_unseen_count": 0,
+        "per_class": {
+          "forward": 0.25272331154684097,
+          "forward_jump": 0.20906801007556675,
+          "back": 0.0,
+          "turn_left": 0.1037037037037037,
+          "turn_right": 0.3006993006993007,
+          "turn_left_big": 0.04777070063694268,
+          "turn_right_big": 0.11486486486486487,
+          "look_up": 0.06666666666666667,
+          "look_down": 0.2361111111111111,
+          "look_level": 0.07608695652173914,
+          "attack": 0.46153846153846156,
+          "chop": 0.6958762886597938,
+          "sneak": 1.0,
+          "craft_planks": 0.11538461538461539,
+          "craft_stick": 0.0,
+          "craft_table": 0.0,
+          "craft_torch": 1.0,
+          "place_table": 0.8181818181818182,
+          "craft_pickaxe": 0.5,
+          "craft_sword": 0.5714285714285714,
+          "equip_sword": 0.6666666666666666,
+          "equip_pickaxe": 0.0,
+          "equip_meat": 0.375,
+          "eat": 0.5,
+          "dig_down": 0.0,
+          "seal_above": 0.25,
+          "place_torch": 1.0,
+          "sprint_jump": 0.4975845410628019
+        },
+        "per_class_count": {
+          "forward": 459,
+          "forward_jump": 397,
+          "back": 4,
+          "turn_left": 135,
+          "turn_right": 143,
+          "turn_left_big": 314,
+          "turn_right_big": 296,
+          "look_up": 105,
+          "look_down": 72,
+          "look_level": 92,
+          "attack": 26,
+          "chop": 194,
+          "sneak": 1869,
+          "craft_planks": 26,
+          "craft_stick": 8,
+          "craft_table": 8,
+          "craft_torch": 1,
+          "place_table": 22,
+          "craft_pickaxe": 4,
+          "craft_sword": 7,
+          "equip_sword": 6,
+          "equip_pickaxe": 1,
+          "equip_meat": 8,
+          "eat": 2,
+          "dig_down": 7,
+          "seal_above": 4,
+          "place_torch": 1,
+          "sprint_jump": 207
+        },
+        "per_task": {
+          "wood": {
+            "samples": 60,
+            "accuracy": 0.2833333333333333
+          },
+          "craft": {
+            "samples": 31,
+            "accuracy": 0.5161290322580645
+          },
+          "tools": {
+            "samples": 115,
+            "accuracy": 0.28695652173913044
+          },
+          "hunt": {
+            "samples": 101,
+            "accuracy": 0.43564356435643564
+          },
+          "eat": {
+            "samples": 1006,
+            "accuracy": 0.24254473161033796
+          },
+          "shelter": {
+            "samples": 289,
+            "accuracy": 0.972318339100346
+          },
+          "survive_day": {
+            "samples": 2554,
+            "accuracy": 0.7036021926389977
+          },
+          "torch": {
+            "samples": 262,
+            "accuracy": 0.23282442748091603
+          }
+        }
+      }
+    ]
+  },
+  {
+    "round": 2,
+    "beta": 0.25,
+    "window": [
+      650,
+      3
+    ],
+    "decisions": 650,
+    "episodes": 2,
+    "episode_status": {
+      "completed": 1,
+      "cutoff": 1
+    },
+    "confirmed_sent": 650,
+    "uncertain_charged": 0,
+    "observed": 650,
+    "student_fraction": 0.7276923076923076,
+    "disagreement": 0.8046153846153846,
+    "new_samples": 385,
+    "common_correction": {
+      "task": "eat",
+      "seed": 3840,
+      "student": "forward",
+      "teacher": "turn_left_big",
+      "count": 24
+    },
+    "bc": [
+      {
+        "epoch": 1,
+        "loss": 0.7694574461263769,
+        "updates": 85,
+        "draws": 10811,
+        "val_acc": 0.5638297872340425,
+        "val_rare_acc": 0.21782178217821782,
+        "val_rare_count": 404,
+        "val_unseen_count": 0,
+        "per_class": {
+          "forward": 0.28322440087145967,
+          "forward_jump": 0.17380352644836272,
+          "back": 0.0,
+          "turn_left": 0.14814814814814814,
+          "turn_right": 0.22377622377622378,
+          "turn_left_big": 0.09235668789808917,
+          "turn_right_big": 0.060810810810810814,
+          "look_up": 0.1523809523809524,
+          "look_down": 0.2361111111111111,
+          "look_level": 0.03260869565217391,
+          "attack": 0.5,
+          "chop": 0.6649484536082474,
+          "sneak": 1.0,
+          "craft_planks": 0.11538461538461539,
+          "craft_stick": 0.0,
+          "craft_table": 0.0,
+          "craft_torch": 1.0,
+          "place_table": 0.8636363636363636,
+          "craft_pickaxe": 0.5,
+          "craft_sword": 0.5714285714285714,
+          "equip_sword": 0.6666666666666666,
+          "equip_pickaxe": 0.0,
+          "equip_meat": 0.375,
+          "eat": 0.5,
+          "dig_down": 0.0,
+          "seal_above": 0.25,
+          "place_torch": 1.0,
+          "sprint_jump": 0.5169082125603864
+        },
+        "per_class_count": {
+          "forward": 459,
+          "forward_jump": 397,
+          "back": 4,
+          "turn_left": 135,
+          "turn_right": 143,
+          "turn_left_big": 314,
+          "turn_right_big": 296,
+          "look_up": 105,
+          "look_down": 72,
+          "look_level": 92,
+          "attack": 26,
+          "chop": 194,
+          "sneak": 1869,
+          "craft_planks": 26,
+          "craft_stick": 8,
+          "craft_table": 8,
+          "craft_torch": 1,
+          "place_table": 22,
+          "craft_pickaxe": 4,
+          "craft_sword": 7,
+          "equip_sword": 6,
+          "equip_pickaxe": 1,
+          "equip_meat": 8,
+          "eat": 2,
+          "dig_down": 7,
+          "seal_above": 4,
+          "place_torch": 1,
+          "sprint_jump": 207
+        },
+        "per_task": {
+          "wood": {
+            "samples": 60,
+            "accuracy": 0.21666666666666667
+          },
+          "craft": {
+            "samples": 31,
+            "accuracy": 0.5483870967741935
+          },
+          "tools": {
+            "samples": 115,
+            "accuracy": 0.2956521739130435
+          },
+          "hunt": {
+            "samples": 101,
+            "accuracy": 0.40594059405940597
+          },
+          "eat": {
+            "samples": 1006,
+            "accuracy": 0.24751491053677932
+          },
+          "shelter": {
+            "samples": 289,
+            "accuracy": 0.972318339100346
+          },
+          "survive_day": {
+            "samples": 2554,
+            "accuracy": 0.7083007047768207
+          },
+          "torch": {
+            "samples": 262,
+            "accuracy": 0.17938931297709923
+          }
+        },
+        "best": true
+      },
+      {
+        "epoch": 2,
+        "loss": 0.7243983380934771,
+        "updates": 85,
+        "draws": 10811,
+        "val_acc": 0.5799004074241738,
+        "val_rare_acc": 0.19306930693069307,
+        "val_rare_count": 404,
+        "val_unseen_count": 0,
+        "per_class": {
+          "forward": 0.3159041394335512,
+          "forward_jump": 0.3602015113350126,
+          "back": 0.0,
+          "turn_left": 0.1259259259259259,
+          "turn_right": 0.2727272727272727,
+          "turn_left_big": 0.05732484076433121,
+          "turn_right_big": 0.06418918918918919,
+          "look_up": 0.05714285714285714,
+          "look_down": 0.2916666666666667,
+          "look_level": 0.03260869565217391,
+          "attack": 0.46153846153846156,
+          "chop": 0.5979381443298969,
+          "sneak": 1.0,
+          "craft_planks": 0.038461538461538464,
+          "craft_stick": 0.0,
+          "craft_table": 0.0,
+          "craft_torch": 1.0,
+          "place_table": 0.8181818181818182,
+          "craft_pickaxe": 0.5,
+          "craft_sword": 0.5714285714285714,
+          "equip_sword": 0.6666666666666666,
+          "equip_pickaxe": 0.0,
+          "equip_meat": 0.375,
+          "eat": 0.5,
+          "dig_down": 0.0,
+          "seal_above": 0.25,
+          "place_torch": 1.0,
+          "sprint_jump": 0.5700483091787439
+        },
+        "per_class_count": {
+          "forward": 459,
+          "forward_jump": 397,
+          "back": 4,
+          "turn_left": 135,
+          "turn_right": 143,
+          "turn_left_big": 314,
+          "turn_right_big": 296,
+          "look_up": 105,
+          "look_down": 72,
+          "look_level": 92,
+          "attack": 26,
+          "chop": 194,
+          "sneak": 1869,
+          "craft_planks": 26,
+          "craft_stick": 8,
+          "craft_table": 8,
+          "craft_torch": 1,
+          "place_table": 22,
+          "craft_pickaxe": 4,
+          "craft_sword": 7,
+          "equip_sword": 6,
+          "equip_pickaxe": 1,
+          "equip_meat": 8,
+          "eat": 2,
+          "dig_down": 7,
+          "seal_above": 4,
+          "place_torch": 1,
+          "sprint_jump": 207
+        },
+        "per_task": {
+          "wood": {
+            "samples": 60,
+            "accuracy": 0.3
+          },
+          "craft": {
+            "samples": 31,
+            "accuracy": 0.45161290322580644
+          },
+          "tools": {
+            "samples": 115,
+            "accuracy": 0.26956521739130435
+          },
+          "hunt": {
+            "samples": 101,
+            "accuracy": 0.4158415841584158
+          },
+          "eat": {
+            "samples": 1006,
+            "accuracy": 0.2504970178926441
+          },
+          "shelter": {
+            "samples": 289,
+            "accuracy": 0.9757785467128027
+          },
+          "survive_day": {
+            "samples": 2554,
+            "accuracy": 0.7251370399373531
+          },
+          "torch": {
+            "samples": 262,
+            "accuracy": 0.27099236641221375
+          }
+        }
+      },
+      {
+        "epoch": 3,
+        "loss": 0.6973393016001758,
+        "updates": 85,
+        "draws": 10811,
+        "val_acc": 0.5436849253055681,
+        "val_rare_acc": 0.2376237623762376,
+        "val_rare_count": 404,
+        "val_unseen_count": 0,
+        "per_class": {
+          "forward": 0.0915032679738562,
+          "forward_jump": 0.18639798488664988,
+          "back": 0.0,
+          "turn_left": 0.1111111111111111,
+          "turn_right": 0.23076923076923078,
+          "turn_left_big": 0.09235668789808917,
+          "turn_right_big": 0.16554054054054054,
+          "look_up": 0.12380952380952381,
+          "look_down": 0.3055555555555556,
+          "look_level": 0.05434782608695652,
+          "attack": 0.4230769230769231,
+          "chop": 0.5103092783505154,
+          "sneak": 1.0,
+          "craft_planks": 0.23076923076923078,
+          "craft_stick": 0.0,
+          "craft_table": 0.125,
+          "craft_torch": 1.0,
+          "place_table": 0.9545454545454546,
+          "craft_pickaxe": 0.5,
+          "craft_sword": 0.5714285714285714,
+          "equip_sword": 0.6666666666666666,
+          "equip_pickaxe": 0.0,
+          "equip_meat": 0.375,
+          "eat": 0.5,
+          "dig_down": 0.0,
+          "seal_above": 0.25,
+          "place_torch": 1.0,
+          "sprint_jump": 0.463768115942029
+        },
+        "per_class_count": {
+          "forward": 459,
+          "forward_jump": 397,
+          "back": 4,
+          "turn_left": 135,
+          "turn_right": 143,
+          "turn_left_big": 314,
+          "turn_right_big": 296,
+          "look_up": 105,
+          "look_down": 72,
+          "look_level": 92,
+          "attack": 26,
+          "chop": 194,
+          "sneak": 1869,
+          "craft_planks": 26,
+          "craft_stick": 8,
+          "craft_table": 8,
+          "craft_torch": 1,
+          "place_table": 22,
+          "craft_pickaxe": 4,
+          "craft_sword": 7,
+          "equip_sword": 6,
+          "equip_pickaxe": 1,
+          "equip_meat": 8,
+          "eat": 2,
+          "dig_down": 7,
+          "seal_above": 4,
+          "place_torch": 1,
+          "sprint_jump": 207
+        },
+        "per_task": {
+          "wood": {
+            "samples": 60,
+            "accuracy": 0.25
+          },
+          "craft": {
+            "samples": 31,
+            "accuracy": 0.5161290322580645
+          },
+          "tools": {
+            "samples": 115,
+            "accuracy": 0.2782608695652174
+          },
+          "hunt": {
+            "samples": 101,
+            "accuracy": 0.24752475247524752
+          },
+          "eat": {
+            "samples": 1006,
+            "accuracy": 0.22266401590457258
+          },
+          "shelter": {
+            "samples": 289,
+            "accuracy": 0.972318339100346
+          },
+          "survive_day": {
+            "samples": 2554,
+            "accuracy": 0.6902897415818324
+          },
+          "torch": {
+            "samples": 262,
+            "accuracy": 0.17557251908396945
+          }
+        }
+      }
+    ]
+  },
+  {
+    "round": 3,
+    "beta": 0.125,
+    "window": [
+      900,
+      4
+    ],
+    "decisions": 801,
+    "episodes": 4,
+    "episode_status": {
+      "completed": 4
+    },
+    "confirmed_sent": 801,
+    "uncertain_charged": 0,
+    "observed": 801,
+    "student_fraction": 0.8564294631710362,
+    "disagreement": 0.8526841448189763,
+    "new_samples": 590,
+    "common_correction": {
+      "task": "torch",
+      "seed": 3840,
+      "student": "forward",
+      "teacher": "turn_left_big",
+      "count": 31
+    },
+    "bc": [
+      {
+        "epoch": 1,
+        "loss": 0.8589412377940284,
+        "updates": 90,
+        "draws": 11401,
+        "val_acc": 0.5550022634676324,
+        "val_rare_acc": 0.19554455445544555,
+        "val_rare_count": 404,
+        "val_unseen_count": 0,
+        "per_class": {
+          "forward": 0.20915032679738563,
+          "forward_jump": 0.10327455919395466,
+          "back": 0.0,
+          "turn_left": 0.2074074074074074,
+          "turn_right": 0.25874125874125875,
+          "turn_left_big": 0.1178343949044586,
+          "turn_right_big": 0.057432432432432436,
+          "look_up": 0.06666666666666667,
+          "look_down": 0.2361111111111111,
+          "look_level": 0.05434782608695652,
+          "attack": 0.4230769230769231,
+          "chop": 0.7164948453608248,
+          "sneak": 1.0,
+          "craft_planks": 0.11538461538461539,
+          "craft_stick": 0.0,
+          "craft_table": 0.0,
+          "craft_torch": 1.0,
+          "place_table": 0.8636363636363636,
+          "craft_pickaxe": 0.5,
+          "craft_sword": 0.5714285714285714,
+          "equip_sword": 0.6666666666666666,
+          "equip_pickaxe": 0.0,
+          "equip_meat": 0.375,
+          "eat": 0.5,
+          "dig_down": 0.0,
+          "seal_above": 0.25,
+          "place_torch": 1.0,
+          "sprint_jump": 0.5265700483091788
+        },
+        "per_class_count": {
+          "forward": 459,
+          "forward_jump": 397,
+          "back": 4,
+          "turn_left": 135,
+          "turn_right": 143,
+          "turn_left_big": 314,
+          "turn_right_big": 296,
+          "look_up": 105,
+          "look_down": 72,
+          "look_level": 92,
+          "attack": 26,
+          "chop": 194,
+          "sneak": 1869,
+          "craft_planks": 26,
+          "craft_stick": 8,
+          "craft_table": 8,
+          "craft_torch": 1,
+          "place_table": 22,
+          "craft_pickaxe": 4,
+          "craft_sword": 7,
+          "equip_sword": 6,
+          "equip_pickaxe": 1,
+          "equip_meat": 8,
+          "eat": 2,
+          "dig_down": 7,
+          "seal_above": 4,
+          "place_torch": 1,
+          "sprint_jump": 207
+        },
+        "per_task": {
+          "wood": {
+            "samples": 60,
+            "accuracy": 0.2833333333333333
+          },
+          "craft": {
+            "samples": 31,
+            "accuracy": 0.45161290322580644
+          },
+          "tools": {
+            "samples": 115,
+            "accuracy": 0.33043478260869563
+          },
+          "hunt": {
+            "samples": 101,
+            "accuracy": 0.37623762376237624
+          },
+          "eat": {
+            "samples": 1006,
+            "accuracy": 0.23359840954274355
+          },
+          "shelter": {
+            "samples": 289,
+            "accuracy": 0.972318339100346
+          },
+          "survive_day": {
+            "samples": 2554,
+            "accuracy": 0.6961628817541112
+          },
+          "torch": {
+            "samples": 262,
+            "accuracy": 0.1946564885496183
+          }
+        },
+        "best": true
+      },
+      {
+        "epoch": 2,
+        "loss": 0.796160489320755,
+        "updates": 90,
+        "draws": 11401,
+        "val_acc": 0.5626980534178361,
+        "val_rare_acc": 0.2079207920792079,
+        "val_rare_count": 404,
+        "val_unseen_count": 0,
+        "per_class": {
+          "forward": 0.21568627450980393,
+          "forward_jump": 0.17632241813602015,
+          "back": 0.0,
+          "turn_left": 0.13333333333333333,
+          "turn_right": 0.24475524475524477,
+          "turn_left_big": 0.1464968152866242,
+          "turn_right_big": 0.06756756756756757,
+          "look_up": 0.05714285714285714,
+          "look_down": 0.2777777777777778,
+          "look_level": 0.05434782608695652,
+          "attack": 0.46153846153846156,
+          "chop": 0.7061855670103093,
+          "sneak": 1.0,
+          "craft_planks": 0.15384615384615385,
+          "craft_stick": 0.0,
+          "craft_table": 0.0,
+          "craft_torch": 1.0,
+          "place_table": 0.9090909090909091,
+          "craft_pickaxe": 0.5,
+          "craft_sword": 0.5714285714285714,
+          "equip_sword": 0.6666666666666666,
+          "equip_pickaxe": 0.0,
+          "equip_meat": 0.375,
+          "eat": 0.5,
+          "dig_down": 0.0,
+          "seal_above": 0.25,
+          "place_torch": 1.0,
+          "sprint_jump": 0.5217391304347826
+        },
+        "per_class_count": {
+          "forward": 459,
+          "forward_jump": 397,
+          "back": 4,
+          "turn_left": 135,
+          "turn_right": 143,
+          "turn_left_big": 314,
+          "turn_right_big": 296,
+          "look_up": 105,
+          "look_down": 72,
+          "look_level": 92,
+          "attack": 26,
+          "chop": 194,
+          "sneak": 1869,
+          "craft_planks": 26,
+          "craft_stick": 8,
+          "craft_table": 8,
+          "craft_torch": 1,
+          "place_table": 22,
+          "craft_pickaxe": 4,
+          "craft_sword": 7,
+          "equip_sword": 6,
+          "equip_pickaxe": 1,
+          "equip_meat": 8,
+          "eat": 2,
+          "dig_down": 7,
+          "seal_above": 4,
+          "place_torch": 1,
+          "sprint_jump": 207
+        },
+        "per_task": {
+          "wood": {
+            "samples": 60,
+            "accuracy": 0.3
+          },
+          "craft": {
+            "samples": 31,
+            "accuracy": 0.5161290322580645
+          },
+          "tools": {
+            "samples": 115,
+            "accuracy": 0.2956521739130435
+          },
+          "hunt": {
+            "samples": 101,
+            "accuracy": 0.42574257425742573
+          },
+          "eat": {
+            "samples": 1006,
+            "accuracy": 0.23757455268389663
+          },
+          "shelter": {
+            "samples": 289,
+            "accuracy": 0.972318339100346
+          },
+          "survive_day": {
+            "samples": 2554,
+            "accuracy": 0.7039937353171496
+          },
+          "torch": {
+            "samples": 262,
+            "accuracy": 0.21755725190839695
+          }
+        },
+        "best": true
+      },
+      {
+        "epoch": 3,
+        "loss": 0.771025726530287,
+        "updates": 90,
+        "draws": 11401,
+        "val_acc": 0.5622453598913536,
+        "val_rare_acc": 0.23514851485148514,
+        "val_rare_count": 404,
+        "val_unseen_count": 0,
+        "per_class": {
+          "forward": 0.2222222222222222,
+          "forward_jump": 0.1889168765743073,
+          "back": 0.0,
+          "turn_left": 0.11851851851851852,
+          "turn_right": 0.25874125874125875,
+          "turn_left_big": 0.07006369426751592,
+          "turn_right_big": 0.10135135135135136,
+          "look_up": 0.17142857142857143,
+          "look_down": 0.2638888888888889,
+          "look_level": 0.03260869565217391,
+          "attack": 0.5,
+          "chop": 0.6804123711340206,
+          "sneak": 1.0,
+          "craft_planks": 0.15384615384615385,
+          "craft_stick": 0.0,
+          "craft_table": 0.0,
+          "craft_torch": 1.0,
+          "place_table": 0.9545454545454546,
+          "craft_pickaxe": 0.5,
+          "craft_sword": 0.5714285714285714,
+          "equip_sword": 0.6666666666666666,
+          "equip_pickaxe": 0.0,
+          "equip_meat": 0.375,
+          "eat": 0.5,
+          "dig_down": 0.0,
+          "seal_above": 0.25,
+          "place_torch": 1.0,
+          "sprint_jump": 0.5120772946859904
+        },
+        "per_class_count": {
+          "forward": 459,
+          "forward_jump": 397,
+          "back": 4,
+          "turn_left": 135,
+          "turn_right": 143,
+          "turn_left_big": 314,
+          "turn_right_big": 296,
+          "look_up": 105,
+          "look_down": 72,
+          "look_level": 92,
+          "attack": 26,
+          "chop": 194,
+          "sneak": 1869,
+          "craft_planks": 26,
+          "craft_stick": 8,
+          "craft_table": 8,
+          "craft_torch": 1,
+          "place_table": 22,
+          "craft_pickaxe": 4,
+          "craft_sword": 7,
+          "equip_sword": 6,
+          "equip_pickaxe": 1,
+          "equip_meat": 8,
+          "eat": 2,
+          "dig_down": 7,
+          "seal_above": 4,
+          "place_torch": 1,
+          "sprint_jump": 207
+        },
+        "per_task": {
+          "wood": {
+            "samples": 60,
+            "accuracy": 0.26666666666666666
+          },
+          "craft": {
+            "samples": 31,
+            "accuracy": 0.5161290322580645
+          },
+          "tools": {
+            "samples": 115,
+            "accuracy": 0.30434782608695654
+          },
+          "hunt": {
+            "samples": 101,
+            "accuracy": 0.42574257425742573
+          },
+          "eat": {
+            "samples": 1006,
+            "accuracy": 0.23161033797216699
+          },
+          "shelter": {
+            "samples": 289,
+            "accuracy": 0.972318339100346
+          },
+          "survive_day": {
+            "samples": 2554,
+            "accuracy": 0.7071260767423649
+          },
+          "torch": {
+            "samples": 262,
+            "accuracy": 0.20610687022900764
+          }
+        },
+        "best": true
+      }
+    ]
+  }
+]

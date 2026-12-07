@@ -1,0 +1,28 @@
+{
+  "candidate": "last",
+  "candidate_sha256": "567c8ab6a0847f416ea474803c82a4d866b9f3c7023a6cf218289e54099b11f7",
+  "checkpoint_sha256": "88cc9b17e10f88d98c2ca33dc3d8c27db64fa979718ea3d28bf6e794fcd21ccc",
+  "rank_fields": [
+    "successful_survive_day",
+    "skill_task_scores",
+    "daytime_log_and_table",
+    "negative_early_shelters",
+    "median_ticks_capped_at_23800"
+  ],
+  "rank": {
+    "heldout_best": [
+      1.0,
+      0.0,
+      0.0,
+      -1.0,
+      23800.0
+    ],
+    "last": [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      23800.0
+    ]
+  }
+}
