@@ -62,6 +62,8 @@ class Expert:
         self.run_heading = None
         self.run_origin = None
         self.blocked_runs = {}
+        self.mine_heading = None
+        self.mine_mark = None
 
     # ------------------------------------------------------------ 基础动作
     def _turn_towards(self, state, yaw_target):
@@ -583,6 +585,63 @@ class Expert:
             return turn
         return self._go(state, priv)
 
+    def mine_for_light(self, state, priv, tracker):
+        """Pursue nearby ore through the tunnel face instead of repeatedly mining an empty shaft."""
+        if state["wooden_pickaxe"] < 1:
+            if tracker.collected["log"] < 3:
+                return self.chop_toward(state, priv)
+            return self.craft_chain(state, want_tools=True, tracker=tracker) or self.chop_toward(state, priv)
+        if state["torch"]:
+            return "place_torch"
+        if state["coal"] and state["stick"]:
+            return "craft_torch"
+        if state["hand"] != "wooden_pickaxe":
+            return "equip_pickaxe"
+        if not priv or priv.get("grid") is None:
+            return "dig_down"
+        grid = np.asarray(priv["grid"]).reshape(9,21,21)
+        mineral = "coal_ore" if state["cobblestone"] else "stone"
+        deposits = self._blocks(priv, (mineral,))
+        x,y,z = (state[k] for k in ("x","y","z"))
+        if self.mine_heading is None:
+            self.mine_heading = state["yaw"]
+        mark = self.mine_mark
+        if not mark or math.dist(mark[:3],(x,y,z)) > 1.2:
+            self.mine_mark = (x,y,z,state["ticks"])
+        elif state["ticks"] - mark[3] >= 192:
+            self.mine_heading = wrap(self.mine_heading+90)
+            self.mine_mark = (x,y,z,state["ticks"])
+            # Step into the excavated square when the player is perched on its edge.
+            return "forward_jump"
+        if deposits:
+            point = min(deposits,key=lambda p: p[0]**2+p[2]**2+1.5*(p[1]-1)**2)
+            yaw,pitch,horiz = target_angles(*point)
+            if horiz<3.2 and abs(point[1]-1)<3.6:
+                turn = self._turn_towards(state,yaw) if horiz>0.45 else None
+                aim = self._pitch_towards(state,pitch,7)
+                return turn or aim or "chop"
+        else:
+            yaw=self.mine_heading
+            if not state["cobblestone"] and self._ground(priv) not in (1,7,8):
+                return "dig_down"
+        turn=self._turn_towards(state,yaw)
+        if turn:
+            return turn
+        angle=math.radians(yaw)
+        dx=math.floor(x-1.2*math.sin(angle))-math.floor(x)
+        dz=math.floor(z+1.2*math.cos(angle))-math.floor(z)
+        col=grid[:,10+dz,10+dx]
+        if any(col[h] in (7,8) for h in (2,3,4)) or all(col[h]==1 for h in (0,1,2)):
+            self.mine_heading=wrap(yaw+90)
+            return "turn_right_big"
+        for h in (4,3):
+            if col[h]!=1:
+                _,pitch,_=target_angles(math.floor(x)+dx+0.5-x,h-3+0.5,math.floor(z)+dz+0.5-z)
+                return self._pitch_towards(state,pitch,9) or "chop"
+        if abs(state["pitch"])>20:
+            return "look_level"
+        return "forward"
+
     # ------------------------------------------------------------ 任务入口
     def act(self, state, priv, mem, tracker):
         name = self.task.name
@@ -620,27 +679,7 @@ class Expert:
         if name == "cook":
             return self.cook(state, priv, tracker)
         if name == "torch":
-            if tracker.collected["log"] < 3 and state["wooden_pickaxe"] < 1:
-                return self.chop_toward(state, priv)
-            step = self.craft_chain(state, want_tools=True, tracker=tracker)
-            if state["wooden_pickaxe"] < 1:
-                return step or self.chop_toward(state, priv)
-            if state["coal"] >= 1 and state["stick"] >= 1 and state["torch"] < 1:
-                return "craft_torch"
-            if state["torch"] >= 1:
-                return "place_torch" if (priv or {}).get("grid") is None or state["pitch"] <= 75 else "look_level"
-            if state["hand"] != "wooden_pickaxe":
-                return "equip_pickaxe"
-            mineral = "stone" if not tracker.collected["cobblestone"] else "coal_ore"
-            reachable = [p for p in self._blocks(priv, (mineral,)) if -0.5 <= p[1] <= 3.6
-                         and self._key(state, p) not in self.blacklist]
-            if reachable:
-                return self.chop_toward(state, priv, kinds=(mineral,))
-            if state["dy"] < -4 and (priv or {}).get("grid") is not None:
-                if abs(state["pitch"]) > 15:
-                    return "look_level"
-                return "chop" if (priv.get("ray") or {}).get("distance", 9) < 3 else self._go(state, priv)
-            return "dig_down"
+            return self.mine_for_light(state, priv, tracker)
         # nightfall / survive_day
         return self.survival_strategy(state, priv, mem, tracker, hungry)
 
