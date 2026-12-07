@@ -56,6 +56,7 @@ def observed_factory(packet):
         )
 
         from mc_rl.privileged import set_world_seed
+
         env.set_seed = lambda number: set_world_seed(env, number)
         return env
 
