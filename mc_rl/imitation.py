@@ -427,8 +427,14 @@ def select_frozen_bc(run_dir, kind="minerl"):
 
     def rank(report):
         day = [row for row in report["episodes"] if row["task"] == "survive_day"]
-        return (sum(row["success"] for row in day), np.median([row["survival_steps"] for row in day]),
-                sum(row["score"] for row in report["episodes"]))
+        first_shelter = [row["first_events"].get("shelter", 24000) for row in day]
+        return (
+            sum(row["success"] for row in day),
+            sum(row["score"] for row in report["episodes"] if row["task"] != "survive_day"),
+            sum(key in row["first_events"] for row in day for key in ("log1", "table")),
+            -sum(tick < 10800 for tick in first_shelter),
+            np.median([min(row["survival_steps"], 23800) for row in day]),
+        )
 
     if not any(t == "survive_day" for t, _ in protocols[0]):
         raise ValueError("BC candidate evaluation must cover survive_day")
@@ -438,6 +444,8 @@ def select_frozen_bc(run_dir, kind="minerl"):
     _write_json(run_dir / "selection.json", {
         "candidate": chosen, "candidate_sha256": reports[chosen]["checkpoint_sha256"],
         "checkpoint_sha256": sha256_file(run_dir / "bc.pt"),
+        "rank_fields": ["successful_survive_day", "skill_task_scores", "daytime_log_and_table",
+                        "negative_early_shelters", "median_ticks_capped_at_23800"],
         "rank": {name: [float(value) for value in rank(report)] for name, report in reports.items()},
     })
     print(f"Selected BC candidate: {chosen}", flush=True)
