@@ -16,12 +16,38 @@ DATA = ROOT / "runs/demo/route3_fresh"
 EVIDENCE = ROOT / "evidence/agent2"
 
 
-def extras(env):
+def observed_factory(packet):
+    """Read identity/health from the existing entity packet solely for replay verification."""
+    from mc_rl.privileged import _build_handlers
+    from survive_day.constants import MAX_EPISODE_STEPS
+    from survive_day.survive_specs import SurviveDayEnvSpec
+    from survive_day.wrappers import SurviveDayWrapper
+
+    grid, base_entities, ray = _build_handlers()
+
+    class Entities(base_entities):
+        def from_hero(self, info):
+            packet[:] = [dict(id=str(e["id"]), name=e["name"], life=float(e["life"]))
+                         for e in info.get("priv_entities", []) if e.get("id")
+                         and e.get("name") in ("Cow", "Pig") and e.get("life") is not None]
+            return super().from_hero(info)
+
+    class ObservedSpec(SurviveDayEnvSpec):
+        def create_observables(self):
+            return super().create_observables() + [grid(), Entities(), ray()]
+
+    def factory(seed):
+        return SurviveDayWrapper(ObservedSpec(world_seed=seed).make(), action_repeat=8,
+                                 strip_reward=False, max_episode_steps=MAX_EPISODE_STEPS)
+    return factory
+
+
+def extras(env, packet):
     st = env.state
     priv = env.priv or {}
     names = ("cobblestone", "sealed", "air", "table_near", "dist", "raw_meat")
     frame = {k: float(st[k]) for k in names}
-    frame.update(shaft=env.expert.shaft_depth(st),
+    frame.update(livestock=list(packet), shaft=env.expert.shaft_depth(st),
                  table_pos=env.mem.table_pos, targets=priv.get("entities", []))
     return frame
 
@@ -29,7 +55,9 @@ def extras(env):
 def collect(kind, seed, tasks):
     if seed in EVAL_SEEDS:
         raise ValueError("Official evaluation seed")
-    env = TaskEnv(make_base_factory(kind), expert=Expert(seed), record=True)
+    packet = []
+    factory = observed_factory(packet) if kind == "minerl" else make_base_factory(kind)
+    env = TaskEnv(factory, expert=Expert(seed), record=True)
     folder = DATA if kind == "minerl" else EVIDENCE / "mock"
     folder.mkdir(parents=True, exist_ok=True)
     try:
@@ -39,7 +67,7 @@ def collect(kind, seed, tasks):
             if marker.exists():
                 continue
             obs = env.reset(task, seed)
-            env.trace[-1].update(extras(env))
+            env.trace[-1].update(extras(env, packet))
             rows = {k: [] for k in ("labels", "pov", "vec", "mask")}
             done = False
             while not done:
@@ -51,7 +79,7 @@ def collect(kind, seed, tasks):
                     rows[key].append(obs[key].copy())
                 rows["labels"].append(index)
                 obs, _, done, info = env.step(index)
-                env.trace[-1].update(extras(env))
+                env.trace[-1].update(extras(env, packet))
             ep = info["episode"]
             if kind == "minerl":
                 np.savez_compressed(folder / (stem + ".npz"), **{k: np.stack(v) for k,v in rows.items()})

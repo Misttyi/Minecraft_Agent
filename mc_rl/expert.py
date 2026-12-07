@@ -254,6 +254,8 @@ class Expert:
         ray = (priv or {}).get("ray")
         if ray and ray["hit"] == "entity" and ray["type"] in ("Cow", "Pig") and ray["distance"] <= 3.2:
             return "attack"
+        if self.sighting and state["ticks"] - self.sighting[2] < 180:
+            drops += [e for e in entities if e["name"] == "item" and math.hypot(e["dx"], e["dz"]) < 6]
         targets = drops or animals
         if not targets:
             if self.sighting:
@@ -333,6 +335,9 @@ class Expert:
             if ground is not None and (ground in (1, 7, 8, 9) or (ground != 4 and seal_blocks < 1)):
                 self.ground_search += 1
                 return self.wander(state, priv)
+            # Aim before holding attack so the six-pulse macro starts on the floor.
+            if state["pitch"] < 77:
+                return "look_down"
             self.shaft_anchor = (state["x"], state["y"], state["z"])
             self.seal_tries = 0
             return "dig_down"
@@ -505,7 +510,7 @@ class Expert:
             if state["coal"] >= 1 and state["stick"] >= 1 and state["torch"] < 1:
                 return "craft_torch"
             if state["torch"] >= 1:
-                return "place_torch"
+                return "place_torch" if (priv or {}).get("grid") is None or state["pitch"] <= 75 else "look_level"
             if state["hand"] != "wooden_pickaxe":
                 return "equip_pickaxe"
             mineral = "stone" if not tracker.collected["cobblestone"] else "coal_ore"
