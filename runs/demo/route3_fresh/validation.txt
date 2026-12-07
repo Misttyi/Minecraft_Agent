@@ -1,0 +1,12 @@
+runs/demo/route3_fresh/craft_3102.npz
+runs/demo/route3_fresh/eat_3102_strip.npz
+runs/demo/route3_fresh/eat_3412_herd.npz
+runs/demo/route3_fresh/hunt_3102.npz
+runs/demo/route3_fresh/shelter_3102.npz
+runs/demo/route3_fresh/segments/survive_day_3102_water.npz
+runs/demo/route3_fresh/segments/survive_day_3112_water.npz
+runs/demo/route3_fresh/survive_day_3142.npz
+runs/demo/route3_fresh/tools_3102.npz
+runs/demo/route3_fresh/tools_3132.npz
+runs/demo/route3_fresh/torch_3122.npz
+runs/demo/route3_fresh/wood_3102.npz

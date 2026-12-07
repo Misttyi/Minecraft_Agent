@@ -262,11 +262,15 @@ def main():
         if r["task"] == "torch":
             r["selected"] &= "placed_torch" in events
     # These first-person water-to-land transitions were reviewed frame by frame.
-    water = {"survive_day_3102": (493, 502), "survive_day_3110": (801, 814), "survive_day_3112": (286, 297)}
+    water = {
+        "f07a2cb651c42f02a5c68a26b6ac37adced87a989c690a37d52c9020ea6a21f4": (493, 502),
+        "c0cdb98b84d3452711d6d92c9a1f71450263a8ecc13ab47b50ef1176fb68e0a0": (801, 814),
+        "25202f6da967f69c000adf15fb21a1587405f0886b91d59714054f749714c96c": (286, 297),
+    }
     samples = []
     for r in rows:
         source = ROOT / r["path"]
-        clip = water.get(source.stem)
+        clip = water.get(r["sha256"])
         if clip:
             start, stop = clip
             with np.load(ROOT / r["replay"]) as f:

@@ -1,0 +1,85 @@
+# 2 号 lwy · 路线 3 全新老师与示范
+
+## 给 3 号
+
+从 GitHub 的 `agent2-route3-fresh` 分支接续本轮 BC 和 DAgger，起点为 `new@4421a4f`。保留 `mc_rl/expert.py`，DAgger 查询老师时复用同一个 `Expert.act`。离线 BC 从随机初始化开始。仓库根目录下的文件如下。
+
+- [训练清单](../runs/demo/route3_fresh/train.txt)与[验证清单](../runs/demo/route3_fresh/validation.txt)各按路径读取一次。每行是相对于仓库根目录的路径。
+- [入选样本索引](../runs/demo/route3_fresh/samples.jsonl)有成品文件的 SHA-256、来源、起止动作和种子。
+- [逐局索引](../runs/demo/route3_fresh/episodes.jsonl)同时包含诊断局。每局有 SHA-256、实测游戏刻、宏动作决策数、首次事件、回放位置及是否入选。
+- [恢复片段索引](../evidence/agent2/recovery.csv)的 `[start,stop)` 是原文件中的动作行区间，行 i 连接回放观察 i 与 i+1。这些区间可定位技能切换，不需要把同一批帧追加两次。
+- [动作分布](../evidence/agent2/actions.csv)、[逐局指标](../evidence/agent2/stages.csv)和[技能证据](../evidence/agent2/skill_analysis.md)可直接供报告和展示引用。
+
+```python
+from pathlib import Path
+from mc_rl.imitation import load_demos
+
+root = Path("runs/demo/route3_fresh")
+train = load_demos((root / "train.txt").read_text().splitlines())
+valid = load_demos((root / "validation.txt").read_text().splitlines())
+print(len(train["labels"]), len(valid["labels"]))
+```
+
+学生样本只有宏动作标签、64×64 RGB、标准状态向量、合法动作掩码。回放中的物体相对位置、准星、实体身份/血量和老师记忆供复核。验证种子尾数为 2，同一世界各任务均留在同一侧，课程正式十种子单独保留。老师自己交互，示范规模单列，学生在线训练总账中本次为 0 决策、0 局。
+
+## 本次规模
+
+真实 43 个完整回合，共 31,918 次老师决策。
+
+| 集合 | 文件数 | 决策数 | 入选种子 |
+|---|---:|---:|---|
+| train | 11 | 9,262 | 3100, 3101, 3110, 3131, 3160, 3317 |
+| validation | 12 | 4,250 | 3102, 3112, 3122, 3132, 3142, 3412 |
+
+两段人工核对的水岸转向直接从诊断局截取，可在 samples.jsonl 核对起止行和哈希；已入选整局不再重复截取。其余未入选整局留作诊断。全天入选要求按规定时窗开挖、确证三格封顶并完成任务；独立进食要求实际吃下，独立火把要求实际放置且库存减少。各任务成功率按全部尝试为分母，见技能证据。
+
+## 复现
+
+从仓库根目录、在已装好 MineRL 0.4.4、Java 8 和项目依赖的环境运行。每个完整回合由原任务判定结束，成功与失败均落盘。文件名含任务与种子；在匹配的代码版本下执行。独立进程按种子分配，实际出生与动物移动受真实客户端影响。
+
+```bash
+python -m unittest discover -s tests -p test_mc_rl.py -k expert
+python -m unittest evidence.agent2.test_teacher
+python -m evidence.agent2.collect mock 3140 survive_day
+xvfb-run -a python -m evidence.agent2.collect minerl 3100 survive_day wood hunt eat
+python -m evidence.agent2.audit
+python -m evidence.agent2.frames
+```
+
+默认跳过已经完整写出逐局记录的任务。`--take 名称` 可以保留另一次采集且不覆盖原回合。评测规格、宏动作表、计时、怪物、饥饿与自然资源沿用课程配置。回放用 `python scripts/mcrl.py render --npz evidence/agent2/replays/survive_day_3101.npz` 打开。
+
+### 实际运行批次
+
+下表的普通批次都使用 `python -m evidence.agent2.collect minerl 种子 任务...`，在 Linux 图形环境中加 `xvfb-run -a`。独立的定向补录沿用自然世界、空初始背包和原任务时限。
+
+| 种子 | 任务或补录 |
+|---|---|
+| 3100 | survive_day、wood、craft、hunt、eat |
+| 3101 | survive_day、tools、torch |
+| 3102 | survive_day、wood、craft、tools、hunt、eat、shelter、torch |
+| 3110、3112 | survive_day、shelter |
+| 3120、3122 | hunt、eat、torch |
+| 3130、3131、3132 | tools 的放台后补料课 |
+| 3140、3142 | survive_day 的新地点开挖与封顶复核 |
+| 3160、3162 | torch；3160 另用 `torch --take pickup` 复核采煤后接近掉落物 |
+| 3100、3102 | `eat --take terrain` 对照满饱食后的移动 |
+| 3101、3102 | `eat --take strip` 验证在开阔平地折返的老师 |
+
+定向出生检查命令为 `python -m evidence.agent2.ore_lesson 种子列表 --task eat` 或 `--task torch`。逐个自然出生只读取课程老师的局部观测，记录每次检查；符合条件就从此次 reset 的第一帧连续采集，未入选不发动作。同一世界重跑保留各次文件。确切的接受条件、检查到的种子、实际采集数见 [证据目录](../evidence/agent2/) 中的 `*_screen_*.jsonl` 与[技能分析](../evidence/agent2/skill_analysis.md)。
+
+## Mock 验收
+
+课程老师测试三项通过，其中全天断言为至少 23900 刻、80 分。另有六项边界测试，覆盖留木、缺料返台、黄昏切换、封顶失败、石地换镐、饥饿与留肉。全库测试 43 项中通过 39 项、跳过 4 项。最终老师 Mock 种子 3190 的全天和七项独立课均达到 100 分，全天为 24000 刻。另在 3140 全天取得 24000 刻、100 分。复核木材、合成、工具、狩猎、进食、庇护、火把独立任务的里程碑，原始记录在 [mock](../evidence/agent2/mock/)。初版长挖动作在 Mock 挖到四格，先调准俯角后，3103 的全天与庇护课均在三格封顶。
+
+## 行为来源与版本
+
+参考 `test` 中的日落前转入庇护、留木、下午备肉与避水目标，以 `new` 的专家技能重新实现调度。白天先补足配方并保留原木，再放台、做木剑木镐，发现动物后接近、攻击、拾肉，丢失时返回最近目击点。危急缺氧优先出水。临近黄昏选土质地面，夜里保持遮蔽并按库存进食。火把在独立任务中先取得工具、圆石和煤，再尝试合成、放置。实际成果以逐局证据为准。[候选行为参考](https://github.com/Misttyi/Minecraft_Agent/blob/16cd36b2778c0ca3ab7f90b36d64c70446cee815/mc_rl/agents.py)
+
+- `a428570` 采集初批 3100、3101、3102。3102 全天存活但竖井没有挖深，保留原始回放用作诊断。
+- `906dc26` 对准地面后再开挖，避免起始俯角消耗部分长动作。3110 使用这一版老师。
+- 最近一次老师行为提交为 `4fb5a06`，整理后的同一源码见 `f6611c6`，其历史提交可用于对照改进前后的行为。
+- 后续补录加入缺料补木后回台、眼前有牛猪时继续备肉、临近局末补食、无进展时更换开挖地点。新一批逐局原始记录中的 `teacher_sha256` 用于定位采集时的老师源码。
+
+## 最终学生证据
+
+1 号将来交付冻结学生十种子正式 JSON 和同权重 CLI 回放后，2 号按种子复核技能、首次发生时刻和死因，补入技能分析，再由 3、4 号引用。当前训练老师与 Mock 结果均单独列出。
