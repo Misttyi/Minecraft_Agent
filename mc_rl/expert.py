@@ -68,6 +68,8 @@ class Expert:
         self.search_path = deque()
         self.search_visits = {}
         self.blocked_steps = {}
+        self.search_bearing = None
+        self.bearing_origin = None
         self.search_progress = None
         self.swim_mark = None
         self.swim_avoid = {}
@@ -233,6 +235,23 @@ class Expert:
             tx, tz = route["points"][route["side"]]
             dist = math.hypot(tx - x, tz - z)
             if dist < 1.6:
+                if self.task.name == "eat":
+                    # Extend a proven level lane before paying for another 180-degree turn.
+                    other = route["points"][1 - route["side"]]
+                    ax, az = int(np.sign(tx - other[0])), int(np.sign(tz - other[1]))
+                    extra = 0
+                    if math.hypot(tx - other[0], tz - other[1]) < 60 and not (ax and az):
+                        for step in range(1, 10):
+                            col = grid[:, 10 + az * step, 10 + ax * step]
+                            if col[2] in (1, 3, 7, 8) or any(col[h] != 1 for h in (3, 4, 5)):
+                                break
+                            extra = step
+                    if extra >= 6:
+                        endpoints = list(route["points"])
+                        endpoints[route["side"]] = (math.floor(x) + 0.5 + ax * (extra - 1),
+                                                    math.floor(z) + 0.5 + az * (extra - 1))
+                        route.update(points=tuple(endpoints), nearest=float("inf"), since=tick)
+                        return "sprint_jump"
                 route["side"] = 1 - route["side"]
                 route["nearest"], route["since"] = float("inf"), tick
                 tx, tz = route["points"][route["side"]]
@@ -337,6 +356,8 @@ class Expert:
                 self.blacklist.add(key)
                 self.target = None
                 return "turn_right_big" if self.turn_dir > 0 else "turn_left_big"
+            if self.task.name in ("hunt", "eat") and horiz > 5 and priv.get("grid") is not None:
+                return "sprint_jump"
             return "forward"
         look = self._pitch_towards(state, pitch)
         if look:
@@ -430,7 +451,7 @@ class Expert:
             return self.chop_toward(state, priv)
         return self.craft_chain(state, want_tools=True, tracker=tracker) or self.chop_toward(state, priv)
 
-    def explore_land(self, state, priv):
+    def explore_land(self, state, priv, destination=None):
         """Follow connected walkable cells, giving recently visited ground a lower priority."""
         if not priv or priv.get("grid") is None:
             return self.wander(state, priv)
@@ -438,6 +459,18 @@ class Expert:
         tick = state["ticks"]
         bx, by, bz = map(math.floor, (x, y, z))
         self.search_visits[bx // 4, bz // 4] = tick
+        foraging = self.task.name in ("hunt", "eat")
+        if foraging and self.search_bearing is None:
+            self.search_bearing = state["yaw"]
+            self.bearing_origin = x, z, tick
+        if foraging and tick - self.bearing_origin[2] >= 240:
+            ox, oz, _ = self.bearing_origin
+            angle = math.radians(self.search_bearing)
+            advance = -(x - ox) * math.sin(angle) + (z - oz) * math.cos(angle)
+            if advance < 5:
+                self.search_bearing = wrap(self.search_bearing + 85)
+                self.search_path.clear()
+            self.bearing_origin = x, z, tick
         while self.search_path:
             tx, ty, tz = self.search_path[0]
             if math.hypot(tx - x, tz - z) > 0.85:
@@ -459,7 +492,10 @@ class Expert:
             start = (0, 3, 0)
             parent = {start: None}
             queue = deque([(start, 0)])
-            angle = math.radians(state["yaw"])
+            if destination is not None:
+                angle = math.atan2(x - destination[0], destination[1] - z)
+            else:
+                angle = math.radians(self.search_bearing if foraging else state["yaw"])
             best, highest = None, -float("inf")
             while queue:
                 pos, steps = queue.popleft()
@@ -469,6 +505,8 @@ class Expert:
                     score = (math.hypot(cx, cz) - 0.3 * steps
                              + 0.22 * (cz * math.cos(angle) - cx * math.sin(angle))
                              - max(0, 10 - (tick - last) / 80))
+                    if foraging:
+                        score += 1.55 * (cz * math.cos(angle) - cx * math.sin(angle))
                     if score > highest:
                         best, highest = pos, score
                 for dx, dz in ((1, 0), (-1, 0), (0, 1), (0, -1)):
@@ -534,6 +572,9 @@ class Expert:
             if self.sighting:
                 x, z, when = self.sighting
                 dx, dz = x - state["x"], z - state["z"]
+                if (self.task.name in ("hunt", "eat") and state["ticks"] - when < 4800
+                        and math.hypot(dx, dz) > 7 and (priv or {}).get("grid") is not None):
+                    return self.explore_land(state, priv, (x, z))
                 if state["ticks"] - when < 480 and math.hypot(dx, dz) > 2:
                     turn = self._turn_towards(state, math.degrees(math.atan2(-dx, dz)))
                     path = self.approach_on_land(state, priv, dx, 0, dz)
