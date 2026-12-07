@@ -59,6 +59,9 @@ class Expert:
         self.sighting = None
         self.dig_progress = None
         self.bad_sites = set()
+        self.run_heading = None
+        self.run_origin = None
+        self.blocked_runs = {}
 
     # ------------------------------------------------------------ 基础动作
     def _turn_towards(self, state, yaw_target):
@@ -135,6 +138,53 @@ class Expert:
         if self.in_danger(state) or self._hazard_ahead(state, priv):
             return self.go_home(state, self.mem) if self.in_danger(state) else "turn_right_big"
         if abs(state["pitch"]) > 20:
+            return "look_level"
+        return "sprint_jump"
+
+    def run_with_meat(self, state, priv):
+        """Choose a stretch of traversable ground and verify that sprinting moves the player."""
+        if (priv or {}).get("grid") is None:
+            return self.sprint_jump(state, priv)
+        grid = np.asarray(priv["grid"]).reshape(9, 21, 21)
+        x, z, tick = state["x"], state["z"], state["ticks"]
+        cell = (math.floor(x / 4), math.floor(z / 4))
+        if self.run_origin:
+            ox, oz, since = self.run_origin
+            if tick - since >= 64:
+                if math.hypot(x - ox, z - oz) < 1.8:
+                    self.blocked_runs[cell, self.run_heading] = tick + 320
+                self.run_origin = None
+        best = None
+        for heading in range(0, 360, 30):
+            angle = math.radians(heading)
+            height, length, steps = 3, 0, 0
+            for dist in range(1, 9):
+                dx = math.floor(x - math.sin(angle)*dist) - math.floor(x)
+                dz = math.floor(z + math.cos(angle)*dist) - math.floor(z)
+                col = grid[:,10+dz,10+dx]
+                next_h = next((h for h in (height,height+1,height-1) if 1<=h<=6 and
+                               col[h-1] not in (1,7,8) and col[h]==1 and col[h+1]==1), None)
+                if next_h is None:
+                    break
+                steps += abs(next_h-height)
+                height, length = next_h, dist
+            score = length - 0.55*steps - abs(wrap(heading-state["yaw"]))/110
+            if heading == self.run_heading:
+                score += 1.5
+            if self.blocked_runs.get((cell,heading),0)>tick:
+                score -= 12
+            if best is None or score>best[0]:
+                best = (score,heading,length)
+        _, heading, length = best
+        if length == 0:
+            return self.wander(state,priv)
+        if heading != self.run_heading or self.run_origin is None:
+            self.run_heading = heading
+            self.run_origin = (x,z,tick)
+        turn = self._turn_towards(state, heading)
+        if turn:
+            return turn
+        if abs(state["pitch"])>16:
             return "look_level"
         return "sprint_jump"
 
@@ -559,7 +609,7 @@ class Expert:
             if state["meat"] >= 1:
                 if state["hand"] not in MEAT_ITEMS:
                     return "equip_meat"
-                return self.sprint_jump(state, priv)  # 满饥饿值吃不下：疾跑跳跃消耗饥饿值
+                return self.run_with_meat(state, priv)  # 满饥饿值吃不下：疾跑跳跃消耗饥饿值
             return self.get_sword(state, priv, tracker) or self.hunt(state, priv)
         if name == "shelter":
             return self.shelter(state, tracker, priv)
