@@ -57,6 +57,8 @@ class Expert:
         self.committed = False
         self.ground_search = 0
         self.sighting = None
+        self.dig_progress = None
+        self.bad_sites = set()
 
     # ------------------------------------------------------------ 基础动作
     def _turn_towards(self, state, yaw_target):
@@ -369,16 +371,50 @@ class Expert:
         """原地挖 3 格竖井并封顶。脚下是沙子、石头、水时先走到泥土地上（徒手挖不出能封顶的方块）。"""
         depth = self.shaft_depth(state)
         seal_blocks = state["dirt"] + state["cobblestone"]
+        cell = (math.floor(state["x"]), math.floor(state["z"]))
+        if depth is not None and depth < 2.95:
+            old, since = self.dig_progress or (0.0, state["ticks"])
+            if depth > old + 0.25:
+                self.dig_progress = (depth, state["ticks"])
+            elif state["ticks"] - since >= 144:
+                if depth < 1:
+                    self.bad_sites.add(cell)
+                    self.shaft_anchor = None
+                    self.committed = False
+                    depth = None
+                elif state["wooden_pickaxe"] and state["hand"] != "wooden_pickaxe":
+                    self.dig_progress = (depth, state["ticks"])
+                    return "equip_pickaxe"
         if depth is None:
             ground = self._ground(priv)
-            if ground is not None and (ground in (1, 7, 8, 9) or (ground != 4 and seal_blocks < 1)):
-                self.ground_search += 1
+            if ground is not None and (ground != 4 or cell in self.bad_sites):
+                grid = np.asarray(priv["grid"]).reshape(9,21,21)
+                sites = []
+                for dz in range(-8,9):
+                    for dx in range(-8,9):
+                        if (cell[0]+dx, cell[1]+dz) in self.bad_sites or not (dx or dz):
+                            continue
+                        for foot in (3,4,2):
+                            col=grid[:,10+dz,10+dx]
+                            if col[foot-1]==4 and col[foot]==1 and col[foot+1]==1:
+                                sites.append((dx*dx+dz*dz+4*abs(foot-3),dx,dz))
+                                break
+                if sites:
+                    _,dx,dz=min(sites)
+                    yaw=math.degrees(math.atan2(-dx,dz))
+                    turn=self._turn_towards(state,yaw)
+                    if turn:
+                        return turn
+                    if abs(state["pitch"])>25:
+                        return "look_level"
+                    return self._go(state,priv)
                 return self.wander(state, priv)
             # Aim before holding attack so the six-pulse macro starts on the floor.
             if state["pitch"] < 77:
                 return "look_down"
             self.shaft_anchor = (state["x"], state["y"], state["z"])
             self.seal_tries = 0
+            self.dig_progress = (0.0, state["ticks"])
             return "dig_down"
         if depth >= 2:
             self.committed = True

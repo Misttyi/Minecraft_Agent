@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import hashlib
 from pathlib import Path
 
 import numpy as np
@@ -76,7 +77,10 @@ def extras(env, packet):
     return frame
 
 
-def collect(kind, seed, tasks):
+def collect(kind, seed, tasks, take=None):
+    revision = hashlib.sha256((ROOT / "mc_rl/expert.py").read_bytes()).hexdigest()
+    if take and not take.isalnum():
+        raise ValueError("Use an alphanumeric take name")
     if seed in EVAL_SEEDS:
         raise ValueError("Official evaluation seed")
     packet = []
@@ -86,7 +90,7 @@ def collect(kind, seed, tasks):
     folder.mkdir(parents=True, exist_ok=True)
     try:
         for task in tasks:
-            stem = f"{task}_{seed}"
+            stem = f"{task}_{seed}" + (f"_{take}" if take else "")
             marker = folder / (stem + ".jsonl")
             if marker.exists():
                 continue
@@ -104,7 +108,7 @@ def collect(kind, seed, tasks):
                 rows["labels"].append(index)
                 obs, _, done, info = env.step(index)
                 env.trace[-1].update(extras(env, packet))
-            ep = info["episode"]
+            ep = dict(info["episode"], teacher_sha256=revision)
             if kind == "minerl":
                 np.savez_compressed(folder / (stem + ".npz"), **{k: np.stack(v) for k, v in rows.items()})
             save_replay(
@@ -123,5 +127,6 @@ if __name__ == "__main__":
     p.add_argument("kind", choices=("mock", "minerl"))
     p.add_argument("seed", type=int)
     p.add_argument("tasks", nargs="+")
+    p.add_argument("--take", help="record a separate repeat without replacing the initial world")
     args = p.parse_args()
-    collect(args.kind, args.seed, args.tasks)
+    collect(args.kind, args.seed, args.tasks, args.take)
