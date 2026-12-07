@@ -196,80 +196,76 @@ class Expert:
         return "sprint_jump"
 
     def follow_running_strip(self, state, grid):
-        """Use a measured level stretch in both directions; abandon it if position stops changing."""
+        """Extend a verified straight sprint lane even while the player is airborne."""
         x, y, z = (state[k] for k in ("x", "y", "z"))
         tick = state["ticks"]
-        if not self.running_strip and tick >= self.strip_retry and abs(y - round(y)) < 0.12:
+
+        def clearance(dx, dz, foot):
+            if not 1 <= foot <= 6:
+                return 0
+            for step in range(1, 10):
+                nx, nz = dx * step, dz * step
+                columns = [(nx, nz)]
+                if dx and dz:
+                    columns.extend(((nx - dx, nz), (nx, nz - dz)))
+                for gx, gz in columns:
+                    col = grid[:, 10 + gz, 10 + gx]
+                    if col[foot - 1] in (1, 3, 7, 8) or any(col[h] != 1 for h in range(foot, foot + 3)):
+                        return step - 1
+            return 9
+
+        route = self.running_strip
+        if not route:
+            if tick < self.strip_retry or abs(y - round(y)) > 0.12:
+                return None
             best = None
             for dx, dz in ((1, 0), (0, 1), (1, 1), (1, -1)):
-                ends = []
-                for side in (-1, 1):
-                    length = 0
-                    for step in range(1, 10):
-                        nx, nz = dx * side * step, dz * side * step
-                        col = grid[:, 10 + nz, 10 + nx]
-                        if col[2] in (1, 7, 8, 3) or any(col[h] != 1 for h in (3, 4, 5)):
-                            break
-                        if dx and dz:
-                            cross = grid[:, 10 + nz, 10 + nx - dx * side]
-                            if cross[2] in (1, 7, 8, 3) or any(cross[h] != 1 for h in (3, 4)):
-                                break
-                        length = step
-                    ends.append(max(0, length - 1) * side)
-                width = (ends[1] - ends[0]) * math.hypot(dx, dz)
-                if width >= 7 and (not best or width > best[0]):
-                    best = (
-                        width,
-                        [(math.floor(x) + 0.5 + dx * n, math.floor(z) + 0.5 + dz * n) for n in ends],
-                    )
-            if best:
-                a, b = best[1]
-                self.running_strip = dict(
-                    points=(a, b),
-                    side=int(math.dist((x, z), b) > math.dist((x, z), a)),
-                    nearest=float("inf"),
-                    since=tick,
-                )
-            else:
+                lo = max(0, clearance(-dx, -dz, 3) - 1)
+                hi = max(0, clearance(dx, dz, 3) - 1)
+                width = (lo + hi) * math.hypot(dx, dz)
+                if width >= 11 and (best is None or width > best[0]):
+                    best = width, dx, dz, lo, hi
+            if best is None:
                 self.strip_retry = tick + 48
-        route = self.running_strip
-        if route:
-            tx, tz = route["points"][route["side"]]
-            dist = math.hypot(tx - x, tz - z)
-            if dist < 1.6:
-                if self.task.name == "eat":
-                    # Extend a proven level lane before paying for another 180-degree turn.
-                    other = route["points"][1 - route["side"]]
-                    ax, az = int(np.sign(tx - other[0])), int(np.sign(tz - other[1]))
-                    extra = 0
-                    if math.hypot(tx - other[0], tz - other[1]) < 60 and not (ax and az):
-                        for step in range(1, 10):
-                            col = grid[:, 10 + az * step, 10 + ax * step]
-                            if col[2] in (1, 3, 7, 8) or any(col[h] != 1 for h in (3, 4, 5)):
-                                break
-                            extra = step
-                    if extra >= 6:
-                        endpoints = list(route["points"])
-                        endpoints[route["side"]] = (math.floor(x) + 0.5 + ax * (extra - 1),
-                                                    math.floor(z) + 0.5 + az * (extra - 1))
-                        route.update(points=tuple(endpoints), nearest=float("inf"), since=tick)
-                        return "sprint_jump"
-                route["side"] = 1 - route["side"]
-                route["nearest"], route["since"] = float("inf"), tick
-                tx, tz = route["points"][route["side"]]
-            elif dist < route["nearest"] - 0.4:
-                route["nearest"], route["since"] = dist, tick
-            elif tick - route["since"] > 88:
-                self.running_strip = None
-                self.strip_retry = tick + 160
                 return None
-            turn = self._turn_towards(state, math.degrees(math.atan2(x - tx, tz - z)))
-            if turn:
-                return turn
-            if abs(state["pitch"]) > 16:
-                return "look_level"
-            return "sprint_jump" if math.hypot(tx - x, tz - z) > 4.5 else "forward"
-        return None
+            _, dx, dz, lo, hi = best
+            route = self.running_strip = dict(
+                origin=(math.floor(x) + 0.5, math.floor(z) + 0.5),
+                floor=round(y), direction=(dx, dz), bounds=[-lo, hi],
+                sign=(1 if hi >= lo else -1), last=None, since=tick,
+            )
+        ox, oz = route["origin"]
+        dx, dz = route["direction"]
+        norm = math.hypot(dx, dz)
+        along = ((x - ox) * dx + (z - oz) * dz) / (norm * norm)
+        across = abs((x - ox) * dz - (z - oz) * dx) / norm
+        if across > 1.8 or abs(y - route["floor"]) > 2:
+            self.running_strip = None
+            return None
+        sign = route["sign"]
+        side = int(sign > 0)
+        remaining = sign * (route["bounds"][side] - along) * norm
+        if remaining < 8:
+            foot = 3 + route["floor"] - math.floor(y)
+            extra = max(0, clearance(sign * dx, sign * dz, foot) - 1)
+            if extra * norm > remaining + 1.5:
+                route["bounds"][side] = along + sign * extra
+                remaining = extra * norm
+        if remaining < 2.8:
+            sign = route["sign"] = -sign
+            route["last"], route["since"] = None, tick
+            remaining = sign * (route["bounds"][int(sign > 0)] - along) * norm
+        if route["last"] is None or abs(along - route["last"]) * norm >= 1.5:
+            route["last"], route["since"] = along, tick
+        elif tick - route["since"] > 100:
+            self.running_strip, self.strip_retry = None, tick + 100
+            return None
+        turn = self._turn_towards(state, math.degrees(math.atan2(-sign * dx, sign * dz)))
+        if turn:
+            return turn
+        if abs(state["pitch"]) > 16:
+            return "look_level"
+        return "sprint_jump" if remaining >= 5 else "forward"
 
     def run_with_meat(self, state, priv):
         """Choose a stretch of traversable ground and verify that sprinting moves the player."""
