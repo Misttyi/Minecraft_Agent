@@ -1,8 +1,12 @@
-# 2 号 lwy · 进阶 v1
+# 2 号 lwy · 进阶 v2
+
+## 本次更新
+
+3 号在 `new` 拉取本版后，DAgger 继续使用 `mc_rl.expert.Expert`。离线 BC 仍按下方两份种子清单读取。此次交付更新的是在线示范老师。两个定向复测世界以前用于独立评估，因此回放保存在证据目录，不加入 BC 清单。已有学生权重需要经过新的训练和评估，才能衡量老师更新带来的学生表现变化。[进阶 v2 验证记录](../evidence/agent2/v2/README.md)
 
 ## 给 3 号
 
-进阶 v1 的 Git 标签为 `agent2-advanced-v1`，老师行为固定在 `d1cb8e7`。[独立复测与已知限制](../evidence/agent2/recheck/README.md)按版本、世界和实际事件列成绩。进食等稀有阶段的正例数量有限，建议把单项学生复测与整日成功率分别记录。
+上次完整评测对应进阶 v1，Git 标签为 `agent2-advanced-v1`，老师行为固定在 `d1cb8e7`。[独立复测与已知限制](../evidence/agent2/recheck/README.md)按版本、世界和实际事件列成绩。进食等稀有阶段的正例数量有限，建议把单项学生复测与整日成功率分别记录。
 
 从 GitHub 的 `new` 分支接续本轮 BC 和 DAgger，起点为 `new@4421a4f`。保留 `mc_rl/expert.py`，DAgger 查询老师时复用同一个 `Expert.act`。离线 BC 从随机初始化开始。仓库根目录下的文件如下。
 

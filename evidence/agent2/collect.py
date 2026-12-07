@@ -71,6 +71,8 @@ def extras(env, packet):
     if priv.get("grid") is not None:
         from mc_rl.privileged import grid_index
 
+        if env.expert.task.name == "torch":
+            frame["local_coal_blocks"] = int(np.count_nonzero(priv["grid"] == 6))
         frame["overhead"] = [int(priv["grid"][grid_index(0, h, 0)]) for h in (2, 3, 4)]
     frame.update(
         livestock=list(packet),

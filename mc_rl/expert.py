@@ -58,6 +58,7 @@ class Expert:
         self.ground_search = 0
         self.bank_wait = None
         self.sighting = None
+        self.chase_progress = None
         self.dig_progress = None
         self.bad_sites = set()
         self.running_strip = None
@@ -65,6 +66,8 @@ class Expert:
         self.mine_heading = None
         self.mine_mark = None
         self.mine_relief_until = 0
+        self.mine_bypass_until = 0
+        self.last_mine_stall = None
         self.coal_sites = {}
         self.ore_pickup = None
         self.search_path = deque()
@@ -567,6 +570,7 @@ class Expert:
             drops += [e for e in entities if e["name"] == "item" and math.hypot(e["dx"], e["dz"]) < 6]
         targets = drops or animals
         if not targets:
+            self.chase_progress = None
             if self.sighting:
                 x, z, when = self.sighting
                 dx, dz = x - state["x"], z - state["z"]
@@ -582,6 +586,17 @@ class Expert:
         target = min(targets, key=lambda e: math.hypot(e["dx"], e["dz"]))
         self.sighting = (state["x"] + target["dx"], state["z"] + target["dz"], state["ticks"])
         yaw, pitch, horiz = target_angles(target["dx"], target["dy"] + 0.6, target["dz"])
+        if target in animals and (priv or {}).get("grid") is not None and horiz > 3:
+            # Keep a moving prey's position current, but measure progress toward it over time.
+            tick = state["ticks"]
+            last = self.chase_progress
+            if last is None or last[0] != target["name"] or horiz < last[1] - 1.5:
+                self.chase_progress = target["name"], horiz, tick
+            elif tick - last[2] >= 120:
+                dest = self.sighting[:2]
+                return self.explore_land(state, priv, dest)
+        else:
+            self.chase_progress = None
         if horiz > 2.4 and (state["stuck"] >= 2 or abs(target["dy"]) > 1.1):
             path = self.approach_on_land(state, priv, target["dx"], target["dy"], target["dz"])
             if path:
@@ -598,7 +613,13 @@ class Expert:
                 return "sprint_jump"
             return self._go(state, priv)
         look = self._pitch_towards(state, pitch, tolerance=15)
-        return look or "attack"
+        if look:
+            return look
+        if ray and ray["hit"] == "block" and ray["distance"] <= REACH:
+            if ray["type"] in ("log", "leaves", "dirt", "sand"):
+                return "chop"
+            return "back"
+        return "attack"
 
     def eat(self, state):
         if state["hand"] not in MEAT_ITEMS or state.get(state["hand"], 0) < 1:
@@ -949,11 +970,19 @@ class Expert:
             self.mine_heading = wrap(self.mine_heading + 90)
             self.mine_mark = (x, y, z, state["ticks"])
             # A diagonal edge can block movement while the centre ray sees only air.
-            if can_descend:
+            previous = self.last_mine_stall
+            self.last_mine_stall = (x, y, z)
+            repeated = previous is not None and math.dist(previous, (x, y, z)) < 1.5
+            if repeated or not can_descend:
+                # Hold an alternate heading long enough to open a new tunnel face.
+                self.mine_bypass_until = state["ticks"] + 160
+            elif can_descend:
                 self.mine_relief_until = state["ticks"] + 144
                 return "dig_down"
             return "back"
-        if deposits:
+        if state["ticks"] < self.mine_bypass_until:
+            yaw = self.mine_heading
+        elif deposits:
             point = min(deposits, key=lambda p: p[0] ** 2 + p[2] ** 2 + 1.5 * (p[1] - 1) ** 2)
             yaw, pitch, horiz = target_angles(*point)
             if horiz < 1.1 and point[1] < -0.8 and self._ground(priv) not in (1, 7, 8):
@@ -979,8 +1008,8 @@ class Expert:
         if turn:
             return turn
         angle = math.radians(yaw)
-        dx = math.floor(x - 1.2 * math.sin(angle)) - math.floor(x)
-        dz = math.floor(z + 1.2 * math.cos(angle)) - math.floor(z)
+        dx = round(-math.sin(angle))
+        dz = round(math.cos(angle))
         col = grid[:, 10 + dz, 10 + dx]
         if any(col[h] in (7, 8) for h in (2, 3, 4)) or all(col[h] == 1 for h in (0, 1, 2)):
             self.mine_heading = wrap(yaw + 90)
@@ -992,7 +1021,7 @@ class Expert:
                 )
                 return self._pitch_towards(state, pitch, 9) or "chop"
         ray = priv.get("ray") or {}
-        if state["stuck"] >= 2 and ray.get("hit") == "block" and ray["distance"] <= 3.2:
+        if state["stuck"] >= 2 and ray.get("hit") == "block" and ray["distance"] <= REACH:
             if ray["type"] in ("stone", "coal_ore", "dirt", "leaves"):
                 return "chop"
         if abs(state["pitch"]) > 20:

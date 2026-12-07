@@ -118,6 +118,35 @@ class TeacherBoundaries(unittest.TestCase):
         self.assertLess(self.teacher.swim_mark[3], 360)
         self.assertGreater(self.teacher.swim_mark[3], 180)
 
+    def test_engage_pig_after_clearing_line_of_sight(self):
+        self.env.reset("hunt", 42)
+        self.env.priv = dict(entities=[dict(name="Pig", dx=0, dy=0, dz=2)],
+                             ray=dict(hit="block", type="log", distance=1))
+        state = dict(wooden_sword=1, hand="wooden_sword", yaw=0, pitch=26)
+        self.assertEqual(self.choose(400, **state), "chop")
+        self.env.priv["ray"] = dict(hit="entity", type="Pig", distance=2)
+        self.assertEqual(self.choose(448, **state), "attack")
+
+    def test_blocked_miner_keeps_new_direction(self):
+        self.env.reset("torch", 42)
+        grid = np.ones((9, 21, 21), dtype=np.int8)
+        grid[:3] = 5
+        grid[3, 16, 10] = 6
+        self.env.priv = dict(self.env.priv, grid=grid.ravel(), entities=[], ray=None)
+        self.teacher.mine_heading = 0
+        self.teacher.last_mine_stall = 0.5, 70, 0.5
+        self.teacher.mine_mark = 0.5, 70, 0.5, 600
+        state = dict(x=0.5, y=70, z=0.5, yaw=0, pitch=0,
+                     wooden_pickaxe=1, hand="wooden_pickaxe", cobblestone=1)
+        self.assertEqual(self.choose(800, **state), "back")
+        self.assertEqual(self.choose(808, **state), "turn_right_big")
+
+    def test_meal_lesson_eats_at_first_opportunity(self):
+        self.env.reset("eat", 42)
+        state = dict(hand="beef", beef=1, meat=1)
+        self.assertNotEqual(self.choose(3000, food=20, **state), "eat")
+        self.assertEqual(self.choose(3008, food=19, **state), "eat")
+
     def test_food_reserve_and_urgency(self):
         self.assertEqual(self.choose(14000, food=16, meat=2, hand="beef", beef=2), "eat")
         self.assertEqual(self.choose(10400, food=11, meat=1, hand="beef", beef=1), "eat")
