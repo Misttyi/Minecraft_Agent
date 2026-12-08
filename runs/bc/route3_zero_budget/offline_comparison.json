@@ -1,0 +1,705 @@
+{
+  "baseline": {
+    "teacher": {
+      "craft_planks": {
+        "hits": 0,
+        "n": 26,
+        "accuracy": 0.0
+      },
+      "craft_stick": {
+        "hits": 0,
+        "n": 8,
+        "accuracy": 0.0
+      },
+      "craft_table": {
+        "hits": 0,
+        "n": 8,
+        "accuracy": 0.0
+      },
+      "place_table": {
+        "hits": 20,
+        "n": 22,
+        "accuracy": 0.9090909090909091
+      },
+      "craft_sword": {
+        "hits": 5,
+        "n": 7,
+        "accuracy": 0.7142857142857143
+      },
+      "craft_pickaxe": {
+        "hits": 1,
+        "n": 4,
+        "accuracy": 0.25
+      },
+      "craft_all": {
+        "hits": 26,
+        "n": 75,
+        "accuracy": 0.3466666666666667
+      },
+      "early_no_dig": {
+        "hits": 645,
+        "n": 936,
+        "accuracy": 0.6891025641025641
+      },
+      "early_gather": {
+        "hits": 218,
+        "n": 926,
+        "accuracy": 0.23542116630669546
+      },
+      "dusk_dig": {
+        "hits": 3,
+        "n": 5,
+        "accuracy": 0.6
+      },
+      "seal_after_three": {
+        "hits": 1,
+        "n": 4,
+        "accuracy": 0.25
+      },
+      "verified_roof_action": {
+        "hits": 1,
+        "n": 2,
+        "accuracy": 0.5
+      },
+      "seal_all": {
+        "hits": 1,
+        "n": 4,
+        "accuracy": 0.25
+      },
+      "night_sneak": {
+        "hits": 1496,
+        "n": 1496,
+        "accuracy": 1.0
+      },
+      "low_air": {
+        "hits": 9,
+        "n": 39,
+        "accuracy": 0.23076923076923078
+      },
+      "overall": {
+        "hits": 2492,
+        "n": 4418,
+        "accuracy": 0.5640561339972838
+      }
+    },
+    "dagger": {
+      "craft_planks": {
+        "hits": 0,
+        "n": 8,
+        "accuracy": 0.0
+      },
+      "craft_stick": {
+        "hits": 0,
+        "n": 0,
+        "accuracy": null
+      },
+      "craft_table": {
+        "hits": 0,
+        "n": 0,
+        "accuracy": null
+      },
+      "place_table": {
+        "hits": 0,
+        "n": 0,
+        "accuracy": null
+      },
+      "craft_sword": {
+        "hits": 0,
+        "n": 0,
+        "accuracy": null
+      },
+      "craft_pickaxe": {
+        "hits": 0,
+        "n": 0,
+        "accuracy": null
+      },
+      "craft_all": {
+        "hits": 0,
+        "n": 8,
+        "accuracy": 0.0
+      },
+      "early_no_dig": {
+        "hits": 182,
+        "n": 209,
+        "accuracy": 0.8708133971291866
+      },
+      "early_gather": {
+        "hits": 42,
+        "n": 201,
+        "accuracy": 0.208955223880597
+      },
+      "dusk_dig": {
+        "hits": 0,
+        "n": 0,
+        "accuracy": null
+      },
+      "seal_after_three": {
+        "hits": 0,
+        "n": 0,
+        "accuracy": null
+      },
+      "verified_roof_action": {
+        "hits": 0,
+        "n": 0,
+        "accuracy": null
+      },
+      "seal_all": {
+        "hits": 0,
+        "n": 0,
+        "accuracy": null
+      },
+      "night_sneak": {
+        "hits": 0,
+        "n": 0,
+        "accuracy": null
+      },
+      "low_air": {
+        "hits": 0,
+        "n": 0,
+        "accuracy": null
+      },
+      "overall": {
+        "hits": 42,
+        "n": 209,
+        "accuracy": 0.20095693779904306
+      }
+    }
+  },
+  "merged_control": {
+    "teacher": {
+      "craft_planks": {
+        "hits": 8,
+        "n": 26,
+        "accuracy": 0.3076923076923077
+      },
+      "craft_stick": {
+        "hits": 0,
+        "n": 8,
+        "accuracy": 0.0
+      },
+      "craft_table": {
+        "hits": 0,
+        "n": 8,
+        "accuracy": 0.0
+      },
+      "place_table": {
+        "hits": 20,
+        "n": 22,
+        "accuracy": 0.9090909090909091
+      },
+      "craft_sword": {
+        "hits": 6,
+        "n": 7,
+        "accuracy": 0.8571428571428571
+      },
+      "craft_pickaxe": {
+        "hits": 1,
+        "n": 4,
+        "accuracy": 0.25
+      },
+      "craft_all": {
+        "hits": 35,
+        "n": 75,
+        "accuracy": 0.4666666666666667
+      },
+      "early_no_dig": {
+        "hits": 808,
+        "n": 936,
+        "accuracy": 0.8632478632478633
+      },
+      "early_gather": {
+        "hits": 198,
+        "n": 926,
+        "accuracy": 0.21382289416846653
+      },
+      "dusk_dig": {
+        "hits": 0,
+        "n": 5,
+        "accuracy": 0.0
+      },
+      "seal_after_three": {
+        "hits": 3,
+        "n": 4,
+        "accuracy": 0.75
+      },
+      "verified_roof_action": {
+        "hits": 2,
+        "n": 2,
+        "accuracy": 1.0
+      },
+      "seal_all": {
+        "hits": 3,
+        "n": 4,
+        "accuracy": 0.75
+      },
+      "night_sneak": {
+        "hits": 1496,
+        "n": 1496,
+        "accuracy": 1.0
+      },
+      "low_air": {
+        "hits": 1,
+        "n": 39,
+        "accuracy": 0.02564102564102564
+      },
+      "overall": {
+        "hits": 2468,
+        "n": 4418,
+        "accuracy": 0.5586238116794929
+      }
+    },
+    "dagger": {
+      "craft_planks": {
+        "hits": 1,
+        "n": 8,
+        "accuracy": 0.125
+      },
+      "craft_stick": {
+        "hits": 0,
+        "n": 0,
+        "accuracy": null
+      },
+      "craft_table": {
+        "hits": 0,
+        "n": 0,
+        "accuracy": null
+      },
+      "place_table": {
+        "hits": 0,
+        "n": 0,
+        "accuracy": null
+      },
+      "craft_sword": {
+        "hits": 0,
+        "n": 0,
+        "accuracy": null
+      },
+      "craft_pickaxe": {
+        "hits": 0,
+        "n": 0,
+        "accuracy": null
+      },
+      "craft_all": {
+        "hits": 1,
+        "n": 8,
+        "accuracy": 0.125
+      },
+      "early_no_dig": {
+        "hits": 209,
+        "n": 209,
+        "accuracy": 1.0
+      },
+      "early_gather": {
+        "hits": 37,
+        "n": 201,
+        "accuracy": 0.18407960199004975
+      },
+      "dusk_dig": {
+        "hits": 0,
+        "n": 0,
+        "accuracy": null
+      },
+      "seal_after_three": {
+        "hits": 0,
+        "n": 0,
+        "accuracy": null
+      },
+      "verified_roof_action": {
+        "hits": 0,
+        "n": 0,
+        "accuracy": null
+      },
+      "seal_all": {
+        "hits": 0,
+        "n": 0,
+        "accuracy": null
+      },
+      "night_sneak": {
+        "hits": 0,
+        "n": 0,
+        "accuracy": null
+      },
+      "low_air": {
+        "hits": 0,
+        "n": 0,
+        "accuracy": null
+      },
+      "overall": {
+        "hits": 38,
+        "n": 209,
+        "accuracy": 0.18181818181818182
+      }
+    },
+    "variant": "merged_control",
+    "epoch": 10,
+    "ranking": [
+      0.5001422188922189,
+      0.5586238116794929
+    ],
+    "phase_multipliers": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  "stage_light": {
+    "teacher": {
+      "craft_planks": {
+        "hits": 4,
+        "n": 26,
+        "accuracy": 0.15384615384615385
+      },
+      "craft_stick": {
+        "hits": 0,
+        "n": 8,
+        "accuracy": 0.0
+      },
+      "craft_table": {
+        "hits": 6,
+        "n": 8,
+        "accuracy": 0.75
+      },
+      "place_table": {
+        "hits": 22,
+        "n": 22,
+        "accuracy": 1.0
+      },
+      "craft_sword": {
+        "hits": 4,
+        "n": 7,
+        "accuracy": 0.5714285714285714
+      },
+      "craft_pickaxe": {
+        "hits": 1,
+        "n": 4,
+        "accuracy": 0.25
+      },
+      "craft_all": {
+        "hits": 37,
+        "n": 75,
+        "accuracy": 0.49333333333333335
+      },
+      "early_no_dig": {
+        "hits": 936,
+        "n": 936,
+        "accuracy": 1.0
+      },
+      "early_gather": {
+        "hits": 115,
+        "n": 926,
+        "accuracy": 0.12419006479481641
+      },
+      "dusk_dig": {
+        "hits": 0,
+        "n": 5,
+        "accuracy": 0.0
+      },
+      "seal_after_three": {
+        "hits": 4,
+        "n": 4,
+        "accuracy": 1.0
+      },
+      "verified_roof_action": {
+        "hits": 2,
+        "n": 2,
+        "accuracy": 1.0
+      },
+      "seal_all": {
+        "hits": 4,
+        "n": 4,
+        "accuracy": 1.0
+      },
+      "night_sneak": {
+        "hits": 1496,
+        "n": 1496,
+        "accuracy": 1.0
+      },
+      "low_air": {
+        "hits": 10,
+        "n": 39,
+        "accuracy": 0.2564102564102564
+      },
+      "overall": {
+        "hits": 2368,
+        "n": 4418,
+        "accuracy": 0.5359891353553644
+      }
+    },
+    "dagger": {
+      "craft_planks": {
+        "hits": 1,
+        "n": 8,
+        "accuracy": 0.125
+      },
+      "craft_stick": {
+        "hits": 0,
+        "n": 0,
+        "accuracy": null
+      },
+      "craft_table": {
+        "hits": 0,
+        "n": 0,
+        "accuracy": null
+      },
+      "place_table": {
+        "hits": 0,
+        "n": 0,
+        "accuracy": null
+      },
+      "craft_sword": {
+        "hits": 0,
+        "n": 0,
+        "accuracy": null
+      },
+      "craft_pickaxe": {
+        "hits": 0,
+        "n": 0,
+        "accuracy": null
+      },
+      "craft_all": {
+        "hits": 1,
+        "n": 8,
+        "accuracy": 0.125
+      },
+      "early_no_dig": {
+        "hits": 209,
+        "n": 209,
+        "accuracy": 1.0
+      },
+      "early_gather": {
+        "hits": 10,
+        "n": 201,
+        "accuracy": 0.04975124378109453
+      },
+      "dusk_dig": {
+        "hits": 0,
+        "n": 0,
+        "accuracy": null
+      },
+      "seal_after_three": {
+        "hits": 0,
+        "n": 0,
+        "accuracy": null
+      },
+      "verified_roof_action": {
+        "hits": 0,
+        "n": 0,
+        "accuracy": null
+      },
+      "seal_all": {
+        "hits": 0,
+        "n": 0,
+        "accuracy": null
+      },
+      "night_sneak": {
+        "hits": 0,
+        "n": 0,
+        "accuracy": null
+      },
+      "low_air": {
+        "hits": 0,
+        "n": 0,
+        "accuracy": null
+      },
+      "overall": {
+        "hits": 11,
+        "n": 209,
+        "accuracy": 0.05263157894736842
+      }
+    },
+    "variant": "stage_light",
+    "epoch": 3,
+    "ranking": [
+      0.6135531135531136,
+      0.5359891353553644
+    ],
+    "phase_multipliers": [
+      0.55,
+      2.0,
+      1.2,
+      2.5,
+      3.0
+    ]
+  },
+  "stage_strong": {
+    "teacher": {
+      "craft_planks": {
+        "hits": 6,
+        "n": 26,
+        "accuracy": 0.23076923076923078
+      },
+      "craft_stick": {
+        "hits": 0,
+        "n": 8,
+        "accuracy": 0.0
+      },
+      "craft_table": {
+        "hits": 0,
+        "n": 8,
+        "accuracy": 0.0
+      },
+      "place_table": {
+        "hits": 20,
+        "n": 22,
+        "accuracy": 0.9090909090909091
+      },
+      "craft_sword": {
+        "hits": 3,
+        "n": 7,
+        "accuracy": 0.42857142857142855
+      },
+      "craft_pickaxe": {
+        "hits": 3,
+        "n": 4,
+        "accuracy": 0.75
+      },
+      "craft_all": {
+        "hits": 32,
+        "n": 75,
+        "accuracy": 0.4266666666666667
+      },
+      "early_no_dig": {
+        "hits": 934,
+        "n": 936,
+        "accuracy": 0.9978632478632479
+      },
+      "early_gather": {
+        "hits": 179,
+        "n": 926,
+        "accuracy": 0.19330453563714903
+      },
+      "dusk_dig": {
+        "hits": 2,
+        "n": 5,
+        "accuracy": 0.4
+      },
+      "seal_after_three": {
+        "hits": 3,
+        "n": 4,
+        "accuracy": 0.75
+      },
+      "verified_roof_action": {
+        "hits": 2,
+        "n": 2,
+        "accuracy": 1.0
+      },
+      "seal_all": {
+        "hits": 3,
+        "n": 4,
+        "accuracy": 0.75
+      },
+      "night_sneak": {
+        "hits": 1496,
+        "n": 1496,
+        "accuracy": 1.0
+      },
+      "low_air": {
+        "hits": 10,
+        "n": 39,
+        "accuracy": 0.2564102564102564
+      },
+      "overall": {
+        "hits": 2423,
+        "n": 4418,
+        "accuracy": 0.5484382073336351
+      }
+    },
+    "dagger": {
+      "craft_planks": {
+        "hits": 1,
+        "n": 8,
+        "accuracy": 0.125
+      },
+      "craft_stick": {
+        "hits": 0,
+        "n": 0,
+        "accuracy": null
+      },
+      "craft_table": {
+        "hits": 0,
+        "n": 0,
+        "accuracy": null
+      },
+      "place_table": {
+        "hits": 0,
+        "n": 0,
+        "accuracy": null
+      },
+      "craft_sword": {
+        "hits": 0,
+        "n": 0,
+        "accuracy": null
+      },
+      "craft_pickaxe": {
+        "hits": 0,
+        "n": 0,
+        "accuracy": null
+      },
+      "craft_all": {
+        "hits": 1,
+        "n": 8,
+        "accuracy": 0.125
+      },
+      "early_no_dig": {
+        "hits": 194,
+        "n": 209,
+        "accuracy": 0.9282296650717703
+      },
+      "early_gather": {
+        "hits": 44,
+        "n": 201,
+        "accuracy": 0.21890547263681592
+      },
+      "dusk_dig": {
+        "hits": 0,
+        "n": 0,
+        "accuracy": null
+      },
+      "seal_after_three": {
+        "hits": 0,
+        "n": 0,
+        "accuracy": null
+      },
+      "verified_roof_action": {
+        "hits": 0,
+        "n": 0,
+        "accuracy": null
+      },
+      "seal_all": {
+        "hits": 0,
+        "n": 0,
+        "accuracy": null
+      },
+      "night_sneak": {
+        "hits": 0,
+        "n": 0,
+        "accuracy": null
+      },
+      "low_air": {
+        "hits": 0,
+        "n": 0,
+        "accuracy": null
+      },
+      "overall": {
+        "hits": 45,
+        "n": 209,
+        "accuracy": 0.215311004784689
+      }
+    },
+    "variant": "stage_strong",
+    "epoch": 8,
+    "ranking": [
+      0.6335671273171273,
+      0.5484382073336351
+    ],
+    "phase_multipliers": [
+      0.25,
+      3.0,
+      1.5,
+      4.0,
+      4.0
+    ]
+  }
+}

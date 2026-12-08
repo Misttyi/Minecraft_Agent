@@ -1,0 +1,1176 @@
+{
+  "joint_decisions": 0,
+  "joint_training_episodes": 0,
+  "optimizer_updates": 0,
+  "historical_sqlite_sha256": "555f9431d50c98aff25861f7454c47abb7040cd6ee619f628ca6822f37f714c1",
+  "historical_limit": "Unretained query observations lack phase flags and timestamps. Entry totals are conservative, terminal ticks come from completed episodes, cutoff latest ticks are lower bounds.",
+  "historical_query_episodes": [
+    {
+      "episode": 1,
+      "round": 1,
+      "task": "survive_day",
+      "seed": 3840,
+      "status": "completed",
+      "terminal_tick_known": true,
+      "queries": 133,
+      "labels_received": 133,
+      "retained_labels": 64,
+      "observed_query_states": 64,
+      "latest_tick": 1943,
+      "last_query_tick": 1928,
+      "targets": {
+        "craft": {
+          "entries": 0,
+          "query_states": 0,
+          "labels_received": 0,
+          "retained_labels": 0,
+          "teacher_actions": {}
+        },
+        "dusk": {
+          "entries": 0,
+          "query_states": 0,
+          "labels_received": 0,
+          "retained_labels": 0,
+          "teacher_actions": {}
+        },
+        "water": {
+          "entries": 5,
+          "query_states": 56,
+          "labels_received": 56,
+          "retained_labels": 56,
+          "teacher_actions": {
+            "forward": 7,
+            "turn_right_big": 2,
+            "forward_jump": 10,
+            "turn_right": 11,
+            "look_level": 12,
+            "turn_left": 7,
+            "turn_left_big": 7
+          }
+        }
+      }
+    },
+    {
+      "episode": 2,
+      "round": 1,
+      "task": "tools",
+      "seed": 3840,
+      "status": "completed",
+      "terminal_tick_known": true,
+      "queries": 139,
+      "labels_received": 139,
+      "retained_labels": 70,
+      "observed_query_states": 70,
+      "latest_tick": 1697,
+      "last_query_tick": 1656,
+      "targets": {
+        "craft": {
+          "entries": 0,
+          "query_states": 0,
+          "labels_received": 0,
+          "retained_labels": 0,
+          "teacher_actions": {}
+        },
+        "dusk": {
+          "entries": 0,
+          "query_states": 0,
+          "labels_received": 0,
+          "retained_labels": 0,
+          "teacher_actions": {}
+        },
+        "water": {
+          "entries": 1,
+          "query_states": 43,
+          "labels_received": 43,
+          "retained_labels": 43,
+          "teacher_actions": {
+            "forward": 14,
+            "look_level": 5,
+            "turn_left": 3,
+            "forward_jump": 10,
+            "turn_right_big": 1,
+            "chop": 1,
+            "turn_right": 2,
+            "turn_left_big": 7
+          }
+        }
+      }
+    },
+    {
+      "episode": 3,
+      "round": 1,
+      "task": "survive_day",
+      "seed": 3841,
+      "status": "cutoff",
+      "terminal_tick_known": false,
+      "queries": 378,
+      "labels_received": 378,
+      "retained_labels": 209,
+      "observed_query_states": 209,
+      "latest_tick": 5832,
+      "last_query_tick": 5832,
+      "targets": {
+        "craft": {
+          "entries": 1,
+          "query_states": 197,
+          "labels_received": 197,
+          "retained_labels": 197,
+          "teacher_actions": {
+            "turn_right": 6,
+            "chop": 68,
+            "forward_jump": 14,
+            "turn_left_big": 37,
+            "forward": 10,
+            "turn_left": 18,
+            "look_level": 8,
+            "turn_right_big": 15,
+            "look_up": 13,
+            "craft_planks": 8
+          }
+        },
+        "dusk": {
+          "entries": 0,
+          "query_states": 0,
+          "labels_received": 0,
+          "retained_labels": 0,
+          "teacher_actions": {}
+        },
+        "water": {
+          "entries": 0,
+          "query_states": 0,
+          "labels_received": 0,
+          "retained_labels": 0,
+          "teacher_actions": {}
+        }
+      }
+    },
+    {
+      "episode": 4,
+      "round": 2,
+      "task": "survive_day",
+      "seed": 3840,
+      "status": "completed",
+      "terminal_tick_known": true,
+      "queries": 237,
+      "labels_received": 237,
+      "retained_labels": 136,
+      "observed_query_states": 136,
+      "latest_tick": 3022,
+      "last_query_tick": 3008,
+      "targets": {
+        "craft": {
+          "entries": 0,
+          "query_states": 0,
+          "labels_received": 0,
+          "retained_labels": 0,
+          "teacher_actions": {}
+        },
+        "dusk": {
+          "entries": 0,
+          "query_states": 0,
+          "labels_received": 0,
+          "retained_labels": 0,
+          "teacher_actions": {}
+        },
+        "water": {
+          "entries": 7,
+          "query_states": 63,
+          "labels_received": 63,
+          "retained_labels": 63,
+          "teacher_actions": {
+            "forward": 11,
+            "forward_jump": 22,
+            "look_level": 2,
+            "turn_right_big": 10,
+            "turn_left": 4,
+            "turn_left_big": 7,
+            "turn_right": 7
+          }
+        }
+      }
+    },
+    {
+      "episode": 5,
+      "round": 2,
+      "task": "eat",
+      "seed": 3840,
+      "status": "cutoff",
+      "terminal_tick_known": false,
+      "queries": 413,
+      "labels_received": 413,
+      "retained_labels": 249,
+      "observed_query_states": 249,
+      "latest_tick": 3712,
+      "last_query_tick": 3712,
+      "targets": {
+        "craft": {
+          "entries": 0,
+          "query_states": 0,
+          "labels_received": 0,
+          "retained_labels": 0,
+          "teacher_actions": {}
+        },
+        "dusk": {
+          "entries": 0,
+          "query_states": 0,
+          "labels_received": 0,
+          "retained_labels": 0,
+          "teacher_actions": {}
+        },
+        "water": {
+          "entries": 6,
+          "query_states": 80,
+          "labels_received": 80,
+          "retained_labels": 80,
+          "teacher_actions": {
+            "turn_left": 11,
+            "turn_left_big": 33,
+            "forward": 4,
+            "turn_right_big": 8,
+            "turn_right": 14,
+            "forward_jump": 9,
+            "look_level": 1
+          }
+        }
+      }
+    },
+    {
+      "episode": 6,
+      "round": 3,
+      "task": "survive_day",
+      "seed": 3840,
+      "status": "completed",
+      "terminal_tick_known": true,
+      "queries": 92,
+      "labels_received": 92,
+      "retained_labels": 60,
+      "observed_query_states": 60,
+      "latest_tick": 940,
+      "last_query_tick": 936,
+      "targets": {
+        "craft": {
+          "entries": 0,
+          "query_states": 0,
+          "labels_received": 0,
+          "retained_labels": 0,
+          "teacher_actions": {}
+        },
+        "dusk": {
+          "entries": 0,
+          "query_states": 0,
+          "labels_received": 0,
+          "retained_labels": 0,
+          "teacher_actions": {}
+        },
+        "water": {
+          "entries": 1,
+          "query_states": 53,
+          "labels_received": 53,
+          "retained_labels": 53,
+          "teacher_actions": {
+            "forward": 6,
+            "forward_jump": 29,
+            "turn_left": 1,
+            "turn_right_big": 2,
+            "turn_right": 15
+          }
+        }
+      }
+    },
+    {
+      "episode": 7,
+      "round": 3,
+      "task": "shelter",
+      "seed": 3840,
+      "status": "completed",
+      "terminal_tick_known": true,
+      "queries": 235,
+      "labels_received": 235,
+      "retained_labels": 170,
+      "observed_query_states": 170,
+      "latest_tick": 2424,
+      "last_query_tick": 2376,
+      "targets": {
+        "craft": {
+          "entries": 0,
+          "query_states": 0,
+          "labels_received": 0,
+          "retained_labels": 0,
+          "teacher_actions": {}
+        },
+        "dusk": {
+          "entries": 0,
+          "query_states": 0,
+          "labels_received": 0,
+          "retained_labels": 0,
+          "teacher_actions": {}
+        },
+        "water": {
+          "entries": 9,
+          "query_states": 53,
+          "labels_received": 53,
+          "retained_labels": 53,
+          "teacher_actions": {
+            "look_down": 7,
+            "turn_right_big": 18,
+            "turn_left_big": 22,
+            "chop": 1,
+            "forward_jump": 1,
+            "turn_right": 4
+          }
+        }
+      }
+    },
+    {
+      "episode": 8,
+      "round": 3,
+      "task": "torch",
+      "seed": 3840,
+      "status": "completed",
+      "terminal_tick_known": true,
+      "queries": 332,
+      "labels_received": 332,
+      "retained_labels": 256,
+      "observed_query_states": 256,
+      "latest_tick": 3083,
+      "last_query_tick": 3072,
+      "targets": {
+        "craft": {
+          "entries": 0,
+          "query_states": 0,
+          "labels_received": 0,
+          "retained_labels": 0,
+          "teacher_actions": {}
+        },
+        "dusk": {
+          "entries": 0,
+          "query_states": 0,
+          "labels_received": 0,
+          "retained_labels": 0,
+          "teacher_actions": {}
+        },
+        "water": {
+          "entries": 13,
+          "query_states": 106,
+          "labels_received": 106,
+          "retained_labels": 106,
+          "teacher_actions": {
+            "turn_right_big": 24,
+            "turn_left": 7,
+            "turn_right": 12,
+            "turn_left_big": 34,
+            "forward": 1,
+            "forward_jump": 28
+          }
+        }
+      }
+    },
+    {
+      "episode": 9,
+      "round": 3,
+      "task": "wood",
+      "seed": 3840,
+      "status": "completed",
+      "terminal_tick_known": true,
+      "queries": 142,
+      "labels_received": 142,
+      "retained_labels": 104,
+      "observed_query_states": 104,
+      "latest_tick": 1424,
+      "last_query_tick": 1408,
+      "targets": {
+        "craft": {
+          "entries": 0,
+          "query_states": 0,
+          "labels_received": 0,
+          "retained_labels": 0,
+          "teacher_actions": {}
+        },
+        "dusk": {
+          "entries": 0,
+          "query_states": 0,
+          "labels_received": 0,
+          "retained_labels": 0,
+          "teacher_actions": {}
+        },
+        "water": {
+          "entries": 6,
+          "query_states": 63,
+          "labels_received": 63,
+          "retained_labels": 63,
+          "teacher_actions": {
+            "forward": 8,
+            "forward_jump": 21,
+            "look_up": 3,
+            "turn_right": 3,
+            "turn_right_big": 3,
+            "turn_left": 5,
+            "look_level": 6,
+            "turn_left_big": 14
+          }
+        }
+      }
+    }
+  ],
+  "query_focus": [
+    "craft",
+    "dusk",
+    "water"
+  ],
+  "plan": [
+    {
+      "focus": "craft",
+      "tasks": [
+        "craft",
+        "tools"
+      ],
+      "prioritized_window": "any crafting-chain action is legal in the standard mask",
+      "initial_three_jobs": [
+        [
+          "craft",
+          3840
+        ],
+        [
+          "tools",
+          3841
+        ],
+        [
+          "craft",
+          3842
+        ]
+      ],
+      "schedule": [
+        [
+          "craft",
+          3840
+        ],
+        [
+          "tools",
+          3841
+        ],
+        [
+          "craft",
+          3842
+        ],
+        [
+          "tools",
+          3840
+        ],
+        [
+          "craft",
+          3841
+        ],
+        [
+          "tools",
+          3842
+        ]
+      ]
+    },
+    {
+      "focus": "dusk",
+      "tasks": [
+        "nightfall",
+        "survive_day"
+      ],
+      "prioritized_window": "nightfall or survive_day with 10800 <= tick < 12000",
+      "initial_three_jobs": [
+        [
+          "nightfall",
+          3841
+        ],
+        [
+          "survive_day",
+          3842
+        ],
+        [
+          "nightfall",
+          3840
+        ]
+      ],
+      "schedule": [
+        [
+          "nightfall",
+          3841
+        ],
+        [
+          "survive_day",
+          3842
+        ],
+        [
+          "nightfall",
+          3840
+        ],
+        [
+          "survive_day",
+          3841
+        ],
+        [
+          "nightfall",
+          3842
+        ],
+        [
+          "survive_day",
+          3840
+        ]
+      ]
+    },
+    {
+      "focus": "water",
+      "tasks": [
+        "survive_day",
+        "explore"
+      ],
+      "prioritized_window": "air below 290 or a lower-frame water-colored region; an approximate cue",
+      "initial_three_jobs": [
+        [
+          "survive_day",
+          3842
+        ],
+        [
+          "explore",
+          3840
+        ],
+        [
+          "survive_day",
+          3841
+        ]
+      ],
+      "schedule": [
+        [
+          "survive_day",
+          3842
+        ],
+        [
+          "explore",
+          3840
+        ],
+        [
+          "survive_day",
+          3841
+        ],
+        [
+          "explore",
+          3842
+        ],
+        [
+          "survive_day",
+          3840
+        ],
+        [
+          "explore",
+          3841
+        ]
+      ]
+    }
+  ],
+  "synthetic_replay_episodes": [
+    {
+      "episode": 1,
+      "round": 0,
+      "task": "craft",
+      "seed": 3840,
+      "status": "completed",
+      "queries": 4,
+      "labels_received": 4,
+      "retained_labels": 2,
+      "observed_query_states": 4,
+      "latest_tick": 32,
+      "last_query_tick": 24,
+      "targets": {
+        "craft": {
+          "entries": 1,
+          "query_states": 2,
+          "labels_received": 2,
+          "retained_labels": 2,
+          "teacher_actions": {
+            "forward": 2
+          }
+        },
+        "dusk": {
+          "entries": 0,
+          "query_states": 0,
+          "labels_received": 0,
+          "retained_labels": 0,
+          "teacher_actions": {}
+        },
+        "water": {
+          "entries": 0,
+          "query_states": 0,
+          "labels_received": 0,
+          "retained_labels": 0,
+          "teacher_actions": {}
+        }
+      }
+    },
+    {
+      "episode": 2,
+      "round": 0,
+      "task": "tools",
+      "seed": 3841,
+      "status": "completed",
+      "queries": 4,
+      "labels_received": 4,
+      "retained_labels": 2,
+      "observed_query_states": 4,
+      "latest_tick": 32,
+      "last_query_tick": 24,
+      "targets": {
+        "craft": {
+          "entries": 1,
+          "query_states": 2,
+          "labels_received": 2,
+          "retained_labels": 2,
+          "teacher_actions": {
+            "forward": 2
+          }
+        },
+        "dusk": {
+          "entries": 0,
+          "query_states": 0,
+          "labels_received": 0,
+          "retained_labels": 0,
+          "teacher_actions": {}
+        },
+        "water": {
+          "entries": 0,
+          "query_states": 0,
+          "labels_received": 0,
+          "retained_labels": 0,
+          "teacher_actions": {}
+        }
+      }
+    },
+    {
+      "episode": 3,
+      "round": 0,
+      "task": "craft",
+      "seed": 3842,
+      "status": "completed",
+      "queries": 4,
+      "labels_received": 4,
+      "retained_labels": 2,
+      "observed_query_states": 4,
+      "latest_tick": 32,
+      "last_query_tick": 24,
+      "targets": {
+        "craft": {
+          "entries": 1,
+          "query_states": 2,
+          "labels_received": 2,
+          "retained_labels": 2,
+          "teacher_actions": {
+            "forward": 2
+          }
+        },
+        "dusk": {
+          "entries": 0,
+          "query_states": 0,
+          "labels_received": 0,
+          "retained_labels": 0,
+          "teacher_actions": {}
+        },
+        "water": {
+          "entries": 0,
+          "query_states": 0,
+          "labels_received": 0,
+          "retained_labels": 0,
+          "teacher_actions": {}
+        }
+      }
+    },
+    {
+      "episode": 4,
+      "round": 1,
+      "task": "nightfall",
+      "seed": 3841,
+      "status": "completed",
+      "queries": 4,
+      "labels_received": 4,
+      "retained_labels": 2,
+      "observed_query_states": 4,
+      "latest_tick": 12008,
+      "last_query_tick": 12000,
+      "targets": {
+        "craft": {
+          "entries": 0,
+          "query_states": 0,
+          "labels_received": 0,
+          "retained_labels": 0,
+          "teacher_actions": {}
+        },
+        "dusk": {
+          "entries": 1,
+          "query_states": 2,
+          "labels_received": 2,
+          "retained_labels": 2,
+          "teacher_actions": {
+            "forward": 2
+          }
+        },
+        "water": {
+          "entries": 0,
+          "query_states": 0,
+          "labels_received": 0,
+          "retained_labels": 0,
+          "teacher_actions": {}
+        }
+      }
+    },
+    {
+      "episode": 5,
+      "round": 1,
+      "task": "survive_day",
+      "seed": 3842,
+      "status": "completed",
+      "queries": 4,
+      "labels_received": 4,
+      "retained_labels": 2,
+      "observed_query_states": 4,
+      "latest_tick": 12008,
+      "last_query_tick": 12000,
+      "targets": {
+        "craft": {
+          "entries": 0,
+          "query_states": 0,
+          "labels_received": 0,
+          "retained_labels": 0,
+          "teacher_actions": {}
+        },
+        "dusk": {
+          "entries": 1,
+          "query_states": 2,
+          "labels_received": 2,
+          "retained_labels": 2,
+          "teacher_actions": {
+            "forward": 2
+          }
+        },
+        "water": {
+          "entries": 0,
+          "query_states": 0,
+          "labels_received": 0,
+          "retained_labels": 0,
+          "teacher_actions": {}
+        }
+      }
+    },
+    {
+      "episode": 6,
+      "round": 1,
+      "task": "nightfall",
+      "seed": 3840,
+      "status": "completed",
+      "queries": 4,
+      "labels_received": 4,
+      "retained_labels": 2,
+      "observed_query_states": 4,
+      "latest_tick": 12008,
+      "last_query_tick": 12000,
+      "targets": {
+        "craft": {
+          "entries": 0,
+          "query_states": 0,
+          "labels_received": 0,
+          "retained_labels": 0,
+          "teacher_actions": {}
+        },
+        "dusk": {
+          "entries": 1,
+          "query_states": 2,
+          "labels_received": 2,
+          "retained_labels": 2,
+          "teacher_actions": {
+            "forward": 2
+          }
+        },
+        "water": {
+          "entries": 0,
+          "query_states": 0,
+          "labels_received": 0,
+          "retained_labels": 0,
+          "teacher_actions": {}
+        }
+      }
+    },
+    {
+      "episode": 7,
+      "round": 2,
+      "task": "survive_day",
+      "seed": 3842,
+      "status": "completed",
+      "queries": 4,
+      "labels_received": 4,
+      "retained_labels": 2,
+      "observed_query_states": 4,
+      "latest_tick": 32,
+      "last_query_tick": 24,
+      "targets": {
+        "craft": {
+          "entries": 0,
+          "query_states": 0,
+          "labels_received": 0,
+          "retained_labels": 0,
+          "teacher_actions": {}
+        },
+        "dusk": {
+          "entries": 0,
+          "query_states": 0,
+          "labels_received": 0,
+          "retained_labels": 0,
+          "teacher_actions": {}
+        },
+        "water": {
+          "entries": 1,
+          "query_states": 2,
+          "labels_received": 2,
+          "retained_labels": 2,
+          "teacher_actions": {
+            "forward": 2
+          }
+        }
+      }
+    },
+    {
+      "episode": 8,
+      "round": 2,
+      "task": "explore",
+      "seed": 3840,
+      "status": "completed",
+      "queries": 4,
+      "labels_received": 4,
+      "retained_labels": 2,
+      "observed_query_states": 4,
+      "latest_tick": 32,
+      "last_query_tick": 24,
+      "targets": {
+        "craft": {
+          "entries": 0,
+          "query_states": 0,
+          "labels_received": 0,
+          "retained_labels": 0,
+          "teacher_actions": {}
+        },
+        "dusk": {
+          "entries": 0,
+          "query_states": 0,
+          "labels_received": 0,
+          "retained_labels": 0,
+          "teacher_actions": {}
+        },
+        "water": {
+          "entries": 1,
+          "query_states": 2,
+          "labels_received": 2,
+          "retained_labels": 2,
+          "teacher_actions": {
+            "forward": 2
+          }
+        }
+      }
+    },
+    {
+      "episode": 9,
+      "round": 2,
+      "task": "survive_day",
+      "seed": 3841,
+      "status": "completed",
+      "queries": 4,
+      "labels_received": 4,
+      "retained_labels": 2,
+      "observed_query_states": 4,
+      "latest_tick": 32,
+      "last_query_tick": 24,
+      "targets": {
+        "craft": {
+          "entries": 0,
+          "query_states": 0,
+          "labels_received": 0,
+          "retained_labels": 0,
+          "teacher_actions": {}
+        },
+        "dusk": {
+          "entries": 0,
+          "query_states": 0,
+          "labels_received": 0,
+          "retained_labels": 0,
+          "teacher_actions": {}
+        },
+        "water": {
+          "entries": 1,
+          "query_states": 2,
+          "labels_received": 2,
+          "retained_labels": 2,
+          "teacher_actions": {
+            "forward": 2
+          }
+        }
+      }
+    }
+  ],
+  "teacher_replay_examples": [
+    {
+      "focus": "craft",
+      "task": "craft",
+      "seed": 3100,
+      "source": "runs/demo/route3_fresh/craft_3100.npz",
+      "source_sha256": "4b58c5a91c287a7463a5776b3139d17ccf92e7dc49329901f0471eaa9ecc77d0",
+      "span": null,
+      "queries": 52,
+      "labels_received": 52,
+      "retained_labels": 16,
+      "observed_query_states": 52,
+      "latest_tick": 944,
+      "last_query_tick": 944,
+      "targets": {
+        "craft": {
+          "entries": 1,
+          "query_states": 16,
+          "labels_received": 16,
+          "retained_labels": 16,
+          "teacher_actions": {
+            "forward": 2,
+            "turn_right": 1,
+            "chop": 3,
+            "forward_jump": 1,
+            "craft_planks": 3,
+            "craft_stick": 1,
+            "craft_table": 1,
+            "place_table": 3,
+            "back": 1
+          }
+        },
+        "dusk": {
+          "entries": 0,
+          "query_states": 0,
+          "labels_received": 0,
+          "retained_labels": 0,
+          "teacher_actions": {}
+        },
+        "water": {
+          "entries": 0,
+          "query_states": 0,
+          "labels_received": 0,
+          "retained_labels": 0,
+          "teacher_actions": {}
+        }
+      }
+    },
+    {
+      "focus": "dusk",
+      "task": "survive_day",
+      "seed": 3100,
+      "source": "runs/demo/route3_fresh/survive_day_3100.npz",
+      "source_sha256": "65a37e5f10e65f39b011fc36ceac59add4ffb0e691dc09ec1700ea05341633d9",
+      "span": null,
+      "queries": 2394,
+      "labels_received": 2394,
+      "retained_labels": 139,
+      "observed_query_states": 2394,
+      "latest_tick": 23952,
+      "last_query_tick": 23952,
+      "targets": {
+        "craft": {
+          "entries": 1,
+          "query_states": 2377,
+          "labels_received": 2377,
+          "retained_labels": 139,
+          "teacher_actions": {
+            "look_down": 13,
+            "chop": 11,
+            "look_up": 12,
+            "turn_left": 27,
+            "look_level": 9,
+            "forward_jump": 29,
+            "turn_right": 32,
+            "craft_planks": 3,
+            "forward": 63,
+            "craft_stick": 1,
+            "craft_table": 1,
+            "place_table": 1,
+            "craft_sword": 1,
+            "craft_pickaxe": 1,
+            "equip_sword": 1,
+            "turn_right_big": 18,
+            "turn_left_big": 19,
+            "attack": 26,
+            "sprint_jump": 475,
+            "dig_down": 2,
+            "seal_above": 1,
+            "sneak": 1631
+          }
+        },
+        "dusk": {
+          "entries": 1,
+          "query_states": 139,
+          "labels_received": 139,
+          "retained_labels": 139,
+          "teacher_actions": {
+            "dig_down": 2,
+            "seal_above": 1,
+            "sneak": 136
+          }
+        },
+        "water": {
+          "entries": 0,
+          "query_states": 0,
+          "labels_received": 0,
+          "retained_labels": 0,
+          "teacher_actions": {}
+        }
+      }
+    },
+    {
+      "focus": "water",
+      "task": "survive_day",
+      "seed": 3102,
+      "source": "runs/demo/route3_fresh/survive_day_3102.npz",
+      "source_sha256": "f07a2cb651c42f02a5c68a26b6ac37adced87a989c690a37d52c9020ea6a21f4",
+      "span": [
+        493,
+        502
+      ],
+      "queries": 9,
+      "labels_received": 9,
+      "retained_labels": 3,
+      "observed_query_states": 9,
+      "latest_tick": 7168,
+      "last_query_tick": 7168,
+      "targets": {
+        "craft": {
+          "entries": 1,
+          "query_states": 9,
+          "labels_received": 9,
+          "retained_labels": 3,
+          "teacher_actions": {
+            "turn_left_big": 1,
+            "look_up": 1,
+            "turn_left": 1,
+            "forward_jump": 2,
+            "forward": 4
+          }
+        },
+        "dusk": {
+          "entries": 0,
+          "query_states": 0,
+          "labels_received": 0,
+          "retained_labels": 0,
+          "teacher_actions": {}
+        },
+        "water": {
+          "entries": 1,
+          "query_states": 3,
+          "labels_received": 3,
+          "retained_labels": 3,
+          "teacher_actions": {
+            "turn_left_big": 1,
+            "look_up": 1,
+            "turn_left": 1
+          }
+        }
+      }
+    },
+    {
+      "focus": "water",
+      "task": "survive_day",
+      "seed": 3110,
+      "source": "runs/demo/route3_fresh/survive_day_3110.npz",
+      "source_sha256": "c0cdb98b84d3452711d6d92c9a1f71450263a8ecc13ab47b50ef1176fb68e0a0",
+      "span": [
+        801,
+        814
+      ],
+      "queries": 13,
+      "labels_received": 13,
+      "retained_labels": 2,
+      "observed_query_states": 13,
+      "latest_tick": 7840,
+      "last_query_tick": 7840,
+      "targets": {
+        "craft": {
+          "entries": 1,
+          "query_states": 13,
+          "labels_received": 13,
+          "retained_labels": 2,
+          "teacher_actions": {
+            "turn_left": 1,
+            "forward": 4,
+            "look_down": 1,
+            "attack": 2,
+            "turn_right_big": 1,
+            "turn_left_big": 2,
+            "forward_jump": 2
+          }
+        },
+        "dusk": {
+          "entries": 0,
+          "query_states": 0,
+          "labels_received": 0,
+          "retained_labels": 0,
+          "teacher_actions": {}
+        },
+        "water": {
+          "entries": 1,
+          "query_states": 2,
+          "labels_received": 2,
+          "retained_labels": 2,
+          "teacher_actions": {
+            "turn_left": 1,
+            "forward": 1
+          }
+        }
+      }
+    },
+    {
+      "focus": "water",
+      "task": "survive_day",
+      "seed": 3112,
+      "source": "runs/demo/route3_fresh/survive_day_3112.npz",
+      "source_sha256": "25202f6da967f69c000adf15fb21a1587405f0886b91d59714054f749714c96c",
+      "span": [
+        286,
+        297
+      ],
+      "queries": 11,
+      "labels_received": 11,
+      "retained_labels": 5,
+      "observed_query_states": 11,
+      "latest_tick": 3088,
+      "last_query_tick": 3088,
+      "targets": {
+        "craft": {
+          "entries": 1,
+          "query_states": 11,
+          "labels_received": 11,
+          "retained_labels": 5,
+          "teacher_actions": {
+            "turn_left_big": 2,
+            "chop": 1,
+            "forward_jump": 2,
+            "forward": 6
+          }
+        },
+        "dusk": {
+          "entries": 0,
+          "query_states": 0,
+          "labels_received": 0,
+          "retained_labels": 0,
+          "teacher_actions": {}
+        },
+        "water": {
+          "entries": 2,
+          "query_states": 5,
+          "labels_received": 5,
+          "retained_labels": 5,
+          "teacher_actions": {
+            "turn_left_big": 2,
+            "chop": 1,
+            "forward_jump": 1,
+            "forward": 1
+          }
+        }
+      }
+    }
+  ],
+  "synthetic_query_states": 36,
+  "synthetic_episodes": 9
+}

@@ -1,0 +1,29 @@
+{
+  "joint_caps": {
+    "decisions": 0,
+    "episodes": 0
+  },
+  "joint_used": {
+    "decisions": 0,
+    "episodes": 0
+  },
+  "offline_bc": {
+    "parameter_updates": 3168,
+    "sample_draws": 402912,
+    "environment_decisions": 0,
+    "environment_episodes": 0
+  },
+  "offline_dagger_replay": {
+    "synthetic_query_states": 36,
+    "synthetic_episodes": 9,
+    "optimizer_updates": 0,
+    "environment_decisions": 0,
+    "environment_episodes": 0
+  },
+  "frozen_minerl": {
+    "decisions": 6682,
+    "episodes": 6,
+    "parameter_updates": 0,
+    "result": "frozen_comparison.json"
+  }
+}

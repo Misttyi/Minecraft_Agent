@@ -1,0 +1,681 @@
+{
+  "train": {
+    "craft_planks": {
+      "frames": 36,
+      "worlds": 8,
+      "trajectories": 11,
+      "frames_by_source": {
+        "teacher": 36
+      },
+      "teacher_actions": {
+        "craft_planks": 36
+      }
+    },
+    "craft_stick": {
+      "frames": 12,
+      "worlds": 8,
+      "trajectories": 11,
+      "frames_by_source": {
+        "teacher": 12
+      },
+      "teacher_actions": {
+        "craft_stick": 12
+      }
+    },
+    "craft_table": {
+      "frames": 11,
+      "worlds": 8,
+      "trajectories": 11,
+      "frames_by_source": {
+        "teacher": 11
+      },
+      "teacher_actions": {
+        "craft_table": 11
+      }
+    },
+    "place_table": {
+      "frames": 47,
+      "worlds": 8,
+      "trajectories": 11,
+      "frames_by_source": {
+        "teacher": 47
+      },
+      "teacher_actions": {
+        "place_table": 47
+      }
+    },
+    "craft_sword": {
+      "frames": 10,
+      "worlds": 8,
+      "trajectories": 10,
+      "frames_by_source": {
+        "teacher": 10
+      },
+      "teacher_actions": {
+        "craft_sword": 10
+      }
+    },
+    "craft_pickaxe": {
+      "frames": 7,
+      "worlds": 6,
+      "trajectories": 7,
+      "frames_by_source": {
+        "teacher": 7
+      },
+      "teacher_actions": {
+        "craft_pickaxe": 7
+      }
+    },
+    "craft_all": {
+      "frames": 123,
+      "worlds": 8,
+      "trajectories": 11,
+      "frames_by_source": {
+        "teacher": 123
+      },
+      "teacher_actions": {
+        "craft_planks": 36,
+        "craft_stick": 12,
+        "craft_table": 11,
+        "place_table": 47,
+        "craft_sword": 10,
+        "craft_pickaxe": 7
+      }
+    },
+    "early_no_dig": {
+      "frames": 3141,
+      "worlds": 4,
+      "trajectories": 6,
+      "frames_by_source": {
+        "teacher": 2881,
+        "dagger": 260
+      },
+      "teacher_actions": {
+        "turn_right_big": 331,
+        "turn_left": 91,
+        "forward_jump": 1069,
+        "forward": 245,
+        "turn_right": 111,
+        "chop": 103,
+        "look_down": 22,
+        "look_up": 37,
+        "look_level": 33,
+        "craft_planks": 9,
+        "craft_stick": 3,
+        "craft_table": 3,
+        "place_table": 5,
+        "craft_sword": 3,
+        "craft_pickaxe": 3,
+        "equip_sword": 4,
+        "turn_left_big": 323,
+        "attack": 35,
+        "sprint_jump": 705,
+        "back": 1,
+        "equip_meat": 2,
+        "eat": 3
+      }
+    },
+    "early_gather": {
+      "frames": 2365,
+      "worlds": 4,
+      "trajectories": 6,
+      "frames_by_source": {
+        "teacher": 2105,
+        "dagger": 260
+      },
+      "teacher_actions": {
+        "turn_right_big": 331,
+        "turn_left": 91,
+        "forward_jump": 1069,
+        "forward": 245,
+        "turn_right": 111,
+        "chop": 103,
+        "look_down": 22,
+        "look_up": 37,
+        "look_level": 33,
+        "turn_left_big": 323
+      }
+    },
+    "dusk_dig": {
+      "frames": 6,
+      "worlds": 3,
+      "trajectories": 3,
+      "frames_by_source": {
+        "teacher": 6
+      },
+      "teacher_actions": {
+        "dig_down": 6
+      }
+    },
+    "seal_after_three": {
+      "frames": 5,
+      "worlds": 3,
+      "trajectories": 4,
+      "frames_by_source": {
+        "teacher": 5
+      },
+      "teacher_actions": {
+        "seal_above": 5
+      }
+    },
+    "verified_roof_action": {
+      "frames": 4,
+      "worlds": 3,
+      "trajectories": 4,
+      "frames_by_source": {
+        "teacher": 4
+      },
+      "teacher_actions": {
+        "seal_above": 4
+      }
+    },
+    "seal_all": {
+      "frames": 5,
+      "worlds": 3,
+      "trajectories": 4,
+      "frames_by_source": {
+        "teacher": 5
+      },
+      "teacher_actions": {
+        "seal_above": 5
+      }
+    },
+    "night_sneak": {
+      "frames": 4490,
+      "worlds": 3,
+      "trajectories": 3,
+      "frames_by_source": {
+        "teacher": 4490
+      },
+      "teacher_actions": {
+        "sneak": 4490
+      }
+    },
+    "low_air": {
+      "frames": 299,
+      "worlds": 3,
+      "trajectories": 9,
+      "frames_by_source": {
+        "teacher": 24,
+        "dagger": 275
+      },
+      "teacher_actions": {
+        "turn_right": 42,
+        "look_level": 23,
+        "forward_jump": 125,
+        "turn_right_big": 25,
+        "turn_left": 27,
+        "turn_left_big": 57
+      }
+    },
+    "overall": {
+      "frames": 11192,
+      "worlds": 13,
+      "trajectories": 37,
+      "frames_by_source": {
+        "teacher": 10083,
+        "dagger": 1109
+      },
+      "teacher_actions": {
+        "turn_right_big": 654,
+        "forward_jump": 1384,
+        "forward": 583,
+        "turn_left": 354,
+        "chop": 309,
+        "turn_right": 392,
+        "look_down": 171,
+        "look_up": 99,
+        "look_level": 83,
+        "turn_left_big": 693,
+        "craft_planks": 36,
+        "craft_stick": 12,
+        "craft_table": 11,
+        "place_table": 47,
+        "back": 11,
+        "attack": 150,
+        "equip_meat": 13,
+        "craft_sword": 10,
+        "equip_sword": 9,
+        "sprint_jump": 955,
+        "eat": 4,
+        "dig_down": 30,
+        "seal_above": 5,
+        "sneak": 5164,
+        "craft_pickaxe": 7,
+        "equip_pickaxe": 2,
+        "craft_torch": 2,
+        "place_torch": 2
+      }
+    }
+  },
+  "teacher_validation": {
+    "craft_planks": {
+      "frames": 26,
+      "worlds": 5,
+      "trajectories": 8,
+      "frames_by_source": {
+        "teacher": 26
+      },
+      "teacher_actions": {
+        "craft_planks": 26
+      }
+    },
+    "craft_stick": {
+      "frames": 8,
+      "worlds": 5,
+      "trajectories": 8,
+      "frames_by_source": {
+        "teacher": 8
+      },
+      "teacher_actions": {
+        "craft_stick": 8
+      }
+    },
+    "craft_table": {
+      "frames": 8,
+      "worlds": 5,
+      "trajectories": 8,
+      "frames_by_source": {
+        "teacher": 8
+      },
+      "teacher_actions": {
+        "craft_table": 8
+      }
+    },
+    "place_table": {
+      "frames": 22,
+      "worlds": 5,
+      "trajectories": 8,
+      "frames_by_source": {
+        "teacher": 22
+      },
+      "teacher_actions": {
+        "place_table": 22
+      }
+    },
+    "craft_sword": {
+      "frames": 7,
+      "worlds": 5,
+      "trajectories": 7,
+      "frames_by_source": {
+        "teacher": 7
+      },
+      "teacher_actions": {
+        "craft_sword": 7
+      }
+    },
+    "craft_pickaxe": {
+      "frames": 4,
+      "worlds": 4,
+      "trajectories": 4,
+      "frames_by_source": {
+        "teacher": 4
+      },
+      "teacher_actions": {
+        "craft_pickaxe": 4
+      }
+    },
+    "craft_all": {
+      "frames": 75,
+      "worlds": 5,
+      "trajectories": 8,
+      "frames_by_source": {
+        "teacher": 75
+      },
+      "teacher_actions": {
+        "craft_planks": 26,
+        "craft_stick": 8,
+        "craft_table": 8,
+        "place_table": 22,
+        "craft_sword": 7,
+        "craft_pickaxe": 4
+      }
+    },
+    "early_no_dig": {
+      "frames": 936,
+      "worlds": 3,
+      "trajectories": 3,
+      "frames_by_source": {
+        "teacher": 936
+      },
+      "teacher_actions": {
+        "turn_left_big": 132,
+        "look_up": 79,
+        "turn_left": 30,
+        "forward_jump": 240,
+        "forward": 128,
+        "chop": 87,
+        "turn_right": 25,
+        "turn_right_big": 131,
+        "look_level": 71,
+        "look_down": 3,
+        "craft_planks": 4,
+        "craft_stick": 1,
+        "craft_table": 1,
+        "place_table": 1,
+        "craft_sword": 1,
+        "craft_pickaxe": 1,
+        "equip_sword": 1
+      }
+    },
+    "early_gather": {
+      "frames": 926,
+      "worlds": 3,
+      "trajectories": 3,
+      "frames_by_source": {
+        "teacher": 926
+      },
+      "teacher_actions": {
+        "turn_left_big": 132,
+        "look_up": 79,
+        "turn_left": 30,
+        "forward_jump": 240,
+        "forward": 128,
+        "chop": 87,
+        "turn_right": 25,
+        "turn_right_big": 131,
+        "look_level": 71,
+        "look_down": 3
+      }
+    },
+    "dusk_dig": {
+      "frames": 5,
+      "worlds": 1,
+      "trajectories": 1,
+      "frames_by_source": {
+        "teacher": 5
+      },
+      "teacher_actions": {
+        "dig_down": 5
+      }
+    },
+    "seal_after_three": {
+      "frames": 4,
+      "worlds": 2,
+      "trajectories": 2,
+      "frames_by_source": {
+        "teacher": 4
+      },
+      "teacher_actions": {
+        "seal_above": 4
+      }
+    },
+    "verified_roof_action": {
+      "frames": 2,
+      "worlds": 2,
+      "trajectories": 2,
+      "frames_by_source": {
+        "teacher": 2
+      },
+      "teacher_actions": {
+        "seal_above": 2
+      }
+    },
+    "seal_all": {
+      "frames": 4,
+      "worlds": 2,
+      "trajectories": 2,
+      "frames_by_source": {
+        "teacher": 4
+      },
+      "teacher_actions": {
+        "seal_above": 4
+      }
+    },
+    "night_sneak": {
+      "frames": 1496,
+      "worlds": 1,
+      "trajectories": 1,
+      "frames_by_source": {
+        "teacher": 1496
+      },
+      "teacher_actions": {
+        "sneak": 1496
+      }
+    },
+    "low_air": {
+      "frames": 39,
+      "worlds": 1,
+      "trajectories": 1,
+      "frames_by_source": {
+        "teacher": 39
+      },
+      "teacher_actions": {
+        "turn_left": 13,
+        "forward_jump": 15,
+        "turn_left_big": 5,
+        "turn_right": 6
+      }
+    },
+    "overall": {
+      "frames": 4418,
+      "worlds": 7,
+      "trajectories": 19,
+      "frames_by_source": {
+        "teacher": 4418
+      },
+      "teacher_actions": {
+        "turn_left_big": 314,
+        "forward_jump": 397,
+        "forward": 459,
+        "chop": 194,
+        "look_down": 72,
+        "look_up": 105,
+        "craft_planks": 26,
+        "craft_stick": 8,
+        "craft_table": 8,
+        "place_table": 22,
+        "attack": 26,
+        "turn_right": 143,
+        "turn_left": 135,
+        "turn_right_big": 296,
+        "equip_meat": 8,
+        "sprint_jump": 207,
+        "look_level": 92,
+        "craft_sword": 7,
+        "equip_sword": 6,
+        "eat": 2,
+        "dig_down": 7,
+        "seal_above": 4,
+        "sneak": 1869,
+        "craft_pickaxe": 4,
+        "back": 4,
+        "equip_pickaxe": 1,
+        "craft_torch": 1,
+        "place_torch": 1
+      }
+    }
+  },
+  "dagger_validation": {
+    "craft_planks": {
+      "frames": 8,
+      "worlds": 1,
+      "trajectories": 1,
+      "frames_by_source": {
+        "dagger": 8
+      },
+      "teacher_actions": {
+        "craft_planks": 8
+      }
+    },
+    "craft_stick": {
+      "frames": 0,
+      "worlds": 0,
+      "trajectories": 0,
+      "frames_by_source": {},
+      "teacher_actions": {}
+    },
+    "craft_table": {
+      "frames": 0,
+      "worlds": 0,
+      "trajectories": 0,
+      "frames_by_source": {},
+      "teacher_actions": {}
+    },
+    "place_table": {
+      "frames": 0,
+      "worlds": 0,
+      "trajectories": 0,
+      "frames_by_source": {},
+      "teacher_actions": {}
+    },
+    "craft_sword": {
+      "frames": 0,
+      "worlds": 0,
+      "trajectories": 0,
+      "frames_by_source": {},
+      "teacher_actions": {}
+    },
+    "craft_pickaxe": {
+      "frames": 0,
+      "worlds": 0,
+      "trajectories": 0,
+      "frames_by_source": {},
+      "teacher_actions": {}
+    },
+    "craft_all": {
+      "frames": 8,
+      "worlds": 1,
+      "trajectories": 1,
+      "frames_by_source": {
+        "dagger": 8
+      },
+      "teacher_actions": {
+        "craft_planks": 8
+      }
+    },
+    "early_no_dig": {
+      "frames": 209,
+      "worlds": 1,
+      "trajectories": 1,
+      "frames_by_source": {
+        "dagger": 209
+      },
+      "teacher_actions": {
+        "turn_left_big": 38,
+        "chop": 74,
+        "turn_left": 19,
+        "look_up": 17,
+        "turn_right": 6,
+        "forward_jump": 14,
+        "forward": 10,
+        "look_level": 8,
+        "turn_right_big": 15,
+        "craft_planks": 8
+      }
+    },
+    "early_gather": {
+      "frames": 201,
+      "worlds": 1,
+      "trajectories": 1,
+      "frames_by_source": {
+        "dagger": 201
+      },
+      "teacher_actions": {
+        "turn_left_big": 38,
+        "chop": 74,
+        "turn_left": 19,
+        "look_up": 17,
+        "turn_right": 6,
+        "forward_jump": 14,
+        "forward": 10,
+        "look_level": 8,
+        "turn_right_big": 15
+      }
+    },
+    "dusk_dig": {
+      "frames": 0,
+      "worlds": 0,
+      "trajectories": 0,
+      "frames_by_source": {},
+      "teacher_actions": {}
+    },
+    "seal_after_three": {
+      "frames": 0,
+      "worlds": 0,
+      "trajectories": 0,
+      "frames_by_source": {},
+      "teacher_actions": {}
+    },
+    "verified_roof_action": {
+      "frames": 0,
+      "worlds": 0,
+      "trajectories": 0,
+      "frames_by_source": {},
+      "teacher_actions": {}
+    },
+    "seal_all": {
+      "frames": 0,
+      "worlds": 0,
+      "trajectories": 0,
+      "frames_by_source": {},
+      "teacher_actions": {}
+    },
+    "night_sneak": {
+      "frames": 0,
+      "worlds": 0,
+      "trajectories": 0,
+      "frames_by_source": {},
+      "teacher_actions": {}
+    },
+    "low_air": {
+      "frames": 0,
+      "worlds": 0,
+      "trajectories": 0,
+      "frames_by_source": {},
+      "teacher_actions": {}
+    },
+    "overall": {
+      "frames": 209,
+      "worlds": 1,
+      "trajectories": 1,
+      "frames_by_source": {
+        "dagger": 209
+      },
+      "teacher_actions": {
+        "turn_left_big": 38,
+        "chop": 74,
+        "turn_left": 19,
+        "look_up": 17,
+        "turn_right": 6,
+        "forward_jump": 14,
+        "forward": 10,
+        "look_level": 8,
+        "turn_right_big": 15,
+        "craft_planks": 8
+      }
+    }
+  },
+  "recorded_water_recoveries": [
+    {
+      "source": "runs/demo/route3_fresh/survive_day_3102.npz",
+      "split": "validation",
+      "selected": "False",
+      "skill": "visible_water_to_land",
+      "start": "493",
+      "stop": "502",
+      "from_tick": "7104",
+      "to_tick": "7176"
+    },
+    {
+      "source": "runs/demo/route3_fresh/survive_day_3110.npz",
+      "split": "train",
+      "selected": "True",
+      "skill": "visible_water_to_land",
+      "start": "801",
+      "stop": "814",
+      "from_tick": "7728",
+      "to_tick": "7848"
+    },
+    {
+      "source": "runs/demo/route3_fresh/survive_day_3112.npz",
+      "split": "validation",
+      "selected": "False",
+      "skill": "visible_water_to_land",
+      "start": "286",
+      "stop": "297",
+      "from_tick": "2968",
+      "to_tick": "3096"
+    }
+  ]
+}
