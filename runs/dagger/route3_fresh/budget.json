@@ -1,0 +1,187 @@
+{
+  "run": {
+    "run_id": "runs/dagger/route3_fresh",
+    "environment": "minerl",
+    "initial_checkpoint": "runs/bc/route3_fresh/bc.pt",
+    "initial_sha256": "88cc9b17e10f88d98c2ca33dc3d8c27db64fa979718ea3d28bf6e794fcd21ccc",
+    "teacher_sha256": "ba8b76f0122a0d88d88f52d09cf054233fa1ef57875c7894881d78c71535a1c3",
+    "source": {
+      "index": "runs/demo/route3_fresh/samples.jsonl",
+      "index_sha256": "b7bba461e5cc4339f717cc8d5feaf3ad6bb7014c4c49ec907c202907f8e0887e",
+      "train": {
+        "list": "runs/demo/route3_fresh/train.txt",
+        "list_sha256": "20bbf30f2654cf8e742624b2f7ff3ff591b7a74c263c4017e41c6f283fef5790",
+        "seeds": [
+          3100,
+          3101,
+          3110,
+          3120,
+          3131,
+          3160,
+          3316,
+          3317,
+          3500,
+          3665,
+          3670,
+          3673
+        ],
+        "files": 29,
+        "decisions": 10083,
+        "complete_survive_day": 3
+      },
+      "validation": {
+        "list": "runs/demo/route3_fresh/validation.txt",
+        "list_sha256": "ad64ec790fb9b46624b7723d9dbc67330cb5ad73e9f07a8240ded23cb03ba92d",
+        "seeds": [
+          3102,
+          3112,
+          3122,
+          3132,
+          3142,
+          3342,
+          3412
+        ],
+        "files": 19,
+        "decisions": 4418,
+        "complete_survive_day": 1
+      }
+    },
+    "seeds": [
+      3840,
+      3841,
+      3842
+    ],
+    "ceilings": [
+      2200,
+      10
+    ],
+    "epochs": 3,
+    "windows": [
+      [
+        650,
+        3
+      ],
+      [
+        650,
+        3
+      ],
+      [
+        900,
+        4
+      ]
+    ],
+    "tasks": [
+      [
+        "survive_day",
+        "tools",
+        "hunt"
+      ],
+      [
+        "survive_day",
+        "eat",
+        "craft"
+      ],
+      [
+        "survive_day",
+        "shelter",
+        "torch",
+        "wood"
+      ]
+    ],
+    "workers": 2,
+    "action_repeat": 8,
+    "updates_parameters": true,
+    "log": "runs/dagger/route3_fresh/train.log"
+  },
+  "used": {
+    "decisions": 2101,
+    "episodes": 9
+  },
+  "remaining": {
+    "decisions": 99,
+    "episodes": 1
+  },
+  "stop_reason": "planned_windows_complete",
+  "rounds": [
+    {
+      "round": 1,
+      "beta": 0.5,
+      "window": [
+        650,
+        3
+      ],
+      "decisions": 650,
+      "episodes": 3,
+      "episode_status": {
+        "completed": 2,
+        "cutoff": 1
+      },
+      "confirmed_sent": 650,
+      "uncertain_charged": 0,
+      "observed": 650,
+      "student_fraction": 0.536923076923077,
+      "disagreement": 0.8461538461538461,
+      "new_samples": 343,
+      "common_correction": {
+        "task": "survive_day",
+        "seed": 3841,
+        "student": "forward_jump",
+        "teacher": "chop",
+        "count": 13
+      }
+    },
+    {
+      "round": 2,
+      "beta": 0.25,
+      "window": [
+        650,
+        3
+      ],
+      "decisions": 650,
+      "episodes": 2,
+      "episode_status": {
+        "completed": 1,
+        "cutoff": 1
+      },
+      "confirmed_sent": 650,
+      "uncertain_charged": 0,
+      "observed": 650,
+      "student_fraction": 0.7276923076923076,
+      "disagreement": 0.8046153846153846,
+      "new_samples": 385,
+      "common_correction": {
+        "task": "eat",
+        "seed": 3840,
+        "student": "forward",
+        "teacher": "turn_left_big",
+        "count": 24
+      }
+    },
+    {
+      "round": 3,
+      "beta": 0.125,
+      "window": [
+        900,
+        4
+      ],
+      "decisions": 801,
+      "episodes": 4,
+      "episode_status": {
+        "completed": 4
+      },
+      "confirmed_sent": 801,
+      "uncertain_charged": 0,
+      "observed": 801,
+      "student_fraction": 0.8564294631710362,
+      "disagreement": 0.8526841448189763,
+      "new_samples": 590,
+      "common_correction": {
+        "task": "torch",
+        "seed": 3840,
+        "student": "forward",
+        "teacher": "turn_left_big",
+        "count": 31
+      }
+    }
+  ]
+}

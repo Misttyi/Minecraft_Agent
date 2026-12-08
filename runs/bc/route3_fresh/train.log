@@ -1,0 +1,14 @@
+BC: 10083 train, 4418 validation
+  BC epoch   1 loss 2.281 val_acc 0.568 rare_acc 0.072
+  BC epoch   2 loss 1.661 val_acc 0.521 rare_acc 0.119
+  BC epoch   3 loss 1.453 val_acc 0.515 rare_acc 0.092
+  BC epoch   4 loss 1.273 val_acc 0.577 rare_acc 0.121
+  BC epoch   5 loss 1.159 val_acc 0.564 rare_acc 0.181
+  BC epoch   6 loss 1.062 val_acc 0.591 rare_acc 0.178
+  BC epoch   7 loss 0.996 val_acc 0.565 rare_acc 0.213
+  BC epoch   8 loss 0.923 val_acc 0.585 rare_acc 0.220
+  BC epoch   9 loss 0.871 val_acc 0.566 rare_acc 0.210
+  BC epoch  10 loss 0.799 val_acc 0.555 rare_acc 0.240
+  BC epoch  11 loss 0.756 val_acc 0.562 rare_acc 0.238
+  BC epoch  12 loss 0.698 val_acc 0.564 rare_acc 0.205
+  BC 选用第 8 轮（val_acc 0.585 rare_acc 0.220）

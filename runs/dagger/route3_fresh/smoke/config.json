@@ -1,0 +1,79 @@
+{
+  "run_id": "runs/dagger/route3_fresh/smoke",
+  "environment": "mock",
+  "initial_checkpoint": "runs/bc/route3_fresh/heldout_best.pt",
+  "initial_sha256": "3783845c21aad2e0266edc71462b9af0595a46d99a7aaf3947fb566cf54f2293",
+  "teacher_sha256": "ba8b76f0122a0d88d88f52d09cf054233fa1ef57875c7894881d78c71535a1c3",
+  "source": {
+    "index": "runs/demo/route3_fresh/samples.jsonl",
+    "index_sha256": "b7bba461e5cc4339f717cc8d5feaf3ad6bb7014c4c49ec907c202907f8e0887e",
+    "train": {
+      "list": "runs/demo/route3_fresh/train.txt",
+      "list_sha256": "20bbf30f2654cf8e742624b2f7ff3ff591b7a74c263c4017e41c6f283fef5790",
+      "seeds": [
+        3100,
+        3101,
+        3110,
+        3120,
+        3131,
+        3160,
+        3316,
+        3317,
+        3500,
+        3665,
+        3670,
+        3673
+      ],
+      "files": 29,
+      "decisions": 10083,
+      "complete_survive_day": 3
+    },
+    "validation": {
+      "list": "runs/demo/route3_fresh/validation.txt",
+      "list_sha256": "ad64ec790fb9b46624b7723d9dbc67330cb5ad73e9f07a8240ded23cb03ba92d",
+      "seeds": [
+        3102,
+        3112,
+        3122,
+        3132,
+        3142,
+        3342,
+        3412
+      ],
+      "files": 19,
+      "decisions": 4418,
+      "complete_survive_day": 1
+    }
+  },
+  "seeds": [
+    3900
+  ],
+  "ceilings": [
+    8,
+    2
+  ],
+  "epochs": 1,
+  "windows": [
+    [
+      8,
+      2
+    ],
+    [
+      8,
+      2
+    ]
+  ],
+  "tasks": [
+    [
+      "wood",
+      "eat"
+    ],
+    [
+      "tools"
+    ]
+  ],
+  "workers": 2,
+  "action_repeat": 8,
+  "updates_parameters": true,
+  "log": "runs/dagger/route3_fresh/smoke/train.log"
+}

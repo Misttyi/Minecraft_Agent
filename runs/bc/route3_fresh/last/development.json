@@ -1,0 +1,133 @@
+{
+  "environment": "minerl",
+  "action_repeat": 8,
+  "checkpoint": "runs/bc/route3_fresh/last.pt",
+  "checkpoint_sha256": "567c8ab6a0847f416ea474803c82a4d866b9f3c7023a6cf218289e54099b11f7",
+  "updates": 0,
+  "episodes": [
+    {
+      "task": "eat",
+      "score": 0,
+      "success": false,
+      "milestones": {},
+      "collected": {
+        "meat": 0.0,
+        "dirt": 1.0
+      },
+      "events": {},
+      "reward_parts": {
+        "alive": 0.0,
+        "damage": 0.0,
+        "death": 0.0,
+        "hunger": 0.0,
+        "night_exposed": 0.0,
+        "night_sheltered": 0.0,
+        "approach": 0.0,
+        "milestone": 0.0,
+        "achievement": 0.0
+      },
+      "shaft_depth": 0.0,
+      "max_dist": 27.640704475891337,
+      "achievements": {},
+      "seed": 3813,
+      "survival_steps": 7200,
+      "decisions": 699,
+      "died": false,
+      "death_cause": null,
+      "life": 20.0,
+      "food": 20.0,
+      "return_": 0.0,
+      "first_events": {},
+      "replay": "runs/bc/route3_fresh/last/replays/eat_3813.html"
+    },
+    {
+      "task": "survive_day",
+      "score": 80.0,
+      "success": true,
+      "milestones": {
+        "t6000": 6016,
+        "t12000": 12032,
+        "t18000": 18032,
+        "t24000": 23832,
+        "fed": 23970
+      },
+      "collected": {
+        "log": 0.0
+      },
+      "events": {
+        "torch_sealed": 0
+      },
+      "reward_parts": {
+        "alive": 29.962,
+        "damage": 0.0,
+        "death": 0.0,
+        "hunger": 0.0,
+        "night_exposed": 0.0,
+        "night_sheltered": 0.0,
+        "approach": 0.0,
+        "milestone": 90.0,
+        "achievement": 4.0
+      },
+      "shaft_depth": 0.0,
+      "max_dist": 1.8694545953123765,
+      "achievements": {
+        "flawless": 23970,
+        "well_fed": 23970
+      },
+      "seed": 3811,
+      "survival_steps": 23970,
+      "decisions": 537,
+      "died": false,
+      "death_cause": null,
+      "life": 20.0,
+      "food": 20.0,
+      "return_": 123.963,
+      "first_events": {
+        "t6000": 6016,
+        "t12000": 12032,
+        "t18000": 18032,
+        "t24000": 23832,
+        "fed": 23970,
+        "★flawless": 23970,
+        "★well_fed": 23970
+      },
+      "replay": "runs/bc/route3_fresh/last/replays/survive_day_3811.html"
+    },
+    {
+      "task": "tools",
+      "score": 0,
+      "success": false,
+      "milestones": {},
+      "collected": {
+        "log": 2.0,
+        "dirt": 5.0
+      },
+      "events": {},
+      "reward_parts": {
+        "alive": 0.0,
+        "damage": 0.0,
+        "death": 0.0,
+        "hunger": 0.0,
+        "night_exposed": 0.0,
+        "night_sheltered": 0.0,
+        "approach": 0.0,
+        "milestone": 0.0,
+        "achievement": 0.0
+      },
+      "shaft_depth": 5.0,
+      "max_dist": 0.0,
+      "achievements": {},
+      "seed": 3812,
+      "survival_steps": 6000,
+      "decisions": 714,
+      "died": false,
+      "death_cause": null,
+      "life": 20.0,
+      "food": 20.0,
+      "return_": 0.0,
+      "first_events": {},
+      "replay": "runs/bc/route3_fresh/last/replays/tools_3812.html"
+    }
+  ],
+  "decisions": 1950
+}
