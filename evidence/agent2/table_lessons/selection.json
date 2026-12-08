@@ -1,0 +1,42 @@
+[
+  {
+    "lesson": "materials",
+    "title": "缺料、8 块木板与第一次放台",
+    "source": "evidence/agent2/transfer/raw/survive_day_3922_down.npz",
+    "range": [
+      45,
+      69
+    ],
+    "split": "train"
+  },
+  {
+    "lesson": "recovery",
+    "title": "橡树下首次放台失败，转向后放到实地",
+    "source": "evidence/agent2/table_lessons/raw/survive_day_3931_bank.npz",
+    "range": [
+      81,
+      87
+    ],
+    "split": "train"
+  },
+  {
+    "lesson": "materials",
+    "title": "从缺原木到材料齐全，再到树下放台",
+    "source": "evidence/agent2/table_lessons/raw/survive_day_3931_bank.npz",
+    "range": [
+      70,
+      87
+    ],
+    "split": "train"
+  },
+  {
+    "lesson": "materials",
+    "title": "独立验证：8 块木板后补木、合成与放台",
+    "source": "evidence/agent2/transfer/raw/survive_day_3920_natural.npz",
+    "range": [
+      24,
+      64
+    ],
+    "split": "validation"
+  }
+]

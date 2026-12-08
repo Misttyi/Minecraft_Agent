@@ -1,5 +1,9 @@
 # 2 号 lwy · 进阶 v3
 
+## 12 月 8 日追加工作台连续回放
+
+本轮从“8 板、0 棍、0 台”前的采集动作录到放台，另保留一次树下首次失败后转向成功的真实尝试。每次点击都可核对低头后的准星、库存和地图坐标。下一轮 BC 从[最新合并训练清单](../runs/demo/route3_tables/train.txt)与[最新合并验证清单](../runs/demo/route3_tables/validation.txt)各读一次。[回放与实测明细](../evidence/agent2/table_lessons/README.md)
+
 ## 12 月 8 日给 3 号的定向补采
 
 对应 3 号的反馈提交 `a14b0bf`，请从 [合并训练清单](../runs/demo/route3_agent2_supplement/train.txt) 与 [合并验证清单](../runs/demo/route3_agent2_supplement/validation.txt) 各读取一次。新增训练 17 段、379 个动作，验证 7 段、224 个动作。包含岸坡首木、打土或低头后的首木、缺料到制具、黄昏开挖、三格封顶和水域恢复。在线老师沿用进阶 v3。[逐项反馈、起止刻与回放](../evidence/agent2/transfer/README.md)

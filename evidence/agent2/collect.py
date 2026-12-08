@@ -18,7 +18,7 @@ DATA = ROOT / "runs/demo/route3_fresh"
 EVIDENCE = ROOT / "evidence/agent2"
 
 
-def observed_factory(packet):
+def observed_factory(packet, observe_raw=None):
     """Read identity/health from the existing entity packet solely for replay verification."""
     from mc_rl.privileged import _build_handlers
     from survive_day.constants import MAX_EPISODE_STEPS
@@ -29,6 +29,8 @@ def observed_factory(packet):
 
     class Entities(base_entities):
         def from_hero(self, info):
+            if observe_raw is not None:
+                observe_raw(info)
             packet[:] = [
                 dict(
                     id=str(e["id"]),

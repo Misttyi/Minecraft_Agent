@@ -1,0 +1,11 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>工作台连续回放</title>
+<style>body{max-width:850px;margin:2rem auto;padding:0 1rem;font-family:system-ui,sans-serif;color:#202d38}main{display:flex;gap:1.25rem;flex-wrap:wrap}img{width:min(320px,90vw);image-rendering:pixelated;background:#ddd}p{line-height:1.5}pre{white-space:pre-wrap;line-height:1.65}input{width:min(660px,95%);display:block;margin:.9rem 0}button{padding:.45rem .85rem;margin-right:.35rem}output{font-weight:600}</style>
+<h1 id="title"></h1><p id="source"></p><main><img id="image" alt="游戏第一人称画面"><section><output id="at"></output><pre id="data"></pre></section></main>
+<input id="slider" type="range" min="0" aria-label="回放帧"><button id="prev">上一帧</button><button id="play">播放</button><button id="next">下一帧</button>
+<script id="record" type="application/json">REPLAY_PAYLOAD</script><script>
+const rec=JSON.parse(document.querySelector('#record').textContent), slider=document.querySelector('#slider'), play=document.querySelector('#play');let timer;
+document.querySelector('#title').textContent=rec.title;document.querySelector('#source').textContent=rec.note;slider.max=rec.frames.length-1;
+function show(i){i=Math.max(0,Math.min(rec.frames.length-1,i));slider.value=i;const f=rec.frames[i];document.querySelector('#image').src=f.image;document.querySelector('#at').textContent='第 '+f.tick+' 刻 · '+f.action;document.querySelector('#data').textContent=f.details;}
+function stop(){clearInterval(timer);timer=null;play.textContent='播放';}
+slider.oninput=()=>{stop();show(+slider.value)};document.querySelector("#prev").onclick=()=>{stop();show(+slider.value-1)};document.querySelector("#next").onclick=()=>{stop();show(+slider.value+1)};play.onclick=()=>{if(timer){stop();return}if(+slider.value===rec.frames.length-1)show(0);play.textContent='暂停';timer=setInterval(()=>{show(+slider.value+1);if(+slider.value===rec.frames.length-1)stop()},420)};show(0);
+</script></html>
