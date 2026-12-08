@@ -1,6 +1,10 @@
 # 2 号 lwy · 进阶 v3
 
-## 本次更新
+## 12 月 8 日给 3 号的定向补采
+
+对应 3 号的反馈提交 `a14b0bf`，请从 [合并训练清单](../runs/demo/route3_agent2_supplement/train.txt) 与 [合并验证清单](../runs/demo/route3_agent2_supplement/validation.txt) 各读取一次。新增训练 17 段、379 个动作，验证 7 段、224 个动作。包含岸坡首木、打土或低头后的首木、缺料到制具、黄昏开挖、三格封顶和水域恢复。在线老师沿用进阶 v3。[逐项反馈、起止刻与回放](../evidence/agent2/transfer/README.md)
+
+## 进阶 v3 老师交接（补采之前）
 
 3 号可从 `new` 使用进阶 v3 在线老师，DAgger 入口仍为 `mc_rl.expert.Expert`。离线 BC 继续读取现有训练清单和独立验证清单。已有示范和权重对应各自采集、训练时的版本。
 

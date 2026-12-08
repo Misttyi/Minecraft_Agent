@@ -1,0 +1,76 @@
+[
+  {"name": "survive_day_3920_natural", "split": "validation", "windows": [
+    ["first_log",0,22],
+    ["wood_to_both_tools",22,66]
+  ]},
+  {"name": "survive_day_3921_slope", "split": "train", "windows": [
+    ["soil_strikes_to_first_log",88,107]
+  ]},
+  {"name": "survive_day_3922_down", "split": "train", "windows": [
+    ["morning_birch_look_up",4,16],
+    ["wood_to_both_tools",16,71]
+  ]},
+  {"name": "survive_day_3923_slope", "split": "validation", "windows": [
+    ["soil_view_to_first_log",7,23]
+  ]},
+  {"name": "survive_day_3140_down", "split": "train", "windows": [
+    ["morning_near_birch",4,33],
+    ["wood_to_both_tools",33,90]
+  ]},
+  {"name": "survive_day_3131_water", "split": "train", "windows": [
+    ["shallow_shore_to_first_log",90,130]
+  ]},
+  {"name": "survive_day_3140", "split": "train", "windows": [
+    ["morning_birch",0,4],
+    ["day_inventory_pair",647,655],
+    ["dusk_entry_pair",906,917]
+  ]},
+  {"name": "survive_day_3142", "split": "validation", "windows": [
+    ["morning_birch",0,20],
+    ["day_inventory_pair",412,420],
+    ["dusk_entry_pair",916,931],
+    ["third_block_failed_caps_then_roof",938,948]
+  ]},
+  {"name": "survive_day_3112", "split": "validation", "windows": [
+    ["reposition_after_dirt",110,200],
+    ["swim_then_resume",269,303]
+  ]},
+  {"name": "survive_day_3110", "split": "train", "windows": [
+    ["shore_slope_first_log",0,11],
+    ["avoid_water",801,818],
+    ["swim_then_resume",948,970],
+    ["dusk_and_third_block_cap",1046,1064]
+  ]},
+  {"name": "eat_3671_lesson", "split": "train", "windows": [
+    ["swim_then_resume",66,84]
+  ]},
+  {"name": "eat_3673_lesson", "split": "train", "windows": [
+    ["swim_then_resume",547,568]
+  ]},
+  {"name": "eat_3122", "split": "validation", "windows": [
+    ["swim_then_resume",72,88]
+  ]},
+  {"name": "shelter_3102", "split": "validation", "windows": [
+    ["third_block_and_roof",5,12]
+  ]},
+  {"name": "shelter_3110", "split": "train", "windows": [
+    ["third_block_retry_and_cap",5,13]
+  ]},
+  {"name": "survive_day_3120_water", "split": "train", "windows": [
+    ["submerged_to_land_and_task",6,24]
+  ]},
+  {"name": "survive_day_3122_water", "split": "validation", "windows": [
+    ["submerged_to_dry_land",7,20]
+  ]},
+  {"name": "shelter_3926_shelter", "split": "train", "windows": [
+    ["third_block_open_to_verified_cap",6,12]
+  ]},
+  {"name": "survive_day_3924_dusk", "split": "train", "windows": [
+    ["slope_first_log",0,13],
+    ["wood_to_both_tools",268,308],
+    ["shore_turn_on_dry_ground",396,408],
+    ["day_inventory_pair",430,438],
+    ["dusk_changeover",1208,1218],
+    ["dusk_entry_pair",1268,1279]
+  ]}
+]
