@@ -1,0 +1,1777 @@
+{
+  "ready_table_3860": {
+    "1/4/0/0": {
+      "craft_planks": 1
+    },
+    "0/8/0/0": {
+      "turn_right_big": 22,
+      "forward": 42,
+      "forward_jump": 33,
+      "look_down": 3,
+      "chop": 1
+    }
+  },
+  "placement_3862": [
+    {
+      "tick": 13000,
+      "next_tick": 13016,
+      "table_before": 1.0,
+      "table_after": 1.0,
+      "closest_before": {
+        "ticks": 13000.0,
+        "macro": "craft_table",
+        "sky": 0.0,
+        "x": 231.1493627329453,
+        "y": 68.0,
+        "z": 250.30000001192093,
+        "pitch": 20.0,
+        "yaw": -135.0
+      },
+      "closest_after": {
+        "ticks": 13000.0,
+        "macro": "craft_table",
+        "sky": 0.0,
+        "x": 231.1493627329453,
+        "y": 68.0,
+        "z": 250.30000001192093,
+        "pitch": 20.0,
+        "yaw": -135.0
+      }
+    },
+    {
+      "tick": 13016,
+      "next_tick": 13032,
+      "table_before": 1.0,
+      "table_after": 1.0,
+      "closest_before": {
+        "ticks": 13000.0,
+        "macro": "craft_table",
+        "sky": 0.0,
+        "x": 231.1493627329453,
+        "y": 68.0,
+        "z": 250.30000001192093,
+        "pitch": 20.0,
+        "yaw": -135.0
+      },
+      "closest_after": {
+        "ticks": 13048.0,
+        "macro": "place_table",
+        "sky": 0.0,
+        "x": 231.1493627329453,
+        "y": 68.0,
+        "z": 250.30000001192093,
+        "pitch": 50.0,
+        "yaw": -135.0
+      }
+    },
+    {
+      "tick": 13032,
+      "next_tick": 13048,
+      "table_before": 1.0,
+      "table_after": 1.0,
+      "closest_before": {
+        "ticks": 13048.0,
+        "macro": "place_table",
+        "sky": 0.0,
+        "x": 231.1493627329453,
+        "y": 68.0,
+        "z": 250.30000001192093,
+        "pitch": 50.0,
+        "yaw": -135.0
+      },
+      "closest_after": {
+        "ticks": 13048.0,
+        "macro": "place_table",
+        "sky": 0.0,
+        "x": 231.1493627329453,
+        "y": 68.0,
+        "z": 250.30000001192093,
+        "pitch": 50.0,
+        "yaw": -135.0
+      }
+    },
+    {
+      "tick": 13048,
+      "next_tick": 13064,
+      "table_before": 1.0,
+      "table_after": 1.0,
+      "closest_before": {
+        "ticks": 13048.0,
+        "macro": "place_table",
+        "sky": 0.0,
+        "x": 231.1493627329453,
+        "y": 68.0,
+        "z": 250.30000001192093,
+        "pitch": 50.0,
+        "yaw": -135.0
+      },
+      "closest_after": {
+        "ticks": 13048.0,
+        "macro": "place_table",
+        "sky": 0.0,
+        "x": 231.1493627329453,
+        "y": 68.0,
+        "z": 250.30000001192093,
+        "pitch": 50.0,
+        "yaw": -135.0
+      }
+    },
+    {
+      "tick": 13064,
+      "next_tick": 13080,
+      "table_before": 1.0,
+      "table_after": 1.0,
+      "closest_before": {
+        "ticks": 13048.0,
+        "macro": "place_table",
+        "sky": 0.0,
+        "x": 231.1493627329453,
+        "y": 68.0,
+        "z": 250.30000001192093,
+        "pitch": 50.0,
+        "yaw": -135.0
+      },
+      "closest_after": {
+        "ticks": 13048.0,
+        "macro": "place_table",
+        "sky": 0.0,
+        "x": 231.1493627329453,
+        "y": 68.0,
+        "z": 250.30000001192093,
+        "pitch": 50.0,
+        "yaw": -135.0
+      }
+    },
+    {
+      "tick": 13080,
+      "next_tick": 13096,
+      "table_before": 1.0,
+      "table_after": 1.0,
+      "closest_before": {
+        "ticks": 13048.0,
+        "macro": "place_table",
+        "sky": 0.0,
+        "x": 231.1493627329453,
+        "y": 68.0,
+        "z": 250.30000001192093,
+        "pitch": 50.0,
+        "yaw": -135.0
+      },
+      "closest_after": {
+        "ticks": 13112.0,
+        "macro": "place_table",
+        "sky": 0.0,
+        "x": 231.1493627329453,
+        "y": 68.0,
+        "z": 250.30000001192093,
+        "pitch": 50.0,
+        "yaw": -135.0
+      }
+    },
+    {
+      "tick": 13096,
+      "next_tick": 13112,
+      "table_before": 1.0,
+      "table_after": 1.0,
+      "closest_before": {
+        "ticks": 13112.0,
+        "macro": "place_table",
+        "sky": 0.0,
+        "x": 231.1493627329453,
+        "y": 68.0,
+        "z": 250.30000001192093,
+        "pitch": 50.0,
+        "yaw": -135.0
+      },
+      "closest_after": {
+        "ticks": 13112.0,
+        "macro": "place_table",
+        "sky": 0.0,
+        "x": 231.1493627329453,
+        "y": 68.0,
+        "z": 250.30000001192093,
+        "pitch": 50.0,
+        "yaw": -135.0
+      }
+    },
+    {
+      "tick": 13112,
+      "next_tick": 13128,
+      "table_before": 1.0,
+      "table_after": 1.0,
+      "closest_before": {
+        "ticks": 13112.0,
+        "macro": "place_table",
+        "sky": 0.0,
+        "x": 231.1493627329453,
+        "y": 68.0,
+        "z": 250.30000001192093,
+        "pitch": 50.0,
+        "yaw": -135.0
+      },
+      "closest_after": {
+        "ticks": 13112.0,
+        "macro": "place_table",
+        "sky": 0.0,
+        "x": 231.1493627329453,
+        "y": 68.0,
+        "z": 250.30000001192093,
+        "pitch": 50.0,
+        "yaw": -135.0
+      }
+    },
+    {
+      "tick": 13128,
+      "next_tick": 13144,
+      "table_before": 1.0,
+      "table_after": 1.0,
+      "closest_before": {
+        "ticks": 13112.0,
+        "macro": "place_table",
+        "sky": 0.0,
+        "x": 231.1493627329453,
+        "y": 68.0,
+        "z": 250.30000001192093,
+        "pitch": 50.0,
+        "yaw": -135.0
+      },
+      "closest_after": {
+        "ticks": 13112.0,
+        "macro": "place_table",
+        "sky": 0.0,
+        "x": 231.1493627329453,
+        "y": 68.0,
+        "z": 250.30000001192093,
+        "pitch": 50.0,
+        "yaw": -135.0
+      }
+    },
+    {
+      "tick": 13144,
+      "next_tick": 13160,
+      "table_before": 1.0,
+      "table_after": 1.0,
+      "closest_before": {
+        "ticks": 13112.0,
+        "macro": "place_table",
+        "sky": 0.0,
+        "x": 231.1493627329453,
+        "y": 68.0,
+        "z": 250.30000001192093,
+        "pitch": 50.0,
+        "yaw": -135.0
+      },
+      "closest_after": {
+        "ticks": 13176.0,
+        "macro": "place_table",
+        "sky": 0.0,
+        "x": 231.1493627329453,
+        "y": 68.0,
+        "z": 250.30000001192093,
+        "pitch": 50.0,
+        "yaw": -135.0
+      }
+    },
+    {
+      "tick": 13160,
+      "next_tick": 13176,
+      "table_before": 1.0,
+      "table_after": 1.0,
+      "closest_before": {
+        "ticks": 13176.0,
+        "macro": "place_table",
+        "sky": 0.0,
+        "x": 231.1493627329453,
+        "y": 68.0,
+        "z": 250.30000001192093,
+        "pitch": 50.0,
+        "yaw": -135.0
+      },
+      "closest_after": {
+        "ticks": 13176.0,
+        "macro": "place_table",
+        "sky": 0.0,
+        "x": 231.1493627329453,
+        "y": 68.0,
+        "z": 250.30000001192093,
+        "pitch": 50.0,
+        "yaw": -135.0
+      }
+    },
+    {
+      "tick": 13176,
+      "next_tick": 13192,
+      "table_before": 1.0,
+      "table_after": 1.0,
+      "closest_before": {
+        "ticks": 13176.0,
+        "macro": "place_table",
+        "sky": 0.0,
+        "x": 231.1493627329453,
+        "y": 68.0,
+        "z": 250.30000001192093,
+        "pitch": 50.0,
+        "yaw": -135.0
+      },
+      "closest_after": {
+        "ticks": 13176.0,
+        "macro": "place_table",
+        "sky": 0.0,
+        "x": 231.1493627329453,
+        "y": 68.0,
+        "z": 250.30000001192093,
+        "pitch": 50.0,
+        "yaw": -135.0
+      }
+    },
+    {
+      "tick": 13192,
+      "next_tick": 13208,
+      "table_before": 1.0,
+      "table_after": 1.0,
+      "closest_before": {
+        "ticks": 13176.0,
+        "macro": "place_table",
+        "sky": 0.0,
+        "x": 231.1493627329453,
+        "y": 68.0,
+        "z": 250.30000001192093,
+        "pitch": 50.0,
+        "yaw": -135.0
+      },
+      "closest_after": {
+        "ticks": 13176.0,
+        "macro": "place_table",
+        "sky": 0.0,
+        "x": 231.1493627329453,
+        "y": 68.0,
+        "z": 250.30000001192093,
+        "pitch": 50.0,
+        "yaw": -135.0
+      }
+    },
+    {
+      "tick": 13208,
+      "next_tick": 13224,
+      "table_before": 1.0,
+      "table_after": 1.0,
+      "closest_before": {
+        "ticks": 13176.0,
+        "macro": "place_table",
+        "sky": 0.0,
+        "x": 231.1493627329453,
+        "y": 68.0,
+        "z": 250.30000001192093,
+        "pitch": 50.0,
+        "yaw": -135.0
+      },
+      "closest_after": {
+        "ticks": 13240.0,
+        "macro": "seal_above",
+        "sky": 0.0,
+        "x": 231.1493627329453,
+        "y": 68.0,
+        "z": 250.30000001192093,
+        "pitch": -70.0,
+        "yaw": -45.0
+      }
+    },
+    {
+      "tick": 22832,
+      "next_tick": 22848,
+      "table_before": 1.0,
+      "table_after": 1.0,
+      "closest_before": {
+        "ticks": 22848.0,
+        "macro": "place_table",
+        "sky": 0.0,
+        "x": 229.30000001192093,
+        "y": 68.0,
+        "z": 250.1961319570736,
+        "pitch": 20.0,
+        "yaw": -45.0
+      },
+      "closest_after": {
+        "ticks": 22848.0,
+        "macro": "place_table",
+        "sky": 0.0,
+        "x": 229.30000001192093,
+        "y": 68.0,
+        "z": 250.1961319570736,
+        "pitch": 20.0,
+        "yaw": -45.0
+      }
+    },
+    {
+      "tick": 22872,
+      "next_tick": 22888,
+      "table_before": 1.0,
+      "table_after": 0.0,
+      "closest_before": {
+        "ticks": 22888.0,
+        "macro": "place_table",
+        "sky": 0.0,
+        "x": 232.69999998807907,
+        "y": 68.0,
+        "z": 253.65884438440048,
+        "pitch": 50.0,
+        "yaw": -45.0
+      },
+      "closest_after": {
+        "ticks": 22888.0,
+        "macro": "place_table",
+        "sky": 0.0,
+        "x": 232.69999998807907,
+        "y": 68.0,
+        "z": 253.65884438440048,
+        "pitch": 50.0,
+        "yaw": -45.0
+      }
+    }
+  ],
+  "train": {
+    "recipes": {
+      "craft_planks": {
+        "frames": 45,
+        "worlds": [
+          3100,
+          3101,
+          3110,
+          3131,
+          3140,
+          3160,
+          3317,
+          3500,
+          3665,
+          3922,
+          3924
+        ],
+        "inventories_log_planks_stick_table": {
+          "3/0/0/0": 5,
+          "2/4/0/0": 5,
+          "1/2/4/1": 1,
+          "1/8/0/0": 4,
+          "5/0/0/0": 3,
+          "4/4/0/0": 6,
+          "3/8/0/0": 2,
+          "2/6/4/1": 2,
+          "4/0/0/0": 5,
+          "4/8/0/0": 6,
+          "5/4/0/0": 2,
+          "1/8/3/0": 1,
+          "1/0/0/0": 2,
+          "1/4/0/0": 1
+        }
+      },
+      "craft_stick": {
+        "frames": 15,
+        "worlds": [
+          3100,
+          3101,
+          3110,
+          3131,
+          3140,
+          3160,
+          3317,
+          3500,
+          3665,
+          3922,
+          3924
+        ],
+        "inventories_log_planks_stick_table": {
+          "1/8/0/0": 1,
+          "0/12/0/0": 4,
+          "2/12/0/0": 2,
+          "3/12/0/0": 6,
+          "0/9/1/0": 1,
+          "0/8/0/0": 1
+        }
+      },
+      "craft_table": {
+        "frames": 14,
+        "worlds": [
+          3100,
+          3101,
+          3110,
+          3131,
+          3140,
+          3160,
+          3317,
+          3500,
+          3665,
+          3922,
+          3924
+        ],
+        "inventories_log_planks_stick_table": {
+          "1/6/4/0": 1,
+          "0/10/4/0": 4,
+          "2/10/4/0": 2,
+          "3/10/4/0": 6,
+          "0/4/0/0": 1
+        }
+      },
+      "place_table": {
+        "frames": 51,
+        "worlds": [
+          3100,
+          3101,
+          3110,
+          3131,
+          3140,
+          3160,
+          3317,
+          3500,
+          3665,
+          3922,
+          3924
+        ],
+        "inventories_log_planks_stick_table": {
+          "0/6/4/1": 35,
+          "1/10/4/1": 4,
+          "3/6/4/1": 9,
+          "0/0/0/1": 3
+        }
+      }
+    },
+    "exact_eight_planks_no_sticks": {
+      "craft_stick": 1
+    },
+    "exact_states_with_source": [
+      {
+        "seed": 3131,
+        "trajectory": "runs/demo/route3_fresh/tools_3131.npz",
+        "frame": 100,
+        "source": "teacher",
+        "at_three": false,
+        "verified_roof_action": false,
+        "action": "craft_stick"
+      }
+    ],
+    "observed_place_outcomes": {
+      "failed": 37,
+      "missing_next": 1,
+      "placed": 13
+    },
+    "failed_place_next_action": {
+      "place_table": 19,
+      "back": 11,
+      "turn_right_big": 7
+    },
+    "placement_attempts": [
+      {
+        "trajectory": "runs/demo/route3_fresh/craft_3100.npz",
+        "frame": 48,
+        "seed": 3100,
+        "result": "failed",
+        "next_action": "place_table"
+      },
+      {
+        "trajectory": "runs/demo/route3_fresh/craft_3100.npz",
+        "frame": 49,
+        "seed": 3100,
+        "result": "failed",
+        "next_action": "back"
+      },
+      {
+        "trajectory": "runs/demo/route3_fresh/craft_3100.npz",
+        "frame": 51,
+        "seed": 3100,
+        "result": "missing_next"
+      },
+      {
+        "trajectory": "runs/demo/route3_fresh/eat_3317_herd.npz",
+        "frame": 27,
+        "seed": 3317,
+        "result": "placed",
+        "next_action": "craft_sword"
+      },
+      {
+        "trajectory": "runs/demo/route3_fresh/hunt_3100.npz",
+        "frame": 33,
+        "seed": 3100,
+        "result": "placed",
+        "next_action": "craft_sword"
+      },
+      {
+        "trajectory": "runs/demo/route3_fresh/hunt_3665_woodland.npz",
+        "frame": 23,
+        "seed": 3665,
+        "result": "placed",
+        "next_action": "craft_sword"
+      },
+      {
+        "trajectory": "runs/demo/route3_fresh/survive_day_3100.npz",
+        "frame": 49,
+        "seed": 3100,
+        "result": "placed",
+        "next_action": "craft_sword"
+      },
+      {
+        "trajectory": "runs/demo/route3_fresh/survive_day_3101.npz",
+        "frame": 62,
+        "seed": 3101,
+        "result": "failed",
+        "next_action": "place_table"
+      },
+      {
+        "trajectory": "runs/demo/route3_fresh/survive_day_3101.npz",
+        "frame": 63,
+        "seed": 3101,
+        "result": "failed",
+        "next_action": "back"
+      },
+      {
+        "trajectory": "runs/demo/route3_fresh/survive_day_3101.npz",
+        "frame": 65,
+        "seed": 3101,
+        "result": "placed",
+        "next_action": "craft_sword"
+      },
+      {
+        "trajectory": "runs/demo/route3_fresh/survive_day_3110.npz",
+        "frame": 82,
+        "seed": 3110,
+        "result": "placed",
+        "next_action": "craft_sword"
+      },
+      {
+        "trajectory": "runs/demo/route3_fresh/tools_3101.npz",
+        "frame": 196,
+        "seed": 3101,
+        "result": "failed",
+        "next_action": "place_table"
+      },
+      {
+        "trajectory": "runs/demo/route3_fresh/tools_3101.npz",
+        "frame": 197,
+        "seed": 3101,
+        "result": "failed",
+        "next_action": "back"
+      },
+      {
+        "trajectory": "runs/demo/route3_fresh/tools_3101.npz",
+        "frame": 199,
+        "seed": 3101,
+        "result": "placed",
+        "next_action": "craft_sword"
+      },
+      {
+        "trajectory": "runs/demo/route3_fresh/tools_3131.npz",
+        "frame": 65,
+        "seed": 3131,
+        "result": "failed",
+        "next_action": "place_table"
+      },
+      {
+        "trajectory": "runs/demo/route3_fresh/tools_3131.npz",
+        "frame": 66,
+        "seed": 3131,
+        "result": "failed",
+        "next_action": "back"
+      },
+      {
+        "trajectory": "runs/demo/route3_fresh/tools_3131.npz",
+        "frame": 68,
+        "seed": 3131,
+        "result": "placed",
+        "next_action": "turn_right_big"
+      },
+      {
+        "trajectory": "runs/demo/route3_fresh/torch_3160_pickup.npz",
+        "frame": 35,
+        "seed": 3160,
+        "result": "failed",
+        "next_action": "place_table"
+      },
+      {
+        "trajectory": "runs/demo/route3_fresh/torch_3160_pickup.npz",
+        "frame": 36,
+        "seed": 3160,
+        "result": "failed",
+        "next_action": "back"
+      },
+      {
+        "trajectory": "runs/demo/route3_fresh/torch_3160_pickup.npz",
+        "frame": 38,
+        "seed": 3160,
+        "result": "failed",
+        "next_action": "place_table"
+      },
+      {
+        "trajectory": "runs/demo/route3_fresh/torch_3160_pickup.npz",
+        "frame": 39,
+        "seed": 3160,
+        "result": "failed",
+        "next_action": "turn_right_big"
+      },
+      {
+        "trajectory": "runs/demo/route3_fresh/torch_3160_pickup.npz",
+        "frame": 41,
+        "seed": 3160,
+        "result": "failed",
+        "next_action": "place_table"
+      },
+      {
+        "trajectory": "runs/demo/route3_fresh/torch_3160_pickup.npz",
+        "frame": 42,
+        "seed": 3160,
+        "result": "failed",
+        "next_action": "back"
+      },
+      {
+        "trajectory": "runs/demo/route3_fresh/torch_3160_pickup.npz",
+        "frame": 44,
+        "seed": 3160,
+        "result": "failed",
+        "next_action": "place_table"
+      },
+      {
+        "trajectory": "runs/demo/route3_fresh/torch_3160_pickup.npz",
+        "frame": 45,
+        "seed": 3160,
+        "result": "failed",
+        "next_action": "turn_right_big"
+      },
+      {
+        "trajectory": "runs/demo/route3_fresh/torch_3160_pickup.npz",
+        "frame": 47,
+        "seed": 3160,
+        "result": "failed",
+        "next_action": "place_table"
+      },
+      {
+        "trajectory": "runs/demo/route3_fresh/torch_3160_pickup.npz",
+        "frame": 48,
+        "seed": 3160,
+        "result": "failed",
+        "next_action": "back"
+      },
+      {
+        "trajectory": "runs/demo/route3_fresh/torch_3160_pickup.npz",
+        "frame": 50,
+        "seed": 3160,
+        "result": "failed",
+        "next_action": "place_table"
+      },
+      {
+        "trajectory": "runs/demo/route3_fresh/torch_3160_pickup.npz",
+        "frame": 51,
+        "seed": 3160,
+        "result": "failed",
+        "next_action": "turn_right_big"
+      },
+      {
+        "trajectory": "runs/demo/route3_fresh/torch_3160_pickup.npz",
+        "frame": 53,
+        "seed": 3160,
+        "result": "failed",
+        "next_action": "place_table"
+      },
+      {
+        "trajectory": "runs/demo/route3_fresh/torch_3160_pickup.npz",
+        "frame": 54,
+        "seed": 3160,
+        "result": "failed",
+        "next_action": "back"
+      },
+      {
+        "trajectory": "runs/demo/route3_fresh/torch_3160_pickup.npz",
+        "frame": 56,
+        "seed": 3160,
+        "result": "failed",
+        "next_action": "place_table"
+      },
+      {
+        "trajectory": "runs/demo/route3_fresh/torch_3160_pickup.npz",
+        "frame": 57,
+        "seed": 3160,
+        "result": "failed",
+        "next_action": "turn_right_big"
+      },
+      {
+        "trajectory": "runs/demo/route3_fresh/torch_3160_pickup.npz",
+        "frame": 59,
+        "seed": 3160,
+        "result": "failed",
+        "next_action": "place_table"
+      },
+      {
+        "trajectory": "runs/demo/route3_fresh/torch_3160_pickup.npz",
+        "frame": 60,
+        "seed": 3160,
+        "result": "failed",
+        "next_action": "back"
+      },
+      {
+        "trajectory": "runs/demo/route3_fresh/torch_3160_pickup.npz",
+        "frame": 62,
+        "seed": 3160,
+        "result": "failed",
+        "next_action": "place_table"
+      },
+      {
+        "trajectory": "runs/demo/route3_fresh/torch_3160_pickup.npz",
+        "frame": 63,
+        "seed": 3160,
+        "result": "failed",
+        "next_action": "turn_right_big"
+      },
+      {
+        "trajectory": "runs/demo/route3_fresh/torch_3160_pickup.npz",
+        "frame": 65,
+        "seed": 3160,
+        "result": "failed",
+        "next_action": "place_table"
+      },
+      {
+        "trajectory": "runs/demo/route3_fresh/torch_3160_pickup.npz",
+        "frame": 66,
+        "seed": 3160,
+        "result": "failed",
+        "next_action": "back"
+      },
+      {
+        "trajectory": "runs/demo/route3_fresh/torch_3160_pickup.npz",
+        "frame": 68,
+        "seed": 3160,
+        "result": "failed",
+        "next_action": "place_table"
+      },
+      {
+        "trajectory": "runs/demo/route3_fresh/torch_3160_pickup.npz",
+        "frame": 69,
+        "seed": 3160,
+        "result": "failed",
+        "next_action": "turn_right_big"
+      },
+      {
+        "trajectory": "runs/demo/route3_fresh/torch_3160_pickup.npz",
+        "frame": 71,
+        "seed": 3160,
+        "result": "failed",
+        "next_action": "place_table"
+      },
+      {
+        "trajectory": "runs/demo/route3_fresh/torch_3160_pickup.npz",
+        "frame": 72,
+        "seed": 3160,
+        "result": "failed",
+        "next_action": "back"
+      },
+      {
+        "trajectory": "runs/demo/route3_fresh/torch_3160_pickup.npz",
+        "frame": 74,
+        "seed": 3160,
+        "result": "failed",
+        "next_action": "place_table"
+      },
+      {
+        "trajectory": "runs/demo/route3_fresh/torch_3160_pickup.npz",
+        "frame": 75,
+        "seed": 3160,
+        "result": "failed",
+        "next_action": "turn_right_big"
+      },
+      {
+        "trajectory": "runs/demo/route3_fresh/torch_3160_pickup.npz",
+        "frame": 77,
+        "seed": 3160,
+        "result": "placed",
+        "next_action": "craft_sword"
+      },
+      {
+        "trajectory": "runs/demo/route3_fresh/torch_3500_reroute.npz",
+        "frame": 107,
+        "seed": 3500,
+        "result": "placed",
+        "next_action": "craft_sword"
+      },
+      {
+        "trajectory": "evidence/agent2/transfer/raw/survive_day_3922_down.npz",
+        "frame": 68,
+        "seed": 3922,
+        "result": "placed",
+        "next_action": "craft_sword"
+      },
+      {
+        "trajectory": "evidence/agent2/transfer/raw/survive_day_3140_down.npz",
+        "frame": 87,
+        "seed": 3140,
+        "result": "placed",
+        "next_action": "craft_sword"
+      },
+      {
+        "trajectory": "evidence/agent2/transfer/raw/survive_day_3924_dusk.npz",
+        "frame": 303,
+        "seed": 3924,
+        "result": "failed",
+        "next_action": "place_table"
+      },
+      {
+        "trajectory": "evidence/agent2/transfer/raw/survive_day_3924_dusk.npz",
+        "frame": 304,
+        "seed": 3924,
+        "result": "placed",
+        "next_action": "craft_sword"
+      }
+    ],
+    "placement_recoveries_seen_within_eight_decisions": [
+      {
+        "trajectory": "runs/demo/route3_fresh/survive_day_3101.npz",
+        "frame": 62,
+        "seed": 3101,
+        "result": "failed",
+        "next_action": "place_table",
+        "followup": [
+          {
+            "frame": 63,
+            "action": "place_table",
+            "table_before": 1,
+            "table_after": 1
+          },
+          {
+            "frame": 64,
+            "action": "back",
+            "table_before": 1,
+            "table_after": 1
+          },
+          {
+            "frame": 65,
+            "action": "place_table",
+            "table_before": 1,
+            "table_after": 0
+          }
+        ]
+      },
+      {
+        "trajectory": "runs/demo/route3_fresh/survive_day_3101.npz",
+        "frame": 63,
+        "seed": 3101,
+        "result": "failed",
+        "next_action": "back",
+        "followup": [
+          {
+            "frame": 64,
+            "action": "back",
+            "table_before": 1,
+            "table_after": 1
+          },
+          {
+            "frame": 65,
+            "action": "place_table",
+            "table_before": 1,
+            "table_after": 0
+          }
+        ]
+      },
+      {
+        "trajectory": "runs/demo/route3_fresh/tools_3101.npz",
+        "frame": 196,
+        "seed": 3101,
+        "result": "failed",
+        "next_action": "place_table",
+        "followup": [
+          {
+            "frame": 197,
+            "action": "place_table",
+            "table_before": 1,
+            "table_after": 1
+          },
+          {
+            "frame": 198,
+            "action": "back",
+            "table_before": 1,
+            "table_after": 1
+          },
+          {
+            "frame": 199,
+            "action": "place_table",
+            "table_before": 1,
+            "table_after": 0
+          }
+        ]
+      },
+      {
+        "trajectory": "runs/demo/route3_fresh/tools_3101.npz",
+        "frame": 197,
+        "seed": 3101,
+        "result": "failed",
+        "next_action": "back",
+        "followup": [
+          {
+            "frame": 198,
+            "action": "back",
+            "table_before": 1,
+            "table_after": 1
+          },
+          {
+            "frame": 199,
+            "action": "place_table",
+            "table_before": 1,
+            "table_after": 0
+          }
+        ]
+      },
+      {
+        "trajectory": "runs/demo/route3_fresh/tools_3131.npz",
+        "frame": 65,
+        "seed": 3131,
+        "result": "failed",
+        "next_action": "place_table",
+        "followup": [
+          {
+            "frame": 66,
+            "action": "place_table",
+            "table_before": 1,
+            "table_after": 1
+          },
+          {
+            "frame": 67,
+            "action": "back",
+            "table_before": 1,
+            "table_after": 1
+          },
+          {
+            "frame": 68,
+            "action": "place_table",
+            "table_before": 1,
+            "table_after": 0
+          }
+        ]
+      },
+      {
+        "trajectory": "runs/demo/route3_fresh/tools_3131.npz",
+        "frame": 66,
+        "seed": 3131,
+        "result": "failed",
+        "next_action": "back",
+        "followup": [
+          {
+            "frame": 67,
+            "action": "back",
+            "table_before": 1,
+            "table_after": 1
+          },
+          {
+            "frame": 68,
+            "action": "place_table",
+            "table_before": 1,
+            "table_after": 0
+          }
+        ]
+      },
+      {
+        "trajectory": "runs/demo/route3_fresh/torch_3160_pickup.npz",
+        "frame": 69,
+        "seed": 3160,
+        "result": "failed",
+        "next_action": "turn_right_big",
+        "followup": [
+          {
+            "frame": 70,
+            "action": "turn_right_big",
+            "table_before": 1,
+            "table_after": 1
+          },
+          {
+            "frame": 71,
+            "action": "place_table",
+            "table_before": 1,
+            "table_after": 1
+          },
+          {
+            "frame": 72,
+            "action": "place_table",
+            "table_before": 1,
+            "table_after": 1
+          },
+          {
+            "frame": 73,
+            "action": "back",
+            "table_before": 1,
+            "table_after": 1
+          },
+          {
+            "frame": 74,
+            "action": "place_table",
+            "table_before": 1,
+            "table_after": 1
+          },
+          {
+            "frame": 75,
+            "action": "place_table",
+            "table_before": 1,
+            "table_after": 1
+          },
+          {
+            "frame": 76,
+            "action": "turn_right_big",
+            "table_before": 1,
+            "table_after": 1
+          },
+          {
+            "frame": 77,
+            "action": "place_table",
+            "table_before": 1,
+            "table_after": 0
+          }
+        ]
+      },
+      {
+        "trajectory": "runs/demo/route3_fresh/torch_3160_pickup.npz",
+        "frame": 71,
+        "seed": 3160,
+        "result": "failed",
+        "next_action": "place_table",
+        "followup": [
+          {
+            "frame": 72,
+            "action": "place_table",
+            "table_before": 1,
+            "table_after": 1
+          },
+          {
+            "frame": 73,
+            "action": "back",
+            "table_before": 1,
+            "table_after": 1
+          },
+          {
+            "frame": 74,
+            "action": "place_table",
+            "table_before": 1,
+            "table_after": 1
+          },
+          {
+            "frame": 75,
+            "action": "place_table",
+            "table_before": 1,
+            "table_after": 1
+          },
+          {
+            "frame": 76,
+            "action": "turn_right_big",
+            "table_before": 1,
+            "table_after": 1
+          },
+          {
+            "frame": 77,
+            "action": "place_table",
+            "table_before": 1,
+            "table_after": 0
+          }
+        ]
+      },
+      {
+        "trajectory": "runs/demo/route3_fresh/torch_3160_pickup.npz",
+        "frame": 72,
+        "seed": 3160,
+        "result": "failed",
+        "next_action": "back",
+        "followup": [
+          {
+            "frame": 73,
+            "action": "back",
+            "table_before": 1,
+            "table_after": 1
+          },
+          {
+            "frame": 74,
+            "action": "place_table",
+            "table_before": 1,
+            "table_after": 1
+          },
+          {
+            "frame": 75,
+            "action": "place_table",
+            "table_before": 1,
+            "table_after": 1
+          },
+          {
+            "frame": 76,
+            "action": "turn_right_big",
+            "table_before": 1,
+            "table_after": 1
+          },
+          {
+            "frame": 77,
+            "action": "place_table",
+            "table_before": 1,
+            "table_after": 0
+          }
+        ]
+      },
+      {
+        "trajectory": "runs/demo/route3_fresh/torch_3160_pickup.npz",
+        "frame": 74,
+        "seed": 3160,
+        "result": "failed",
+        "next_action": "place_table",
+        "followup": [
+          {
+            "frame": 75,
+            "action": "place_table",
+            "table_before": 1,
+            "table_after": 1
+          },
+          {
+            "frame": 76,
+            "action": "turn_right_big",
+            "table_before": 1,
+            "table_after": 1
+          },
+          {
+            "frame": 77,
+            "action": "place_table",
+            "table_before": 1,
+            "table_after": 0
+          }
+        ]
+      },
+      {
+        "trajectory": "runs/demo/route3_fresh/torch_3160_pickup.npz",
+        "frame": 75,
+        "seed": 3160,
+        "result": "failed",
+        "next_action": "turn_right_big",
+        "followup": [
+          {
+            "frame": 76,
+            "action": "turn_right_big",
+            "table_before": 1,
+            "table_after": 1
+          },
+          {
+            "frame": 77,
+            "action": "place_table",
+            "table_before": 1,
+            "table_after": 0
+          }
+        ]
+      },
+      {
+        "trajectory": "evidence/agent2/transfer/raw/survive_day_3924_dusk.npz",
+        "frame": 303,
+        "seed": 3924,
+        "result": "failed",
+        "next_action": "place_table",
+        "followup": [
+          {
+            "frame": 304,
+            "action": "place_table",
+            "table_before": 1,
+            "table_after": 0
+          }
+        ]
+      }
+    ]
+  },
+  "old_validation": {
+    "recipes": {
+      "craft_planks": {
+        "frames": 26,
+        "worlds": [
+          3102,
+          3122,
+          3132,
+          3142,
+          3412
+        ],
+        "inventories_log_planks_stick_table": {
+          "3/0/0/0": 5,
+          "2/4/0/0": 5,
+          "1/2/4/1": 1,
+          "1/8/0/0": 4,
+          "5/0/0/0": 1,
+          "4/4/0/0": 1,
+          "4/8/0/0": 1,
+          "5/1/1/0": 1,
+          "1/0/0/0": 2,
+          "1/4/0/0": 1,
+          "4/0/0/0": 1,
+          "3/4/0/0": 1,
+          "2/8/0/0": 1,
+          "1/6/4/1": 1
+        }
+      },
+      "craft_stick": {
+        "frames": 8,
+        "worlds": [
+          3102,
+          3122,
+          3132,
+          3142,
+          3412
+        ],
+        "inventories_log_planks_stick_table": {
+          "1/8/0/0": 1,
+          "0/12/0/0": 4,
+          "3/12/0/0": 1,
+          "0/8/0/0": 1,
+          "1/12/0/0": 1
+        }
+      },
+      "craft_table": {
+        "frames": 8,
+        "worlds": [
+          3102,
+          3122,
+          3132,
+          3142,
+          3412
+        ],
+        "inventories_log_planks_stick_table": {
+          "1/6/4/0": 1,
+          "0/10/4/0": 4,
+          "3/10/4/0": 1,
+          "0/4/0/0": 1,
+          "1/10/4/0": 1
+        }
+      },
+      "place_table": {
+        "frames": 22,
+        "worlds": [
+          3102,
+          3122,
+          3132,
+          3142,
+          3412
+        ],
+        "inventories_log_planks_stick_table": {
+          "0/6/4/1": 19,
+          "3/6/4/1": 1,
+          "0/0/0/1": 1,
+          "0/10/4/1": 1
+        }
+      }
+    },
+    "exact_eight_planks_no_sticks": {
+      "craft_stick": 1
+    },
+    "exact_states_with_source": [
+      {
+        "seed": 3132,
+        "trajectory": "runs/demo/route3_fresh/tools_3132.npz",
+        "frame": 45,
+        "source": "teacher",
+        "at_three": false,
+        "verified_roof_action": false,
+        "action": "craft_stick"
+      }
+    ],
+    "observed_place_outcomes": {
+      "missing_next": 1,
+      "placed": 7,
+      "failed": 14
+    },
+    "failed_place_next_action": {
+      "place_table": 7,
+      "back": 4,
+      "turn_right_big": 3
+    },
+    "placement_attempts": [
+      {
+        "trajectory": "runs/demo/route3_fresh/craft_3102.npz",
+        "frame": 30,
+        "seed": 3102,
+        "result": "missing_next"
+      },
+      {
+        "trajectory": "runs/demo/route3_fresh/eat_3102_strip.npz",
+        "frame": 43,
+        "seed": 3102,
+        "result": "placed",
+        "next_action": "craft_sword"
+      },
+      {
+        "trajectory": "runs/demo/route3_fresh/eat_3412_herd.npz",
+        "frame": 22,
+        "seed": 3412,
+        "result": "placed",
+        "next_action": "craft_sword"
+      },
+      {
+        "trajectory": "runs/demo/route3_fresh/hunt_3102.npz",
+        "frame": 24,
+        "seed": 3102,
+        "result": "placed",
+        "next_action": "craft_sword"
+      },
+      {
+        "trajectory": "runs/demo/route3_fresh/survive_day_3142.npz",
+        "frame": 190,
+        "seed": 3142,
+        "result": "placed",
+        "next_action": "craft_sword"
+      },
+      {
+        "trajectory": "runs/demo/route3_fresh/tools_3102.npz",
+        "frame": 35,
+        "seed": 3102,
+        "result": "failed",
+        "next_action": "place_table"
+      },
+      {
+        "trajectory": "runs/demo/route3_fresh/tools_3102.npz",
+        "frame": 36,
+        "seed": 3102,
+        "result": "failed",
+        "next_action": "back"
+      },
+      {
+        "trajectory": "runs/demo/route3_fresh/tools_3102.npz",
+        "frame": 38,
+        "seed": 3102,
+        "result": "failed",
+        "next_action": "place_table"
+      },
+      {
+        "trajectory": "runs/demo/route3_fresh/tools_3102.npz",
+        "frame": 39,
+        "seed": 3102,
+        "result": "failed",
+        "next_action": "turn_right_big"
+      },
+      {
+        "trajectory": "runs/demo/route3_fresh/tools_3102.npz",
+        "frame": 41,
+        "seed": 3102,
+        "result": "failed",
+        "next_action": "place_table"
+      },
+      {
+        "trajectory": "runs/demo/route3_fresh/tools_3102.npz",
+        "frame": 42,
+        "seed": 3102,
+        "result": "failed",
+        "next_action": "back"
+      },
+      {
+        "trajectory": "runs/demo/route3_fresh/tools_3102.npz",
+        "frame": 44,
+        "seed": 3102,
+        "result": "failed",
+        "next_action": "place_table"
+      },
+      {
+        "trajectory": "runs/demo/route3_fresh/tools_3102.npz",
+        "frame": 45,
+        "seed": 3102,
+        "result": "failed",
+        "next_action": "turn_right_big"
+      },
+      {
+        "trajectory": "runs/demo/route3_fresh/tools_3102.npz",
+        "frame": 47,
+        "seed": 3102,
+        "result": "failed",
+        "next_action": "place_table"
+      },
+      {
+        "trajectory": "runs/demo/route3_fresh/tools_3102.npz",
+        "frame": 48,
+        "seed": 3102,
+        "result": "failed",
+        "next_action": "back"
+      },
+      {
+        "trajectory": "runs/demo/route3_fresh/tools_3102.npz",
+        "frame": 50,
+        "seed": 3102,
+        "result": "failed",
+        "next_action": "place_table"
+      },
+      {
+        "trajectory": "runs/demo/route3_fresh/tools_3102.npz",
+        "frame": 51,
+        "seed": 3102,
+        "result": "failed",
+        "next_action": "turn_right_big"
+      },
+      {
+        "trajectory": "runs/demo/route3_fresh/tools_3102.npz",
+        "frame": 53,
+        "seed": 3102,
+        "result": "failed",
+        "next_action": "place_table"
+      },
+      {
+        "trajectory": "runs/demo/route3_fresh/tools_3102.npz",
+        "frame": 54,
+        "seed": 3102,
+        "result": "failed",
+        "next_action": "back"
+      },
+      {
+        "trajectory": "runs/demo/route3_fresh/tools_3102.npz",
+        "frame": 56,
+        "seed": 3102,
+        "result": "placed",
+        "next_action": "craft_sword"
+      },
+      {
+        "trajectory": "runs/demo/route3_fresh/tools_3132.npz",
+        "frame": 19,
+        "seed": 3132,
+        "result": "placed",
+        "next_action": "turn_right_big"
+      },
+      {
+        "trajectory": "runs/demo/route3_fresh/torch_3122.npz",
+        "frame": 76,
+        "seed": 3122,
+        "result": "placed",
+        "next_action": "craft_sword"
+      }
+    ],
+    "placement_recoveries_seen_within_eight_decisions": [
+      {
+        "trajectory": "runs/demo/route3_fresh/tools_3102.npz",
+        "frame": 48,
+        "seed": 3102,
+        "result": "failed",
+        "next_action": "back",
+        "followup": [
+          {
+            "frame": 49,
+            "action": "back",
+            "table_before": 1,
+            "table_after": 1
+          },
+          {
+            "frame": 50,
+            "action": "place_table",
+            "table_before": 1,
+            "table_after": 1
+          },
+          {
+            "frame": 51,
+            "action": "place_table",
+            "table_before": 1,
+            "table_after": 1
+          },
+          {
+            "frame": 52,
+            "action": "turn_right_big",
+            "table_before": 1,
+            "table_after": 1
+          },
+          {
+            "frame": 53,
+            "action": "place_table",
+            "table_before": 1,
+            "table_after": 1
+          },
+          {
+            "frame": 54,
+            "action": "place_table",
+            "table_before": 1,
+            "table_after": 1
+          },
+          {
+            "frame": 55,
+            "action": "back",
+            "table_before": 1,
+            "table_after": 1
+          },
+          {
+            "frame": 56,
+            "action": "place_table",
+            "table_before": 1,
+            "table_after": 0
+          }
+        ]
+      },
+      {
+        "trajectory": "runs/demo/route3_fresh/tools_3102.npz",
+        "frame": 50,
+        "seed": 3102,
+        "result": "failed",
+        "next_action": "place_table",
+        "followup": [
+          {
+            "frame": 51,
+            "action": "place_table",
+            "table_before": 1,
+            "table_after": 1
+          },
+          {
+            "frame": 52,
+            "action": "turn_right_big",
+            "table_before": 1,
+            "table_after": 1
+          },
+          {
+            "frame": 53,
+            "action": "place_table",
+            "table_before": 1,
+            "table_after": 1
+          },
+          {
+            "frame": 54,
+            "action": "place_table",
+            "table_before": 1,
+            "table_after": 1
+          },
+          {
+            "frame": 55,
+            "action": "back",
+            "table_before": 1,
+            "table_after": 1
+          },
+          {
+            "frame": 56,
+            "action": "place_table",
+            "table_before": 1,
+            "table_after": 0
+          }
+        ]
+      },
+      {
+        "trajectory": "runs/demo/route3_fresh/tools_3102.npz",
+        "frame": 51,
+        "seed": 3102,
+        "result": "failed",
+        "next_action": "turn_right_big",
+        "followup": [
+          {
+            "frame": 52,
+            "action": "turn_right_big",
+            "table_before": 1,
+            "table_after": 1
+          },
+          {
+            "frame": 53,
+            "action": "place_table",
+            "table_before": 1,
+            "table_after": 1
+          },
+          {
+            "frame": 54,
+            "action": "place_table",
+            "table_before": 1,
+            "table_after": 1
+          },
+          {
+            "frame": 55,
+            "action": "back",
+            "table_before": 1,
+            "table_after": 1
+          },
+          {
+            "frame": 56,
+            "action": "place_table",
+            "table_before": 1,
+            "table_after": 0
+          }
+        ]
+      },
+      {
+        "trajectory": "runs/demo/route3_fresh/tools_3102.npz",
+        "frame": 53,
+        "seed": 3102,
+        "result": "failed",
+        "next_action": "place_table",
+        "followup": [
+          {
+            "frame": 54,
+            "action": "place_table",
+            "table_before": 1,
+            "table_after": 1
+          },
+          {
+            "frame": 55,
+            "action": "back",
+            "table_before": 1,
+            "table_after": 1
+          },
+          {
+            "frame": 56,
+            "action": "place_table",
+            "table_before": 1,
+            "table_after": 0
+          }
+        ]
+      },
+      {
+        "trajectory": "runs/demo/route3_fresh/tools_3102.npz",
+        "frame": 54,
+        "seed": 3102,
+        "result": "failed",
+        "next_action": "back",
+        "followup": [
+          {
+            "frame": 55,
+            "action": "back",
+            "table_before": 1,
+            "table_after": 1
+          },
+          {
+            "frame": 56,
+            "action": "place_table",
+            "table_before": 1,
+            "table_after": 0
+          }
+        ]
+      }
+    ]
+  },
+  "added_validation": {
+    "recipes": {
+      "craft_planks": {
+        "frames": 3,
+        "worlds": [
+          3920
+        ],
+        "inventories_log_planks_stick_table": {
+          "4/0/0/0": 1,
+          "4/4/0/0": 1,
+          "4/8/0/0": 1
+        }
+      },
+      "craft_stick": {
+        "frames": 1,
+        "worlds": [
+          3920
+        ],
+        "inventories_log_planks_stick_table": {
+          "3/12/0/0": 1
+        }
+      },
+      "craft_table": {
+        "frames": 1,
+        "worlds": [
+          3920
+        ],
+        "inventories_log_planks_stick_table": {
+          "3/10/4/0": 1
+        }
+      },
+      "place_table": {
+        "frames": 1,
+        "worlds": [
+          3920
+        ],
+        "inventories_log_planks_stick_table": {
+          "3/6/4/1": 1
+        }
+      }
+    },
+    "exact_eight_planks_no_sticks": {},
+    "exact_states_with_source": [],
+    "observed_place_outcomes": {
+      "placed": 1
+    },
+    "failed_place_next_action": {},
+    "placement_attempts": [
+      {
+        "trajectory": "evidence/agent2/transfer/raw/survive_day_3920_natural.npz",
+        "frame": 63,
+        "seed": 3920,
+        "result": "placed",
+        "next_action": "craft_sword"
+      }
+    ],
+    "placement_recoveries_seen_within_eight_decisions": []
+  }
+}
