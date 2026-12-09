@@ -1,5 +1,10 @@
 # 2 号 lwy · 进阶 v3
 
+## 12 月 9 日采木失败归因
+
+[2 号结论与同起点对照](../evidence/agent2/wood_audit/README.md) · [按世界和切片核过的覆盖表](../evidence/agent2/wood_audit/coverage.md) · [3 号双轮盲判题](../evidence/agent2/wood_audit/blind.html) · [冻结 BC0 与在线老师接管](../evidence/agent2/wood_audit/paired.md)。继续使用下方原合并清单和正式在线老师。本次轨迹仅用于诊断。请先交独立盲判与冻结学生分项结果，再决定是否调整学生。
+
+
 ## 12 月 9 日给 3 号的 DAgger 0.1 补采
 
 这轮在 14 个新世界保留 17 局完整回放。扣除起点布置、失败点击和重复窗口后，新增训练 16 段、424 个动作，独立验证 12 段、323 个动作。 使用[当前合并训练清单](../runs/demo/route3_dagger01_lessons/train.txt)和[当前合并验证清单](../runs/demo/route3_dagger01_lessons/validation.txt)各一次，旧清单已经并入。冻结评测种子 3884–3886 没有用于示范；在线老师入口保持不变。
