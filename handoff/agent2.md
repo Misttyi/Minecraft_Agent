@@ -1,8 +1,14 @@
 # 2 号 lwy · 进阶 v3
 
+## 12 月 9 日给 3 号的 DAgger 0.1 补采
+
+这轮在 14 个新世界保留 17 局完整回放。扣除起点布置、失败点击和重复窗口后，新增训练 16 段、424 个动作，独立验证 12 段、323 个动作。 使用[当前合并训练清单](../runs/demo/route3_dagger01_lessons/train.txt)和[当前合并验证清单](../runs/demo/route3_dagger01_lessons/validation.txt)各一次，旧清单已经并入。冻结评测种子 3884–3886 没有用于示范；在线老师入口保持不变。
+
+[五项要求与验收口径](../evidence/agent2/dagger01/README.md) · [分项成功及失败次数](../evidence/agent2/dagger01/coverage.md) · [全部逐局回放](../evidence/agent2/dagger01/logs.md)
+
 ## 12 月 8 日追加工作台连续回放
 
-本轮从“8 板、0 棍、0 台”前的采集动作录到放台，另保留一次树下首次失败后转向成功的真实尝试。每次点击都可核对低头后的准星、库存和地图坐标。下一轮 BC 从[最新合并训练清单](../runs/demo/route3_tables/train.txt)与[最新合并验证清单](../runs/demo/route3_tables/validation.txt)各读一次。[回放与实测明细](../evidence/agent2/table_lessons/README.md)
+这次历史补采从“8 板、0 棍、0 台”前的采集动作录到放台，另保留一次树下首次失败后转向成功的真实尝试。每次点击都可核对低头后的准星、库存和地图坐标。当时的 BC 输入为[该版合并训练清单](../runs/demo/route3_tables/train.txt)与[该版合并验证清单](../runs/demo/route3_tables/validation.txt)各读一次。[回放与实测明细](../evidence/agent2/table_lessons/README.md)
 
 ## 12 月 8 日给 3 号的定向补采
 

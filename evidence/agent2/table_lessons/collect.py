@@ -74,7 +74,7 @@ def audit_frame(state, info, ticks):
                 tables=tables, inventory={k: int(state[k]) for k in MATERIALS})
 
 
-def run(seed, folder, mode, limit):
+def run(seed, folder, mode, limit, lesson=None, started=None):
     if seed in EVAL_SEEDS or seed in (3860, 3861, 3862):
         raise ValueError("Reserved world")
     folder.mkdir(parents=True, exist_ok=True)
@@ -82,10 +82,22 @@ def run(seed, folder, mode, limit):
     if path.exists():
         raise FileExistsError(path)
     raw_packets = []
-    env = TaskEnv(observed_factory([], lambda info: raw_packets.__setitem__(slice(None), [info])),
-                  record=True, expert=Expert(seed))
+
+    def observed(info):
+        raw_packets[:] = [info]
+        if lesson is not None:
+            lesson.observe_items(info)
+
+    if started is None:
+        env = TaskEnv(observed_factory([], observed), record=True, expert=Expert(seed))
+    else:
+        env, obs, raw_packets = started
+    base_step = None
     try:
-        obs = env.reset("survive_day", seed)
+        if started is None:
+            obs = env.reset("survive_day", seed)
+        if lesson is not None:
+            lesson.observe(env, raw_packets[0])
         base_step = env.base.step
         stages, intermediate, setup, correction, rows = [], [], [], [], []
         current = {}
@@ -103,11 +115,22 @@ def run(seed, folder, mode, limit):
         failed_pose = None
         for i in range(limit):
             st = env.state
-            if failed_pose is not None:
+            setup_move = lesson.setup_move(env) if lesson is not None else None
+            if setup_move:
+                move = setup_move
+                setup.append(i)
+            elif lesson is not None and (wood_move := lesson.pick_up(env)) is not None:
+                move = wood_move
+                correction.append(i)
+            elif lesson is not None and not stages and (place_move := lesson.first_placement(env)) is not None:
+                move = place_move
+                correction.append(i)
+            elif failed_pose is not None:
                 grid = np.asarray(env.priv["grid"]).reshape(9, 21, 21)
                 move = recover(st, grid, env.expert, failed_pose)
                 correction.append(i)
-            elif (mode == "bank" and st["crafting_table"] and not stages and len(setup) < 20):
+            elif ((mode == "bank" or getattr(lesson, "bank", False)) and st["crafting_table"] and not stages and
+                  sum(env.trace[row]["crafting_table"] > 0 for row in setup) < 20):
                 grid = np.asarray(env.priv["grid"]).reshape(9, 21, 21)
                 move = camera_step(st, grid, env.expert)
                 if move:
@@ -124,6 +147,8 @@ def run(seed, folder, mode, limit):
                 stages.append(current)
             rows.append((obs["vec"].copy(), obs["mask"].copy(), idx))
             obs, _, done, _ = env.step(idx)
+            if lesson is not None:
+                lesson.observe(env, raw_packets[0])
             if current:
                 if len(current["phases"]) == 3:
                     prev, _, post = current["phases"]
@@ -131,21 +156,26 @@ def run(seed, folder, mode, limit):
                     current["new_table"] = [p for p in post["tables"] if tuple(p) not in existing]
                     if post["inventory"]["crafting_table"] < prev["inventory"]["crafting_table"] and current["new_table"]:
                         break
-                    if mode == "bank" and post["inventory"]["crafting_table"] > 0:
+                    if (mode == "bank" or getattr(lesson, "bank", False)) and post["inventory"]["crafting_table"] > 0:
                         failed_pose = (*post["xyz"], post["yaw"])
                 current = {}
-            if done or len(stages) >= 7:
+            if done or len(stages) >= 7 or (lesson is not None and lesson.finished(env)):
                 break
         v, m, a = zip(*rows)
         meta = dict(seed=seed, task="survive_day", mode=mode, setup=setup, correction=correction,
                     attempts=stages, limit=limit)
+        if lesson is not None:
+            meta.update(lesson.details())
         # Standard replay has all decision boundaries. The look-frame belongs between these boundaries.
         np.savez_compressed(path, vec=np.stack(v), mask=np.stack(m), labels=np.asarray(a),
                             pov=np.stack(env.frames[:-1]), final_pov=env.frames[-1],
                             look_pov=np.asarray(intermediate), trace=json.dumps(env.trace), metadata=json.dumps(meta))
         print(path.name, len(a), [(s["row"], s.get("new_table")) for s in stages], flush=True)
     finally:
-        env.close()
+        if base_step is not None:
+            env.base.step = base_step
+        if started is None:
+            env.close()
 
 
 if __name__ == "__main__":
