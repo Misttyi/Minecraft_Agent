@@ -1,0 +1,16 @@
+{
+  "baseline": "27df62caf8e7fb4cad847824639603e96393dade",
+  "task": "survive_day",
+  "changed_factor": "Do not treat a verified dry, grounded, daylight lower surface as a return-home emergency during early wood collection",
+  "recovery_worlds": [4110, 4112],
+  "normal_worlds": [3955, 3958],
+  "arms": ["old", "new"],
+  "maximum_episodes": 8,
+  "post_trigger_ticks": 1600,
+  "stop_on": ["actual log inventory gain", "death", "window end"],
+  "prefix": "Replay the stored actual BC prefix for recovery; replay four noops for normal. Query each arm's online Expert at every prefix observation.",
+  "matching": "Report exact action prefix, trigger tick, pose, inventory, air, life, ray and grid hash; separately report RGB/vec differences. Independent resets are not full world clones.",
+  "promotion_gate": "Target transition improves in two worlds, no new clear normal-case failures, existing safety and dusk tests pass. One successful repair is a case result, not a passed two-world gate.",
+  "dagger_gate": "Separate: at least two worlds with frozen BC failure and verified online Expert recovery. A teacher-versus-teacher improvement does not satisfy this gate.",
+  "training": "No model training, no new training labels, no formal evaluation seeds, retain all failures and unmatched trials."
+}

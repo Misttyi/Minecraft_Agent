@@ -123,6 +123,7 @@ class Expert:
         self.search_progress = None
         self.swim_mark = None
         self.swim_avoid = {}
+        self.lower_wood_ground = False
 
     # ------------------------------------------------------------ 基础动作
     def _turn_towards(self, state, yaw_target):
@@ -326,7 +327,28 @@ class Expert:
         return self.explore_land(state, priv)
 
     def in_danger(self, state):
-        return state["air"] < 290 or state["dy"] < -8
+        return state["air"] < 290 or (state["dy"] < -8 and not self.lower_wood_ground)
+
+    def _safe_lower_wood_ground(self, state, priv):
+        """A daylight hillside below spawn is not itself an emergency.
+
+        Relax only the altitude trigger during early wood collection. Verify
+        actual dry footing; falling, submerged, unobserved and dark positions
+        retain the original escape policy. Never change dusk/shelter dispatch.
+        """
+        if (self.task.name != "survive_day" or self.committed
+                or state["ticks"] >= self.shelter_tick
+                or (state["wooden_sword"] and state["wooden_pickaxe"])
+                or state["air"] < 290 or state["dy"] >= -8
+                or state["sky_light"] < 0.5
+                or abs(state["y"] - round(state["y"])) > 0.03):
+            return False
+        raw = (priv or {}).get("grid")
+        if raw is None or np.asarray(raw).size != 9 * 21 * 21:
+            return False
+        grid = np.asarray(raw).reshape(9, 21, 21)
+        return bool(grid[2, 10, 10] in (2, 3, 4, 5, 6, 9)
+                    and grid[3, 10, 10] == grid[4, 10, 10] == 1)
 
     def wander(self, state, priv=None):
         """没有目标时的探索：沿一个方向走，躲开水和悬崖，偶尔换方向，撞墙就跳或绕开。"""
@@ -1277,6 +1299,7 @@ class Expert:
     def act(self, state, priv, mem, tracker):
         name = self.task.name
         self.mem = mem
+        self.lower_wood_ground = self._safe_lower_wood_ground(state, priv)
         if name in ("hunt", "eat", "torch", "survive_day", "nightfall", "shelter") and (priv or {}).get("grid") is not None:
             grid = np.asarray(priv["grid"]).reshape(9, 21, 21)
             if state["air"] < 290 or grid[3, 10, 10] == 7:

@@ -12,6 +12,8 @@ def result():
     trials = {}
     notes = []
     for p in sorted((HERE / "trials").glob("*.npz")):
+        if p.name.startswith("altitude_"):
+            continue  # Separate locked protocol and report: altitude_results.py.
         with np.load(p) as f:
             r = json.loads(str(f["record"]))
             labels = f["labels"]

@@ -1,8 +1,14 @@
-# 2 号 lwy · 进阶 v3
+# 2 号 lwy · 进阶 v3.1（采木低处误判修复）
+
+## 12 月 9 日采木老师修复结果
+
+[明确结论与全部验收项](../evidence/agent2/wood_audit/altitude_verdict.md)：安全低处被强制返家的问题已修复。两恢复世界实际拾木由 1/2 到 2/2，正常对照保持 2/2；共 4 世界、8 局、368 决策。4110 从 1,600 刻失败到 296 刻重新采木入包，4112 从 488 刻到 16 刻拾取已有掉落物。两种恢复分开报告。
+
+可使用当前 `mc_rl.expert.Expert` 作为该缺陷的修复版。**专项通过，整份 md 尚未全部通过；采木 DAgger 仍只有一个“学生失败、老师救回”世界。** 旧训练清单、学生权重不变，本次诊断回放不进入训练。示范覆盖缺口与独立盲判继续按验收表处理。
 
 ## 12 月 9 日采木失败归因
 
-[2 号结论与同起点对照](../evidence/agent2/wood_audit/README.md) · [按世界和切片核过的覆盖表](../evidence/agent2/wood_audit/coverage.md) · [3 号双轮盲判题](../evidence/agent2/wood_audit/blind.html) · [冻结 BC0 与在线老师接管](../evidence/agent2/wood_audit/paired.md)。继续使用下方原合并清单和正式在线老师。本次轨迹仅用于诊断。请先交独立盲判与冻结学生分项结果，再决定是否调整学生。
+[2 号结论与同起点对照](../evidence/agent2/wood_audit/README.md) · [按世界和切片核过的覆盖表](../evidence/agent2/wood_audit/coverage.md) · [3 号双轮盲判题](../evidence/agent2/wood_audit/blind.html) · [冻结 BC0 与在线老师接管](../evidence/agent2/wood_audit/paired.md)。本节记录上一轮 `27df62c` 的结果；老师采用上方修复版，原合并清单继续使用。这些轨迹仅用于诊断。请先交独立盲判与冻结学生分项结果，再决定是否调整学生。
 
 
 ## 12 月 9 日给 3 号的 DAgger 0.1 补采
