@@ -1499,8 +1499,11 @@ class SupplementTeacher(Expert):
             return self.label(self.swim_to_shore(state, np.asarray(priv['grid']).reshape(9,21,21)) if priv and priv.get('grid') is not None else self.go_home(state, mem), 'recovery',
                               'restore_air',
                               'teacher_grid_shore_recovery')
+        # Generic 'mob' also encodes XPOrb; it is not proof of a hostile, even after fall damage.
+        # Preserve named-hostile priority; raw generic entities remain in diagnostic evidence.
         enemies = [e for e in (priv or {}).get('entities', [])
-                   if e['name'] in HOSTILES and math.hypot(e['dx'], e['dz']) < 6]
+                   if e['name'] in HOSTILES and e['name'] != 'mob'
+                   and math.hypot(e['dx'], e['dz']) < 6]
         if enemies:
             target = min(enemies, key=lambda e: math.hypot(e['dx'], e['dz']))
             yaw = math.degrees(math.atan2(target['dx'], -target['dz']))
@@ -1512,7 +1515,7 @@ class SupplementTeacher(Expert):
         if (self.try_cooked and state['raw_meat'] > 0 and state['cooked'] == 0
                 and state['food'] > 5 and not self.committed):
             if self.cook_started is None:self.cook_started = mem.ticks
-            if mem.ticks-self.cook_started < 1200:
+            if mem.ticks-self.cook_started < (2400 if state['wooden_pickaxe'] else 1200):
                 action = self.cook(state, priv, tracker)
                 return self.label(action, 'crafting', 'make_supplies', 'teacher_cooking_resources')
         if state['meat'] > 0 and state['food'] < 20:

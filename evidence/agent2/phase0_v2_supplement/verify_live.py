@@ -5,6 +5,7 @@ from pathlib import Path
 from .record import H,ROOT,OUT,digest
 from .verify import check,lines,validate_record,validate_windows
 from mc_rl.privileged import grid_index
+from .manager_source.reference import PHASES
 
 def verify_live(root):
     r=json.loads((H/'registration.json').read_text(encoding='utf8'))
@@ -48,6 +49,9 @@ def verify_live(root):
         if not ep['has_initial_boundary']:
             check(not m['actions'],'action without reset observation');continue
         d,b,m=validate_record(folder);n+=len(d['labels']);ann[ep['source']]=m['actions']
+        for action in m['actions']:
+            check(action.get('phase_id') in PHASES.get(action.get('skill_id'),()),'unknown shared skill/phase ID')
+            check(action.get('eligibility') in ('candidate','teacher_only','uncertain','diagnostic'),'unknown evidence eligibility')
         seal_rows=[r for r in placements if r['episode_id']==ep['episode_id']]
         check({r['step'] for r in seal_rows}=={i for i,a in enumerate(m['actions']) if a['macro']=='seal_above'},'seal evidence census')
         for r in seal_rows:

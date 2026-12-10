@@ -1,10 +1,27 @@
 """Sequential runner over the registered plan. Never changes registered runtime or budgets."""
-import json,time,threading
+import json,time,threading,subprocess
+from pathlib import Path
 from .runtime import supervise,authorize,read,remaining,Lock
-from .record import H,OUT
+from .record import H,OUT,ROOT
 from .verify import validate_record
 from .analyze import main as analyze
 from .render_windows import main as render_windows
+
+def postprocess(folder=None):
+    # Existing host Python avoids slow repeated drvfs reads after Minecraft has closed.
+    # This only verifies/derives exports; real runtime and accounting remain in WSL.
+    host_python=Path('/mnt/c/Users/weixi/anaconda3/python.exe')
+    if host_python.is_file():
+        root=subprocess.check_output(['wslpath','-w',str(ROOT)],text=True).strip()
+        script='import os;os.chdir('+repr(root)+');from pathlib import Path;'
+        if folder is not None:
+            rel=folder.relative_to(ROOT).as_posix()
+            script+='from evidence.agent2.phase0_v2_supplement.verify import validate_record;validate_record(Path('+repr(rel)+'));'
+        script+='from evidence.agent2.phase0_v2_supplement.analyze import main as analyze;from evidence.agent2.phase0_v2_supplement.render_windows import main as render;analyze();render()'
+        subprocess.run([str(host_python),'-B','-c',script],check=True)
+    else:
+        if folder is not None:validate_record(folder)
+        analyze();render_windows()
 
 def main():
     authorize()
@@ -23,7 +40,7 @@ def main():
         with Lock(H/'batch_collect.lock'):
             # A manually started first attempt is allowed to finish; no concurrent Minecraft instance.
             while (H/'live_accounting/active.lock').exists():time.sleep(2)
-            analyze();render_windows()
+            postprocess()
             plan=[json.loads(s) for s in (OUT/'collection_plan.jsonl').read_text(encoding='utf8').splitlines()]
             for p in plan:
                 ledger=read(H/'live_accounting/ledger.json')
@@ -35,8 +52,7 @@ def main():
                 row=supervise('minerl',p['seed'])
                 folder=OUT/'raw'/row['folder'].split('/')[-1]
                 m=read(folder/'trace.json')
-                if m['has_initial_boundary']:validate_record(folder)
-                analyze();render_windows()
+                postprocess(folder if m['has_initial_boundary'] else None)
                 if row['status'] in ('error','worker_failed'):break
             print('BATCH_FINISHED',flush=True)
     finally:finished.set()
