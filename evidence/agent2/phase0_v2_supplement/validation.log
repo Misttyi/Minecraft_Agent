@@ -37,3 +37,5 @@ exit_code=0
 Final manifest step after freezing this log: python -B -m evidence.agent2.phase0_v2_supplement.manifest --build; then python -B -m evidence.agent2.phase0_v2_supplement.manifest. Actual result and package SHA are recorded in handoff/agent2_phase0_v2.md outside the payload.
 
 2026-12-11 RESTORATION PREFLIGHT:8 new R11 regressions passed; new runtime mock32actions/33boundaries/67vec/33mask with original recorder passed, diagnostic only. Original16 real attempts/15404charged/original start unchanged. Reused prior Manager and unchanged runtime checks; no old real demonstration recollected/relabelled. New real collection not yet started at this entry.
+
+2026-12-11 R12:10 regression scenarios passed, including new017 craft completion and priority full-chain target in unused116. New32-action/33-boundary mock passed; no real reset/action charged. R12 candidate63056c2 activated only after closed017 and removed uncharged018 fence.

@@ -1418,7 +1418,7 @@ class SupplementTeacher(Expert):
         super().__init__(seed)
         self.try_cooked = True
         self.preferred_animal = {
-            720114:'Cow',720115:None,720116:'Sheep',720117:'Chicken',
+            720114:'Cow',720115:None,720116:None,720117:'Chicken',
             720119:'Rabbit',720120:'Pig',720121:'Sheep',720122:'Chicken',
         }.get(seed)
 
@@ -1543,7 +1543,9 @@ class SupplementTeacher(Expert):
             action = self.shelter(state, tracker, priv)
             phase = 'dig' if action == 'dig_down' else 'seal' if action == 'seal_above' else 'site'
             return self.label(action, 'shelter', phase, 'teacher_ground_public_shaft_history')
-        if self.try_cooked and not self.cook_prep_done and state['food']>15 and mem.ticks<2000:
+        if (self.try_cooked and not self.cook_prep_done and state['food']>15
+                and (mem.ticks<2000 or (mem.ticks<3200 and tracker.collected.get('log',0)>=5
+                    and (state['log']>=1 or state['planks']>=2 or state['crafting_table']>=1)))):
             # Gather/craft legally before leaving the first table; stop preparing at the bounded tick or hunger trigger.
             prep=None
             if tracker.collected.get('log',0)<5:
