@@ -6,7 +6,7 @@ from pathlib import Path
 from .record import ROOT,H,OUT,digest
 from .live_io import write_json
 from mc_rl.features import MEAT_ITEMS
-from mc_rl.privileged import ANIMALS,MEAT_DROPS
+from mc_rl.privileged import ANIMALS,MEAT_DROPS,grid_index
 from mc_rl.tasks import SUNSET_TICK,NIGHT_TICK
 
 SPECIES=dict(zip(ANIMALS,MEAT_DROPS))
@@ -38,7 +38,7 @@ def hit_identity(pre,post):
     return None
 
 def factual_events(m):
-    events=[];tr=m['trace']
+    events=[];tr=m['trace'];shaft_reference=None
     for i,a in enumerate(m['actions']):
         pre,post=tr[i],tr[i+1];s,t=pre['state'],post['state'];action=a['macro']
         common=dict(step=i,tick_before=pre['ticks'],tick_after=post['ticks'],macro=action)
@@ -69,9 +69,28 @@ def factual_events(m):
         if s['food']<=5 and (i==0 or tr[i-1]['state']['food']>5):
             emit('urgent_food_trigger',food=s['food'],available_meat={k:s[k] for k in MEAT_ITEMS})
         if action in ('dig_down','seal_above'):
+            if action=='dig_down' and (shaft_reference is None or
+                    math.hypot(s['x']-shaft_reference['x'],s['z']-shaft_reference['z'])>1.5):
+                shaft_reference=dict(step=i,x=s['x'],y=s['y'],z=s['z'])
+            def top(boundary):
+                st=boundary['state'];grid=boundary.get('diagnostic',{}).get('priv',{}).get('grid')
+                cell=[math.floor(st['x']),math.floor(st['y'])+2,math.floor(st['z'])]
+                code=int(grid[grid_index(0,2,0)]) if grid is not None and len(grid)==9*21*21 else None
+                return cell,code
+            before_cell,before_code=top(pre);after_cell,after_code=top(post)
+            spent=t['dirt']<s['dirt'] or t['cobblestone']<s['cobblestone']
             emit('dig_or_seal',y_before=s['y'],y_after=t['y'],dirt_delta=t['dirt']-s['dirt'],
                  cobblestone_delta=t['cobblestone']-s['cobblestone'],sealed_before=s['sealed'],sealed_after=t['sealed'],
-                 sky_before=s['sky'],sky_after=t['sky'],duration=post['ticks']-pre['ticks'])
+                 sky_before=s['sky'],sky_after=t['sky'],duration=post['ticks']-pre['ticks'],
+                 skill_id=a.get('skill_id'),phase_id=a.get('phase_id'),
+                 shaft_reference=shaft_reference,
+                 shaft_reference_basis='first dig_down pre-boundary in local horizontal attempt; derived, not private teacher anchor',
+                 depth_before=None if shaft_reference is None else shaft_reference['y']-s['y'],
+                 depth_after=None if shaft_reference is None else shaft_reference['y']-t['y'],
+                 top_cell_before=before_cell,top_cell_after=after_cell,
+                 top_code_before=before_code,top_code_after=after_code,
+                 seal_confirmed=action=='seal_above' and spent and before_cell==after_cell and
+                     before_code==1 and after_code not in (None,0,1,7,8))
     return events
 
 def candidate_runs(actions):

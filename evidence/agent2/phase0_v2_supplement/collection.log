@@ -21,3 +21,5 @@ Attempt003 validation: natural food15/no-meat trigger6968, timeout7608; food14/n
 Current totals: {"resets": 3, "macros": 2822, "elapsed_seconds": 2350}
 
 2026-12-10 | Real004 ended in drowning after58 macros/1273ticks. Real005 preserved Chicken hit, pickup, actual raw meal and dig/seal; priority interruptions are not silently joined into complete-chain credit. Closed005:1439 complete,1 pending,1440 charged. Total5 resets/4656 charged. Revision4 stayed diagnostic-only; combined revision5 passes8 offline tests and32/33 mock, pushed5475e46; actual activation waits for closed sixth-start fence.
+
+2026-12-10 | Real006:965 complete/1pending, Cow validation chain733..782 reviewed;2 raw beef meals. Real007 natural death1299complete/0pending at14162ticks, food11; supervisor interruption during offline finalization recovered from hash-verified original boundaries, no resets/actions added. Totals7resets/6921charged. R6 applied from committed/tested e9ccfd4 candidate after all attempts closed; original wall clock and limits unchanged. Twelve controller tests plus7 analysis checks passed.

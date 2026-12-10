@@ -1,9 +1,10 @@
 """Raw supplement audit; student training-interface admission remains Agent 3's responsibility."""
-import json
+import json,math
 import numpy as np
 from pathlib import Path
 from .record import H,ROOT,OUT,digest
 from .verify import check,lines,validate_record,validate_windows
+from mc_rl.privileged import grid_index
 
 def verify_live(root):
     r=json.loads((H/'registration.json').read_text(encoding='utf8'))
@@ -21,9 +22,12 @@ def verify_live(root):
         if i:check(a['started']>=ordered[i-1]['ended'],'overlapping single-instance attempts')
     plan={p['seed']:p for p in lines(root/'collection_plan.jsonl')}
     episodes=lines(root/'episodes.jsonl');windows=lines(root/'windows.jsonl')
+    placements=lines(H/'seal_placement_evidence.jsonl')
+    check(len({(r['episode_id'],r['step']) for r in placements})==len(placements),'duplicate seal evidence')
     versions=json.loads((H/'source_versions.json').read_text(encoding='utf8'))
     teachers={x['sha256']:x for x in versions['teachers']}
     check({e['episode_id'] for e in episodes}==set(ledger['attempts']),'episode/attempt census mismatch')
+    check(all(r['episode_id'] in ledger['attempts'] for r in placements),'unknown seal evidence episode')
     ann={};seen={};n=0
     for ep in episodes:
         p=plan[ep['seed']];check(ep['split']==p['split'] and ep['world_id']==p['world_id'],'episode side mismatch')
@@ -44,6 +48,24 @@ def verify_live(root):
         if not ep['has_initial_boundary']:
             check(not m['actions'],'action without reset observation');continue
         d,b,m=validate_record(folder);n+=len(d['labels']);ann[ep['source']]=m['actions']
+        seal_rows=[r for r in placements if r['episode_id']==ep['episode_id']]
+        check({r['step'] for r in seal_rows}=={i for i,a in enumerate(m['actions']) if a['macro']=='seal_above'},'seal evidence census')
+        for r in seal_rows:
+            pre,post=m['trace'][r['step']:r['step']+2]
+            for boundary,suffix in ((pre,'before'),(post,'after')):
+                st=boundary['state'];cell=[math.floor(st['x']),math.floor(st['y'])+2,math.floor(st['z'])]
+                check(r['top_cell_'+suffix]==cell,'seal top cell mismatch')
+                check(r['top_code_'+suffix]==boundary['diagnostic']['priv']['grid'][grid_index(0,2,0)],'seal top grid mismatch')
+            for consumption in r['placement_consumptions']:
+                pa,pb=ROOT/consumption['before_source'],ROOT/consumption['after_source']
+                check(pa.parent==folder/'substeps' and pb.parent==folder/'substeps','placement evidence crossed recording')
+                check(digest(pa)==consumption['before_sha256'] and digest(pb)==consumption['after_sha256'],'placement source SHA')
+                a0,b0=json.loads(pa.read_text()),json.loads(pb.read_text());material=consumption['material']
+                check(pre['ticks']<=a0['info']['survival_steps']<b0['info']['survival_steps']<=post['ticks'],'placement substep crossed macro')
+                check(b0['action'].get('place')==material,'placement command mismatch')
+                check(a0['raw']['inventory'][material]==consumption['before'] and b0['raw']['inventory'][material]==consumption['after']<consumption['before'],'placement consumption mismatch')
+            if r['seal_confirmed']:
+                check(bool(r['placement_consumptions']) and r['top_cell_before']==r['top_cell_after'] and r['top_code_before']==1 and r['top_code_after'] not in (None,0,1,7,8),'unconfirmed seal credited')
         check(not any(float(x) for x in m['trace'][0]['standard']['inventory'].values()),'nonempty starting inventory')
         for t in m['trace'][1:]:
             check(t['clock']=='survival_steps' and t['base_info']['survival_steps']==t['ticks'],'unmeasured game clock')

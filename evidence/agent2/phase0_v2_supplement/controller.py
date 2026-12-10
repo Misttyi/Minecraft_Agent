@@ -1417,6 +1417,10 @@ class SupplementTeacher(Expert):
     def __init__(self, seed=0):
         super().__init__(seed)
         self.try_cooked = bool(seed % 2)
+        self.preferred_animal = {
+            720114:'Cow',720115:'Pig',720116:'Sheep',720117:'Chicken',720118:'Rabbit',
+            720119:'Cow',720120:'Pig',720121:'Sheep',720122:'Chicken',720123:'Rabbit',
+        }.get(seed)
 
     def in_danger(self, state):
         # Spawn-relative altitude alone is not a hazard; terrain routing checks actual footing.
@@ -1430,6 +1434,7 @@ class SupplementTeacher(Expert):
         self.cool_until = 0
         self.outcomes = []
         self.cook_started = None
+        self.cook_prep_done = False
 
     def label(self, action, skill, phase, basis, eligibility='teacher_only'):
         self.intent = dict(skill_id=skill, phase_id=phase, basis=basis,
@@ -1454,6 +1459,9 @@ class SupplementTeacher(Expert):
             action = ('look_level', 'turn_right_big', 'turn_right_big', 'look_level')[self.search_steps]
             self.search_steps += 1
             return self.label(action, 'hunting', 'find', 'fixed_scan_public_history', 'candidate')
+        if self.preferred_animal and any(e['name']==self.preferred_animal for e in (priv or {}).get('entities',[])):
+            # Fixed predeclared auxiliary-world target; raw diagnostics remain unmodified.
+            priv=dict(priv,entities=[e for e in priv['entities'] if e['name'] not in ANIMALS or e['name']==self.preferred_animal])
         action = super().hunt(state, priv)
         entities = (priv or {}).get('entities', [])
         drops = [e for e in entities if e['name'] in MEAT_DROPS]
@@ -1515,6 +1523,24 @@ class SupplementTeacher(Expert):
             action = self.shelter(state, tracker, priv)
             phase = 'dig' if action == 'dig_down' else 'seal' if action == 'seal_above' else 'site'
             return self.label(action, 'shelter', phase, 'teacher_ground_public_shaft_history')
+        if self.try_cooked and not self.cook_prep_done and state['food']>15 and mem.ticks<2000:
+            # Gather/craft legally before leaving the first table; stop preparing at the bounded tick or hunger trigger.
+            prep=None
+            if tracker.collected.get('log',0)<5:
+                prep=self.chop_toward(state,priv)
+            elif state['wooden_sword']<1 or state['wooden_pickaxe']<1:
+                prep=self.resupply_at_table(state,priv,tracker)
+            elif state['crafting_table']<1:
+                prep=('craft_planks' if state['log'] else self.chop_toward(state,priv)) if state['planks']<5 else 'craft_table'
+            elif state['planks']+4*state['log']<2:
+                prep=self.chop_toward(state,priv)
+            else:
+                self.cook_prep_done=True
+            if prep is not None:
+                phases=dict(craft_planks='process_materials',craft_stick='process_materials',craft_table='make_table',
+                            place_table='place_table',craft_pickaxe='make_tools',craft_sword='make_tools')
+                return self.label(prep,'crafting' if prep in phases else 'gathering',
+                    phases.get(prep,'harvest' if prep=='chop' else 'locate'),'teacher_resource_geometry_bounded_cooking_preparation')
         if state['wooden_sword'] < 1 and state['food'] > 15 and mem.ticks < 1600:
             action = self.get_sword(state, priv, tracker)
             phases = dict(craft_planks='process_materials', craft_stick='process_materials',
