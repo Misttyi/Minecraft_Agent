@@ -1,0 +1,17 @@
+test_all_species_use_updated_hidden_target_set (evidence.agent2.phase0_v2_supplement.test_controller_revision6.Revision6Tests.test_all_species_use_updated_hidden_target_set) ... ok
+test_all_ten_meats_use_existing_standard_inventory (evidence.agent2.phase0_v2_supplement.test_controller_revision6.Revision6Tests.test_all_ten_meats_use_existing_standard_inventory) ... ok
+test_auxiliary_species_preference_preserves_raw_entities (evidence.agent2.phase0_v2_supplement.test_controller_revision6.Revision6Tests.test_auxiliary_species_preference_preserves_raw_entities) ... ok
+test_cooking_preparation_keeps_portable_table_and_fuel (evidence.agent2.phase0_v2_supplement.test_controller_revision6.Revision6Tests.test_cooking_preparation_keeps_portable_table_and_fuel) ... ok
+test_cooking_preparation_makes_pick_at_existing_table (evidence.agent2.phase0_v2_supplement.test_controller_revision6.Revision6Tests.test_cooking_preparation_makes_pick_at_existing_table) ... ok
+test_hunger_and_tick_bound_preempt_extra_preparation (evidence.agent2.phase0_v2_supplement.test_controller_revision6.Revision6Tests.test_hunger_and_tick_bound_preempt_extra_preparation) ... ok
+test_low_relative_altitude_does_not_force_home (evidence.agent2.phase0_v2_supplement.test_controller_revision6.Revision6Tests.test_low_relative_altitude_does_not_force_home) ... ok
+test_recorded_chicken_miss_requires_aim_correction (evidence.agent2.phase0_v2_supplement.test_controller_revision6.Revision6Tests.test_recorded_chicken_miss_requires_aim_correction) ... ok
+test_recorded_low_air_does_not_repeat_land_chopping (evidence.agent2.phase0_v2_supplement.test_controller_revision6.Revision6Tests.test_recorded_low_air_does_not_repeat_land_chopping) ... ok
+test_shore_recovery_keeps_privileged_basis_out_of_candidates (evidence.agent2.phase0_v2_supplement.test_controller_revision6.Revision6Tests.test_shore_recovery_keeps_privileged_basis_out_of_candidates) ... ok
+test_small_prey_geometry_has_no_endless_unconfirmed_attack (evidence.agent2.phase0_v2_supplement.test_controller_revision6.Revision6Tests.test_small_prey_geometry_has_no_endless_unconfirmed_attack) ... ok
+test_unarmed_hunger_starts_scan (evidence.agent2.phase0_v2_supplement.test_controller_revision6.Revision6Tests.test_unarmed_hunger_starts_scan) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.133s
+
+OK

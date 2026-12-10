@@ -1,0 +1,10 @@
+{
+  "attempt": "006_720105",
+  "operator": "agent2",
+  "reason": "Reviewed same-Cow complete chain plus actual beef meals/full-food control;1200tick cooking attempt ended without tools or cooked meat. Close representative window and prioritize next training world.",
+  "not_user_cancellation": true,
+  "no_refund": true,
+  "last_completed_tick": 12272.0,
+  "charged_macros": 5620,
+  "elapsed_seconds": 4365.579470396042
+}

@@ -1,0 +1,12 @@
+{
+  "closed_attempt": "006_720105",
+  "charged": 966,
+  "completed": 965,
+  "pending": 1,
+  "global_charged_at_close": 5622,
+  "full_reviewed_worlds": {
+    "train": 0,
+    "validation": 2
+  },
+  "next_controller": "revision6_draft_only"
+}
