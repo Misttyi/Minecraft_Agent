@@ -47,6 +47,11 @@ def main():
             selected=[x for x in meals if x['split']==side and x['meat']==meat]
             if selected:
                 x=selected[0];choices.append((x['source'],max(0,x['start']-1),x['stop'],side+'_meal_'+meat))
+            else:
+                actual=[e for e in events if e['split']==side and e.get('meat')==meat and e['event']=='actual_meal']
+                if actual:
+                    e=actual[0];choices.append((e['source'],max(0,e['step']-4),e['step']+1,
+                        side+'_actual_meal_without_explicit_equip_'+meat))
         selected=[x for x in events if x['split']==side and x['event']=='dig_or_seal']
         if selected:
             x=selected[0];same=[e for e in selected if e['episode_id']==x['episode_id']]

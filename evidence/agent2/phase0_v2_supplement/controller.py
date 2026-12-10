@@ -1435,6 +1435,7 @@ class SupplementTeacher(Expert):
         self.outcomes = []
         self.cook_started = None
         self.cook_prep_done = False
+        self.preferred_filter_initialized = False
 
     def label(self, action, skill, phase, basis, eligibility='teacher_only'):
         self.intent = dict(skill_id=skill, phase_id=phase, basis=basis,
@@ -1459,9 +1460,16 @@ class SupplementTeacher(Expert):
             action = ('look_level', 'turn_right_big', 'turn_right_big', 'look_level')[self.search_steps]
             self.search_steps += 1
             return self.label(action, 'hunting', 'find', 'fixed_scan_public_history', 'candidate')
-        if self.preferred_animal and any(e['name']==self.preferred_animal for e in (priv or {}).get('entities',[])):
-            # Fixed predeclared auxiliary-world target; raw diagnostics remain unmodified.
-            priv=dict(priv,entities=[e for e in priv['entities'] if e['name'] not in ANIMALS or e['name']==self.preferred_animal])
+        if self.preferred_animal:
+            # A predeclared species target stays fixed even when another animal is nearer.
+            # Otherwise hunt-task termination on an unrelated cow would exhaust the rabbit/sheep slot.
+            if not getattr(self,'preferred_filter_initialized',False):
+                self.sighting=None
+                self.preferred_filter_initialized=True
+            meat=dict(zip(ANIMALS,MEAT_DROPS))[self.preferred_animal]
+            priv=dict(priv or {},entities=[e for e in (priv or {}).get('entities',[])
+                if (e['name'] not in ANIMALS or e['name']==self.preferred_animal)
+                and (e['name'] not in MEAT_DROPS or e['name']==meat)])
         action = super().hunt(state, priv)
         entities = (priv or {}).get('entities', [])
         drops = [e for e in entities if e['name'] in MEAT_DROPS]
@@ -1519,6 +1527,15 @@ class SupplementTeacher(Expert):
                 action = self.cook(state, priv, tracker)
                 return self.label(action, 'crafting', 'make_supplies', 'teacher_cooking_resources')
         if state['meat'] > 0 and state['food'] < 20:
+            # MineRL smelting can replace the selected fuel-tool slot with cooked output.
+            # Record a legal explicit equip_meat next; the temporary tool selection is setup-only.
+            if (mem.last_macro == 'smelt_meat' and state['hand'].startswith('cooked_')
+                    and state['hand'] in MEAT_ITEMS):
+                switch='equip_sword' if state['wooden_sword'] else 'equip_pickaxe' if state['wooden_pickaxe'] else None
+                if switch:
+                    action=self.label(switch,'food','prepare','standard_auto_selected_cooked_output_prepare_explicit_equip','diagnostic')
+                    self.intent['setup']=True
+                    return action
             action = self.eat(state)
             return self.label(action, 'food', 'equip' if action == 'equip_meat' else 'consume',
                               'standard_hand_species_inventory_food', 'candidate')

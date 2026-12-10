@@ -1,5 +1,5 @@
 meat,split,equip_events,actual_meals,successful_chains,independent_worlds,candidate_chains,full_food_controls,status
-cooked_beef,train,0,0,0,0,0,0,confirmed_by_hand_species_food_deltas
+cooked_beef,train,0,1,0,0,0,0,confirmed_by_hand_species_food_deltas
 cooked_beef,validation,0,0,0,0,0,0,confirmed_by_hand_species_food_deltas
 cooked_porkchop,train,0,0,0,0,0,0,confirmed_by_hand_species_food_deltas
 cooked_porkchop,validation,0,0,0,0,0,0,confirmed_by_hand_species_food_deltas
@@ -9,7 +9,7 @@ cooked_chicken,train,0,0,0,0,0,0,confirmed_by_hand_species_food_deltas
 cooked_chicken,validation,0,0,0,0,0,0,confirmed_by_hand_species_food_deltas
 cooked_rabbit,train,0,0,0,0,0,0,confirmed_by_hand_species_food_deltas
 cooked_rabbit,validation,0,0,0,0,0,0,confirmed_by_hand_species_food_deltas
-beef,train,1,2,2,1,2,445,confirmed_by_hand_species_food_deltas
+beef,train,2,3,3,2,3,448,confirmed_by_hand_species_food_deltas
 beef,validation,1,2,2,1,2,75,confirmed_by_hand_species_food_deltas
 porkchop,train,0,0,0,0,0,0,confirmed_by_hand_species_food_deltas
 porkchop,validation,3,4,4,1,2,325,confirmed_by_hand_species_food_deltas

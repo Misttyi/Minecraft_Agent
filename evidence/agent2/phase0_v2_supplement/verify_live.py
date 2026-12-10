@@ -84,7 +84,11 @@ def verify_live(root):
     for side in ('train','validation'):
         expected=sorted({w['path'] for w in windows if w['split']==side})
         check((root/(side+'.txt')).read_text(encoding='utf8').splitlines()==expected,'candidate file list mismatch')
-    for review in lines(H/'manual_chain_reviews.jsonl') if (H/'manual_chain_reviews.jsonl').exists() else []:
+    reviews=[]
+    for name in ('manual_chain_reviews.jsonl','manual_meal_reviews.jsonl'):
+        if (H/name).exists():reviews.extend(lines(H/name))
+    for review in reviews:
+        check(review['episode_id'] in ledger['attempts'],'unknown reviewed episode')
         folder=root/'raw'/review['episode_id']
         for b in review.get('boundary_hashes',[]):
             stem='%06d'%b['step']
