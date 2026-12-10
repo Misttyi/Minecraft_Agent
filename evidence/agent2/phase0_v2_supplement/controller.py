@@ -1416,10 +1416,10 @@ class Expert:
 class SupplementTeacher(Expert):
     def __init__(self, seed=0):
         super().__init__(seed)
-        self.try_cooked = bool(seed % 2)
+        self.try_cooked = True
         self.preferred_animal = {
-            720114:'Cow',720115:'Pig',720116:'Sheep',720117:'Chicken',720118:'Rabbit',
-            720119:'Cow',720120:'Pig',720121:'Sheep',720122:'Chicken',720123:'Rabbit',
+            720114:'Cow',720115:None,720116:'Sheep',720117:'Chicken',
+            720119:'Rabbit',720120:'Pig',720121:'Sheep',720122:'Chicken',
         }.get(seed)
 
     def in_danger(self, state):
@@ -1521,16 +1521,16 @@ class SupplementTeacher(Expert):
             return self.label(self._turn_towards(state, yaw) or self.sprint_jump(state, priv),
                               'combat', 'retreat', 'teacher_hostile_position')
         if (self.try_cooked and state['raw_meat'] > 0 and state['cooked'] == 0
-                and state['food'] > 5 and not self.committed):
+                and 5 < state['food'] < 20 and state['life'] >= 10 and not self.committed):
             if self.cook_started is None:self.cook_started = mem.ticks
-            if mem.ticks-self.cook_started < (2400 if state['wooden_pickaxe'] else 1200):
+            if mem.ticks-self.cook_started < (4800 if state['wooden_pickaxe'] else 1200):
                 action = self.cook(state, priv, tracker)
                 return self.label(action, 'crafting', 'make_supplies', 'teacher_cooking_resources')
         if state['meat'] > 0 and state['food'] < 20:
-            # MineRL smelting can replace the selected fuel-tool slot with cooked output.
+            # Auto-selected meat can persist through full-food running. Use explicit equip after hunger occurs.
             # Record a legal explicit equip_meat next; the temporary tool selection is setup-only.
-            if (mem.last_macro == 'smelt_meat' and state['hand'].startswith('cooked_')
-                    and state['hand'] in MEAT_ITEMS):
+            if (mem.last_macro != 'equip_meat' and state['hand'] in MEAT_ITEMS
+                    and state['food'] > 5 and state['life'] >= 8):
                 switch='equip_sword' if state['wooden_sword'] else 'equip_pickaxe' if state['wooden_pickaxe'] else None
                 if switch:
                     action=self.label(switch,'food','prepare','standard_auto_selected_cooked_output_prepare_explicit_equip','diagnostic')

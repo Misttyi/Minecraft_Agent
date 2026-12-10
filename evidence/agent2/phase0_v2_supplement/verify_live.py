@@ -23,10 +23,30 @@ def verify_live(root):
         before=json.loads((H/'ledger_before_user_budget_reduction.json').read_text(encoding='utf8'))
         check(reduction['status']=='applied_at_closed_world_boundary','budget reduction not applied')
         check(ledger['started']==before['started']==reduction['original_clock'],'original budget clock changed')
-        check(ledger['limits']==reduction['actual_limits'],'owner reduction limits mismatch')
-        check(ledger['budget_history'][-1]['before_limits']==before['limits'] and ledger['budget_history'][-1]['after_limits']==ledger['limits'],'budget history mismatch')
+        history=next(x for x in ledger['budget_history'] if x['reference']==r['budget_reduction_reference'])
+        check(history['before_limits']==before['limits'] and history['after_limits']==reduction['actual_limits'],'reduction history mismatch')
         check(all(ledger['attempts'][k]==v for k,v in before['attempts'].items()),'historical attempts changed after reduction')
-        check(ledger['started']+ledger['limits']['wall_seconds']<=reduction['capture_deadline_epoch'],'capture deadline exceeded by registered cap')
+        if not r.get('budget_restoration_reference'):
+            check(ledger['limits']==reduction['actual_limits'],'owner reduction limits mismatch')
+            check(ledger['started']+ledger['limits']['wall_seconds']<=reduction['capture_deadline_epoch'],'capture deadline exceeded by registered cap')
+    if r.get('budget_restoration_reference'):
+        restored=json.loads((ROOT/r['budget_restoration_reference']).read_text(encoding='utf8'))
+        before=json.loads((H/'restoration/baseline/ledger.json').read_text(encoding='utf8'))
+        check(restored['status']=='applied_at_closed_world_boundary','restoration not applied')
+        check(ledger['limits']==restored['actual_limits'],'restored limits mismatch')
+        check(ledger['started']==before['started']==restored['original_clock'],'restoration reset the clock')
+        check(all(ledger['attempts'][k]==v for k,v in before['attempts'].items()),'restoration modified completed attempts')
+        history=next(x for x in ledger['budget_history'] if x['reference']==r['budget_restoration_reference'])
+        check(history['before_limits']==before['limits'] and history['after_limits']==restored['actual_limits'],'restoration history mismatch')
+        check(ledger['started']+ledger['limits']['wall_seconds']==restored['capture_deadline_epoch'],'restored deadline mismatch')
+        previous_manifest=json.loads((H/'restoration/baseline/package_manifest.json').read_text(encoding='utf8'))
+        check(previous_manifest['package_sha256']==restored['baseline_package_sha256'],'baseline package identity')
+        records={f['path']:f for f in previous_manifest['files']}
+        for old in before['attempts'].values():
+            folder=ROOT/old['folder'];prefix=old['folder']+'/'
+            check({p.relative_to(ROOT).as_posix() for p in folder.rglob('*') if p.is_file()}=={p for p in records if p.startswith(prefix)},'old raw file census changed')
+            for p in [folder/'recording_manifest.json',*folder.rglob('*.tmp')]:
+                check(digest(p)==records[p.relative_to(ROOT).as_posix()]['sha256'],'old raw manifest or fragment changed')
     check(sum(a['reserved_macros'] for a in ledger['attempts'].values())==ledger['reserved_macros'],'macro ledger sum')
     check(all(a.get('ended') is not None for a in ledger['attempts'].values()),'unfinished attempt')
     ordered=sorted(ledger['attempts'].values(),key=lambda a:a['started'])
@@ -44,7 +64,7 @@ def verify_live(root):
     check(all(r['episode_id'] in ledger['attempts'] for r in placements),'unknown seal evidence episode')
     ann={};seen={};n=0
     for ep in episodes:
-        p=plan[ep['seed']];check(ep['split']==p['split'] and ep['world_id']==p['world_id'],'episode side mismatch')
+        p=plan[ep['seed']];check(ep['split']==p['split'] and ep['world_id']==p['world_id'] and ep['task']==p['task'],'episode plan mismatch')
         check(seen.setdefault(ep['world_id'],ep['split'])==ep['split'],'cross-side world')
         folder=(ROOT/ep['replay']).parent;m=json.loads((folder/'trace.json').read_text(encoding='utf8'))
         teacher_sha=m['source_hashes'][(H/'controller.py').relative_to(ROOT).as_posix()]

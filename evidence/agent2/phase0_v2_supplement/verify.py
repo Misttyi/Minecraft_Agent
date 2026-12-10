@@ -62,7 +62,15 @@ def main(root):
  registry=json.loads((H/'world_registry.json').read_text(encoding='utf8'))['reserved'];plan=lines(root/'collection_plan.jsonl')
  check(len({r['seed'] for r in plan})==len(plan)==24,'duplicate allocation')
  check(sum(p['budget']['proposed_resets'] for p in plan)==24,'reset proposal')
- check(sum(p['budget']['proposed_macro_decisions'] for p in plan)==48000,'macro proposal')
+ restoration=H/'restoration/owner_registration.json'
+ if restoration.exists() and json.loads(restoration.read_text(encoding='utf8')).get('status')=='applied_at_closed_world_boundary':
+  baseline=json.loads((H/'restoration/baseline/ledger.json').read_text(encoding='utf8'));used={a['seed'] for a in baseline['attempts'].values()}
+  check(baseline['reserved_macros']+sum(p['budget']['proposed_macro_decisions'] for p in plan if p['seed'] not in used)<=48000,'restored remaining macro proposal')
+  old={p['seed']:p for p in lines(H/'restoration/baseline/collection_plan.jsonl')}
+  check(all((p['split'],p['world_id'])==(old[p['seed']]['split'],old[p['seed']]['world_id']) for p in plan),'restoration changed world side')
+  check(all(p==old[p['seed']] for p in plan if p['seed'] in used),'restoration rewrote completed plan rows')
+ else:
+  check(sum(p['budget']['proposed_macro_decisions'] for p in plan)==48000,'macro proposal')
  check(sum(p['budget']['proposed_wall_seconds'] for p in plan)==28800,'wall proposal')
  registration=json.loads((H/'registration.json').read_text(encoding='utf8'))
  if registration['status']!='confirmed':
