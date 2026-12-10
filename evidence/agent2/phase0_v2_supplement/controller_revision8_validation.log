@@ -1,0 +1,1 @@
+First cooking test selected boundary962 with7 cobblestone and failed precondition. Corrected to original boundary983 with8 and boundary963 for low-food timeout branch; raw files unchanged. Final15 tests passed. Diagnostic32 actions/33 boundaries; no real resets. Prepared-world cook allowance2400ticks, unprepared1200; food<=5 still preempts.
