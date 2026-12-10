@@ -9,11 +9,24 @@ from .manager_source.reference import PHASES
 
 def verify_live(root):
     r=json.loads((H/'registration.json').read_text(encoding='utf8'))
-    check(r['status']=='confirmed' and r['actual_limits']==dict(reset_attempts=24,teacher_macro_decisions=48000,wall_seconds=28800,concurrency=1),'confirmed actual budget')
+    from .runtime import limits_ok
+    limits_ok(r['actual_limits'])
+    check(r['status']=='confirmed','confirmed actual budget')
     ledger=json.loads((H/'live_accounting/ledger.json').read_text(encoding='utf8'))
     check(not (H/'live_accounting/active.lock').exists(),'collection still active; final audit requires closed recorder')
     check(not (H/'batch_collect.lock').exists(),'batch still active')
-    check(len(ledger['attempts'])<=24 and ledger['reserved_macros']<=48000,'actual budget exceeded')
+    check(ledger['limits']==r['actual_limits'],'registered/ledger budget mismatch')
+    check(ledger['registration_sha256']==digest(H/'registration.json'),'registration binding')
+    check(len(ledger['attempts'])<=ledger['limits']['reset_attempts'] and ledger['reserved_macros']<=ledger['limits']['teacher_macro_decisions'],'actual budget exceeded')
+    if r.get('budget_reduction_reference'):
+        reduction=json.loads((ROOT/r['budget_reduction_reference']).read_text(encoding='utf8'))
+        before=json.loads((H/'ledger_before_user_budget_reduction.json').read_text(encoding='utf8'))
+        check(reduction['status']=='applied_at_closed_world_boundary','budget reduction not applied')
+        check(ledger['started']==before['started']==reduction['original_clock'],'original budget clock changed')
+        check(ledger['limits']==reduction['actual_limits'],'owner reduction limits mismatch')
+        check(ledger['budget_history'][-1]['before_limits']==before['limits'] and ledger['budget_history'][-1]['after_limits']==ledger['limits'],'budget history mismatch')
+        check(all(ledger['attempts'][k]==v for k,v in before['attempts'].items()),'historical attempts changed after reduction')
+        check(ledger['started']+ledger['limits']['wall_seconds']<=reduction['capture_deadline_epoch'],'capture deadline exceeded by registered cap')
     check(sum(a['reserved_macros'] for a in ledger['attempts'].values())==ledger['reserved_macros'],'macro ledger sum')
     check(all(a.get('ended') is not None for a in ledger['attempts'].values()),'unfinished attempt')
     ordered=sorted(ledger['attempts'].values(),key=lambda a:a['started'])

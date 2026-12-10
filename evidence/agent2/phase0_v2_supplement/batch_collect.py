@@ -46,6 +46,8 @@ def main():
                 ledger=read(H/'live_accounting/ledger.json')
                 if len(ledger['attempts'])>=ledger['limits']['reset_attempts'] or remaining(ledger)<=0 or ledger['reserved_macros']>=ledger['limits']['teacher_macro_decisions']:break
                 if any(a['seed']==p['seed'] for a in ledger['attempts'].values()):continue
+                selected=read(H/'registration.json').get('remaining_seed_order')
+                if selected is not None and p['seed'] not in selected:continue
                 # Do not repeatedly spend resets on a broken environment/recorder.
                 if any(a.get('status') in ('error','worker_failed') for a in ledger['attempts'].values()):
                     print('STOP: review failed attempt before another reset',flush=True);break
