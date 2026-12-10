@@ -8,6 +8,10 @@
 | 3 号 lqr | [Survival Manager 高层规则设计](phase-0/agent-3.md) | 可执行验收的规则设计、场景和对 2 号数据的接口签收 |
 | 双方 | [Phase 0 共享接口 v1](phase-0/contract.md) | 技能与阶段、观测、动作、进展和交接判定 |
 
+## Phase 0 交付
+
+联合交付分支为 `integration/phase0`，冻结提交 `2f82e0e`。核心数据验收和 3 号数据签收已完成。合同状态为 `blocked`，等待 2 号对 Manager 的反向签收。签收后的覆盖结论为 `ready_with_gaps`。交付报告列出产物、复验入口、阶段覆盖与 Phase 1 的前置事项。[Phase 0 联合交付与验收](https://github.com/Misttyi/Minecraft_Agent/blob/2f82e0ed8ff485ff19081d4973f09d4f7074b762/handoff/phase0_delivery.md)
+
 ## 作业及后续阶段
 
 - 课程要求在原版 MineRL 0.4.4 生存环境完成路线 3 的五项 TODO，证明学习组件有效。正式入口为 `submission.agent`，经过课程固定十种子评测，全天按 `survival_steps >= 23800` 判定。需交三基线、学习策略和消融结果、回放、看板、报告、展示和提交包。以[课程原文](../../大作业2-Minecraft.md)为准。
