@@ -1,0 +1,7 @@
+{
+  "schema_version": "phase0.v2",
+  "status": "blocked",
+  "bc_pairs": [],
+  "hunt_windows": [],
+  "reason": "Awaiting the verified V2 supplement, held-out front POV and cross-signoff."
+}

@@ -1,0 +1,69 @@
+Task plan: 998d81d0137bd4e0e3a29eb51926983789e25949
+Base and worktree:
+3add573f62ec1aad576012ef38c02cc73bac0edb
+## agent3/phase0-v2-adapt
+?? handoff/
+?? mc_rl/phase0_v2_data.py
+?? mc_rl/skill_agent.py
+?? mc_rl/survival_manager.py
+?? scripts/phase0_v2.py
+D:/Junior Year of College/大三课程/AI理论及应用/MinecraftAgent/Minecraft_Agent                 6c6ac3c [agent3-route3-fresh]
+C:/Users/吕琦融/.codex/worktrees/agent3-phase0-manager-rules/Minecraft_Agent                   ae1911d [agent3/phase0-manager-rules]
+C:/Users/吕琦融/.codex/worktrees/agent3-phase0-v2-adapt/Minecraft_Agent                        3add573 [agent3/phase0-v2-adapt]
+C:/Users/吕琦融/.codex/worktrees/phase0-delivery/Minecraft_Agent                               2f82e0e [integration/phase0]
+D:/Junior Year of College/大三课程/AI理论及应用/MinecraftAgent/Minecraft_Agent_agent3_bc2      765a7cb [agent3-route3-bc-v2]
+D:/Junior Year of College/大三课程/AI理论及应用/MinecraftAgent/Minecraft_Agent_agent3_dagger01 f7d2437 [agent3-dagger-0-1]
+D:/Junior Year of College/大三课程/AI理论及应用/MinecraftAgent/Minecraft_Agent_agent3_v3       78e7364 [agent3-rework-v3]
+D:/Junior Year of College/大三课程/AI理论及应用/MinecraftAgent/Minecraft_Agent_agent3_v4       7d65dba [agent3-rework-v4]
+D:/Junior Year of College/大三课程/AI理论及应用/MinecraftAgent/Minecraft_Agent_agent4_snapshot 758e29a (detached HEAD)
+
+$ Python package versions
+3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]
+torch 2.14.1+cpu numpy 2.5.4
+exit=0 (expected=0)
+
+$ python -B -m unittest discover -s runs/bc/phase0_manager_v2/tests -p 'test_*.py' -v
+test_invalid_layout_task_label_and_mask (test_adaptation.DataTests.test_invalid_layout_task_label_and_mask) ... ok
+test_legacy_only_proven_masks_enter_candidates (test_adaptation.DataTests.test_legacy_only_proven_masks_enter_candidates) ... ok
+test_named_67_layout_and_new_hand_other_slot (test_adaptation.DataTests.test_named_67_layout_and_new_hand_other_slot) ... ok
+test_native_recomputes_features_and_mask (test_adaptation.DataTests.test_native_recomputes_features_and_mask) ... ok
+test_official_cnn_without_updates_and_differentiable_mask (test_adaptation.DataTests.test_official_cnn_without_updates_and_differentiable_mask) ... ok
+test_blocked_dispatch_is_empty (test_adaptation.LifecycleTests.test_blocked_dispatch_is_empty) ... ok
+test_private_fields_and_outcome_cannot_influence_model_or_control (test_adaptation.LifecycleTests.test_private_fields_and_outcome_cannot_influence_model_or_control) ... ok
+test_repeat_and_single_place_and_recipe_instruction (test_adaptation.LifecycleTests.test_repeat_and_single_place_and_recipe_instruction) ... ok
+test_repeats_give_same_camera_rotation_and_turn_duration (test_adaptation.LifecycleTests.test_repeats_give_same_camera_rotation_and_turn_duration) ... ok
+test_seven_control_phases_never_call_bc (test_adaptation.LifecycleTests.test_seven_control_phases_never_call_bc) ... ok
+test_termination_reset_and_clock_sources (test_adaptation.LifecycleTests.test_termination_reset_and_clock_sources) ... ok
+test_eating_requires_same_inventory_item_and_food_increase (test_adaptation.MeatTests.test_eating_requires_same_inventory_item_and_food_increase) ... ok
+test_equipment_and_actual_mock_meals_for_ten_meats (test_adaptation.MeatTests.test_equipment_and_actual_mock_meals_for_ten_meats) ... ok
+test_five_smelt_recipes (test_adaptation.MeatTests.test_five_smelt_recipes) ... ok
+test_full_empty_stale_hand_and_cooked_priority (test_adaptation.MeatTests.test_full_empty_stale_hand_and_cooked_priority) ... ok
+test_all_species_tracking_pickup_and_interrupt (test_adaptation.RuleTests.test_all_species_tracking_pickup_and_interrupt) ... ok
+test_five_diagnostic_rgb_sequences_use_only_adjacent_images (test_adaptation.RuleTests.test_five_diagnostic_rgb_sequences_use_only_adjacent_images) ... ok
+test_hunt_closed_by_default_and_switches_independent (test_adaptation.RuleTests.test_hunt_closed_by_default_and_switches_independent) ... ok
+test_unknown_water_and_open_roof_stay_unknown (test_adaptation.RuleTests.test_unknown_water_and_open_roof_stay_unknown) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 1.734s
+
+OK
+exit=0 (expected=0)
+
+$ python -B -m evidence.agent2.phase0.manifest (legacy checkout)
+{"package_sha256": "21a71dcd484bdae933e0d4a5372f35ab6a0625044700bca8149a69ef45359089", "files": 559, "size_bytes": 476377484, "status": "blocked"}
+exit=0 (expected=0)
+
+$ python -B -m evidence.agent2.phase0.verify --root runs/demo/phase0_v1 (legacy checkout)
+{'train': 13514, 'validation': 6252}
+exit=0 (expected=0)
+
+$ python -B scripts/phase0_v2.py audit --supplement runs/demo/phase0_v2_supplement --legacy LEGACY_CHECKOUT
+blocked: Agent 2 supplement manifest not present
+legacy 21a71dcd484bdae933e0d4a5372f35ab6a0625044700bca8149a69ef45359089 verified columns 61 worlds 54
+train 13514 {'changed_macro_effect': 35, 'legacy_zero_fill_mask_proven': 6714, 'unknown_meat_changes_mask': 5480, 'unknown_standard_hand': 1285}
+validation 6252 {'changed_macro_effect': 9, 'legacy_zero_fill_mask_proven': 931, 'unknown_meat_changes_mask': 4130, 'unknown_standard_hand': 1182}
+exit=1 (expected=1)
+
+$ python -B scripts/phase0_v2.py verify --data runs/demo/phase0_v2
+blocked: V2 training package has not been admitted
+exit=1 (expected=1)

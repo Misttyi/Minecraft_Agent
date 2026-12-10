@@ -1,0 +1,291 @@
+"""No-training SkillAgent adapter for the official 1/8-repeat evaluator."""
+
+from copy import deepcopy
+from dataclasses import dataclass
+import json
+import math
+from numbers import Real
+from pathlib import Path
+
+import numpy as np
+
+from mc_rl.agents import MacroAgent, TRAIN_REPEAT
+from mc_rl.features import MEAT_ITEMS, pov_array, snapshot, vectorize
+from mc_rl.macros import MACROS, MACRO_INDEX, action_mask, expand
+from mc_rl.phase0_v2_data import ANIMAL_MEAT, VERSION, mask_logits
+from mc_rl.survival_manager import CONFIG, PHASES, Decision, decide
+from mc_rl.task_env import merge_action
+
+
+DEFAULT_DISPATCH = Path(__file__).resolve().parents[1] / "runs/bc/phase0_manager_v2/dispatch.json"
+CONTROL_ONLY = frozenset({
+    ("navigation", "avoid"), ("navigation", "reacquire"), ("gathering", "locate"),
+    ("recovery", "reorient"), ("combat", "assess"),
+    ("survival", "plan_dusk"), ("survival", "resume_day"),
+})
+VISION_FLAGS = ("prey", "prey_aimed", "prey_drop", "same_target", "threat", "wet",
+                "safe_site", "route_blocked", "resource_drop")
+PROJECTION = {
+    "life_stats": {"life": "life", "food": "food", "air": "air", "alive": "is_alive"},
+    "location_stats": {"sky": "can_see_sky", "sun": "sun_brightness", "light": "light_level",
+                       "pitch": "pitch"},
+}
+
+
+@dataclass(frozen=True)
+class Dispatch:
+    supported: frozenset
+    hunt_windows: tuple
+    strike_species: frozenset
+
+    @classmethod
+    def load(cls, path=DEFAULT_DISPATCH):
+        data = json.loads(Path(path).read_text(encoding="utf-8"))
+        if data["schema_version"] != VERSION or data["status"] not in ("blocked", "ready", "ready_with_gaps"):
+            raise ValueError("wrong dispatch schema")
+        supported = set()
+        for entry in data["bc_pairs"]:
+            pair = entry["skill_id"], entry["phase_id"]
+            if pair in CONTROL_ONLY or pair[1] not in PHASES.get(pair[0], ()):
+                raise ValueError("invalid BC phase")
+            if min(entry["train_rows"], entry["validation_rows"]) <= 0:
+                raise ValueError("BC phase lacks dual-side coverage")
+            supported.add(pair)
+        windows, species = [], set()
+        for entry in data["hunt_windows"]:
+            animal = entry["species"]
+            lo, hi = entry["start_tick"], entry["stop_tick"]
+            if (animal not in ANIMAL_MEAT or not 0 <= lo < hi <= CONFIG["hunt_until"]
+                    or entry["train_worlds"] < 2 or entry["validation_worlds"] < 1
+                    or entry["verified_front_pov"] is not True):
+                raise ValueError("unverified hunt support")
+            windows.append((animal, lo, hi))
+            if entry["strike_supported"] is True:
+                species.add(animal)
+        if data["status"] == "blocked" and (supported or windows):
+            raise ValueError("blocked release cannot dispatch learned phases")
+        return cls(frozenset(supported), tuple(windows), frozenset(species))
+
+    def hunt_support(self, tick):
+        tick %= CONFIG["day_ticks"]
+        animals = {species for species, start, stop in self.hunt_windows if start <= tick < stop}
+        return bool(animals), animals & self.strike_species
+
+
+def plain_state(raw, state):
+    """Project only standard fields and keep unknowns distinct from snapshot defaults."""
+    out = dict(state)
+    for group, fields in PROJECTION.items():
+        supplied = raw.get(group) or {}
+        for output, key in fields.items():
+            if supplied.get(key) is None:
+                out[output] = None
+    for key in ("sky", "alive", "table_near"):
+        if out[key] is not None:
+            out[key] = bool(out[key])
+    loc = raw.get("location_stats") or {}
+    out["pos"] = tuple(state[key] for key in ("x", "y", "z")) if all(
+        loc.get(key) is not None for key in ("xpos", "ypos", "zpos")
+    ) else None
+    hand = (raw.get("equipped_items") or {}).get("mainhand") or {}
+    out["hand"] = state["hand"] if hand.get("type") is not None else None
+    inventory = raw.get("inventory") or {}
+    for key in MEAT_ITEMS:
+        if inventory.get(key) is None:
+            out[key] = None
+    for key, meats in (("meat", MEAT_ITEMS), ("raw_meat", ANIMAL_MEAT.values()),
+                       ("cooked", tuple("cooked_" + item for item in ANIMAL_MEAT.values()))):
+        out[key] = sum(out[item] for item in meats) if all(out[item] is not None for item in meats) else None
+    return out
+
+
+def pov_signals(detector, current, previous):
+    """A detector receives RGB only; no replay metadata is passed across this boundary."""
+    if detector is None:
+        return {}
+    detection = detector(current.copy(), None if previous is None else previous.copy())
+    result = {}
+    for key in VISION_FLAGS:
+        value = detection.get(key)
+        if isinstance(value, (bool, np.bool_)):
+            result[key] = bool(value)
+    species = detection.get("prey_species")
+    if isinstance(species, str) and species in ANIMAL_MEAT:
+        result["prey_species"] = species
+    for key in ("target_range", "combat_range"):
+        value = detection.get(key)
+        if isinstance(value, Real) and not isinstance(value, (bool, np.bool_)) and math.isfinite(value) and value >= 0:
+            result[key] = float(value)
+    if detection.get("resource") in ("far", "reachable", "absent"):
+        result["resource"] = detection["resource"]
+    return result
+
+
+def fallback(decision, state, obs, memory):
+    skill, phase, reason = decision.skill_id, decision.phase_id, decision.reason
+    attempt = memory.decisions
+    sweep = ("turn_right_big", "forward", "forward_jump", "turn_left_big")
+    action = sweep[attempt % len(sweep)]
+    if phase in ("reorient", "reacquire", "locate", "search") and abs(state.get("pitch") or 0) > 25:
+        action = "look_level"
+    if skill == "crafting" and reason.startswith("recipe_"):
+        action = reason[len("recipe_"):]
+    if skill == "food":
+        action = {"consume": "eat", "equip": "equip_meat"}.get(phase, "sneak")
+    if skill == "shelter":
+        action = {"dig": "dig_down", "seal": "seal_above", "verify": "sneak"}.get(phase, action)
+    if skill == "combat":
+        action = "back" if attempt % 3 else "turn_right_big"
+    if skill == "recovery" and phase != "reorient":
+        action = "forward_jump" if attempt % 3 else "turn_right_big"
+    if phase == "hold_night":
+        action = "sneak"
+    if not obs["mask"][MACRO_INDEX[action]]:
+        action = "noop"
+    if not obs["mask"][MACRO_INDEX[action]]:
+        raise ValueError("no legal fallback")
+    return action
+
+
+class SkillAgent(MacroAgent):
+    """Track each completed macro once, including only actions actually emitted."""
+
+    def __init__(self, policy=None, *, task="survive_day", detector=None, dispatch=None):
+        self.task = task
+        self.policy = policy
+        self.detector = detector
+        self.dispatch = Dispatch.load() if dispatch is None else dispatch
+        super().__init__(task, pov_size=64)
+
+    def reset(self):
+        super().reset()
+        self.rule_memory = None
+        self.boundaries = []
+        self._episode = getattr(self, "_episode", 0) + 1
+        self._clock = None
+        self._repeat = None
+        self._awaiting = False
+        self._ended = False
+        self._decision = None
+        self._previous_pov = None
+        self._dig_origin = None
+        self._placed = None
+        self._placement_before = None
+
+    def _emit_next(self, raw, env):
+        override = self.queue.pop(0)
+        state = snapshot(raw, self.mem)
+        item = override.get("place")
+        if item and item != "none":
+            self._placement_before = item, state
+            self._placed = False
+        if self.pending == "dig_down" and override.get("attack") and self._dig_origin is None:
+            self._dig_origin = plain_state(raw, state)["pos"]
+        self._awaiting = True
+        return merge_action(env.action_space.no_op(), override)
+
+    def _receive_tick(self, raw, tick):
+        if self._clock == "measured":
+            if type(tick) is not int or tick < 0 or (self._awaiting and tick <= self.mem.ticks):
+                raise ValueError("measured clock needs increasing integer ticks")
+            self.mem.ticks = tick
+        elif tick is not None:
+            raise ValueError("cannot mix clock sources")
+        elif self._awaiting:
+            self.mem.ticks += self._repeat
+        self._awaiting = False
+        if self._placement_before:
+            item, before = self._placement_before
+            after = snapshot(raw, self.mem)
+            inv = raw.get("inventory") or {}
+            if inv.get(item) is not None and after[item] < before[item]:
+                self._placed = True
+                if item == "crafting_table":
+                    self.mem.place_table(before)
+                elif item == "furnace":
+                    self.mem.place_furnace(before)
+                elif self.pending == "seal_above":
+                    self.mem.sealed += 1
+                self._placement_before = None
+
+    def _choose_macro(self, decision, obs, state):
+        pair = decision.skill_id, decision.phase_id
+        if self.policy is not None and pair in self.dispatch.supported and pair not in CONTROL_ONLY:
+            if pair not in (("hunting", "strike"), ("combat", "engage")):
+                selection = obs["mask"].copy()
+                selection[MACRO_INDEX["attack"]] = False
+            else:
+                selection = obs["mask"]
+            model_obs = {key: value.copy() for key, value in obs.items()}
+            logits = np.asarray(self.policy(model_obs, pair[0], pair[1]))
+            return MACROS[int(np.argmax(mask_logits(logits, selection)))], "bc"
+        return fallback(decision, state, obs, self.rule_memory), "controller"
+
+    def __call__(self, observation, env, *, tick=None, terminal=False):
+        if env is not self._env:
+            self.reset()
+            self._env = env
+        if self._ended:
+            return None
+        repeat = env.action_repeat
+        if repeat not in (1, 8) or self._repeat not in (None, repeat):
+            raise ValueError("expected fixed action_repeat=1 or 8")
+        self._repeat = repeat
+        if self._clock is None:
+            self._clock = "measured" if tick is not None else "accumulated"
+        self._receive_tick(observation, tick)
+        basic = snapshot(observation, self.mem)
+        projected = plain_state(observation, basic)
+        died = projected["alive"] is False or projected["life"] == 0
+        terminal = terminal or died
+        if self.queue and not terminal:
+            return self._emit_next(observation, env)
+        if self.queue and terminal:
+            self.boundaries.append({"tick": self.mem.ticks, "interrupted": self.pending})
+            self.queue.clear()
+            self._ended = True
+            return None
+        self.mem.observe(basic)
+        state = snapshot(observation, self.mem)
+        obs = {"pov": pov_array(observation), "vec": vectorize(state, self.task_index), "mask": action_mask(state)}
+        projected = plain_state(observation, state)
+        if died:
+            projected["alive"] = False
+        projected.update(pov_signals(self.detector, obs["pov"], self._previous_pov))
+        hunt, species = self.dispatch.hunt_support(self.mem.ticks)
+        request, self.rule_memory = decide({
+            "tick": self.mem.ticks, "clock": self._clock, "episode": self._episode,
+            "state": projected, "obs": obs, "task": self.task, "last_macro": self.pending,
+            "dig_origin": self._dig_origin, "placement_consumed": self._placed,
+            "hunt_window_supported": hunt, "hunt_strike_species": species,
+        }, self.rule_memory)
+        log = {"tick": self.mem.ticks, "clock": self._clock, "previous_macro": self.pending,
+               "previous_result": deepcopy(self.rule_memory.outcome), "requested": request}
+        self.boundaries.append(log)
+        self._placement_before = self._dig_origin = self._placed = None
+        if terminal:
+            self._ended = True
+            return None
+        executed = request
+        if request.phase_id in ("plan_dusk", "resume_day"):
+            executed = (Decision("shelter", "site", "dispatch_dusk") if request.phase_id == "plan_dusk"
+                        else Decision("navigation", "search", "dispatch_dawn"))
+        elif request.phase_id == "assess":
+            executed = Decision("combat", "retreat", "dispatch_assess")
+        # Same-boundary transitions stay under controller ownership even if the downstream pair has BC.
+        if executed == request:
+            action, source = self._choose_macro(executed, obs, projected)
+        else:
+            action, source = fallback(executed, projected, obs, self.rule_memory), "controller_transition"
+            self.rule_memory.last = executed
+            self.rule_memory.entered_reason = executed.reason
+            self.rule_memory.phase_tick = self.rule_memory.skill_tick = self.mem.ticks
+            self.rule_memory.progress_tick = self.mem.ticks
+        log.update(executed=executed, action=action, source=source)
+        self.pending = action
+        self.mem.last_macro = action
+        self.mem.decisions += 1
+        self.macros.append(action)
+        self._previous_pov = obs["pov"].copy()
+        self.queue = self._emit(expand(action, state, TRAIN_REPEAT), repeat)
+        return self._emit_next(observation, env)

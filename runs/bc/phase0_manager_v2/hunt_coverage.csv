@@ -1,0 +1,11 @@
+split,species,condition,attempts,visible,complete,confirmed_hit,meat_pickup,worlds,verification
+train,Cow,survive_day_food_le15_no_meat,,,,,,,supplement_not_received
+train,Pig,survive_day_food_le15_no_meat,,,,,,,supplement_not_received
+train,Sheep,survive_day_food_le15_no_meat,,,,,,,supplement_not_received
+train,Chicken,survive_day_food_le15_no_meat,,,,,,,supplement_not_received
+train,Rabbit,survive_day_food_le15_no_meat,,,,,,,supplement_not_received
+validation,Cow,survive_day_food_le15_no_meat,,,,,,,supplement_not_received
+validation,Pig,survive_day_food_le15_no_meat,,,,,,,supplement_not_received
+validation,Sheep,survive_day_food_le15_no_meat,,,,,,,supplement_not_received
+validation,Chicken,survive_day_food_le15_no_meat,,,,,,,supplement_not_received
+validation,Rabbit,survive_day_food_le15_no_meat,,,,,,,supplement_not_received
