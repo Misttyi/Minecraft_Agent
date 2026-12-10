@@ -1,0 +1,33 @@
+..F.....F
+======================================================================
+FAIL: test_full_day_hunting_still_requires_hunger (evidence.agent2.phase0_v2_supplement.test_controller_revision12.Revision12Tests.test_full_day_hunting_still_requires_hunger)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\weixi\.codex\worktrees\agent2-phase0-v2\Minecraft_Agent\evidence\agent2\phase0_v2_supplement\test_controller_revision11.py", line 55, in test_full_day_hunting_still_requires_hunger
+    t=self.teacher();t.act(s,{},self.mem(),self.tracker());self.assertEqual(t.intent['skill_id'],skill)
+                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'gathering' != 'navigation'
+- gathering
++ navigation
+
+
+======================================================================
+FAIL: test_recorded_prepared_wood_is_allowed_to_finish_tools (evidence.agent2.phase0_v2_supplement.test_controller_revision12.Revision12Tests.test_recorded_prepared_wood_is_allowed_to_finish_tools)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\weixi\.codex\worktrees\agent2-phase0-v2\Minecraft_Agent\evidence\agent2\phase0_v2_supplement\test_controller_revision12.py", line 16, in test_recorded_prepared_wood_is_allowed_to_finish_tools
+    self.assertGreaterEqual(s['log'],5);self.assertGreaterEqual(b['ticks'],2000)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 4.0 not greater than or equal to 5
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.388s
+
+FAILED (failures=2)
+
+Retry: finish-only resource guard excludes empty-inventory hypothetical; use actual raw stock4logs+table in017 fixture.
+.........
+----------------------------------------------------------------------
+Ran 9 tests in 0.382s
+
+OK
