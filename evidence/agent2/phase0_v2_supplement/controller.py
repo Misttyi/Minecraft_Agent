@@ -1544,11 +1544,11 @@ class SupplementTeacher(Expert):
             phase = 'dig' if action == 'dig_down' else 'seal' if action == 'seal_above' else 'site'
             return self.label(action, 'shelter', phase, 'teacher_ground_public_shaft_history')
         if (self.try_cooked and not self.cook_prep_done and state['food']>15
-                and (mem.ticks<2000 or (mem.ticks<3200 and tracker.collected.get('log',0)>=5
+                and (mem.ticks<2000 or (mem.ticks<3200 and tracker.collected.get('log',0)>=4
                     and (state['log']>=1 or state['planks']>=2 or state['crafting_table']>=1)))):
             # Gather/craft legally before leaving the first table; stop preparing at the bounded tick or hunger trigger.
             prep=None
-            if tracker.collected.get('log',0)<5:
+            if tracker.collected.get('log',0)<4:
                 prep=self.chop_toward(state,priv)
             elif state['wooden_sword']<1 or state['wooden_pickaxe']<1:
                 prep=self.resupply_at_table(state,priv,tracker)

@@ -41,3 +41,5 @@ Final manifest step after freezing this log: python -B -m evidence.agent2.phase0
 2026-12-11 R12:10 regression scenarios passed, including new017 craft completion and priority full-chain target in unused116. New32-action/33-boundary mock passed; no real reset/action charged. R12 candidate63056c2 activated only after closed017 and removed uncharged018 fence.
 
 RESTORATION CLOSED018: 880 charged,879 complete,1 pending; wall_timeout. Batch per-record hash/N+1/mask validation passed. Cumulative18 starts17734 charged17723 complete. Intentional019 maintenance fence stopped batch without reset charge. Applied remaining-six wall ceilings1500sec; available11286.524sec, planned9000+reserve900; original24/48000/28800/1 and first clock unchanged.
+
+CLOSED019:1414 complete0pending; natural death and clean episode_end. Cumulative19starts19148charged19137complete. Batch hash/N+1/mask passed. R13 candidate4ba29ac 12 regressions passed; activated only after closed019. Isolated runtime mock32actions33boundaries passed; real ledger unchanged. Original caps/clock unchanged.
