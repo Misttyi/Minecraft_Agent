@@ -42,3 +42,5 @@ runs/demo/phase0_v2_supplement/candidates/019_720114_001235_001239.npz
 runs/demo/phase0_v2_supplement/candidates/019_720114_001315_001316.npz
 runs/demo/phase0_v2_supplement/candidates/019_720114_001323_001327.npz
 runs/demo/phase0_v2_supplement/candidates/019_720114_001398_001402.npz
+runs/demo/phase0_v2_supplement/candidates/020_720117_000762_000766.npz
+runs/demo/phase0_v2_supplement/candidates/020_720117_001097_001099.npz

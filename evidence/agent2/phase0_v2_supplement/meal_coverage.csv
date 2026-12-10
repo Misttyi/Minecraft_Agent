@@ -16,6 +16,6 @@ porkchop,validation,3,4,4,1,2,325,confirmed_by_hand_species_food_deltas
 mutton,train,0,0,0,0,0,0,confirmed_by_hand_species_food_deltas
 mutton,validation,1,2,2,1,2,0,confirmed_by_hand_species_food_deltas
 chicken,train,2,2,2,1,2,0,confirmed_by_hand_species_food_deltas
-chicken,validation,0,0,0,0,0,0,confirmed_by_hand_species_food_deltas
+chicken,validation,1,1,1,1,1,0,confirmed_by_hand_species_food_deltas
 rabbit,train,0,0,0,0,0,0,confirmed_by_hand_species_food_deltas
 rabbit,validation,0,0,0,0,0,0,confirmed_by_hand_species_food_deltas

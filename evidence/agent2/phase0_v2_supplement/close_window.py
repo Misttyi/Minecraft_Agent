@@ -1,5 +1,6 @@
 """Close a live representative window through its owned supervisor; never reset/refund."""
 import argparse,json,subprocess,time
+from datetime import datetime,timezone,timedelta
 from .record import H,ROOT
 from .runtime import read
 from .live_io import write_json
@@ -14,7 +15,7 @@ def main():
  if last['state']['life']<=0:raise RuntimeError('terminal observation; allow natural finalization')
  decision=H/(a.episode+'_window_close.json')
  if decision.exists():raise RuntimeError('close already requested')
- write_json(decision,dict(date='2026-12-10 Asia/Shanghai',episode_id=a.episode,reason=a.reason,
+ write_json(decision,dict(date=datetime.now(timezone(timedelta(hours=8))).strftime('%Y-%m-%d %H:%M:%S Asia/Shanghai'),episode_id=a.episode,reason=a.reason,
   last_boundary=paths[-1].name,tick=last['ticks'],food=last['state']['food'],life=last['state']['life'],
   reset_attempts=len(ledger['attempts']),charged_macros=ledger['reserved_macros'],elapsed_seconds=time.time()-ledger['started'],
   outcome='window-close requested; final runtime metadata remains authoritative',student_updates=0))

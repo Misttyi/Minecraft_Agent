@@ -1414,6 +1414,32 @@ class Expert:
 
 
 class SupplementTeacher(Expert):
+    def cook(self, state, priv, tracker):
+        action = super().cook(state, priv, tracker)
+        if action not in ('place_table', 'place_furnace') or not priv or priv.get('grid') is None:
+            return action
+        # Existing place macros aim50deg. Clear only an adjacent mineable obstruction
+        # when the prospective placed voxel intersects the actual player body.
+        from mc_rl.privileged import CODE_NAMES
+        grid = np.asarray(priv['grid']).reshape(9, 21, 21)
+        previous = None
+        for cell, distance in sight_cells(state, state['yaw'], 50.0):
+            code = block_at(grid, state, cell)
+            if code == 1:
+                previous = cell
+                continue
+            if previous is None or CODE_NAMES.get(code) not in ('stone','dirt','sand','gravel'):
+                return action
+            body = ((state['x']-.3,state['x']+.3),(state['y'],state['y']+1.8),(state['z']-.3,state['z']+.3))
+            overlaps = all(c < hi and c+1 > lo for c,(lo,hi) in zip(previous,body))
+            own_column = cell[0] == math.floor(state['x']) and cell[2] == math.floor(state['z'])
+            if not overlaps or (own_column and cell[1] < math.floor(state['y'])):
+                return action
+            if state['hand'] != 'wooden_pickaxe':
+                return 'equip_pickaxe' if state['wooden_pickaxe'] >= 1 else action
+            return self._pitch_towards(state,50.0,tolerance=5) or 'chop'
+        return action
+
     def __init__(self, seed=0):
         super().__init__(seed)
         self.try_cooked = True
