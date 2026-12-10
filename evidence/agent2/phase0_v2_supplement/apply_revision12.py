@@ -21,7 +21,7 @@ def main():
   archive.write_bytes((H/'registration.json').read_bytes())
   (H/'controller.py').write_bytes(candidate.read_bytes());after=source_hashes()
   assert {k for k in before if before[k]!=after[k]}=={(H/'controller.py').relative_to(ROOT).as_posix()}
-  record=dict(revision=12,tested_candidate_commit=commit,before_source_hashes=before,after_source_hashes=after,applied_epoch=time.time(),reason='Real017 reached2000ticks with collected timber/table but incomplete tools. Allow finish-only preparation until3200ticks if wood was already collected and usable materials remain. No old recording altered; no extra world or budget.',tests='controller_revision12_validation.log')
+  record=dict(revision=12,tested_candidate_commit=commit,before_source_hashes=before,after_source_hashes=after,applied_epoch=time.time(),reason='Real017 reached2000ticks with collected timber/table but incomplete tools. Allow finish-only preparation until3200ticks if wood was already collected and usable materials remain. Next training slot116 prioritizes the missing full chain over its secondary Sheep preference after017 failed. No old recording altered; no extra world or budget.',tests='controller_revision12_validation.log')
   write_json(H/'controller_revision12_record.json',record)
   r.update(source_hashes=after,current_maintenance_revision=12);write_json(H/'registration.json',r)
   l.setdefault('revision_history',[]).append(record);l.update(source_hashes=after,registration_sha256=digest(H/'registration.json'))

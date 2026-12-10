@@ -10,6 +10,11 @@ from mc_rl.macros import MACROS,action_mask
 class Revision12Tests(prior.RestorationTests):
  def teacher(self,seed=720115):
   t=SupplementTeacher(seed);t.reset(get_task('survive_day'));return t
+ def test_second_training_world_prioritizes_full_chain_when_sheep_absent(self):
+  s=prior.snapshot({});s.update(food=15,wooden_sword=1,hand='wooden_sword',ticks=3000)
+  t=self.teacher(720116);t.mem=self.mem();t.hunt_started=3000;t.search_steps=4
+  p=dict(entities=[dict(name='Cow',dx=0,dy=0,dz=3)],ray=None);a=t.hunt(s,p)
+  self.assertNotEqual(t.intent['phase_id'],'find');self.assertTrue(action_mask(s)[MACROS.index(a)])
  def test_recorded_prepared_wood_is_allowed_to_finish_tools(self):
   f=json.loads((H/'restoration/r12_fixture.json').read_text(encoding='utf8'))
   b=self.boundary(f['episode_id'],f['boundary']);s=b['state'];p=b['diagnostic']['priv'];m=self.mem(b['ticks'])

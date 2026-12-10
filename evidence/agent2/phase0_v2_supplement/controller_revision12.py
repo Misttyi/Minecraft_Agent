@@ -1418,7 +1418,7 @@ class SupplementTeacher(Expert):
         super().__init__(seed)
         self.try_cooked = True
         self.preferred_animal = {
-            720114:'Cow',720115:None,720116:'Sheep',720117:'Chicken',
+            720114:'Cow',720115:None,720116:None,720117:'Chicken',
             720119:'Rabbit',720120:'Pig',720121:'Sheep',720122:'Chicken',
         }.get(seed)
 

@@ -31,3 +31,10 @@ Retry: finish-only resource guard excludes empty-inventory hypothetical; use act
 Ran 9 tests in 0.382s
 
 OK
+
+After017 failed, secondary Sheep preference on unexecuted116 yields to primary full-chain target.
+..........
+----------------------------------------------------------------------
+Ran 10 tests in 0.319s
+
+OK
