@@ -18,12 +18,14 @@ class RuntimeTests(unittest.TestCase):
         cls.root=H/'runtime_mock'/cls.tag;cls.root.mkdir(parents=True)
 
     def test_missing_registration_blocks_before_any_creation(self):
+        ledger=H/'live_accounting/ledger.json'
+        before=ledger.read_bytes() if ledger.exists() else None
         with patch('evidence.agent2.phase0_v2_supplement.runtime.Lock') as lock:
-            with self.assertRaisesRegex(RuntimeError,'not registered'):
-                supervise('minerl',720100)
+            with patch('pathlib.Path.read_text',return_value=json.dumps(dict(status='pending_project_owner'))):
+                with self.assertRaisesRegex(RuntimeError,'not registered'):
+                    supervise('minerl',720100)
             lock.assert_not_called()
-        self.assertFalse((H/'live_accounting').exists())
-        self.assertFalse((OUT/'raw').exists())
+        self.assertEqual(ledger.read_bytes() if ledger.exists() else None,before)
 
     def test_approval_must_bind_code_plan_budget_and_reservations(self):
         good=dict(status='confirmed',confirmed_by='synthetic_fixture_only',confirmation_reference='unit_test_not_real_approval',

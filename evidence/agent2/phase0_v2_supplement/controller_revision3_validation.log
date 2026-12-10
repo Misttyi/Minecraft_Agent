@@ -1,0 +1,10 @@
+test_all_species_use_updated_hidden_target_set (evidence.agent2.phase0_v2_supplement.test_controller_revision3.Revision3Tests.test_all_species_use_updated_hidden_target_set) ... ok
+test_all_ten_meats_use_existing_standard_inventory (evidence.agent2.phase0_v2_supplement.test_controller_revision3.Revision3Tests.test_all_ten_meats_use_existing_standard_inventory) ... ok
+test_low_relative_altitude_does_not_force_home (evidence.agent2.phase0_v2_supplement.test_controller_revision3.Revision3Tests.test_low_relative_altitude_does_not_force_home) ... ok
+test_shore_recovery_keeps_privileged_basis_out_of_candidates (evidence.agent2.phase0_v2_supplement.test_controller_revision3.Revision3Tests.test_shore_recovery_keeps_privileged_basis_out_of_candidates) ... ok
+test_unarmed_hunger_starts_scan (evidence.agent2.phase0_v2_supplement.test_controller_revision3.Revision3Tests.test_unarmed_hunger_starts_scan) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.004s
+
+OK

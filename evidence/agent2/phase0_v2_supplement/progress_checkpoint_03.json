@@ -1,0 +1,11 @@
+{
+  "attempts": 3,
+  "charged_macros": 2230,
+  "elapsed_seconds": 1991.8433713912964,
+  "running": "003_720102",
+  "closed": [
+    "001_720100",
+    "002_720101"
+  ],
+  "note": "Checkpoint only; active raw and mutable ledger not frozen into payload manifest"
+}
