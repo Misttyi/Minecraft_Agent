@@ -1,0 +1,11 @@
+{
+  "attempt": "005_720104",
+  "operator": "agent2",
+  "reason": "Chicken hit/pickup/actual meals and training dig/seal captured; currently sealed idle. Preserve interrupted chains and repeated missed attacks for repair before next startup.",
+  "not_user_cancellation": true,
+  "no_refund": true,
+  "last_completed_tick": 15104.0,
+  "sealed": 1.0,
+  "charged_macros": 4655,
+  "wall_seconds": 3523.146789073944
+}

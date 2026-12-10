@@ -19,3 +19,5 @@ Owner registration remains unchanged pending; no actual limits inferred from fol
 Closed attempts001/002: charged1365+346 macros, completed1364+345, pending1+1. Failed exploration evidence retained. ControllerR2/R3 maintenance archives original registration and source hashes, unchanged firstclock/limits/plan/runtime.
 Attempt003 validation: natural food15/no-meat trigger6968, timeout7608; food14/no-meat retry7688 completed teacher Pig chain at8032, equip8032..8048, actual eat8048..8088 food14->17. Continuous boundary639..680 reviewed; explicit occlusion/target switch, teacher_only retained.
 Current totals: {"resets": 3, "macros": 2822, "elapsed_seconds": 2350}
+
+2026-12-10 | Real004 ended in drowning after58 macros/1273ticks. Real005 preserved Chicken hit, pickup, actual raw meal and dig/seal; priority interruptions are not silently joined into complete-chain credit. Closed005:1439 complete,1 pending,1440 charged. Total5 resets/4656 charged. Revision4 stayed diagnostic-only; combined revision5 passes8 offline tests and32/33 mock, pushed5475e46; actual activation waits for closed sixth-start fence.
