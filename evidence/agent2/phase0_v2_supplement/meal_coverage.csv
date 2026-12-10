@@ -3,7 +3,7 @@ cooked_beef,train,0,1,0,0,0,0,confirmed_by_hand_species_food_deltas
 cooked_beef,validation,0,0,0,0,0,0,confirmed_by_hand_species_food_deltas
 cooked_porkchop,train,0,0,0,0,0,0,confirmed_by_hand_species_food_deltas
 cooked_porkchop,validation,0,0,0,0,0,0,confirmed_by_hand_species_food_deltas
-cooked_mutton,train,0,0,0,0,0,0,confirmed_by_hand_species_food_deltas
+cooked_mutton,train,1,1,1,1,1,0,confirmed_by_hand_species_food_deltas
 cooked_mutton,validation,0,0,0,0,0,0,confirmed_by_hand_species_food_deltas
 cooked_chicken,train,0,0,0,0,0,0,confirmed_by_hand_species_food_deltas
 cooked_chicken,validation,0,0,0,0,0,0,confirmed_by_hand_species_food_deltas

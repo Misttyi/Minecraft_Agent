@@ -49,3 +49,18 @@ CLOSED020:1361 complete0pending; representative window close after Chicken full 
 CLOSED021:680 complete1pending, persistent stationary turn loop food20.100 consecutive boundaries checked identicalxyz. Representative585..592 POV reviewed. R15 candidate rejected: targeted _go reproduction failed; not registered, no real execution, no revision15 mock. R14 remains active; all failed offline evidence retained.
 
 CLOSED022:1795 complete0pending, natural death nohit/nopickup. CLOSED023:1179 complete1pending; Sheep sameID hits1061/1062/1063 health8->4->1.3516803->0; pickup1065. All47 contiguousframes1022..1068 and all19track frames reviewed; strict chain withheld for unconfirmed visual track. Cooked_mutton1115..1124 reviewed: equip1120/eat1121 inventory1->0 food14->20. Actual event coverage retained separately. Batch record validations passed; cumulative23closed24152complete578candidates16meals15explicit chains. Reviewed full worlds train1validation4; provisional facts train2validation4.
+
+FINAL COLLECTION CLOSED:24starts25825charged25811complete14pending; cumulative elapsed26021.7322537899sec. Allowed write-scope check passed; old16ledger rows identical; both locks absent. Final raw024 per-record validation passed; postprocess612candidates16meals15explicit chains. Full package verification follows.
+FINAL PROCESS CHECK: both recording locks absent; WSL /proc scan found0 owned --worker processes. No further starts after24/24.
+{"status": "raw_supplement_audit_passed_coverage_separate", "mock_actions": 8, "boundaries": 9, "negatives": [{"name": "cross_side_world", "rejected": true, "error": "cross-side world"}, {"name": "masked_label", "rejected": true, "error": "masked label"}, {"name": "post_state_offset", "rejected": true, "error": "post-state offset"}, {"name": "teacher_only_candidate", "rejected": true, "error": "teacher_only or uncertain or setup in student candidate"}, {"name": "setup_candidate", "rejected": true, "error": "teacher_only or uncertain or setup in student candidate"}, {"name": "uncertain_candidate", "rejected": true, "error": "teacher_only or uncertain or setup in student candidate"}, {"name": "cross_reset", "rejected": true, "error": "cross-reset recording"}], "real_resets": 24, "charged_macros": 25825, "completed_actions": 25811, "candidate_windows": 612, "agent3_admission": "pending", "all_requirements_met": false}
+{"runtime_mock_records_verified": 15}
+{"revision_mock": "revision10_mock", "actions_verified": 32}
+{"revision_mock": "revision3_mock", "actions_verified": 32}
+{"revision_mock": "revision4_mock", "actions_verified": 32}
+{"revision_mock": "revision5_mock", "actions_verified": 32}
+{"revision_mock": "revision6_mock", "actions_verified": 32}
+{"revision_mock": "revision7_mock", "actions_verified": 32}
+{"revision_mock": "revision8_mock", "actions_verified": 32}
+{"revision_mock": "revision9_mock", "actions_verified": 32}
+FINAL REQUIRED VERIFY EXIT0. Old16 raw census/SHA and ledger unchanged. Code/docs whitespace check passed with cr-at-eol so original Windows bytes are preserved. Payload now freezes; manifest receipt follows outside payload.
+PACKAGING ORDER FIX: preliminary Windows Path-order packagefb212659 was locally byte-verified but not published; explicit POSIX lexical audit found README.md sorting mismatch. Changed only manifest traversal sort key to relative POSIX string. Windows/POSIX path fixture agrees. Rebuild and byte verification below supersede preliminary SHA; old baseline manifest preserved. Full raw audit remains valid.
