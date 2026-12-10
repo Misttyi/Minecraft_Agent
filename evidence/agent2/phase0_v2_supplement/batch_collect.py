@@ -40,8 +40,13 @@ def main():
         with Lock(H/'batch_collect.lock'):
             # A manually started first attempt is allowed to finish; no concurrent Minecraft instance.
             while (H/'live_accounting/active.lock').exists():time.sleep(2)
-            postprocess()
+            if not read(H/'registration.json').get('budget_restoration_reference'):
+                postprocess()
             plan=[json.loads(s) for s in (OUT/'collection_plan.jsonl').read_text(encoding='utf8').splitlines()]
+            selected=read(H/'registration.json').get('remaining_seed_order')
+            if selected:
+                by_seed={p['seed']:p for p in plan}
+                plan=[by_seed[seed] for seed in selected]
             for p in plan:
                 ledger=read(H/'live_accounting/ledger.json')
                 if len(ledger['attempts'])>=ledger['limits']['reset_attempts'] or remaining(ledger)<=0 or ledger['reserved_macros']>=ledger['limits']['teacher_macro_decisions']:break

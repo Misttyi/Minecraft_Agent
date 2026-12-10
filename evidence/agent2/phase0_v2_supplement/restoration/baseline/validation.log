@@ -1,0 +1,37 @@
+{"status": "preparation_verified_live_blocked", "mock_actions": 8, "boundaries": 9, "negatives": [{"name": "cross_side_world", "rejected": true, "error": "cross-side world"}, {"name": "masked_label", "rejected": true, "error": "masked label"}, {"name": "post_state_offset", "rejected": true, "error": "post-state offset"}, {"name": "teacher_only_candidate", "rejected": true, "error": "teacher_only or uncertain or setup in student candidate"}, {"name": "setup_candidate", "rejected": true, "error": "teacher_only or uncertain or setup in student candidate"}, {"name": "uncertain_candidate", "rejected": true, "error": "teacher_only or uncertain or setup in student candidate"}, {"name": "cross_reset", "rejected": true, "error": "cross-reset recording"}], "real_resets": 0, "real_candidates": 0}
+
+2026-12-10 FINAL RAW AUDIT
+Command: python -B -m evidence.agent2.phase0_v2_supplement.verify --root runs/demo/phase0_v2_supplement
+Historical preparation manifest archived; final canonical payload manifest follows this audit.
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\weixi\.codex\worktrees\agent2-phase0-v2\Minecraft_Agent\evidence\agent2\phase0_v2_supplement\verify.py", line 125, in <module>
+    p=argparse.ArgumentParser();p.add_argument('--root',default='runs/demo/phase0_v2_supplement');a=p.parse_args();main(ROOT/a.root)
+                                                                                                                   ^^^^^^^^^^^^^^^^^
+  File "C:\Users\weixi\.codex\worktrees\agent2-phase0-v2\Minecraft_Agent\evidence\agent2\phase0_v2_supplement\verify.py", line 67, in main
+    registration=json.loads((H/'registration.json').read_text())
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\weixi\anaconda3\Lib\pathlib.py", line 1028, in read_text
+    return f.read()
+           ^^^^^^^^
+UnicodeDecodeError: 'gbk' codec can't decode byte 0xae in position 369: illegal multibyte sequence
+
+exit_code=1
+
+FINAL RAW AUDIT retry after explicit UTF-8 input fix (Windows default GBK rejected Chinese budget quote; no raw data edited).
+Command: python -B -m evidence.agent2.phase0_v2_supplement.verify --root runs/demo/phase0_v2_supplement
+{"status": "raw_supplement_audit_passed_coverage_separate", "mock_actions": 8, "boundaries": 9, "negatives": [{"name": "cross_side_world", "rejected": true, "error": "cross-side world"}, {"name": "masked_label", "rejected": true, "error": "masked label"}, {"name": "post_state_offset", "rejected": true, "error": "post-state offset"}, {"name": "teacher_only_candidate", "rejected": true, "error": "teacher_only or uncertain or setup in student candidate"}, {"name": "setup_candidate", "rejected": true, "error": "teacher_only or uncertain or setup in student candidate"}, {"name": "uncertain_candidate", "rejected": true, "error": "teacher_only or uncertain or setup in student candidate"}, {"name": "cross_reset", "rejected": true, "error": "cross-reset recording"}], "real_resets": 16, "charged_macros": 15404, "completed_actions": 15394, "candidate_windows": 513, "agent3_admission": "pending", "all_requirements_met": false}
+{"runtime_mock_records_verified": 11}
+{"revision_mock": "revision10_mock", "actions_verified": 32}
+{"revision_mock": "revision3_mock", "actions_verified": 32}
+{"revision_mock": "revision4_mock", "actions_verified": 32}
+{"revision_mock": "revision5_mock", "actions_verified": 32}
+{"revision_mock": "revision6_mock", "actions_verified": 32}
+{"revision_mock": "revision7_mock", "actions_verified": 32}
+{"revision_mock": "revision8_mock", "actions_verified": 32}
+{"revision_mock": "revision9_mock", "actions_verified": 32}
+
+exit_code=0
+
+Final manifest step after freezing this log: python -B -m evidence.agent2.phase0_v2_supplement.manifest --build; then python -B -m evidence.agent2.phase0_v2_supplement.manifest. Actual result and package SHA are recorded in handoff/agent2_phase0_v2.md outside the payload.
