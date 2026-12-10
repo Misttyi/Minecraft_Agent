@@ -1,39 +1,47 @@
-# Agent 2 · Phase 0 V2 补采准备交接
+# Agent 2 · Phase 0 V2 当前交接
 
-2026-12-10（Asia/Shanghai）。**准备包已完成，真实补采未开始，V2 验收未完成。**
+2026-12-10（Asia/Shanghai）。**真实录制入口已实现并通过 mock，真实补采未启动；V2 真实覆盖未完成。**
 
-- 基线：`3add573f62ec1aad576012ef38c02cc73bac0edb`，独立 checkout：`C:/Users/weixi/.codex/worktrees/agent2-phase0-v2/Minecraft_Agent`。
-- 分支：`agent2/phase0-v2-supplement`；准备负载提交：`9a893b7f43b115ccef03881dee81f553bc7e2663`。本收据在其后单独提交，以免自身提交号造成循环。
-- 准备负载 SHA-256：`fec40c8c5fe0f8df3b8074515c8fec64f9936af95b9cd74cffe1efc667e4101e`；清单为 [package_manifest.json](../runs/demo/phase0_v2_supplement/package_manifest.json)。50 个负载文件，各自字节数/散列均与已提交 Git blob 核对。散列是准备包散列，不是最终真实补采包或 3 号训练包散列。
-- 按任务书仅改两个指定目录及本 handoff。原共享代码、任务书分支、历史数据/权重未修改。
+基线 `3add573f62ec1aad576012ef38c02cc73bac0edb`，独立分支 `agent2/phase0-v2-supplement`，checkout `C:/Users/weixi/.codex/worktrees/agent2-phase0-v2/Minecraft_Agent`。仅改两个任务书允许目录与本 handoff。
 
-已执行：旧 Manager 原件反向签收、24 世界预排程/分侧、旧保留世界登记起点和已抓取分支文件名排除检查、录制入口审查、8 动作/9 边界 mock、十肉与五动物离线兼容检查、文件散列和时间轴检查。旧规则 36/36 测试通过；4 个必需反例及 setup、uncertain、跨 reset 共 7 个反例均被拒绝；Windows 和既有 WSL Python 3.8 环境离线复验通过。没有安装依赖，没有启动 MineRL 环境。
+当前负载提交：`4607ded4726c00ec7460c0532463a0cc9bac1af3`。准备包 SHA-256：`fe8fecb1f8c66cf2b327fb25a762a72d3dfb372765991e20e2a3f097c525778e`。共442个负载文件的字节数/散列与 staged Git blobs 全部核对。清单 [package_manifest.json](../runs/demo/phase0_v2_supplement/package_manifest.json) 按 repo 相对路径排序，UTF-8、sort_keys=true、ensure_ascii=false、separators=(',',':')、allow_nan=false；排除清单自身。本 handoff 是负载外收据，随后单独提交，避免自引用。
 
-对 `ae1911ddc8b14e4c5551777c4812644acf266bb7` 的签收结论为“**已审阅 / 有异议**”：9 技能35阶段词表与教师证据边界认可；旧 9000 刻狩猎截止和仅四种肉不直接适用 V2。已复现 8999 hunting/find → 9000 navigation/search，以及已装备 rabbit 却 progress=false。详见 [manager_review.md](../evidence/agent2/phase0_v2_supplement/manager_review.md) 和其原件/测试日志。字段映射与最终训练准入仍由 3 号处理。
+上一准备包负载9a893b7、收据5a35646保留在分支历史。当前已补齐上轮缺少的实际录制实现，不能再把它描述为只有固定扫描脚手架。
 
-真实 reset/启动尝试 **0**，教师宏决策 **0**，真实游戏刻 **0**，真实采集墙钟 **0**，学生训练/参数更新 **0**，付费消耗 **0**。实际额度未登记，剩余额度 **unknown**。24 次 / 48,000 宏 / 8 小时 / 单实例仅是建议，未擅自当作授权。mock 消耗另账，不计真实额度。
+## 已完成及可复验结果
 
-当前阻塞：
+- `controller.py` 新版五动物/十肉录制专用老师；survive_day 自然 food<=15、无肉才开启首次狩猎搜索。保留现有合法恢复、取材制具、正常烹饪和下挖封顶行为。8999、9000和13000刻均可触发。固定公开扫描与特权定向分开，后者明确 teacher_only；没有把老师目标当成 POV 可见证明。
+- `runtime.py` 实现真实入口登记检查、源文件/计划散列绑定、单实例锁、reset与宏预扣、全局和单次墙钟、Linux 子进程监控。`live_io.py` 保存原始标准状态、ID/血量诊断、原info实测刻、N+1边界和每个已返回子步骤。失败和未完成动作保留原件，不充当成功样本。
+- Windows11项核心检查通过；WSL11项核心及2项补充检查通过。验证8动作/9边界、失败reset计数与第三次拒绝、宏限额、并发锁、挂起reset终止、失败step待完成记录、宏中途已返回子步骤保留、十肉/满food对照。未启动真实Minecraft，未验证真实Java进程全部清理情形。
+- 任务书指定 verify 命令通过，含7类拒绝检查（四类必需反例，加setup、uncertain、跨reset），11份新录制器mock原件散列和时间轴通过；宏内部中断补充fixture另外保留。442个负载文件整包散列通过。
+- 24个世界预排程（16训练、8验证）和五动物/十肉覆盖矩阵仍在。真实候选 train/validation、episodes、windows、attempts 为空。
 
-1. 项目负责人尚未登记真实录制入口及控制器版本。新版 survival_strategy 仍 TODO；本包 record.py 仅是 mock 诊断器，真实全局预算与全天控制器尚未完成，真实分支直接拒绝建环境。
-2. 项目负责人尚未登记实际 reset、宏决策、墙钟及并发额度。`registration.json` 保持 pending。
-3. 新种子还需核对团队未发布的保留登记。现有排除集是保守文件名扫描，不宣称覆盖所有未发布数据。
+旧 Manager `ae1911ddc8b14e4c5551777c4812644acf266bb7` 的反向签收：**已审阅 / 对直接用于 V2 有异议**。9技能35阶段词表和教师证据边界已核对；原36项测试通过。已复现旧8999刻 hunting/find、9000刻 navigation/search，以及兔肉装备被判无进展。见 [manager_review.md](../evidence/agent2/phase0_v2_supplement/manager_review.md)。3号仍是训练接口、字段映射、掩码重算及准入冻结的唯一编辑者。
 
-这些前置条件来自任务书第1节及用户“真实采集前必须确认录制入口和实际预算已经登记”的明确要求。下一步需负责人提供已有登记的路径/提交，或确认录制专用控制器方案与实际额度；随后在允许目录完成真实控制器及预算 mock 复验，登记版本再开跑，不能仅改 pending 字段绕过检查。
+## 当前真实消耗与缺口
 
-**尚未达标的真实目标全部保留**：全天 food<=15 且无十肉的完整链 train0/目标2、validation0/目标1；五动物本轮0；十肉真实吃下0；新版下挖/封顶两侧0；food<=5、9000刻前后/黄昏/夜间触发均0。真实尝试分母0，不计算成功率。无真实成功/失败/不可判定回放，候选清单和 episodes/windows/attempts 均为空。旧牛猪只提供冻结包索引，未冒算为本轮覆盖。
+真实reset/启动尝试0、教师宏0、真实游戏刻0、真实采集墙钟0、学生训练/参数更新0、付费消耗0。实际额度尚未登记，剩余额度unknown。mock独立记账，不混入真实额度。
 
-给 3 号的定位：
+全天完整低饱食链 train0/目标2、validation0/目标1；五动物本轮真实覆盖0；十肉真实吃下0；新版下挖/封顶两侧0。分母为0，不能算成功率。没有真实成功/失败/不可判定回放；旧牛猪仅有冻结包索引，不冒计新覆盖。完整可观察狩猎链需要后续逐帧判读，当前控制器不会自动生成“视觉已确认”标签。
 
-- [mock trace](../evidence/agent2/phase0_v2_supplement/mock/trace.json)，动作 `[0,8)`，边界 `[0,8]`；同目录 actions.npz 和 boundaries.npz，可回读每个前帧和末帧。仅诊断，不入学生候选。
-- [旧狩猎索引](../evidence/agent2/phase0_v2_supplement/legacy_hunt_index.jsonl)，精确旧提交与源回放/区间随条目记录，不复制改写旧证据。
-- [狩猎覆盖](../evidence/agent2/phase0_v2_supplement/hunt_coverage.csv)、[十肉覆盖](../evidence/agent2/phase0_v2_supplement/meal_coverage.csv)、[预排程](../runs/demo/phase0_v2_supplement/collection_plan.jsonl)。
-- [入口审查](../evidence/agent2/phase0_v2_supplement/entrypoint_review.md)、[登记](../evidence/agent2/phase0_v2_supplement/registration.json)、[命令记录](../evidence/agent2/phase0_v2_supplement/commands.json)。
+## 唯一待确认的开跑登记
 
-从 repo 根执行任务书要求的检查：
+任务书第1节要求“开采前由项目负责人确定新版录制入口”和“以项目负责人登记的实际额度为准”，用户第4条也明确“未确认前不启动真实采集”。最新笼统继续指令未指定入口或实际数字，不能据此自行填写确认人和授权。
+
+具体待确认提案已在 [entrypoint_proposal.json](../evidence/agent2/phase0_v2_supplement/entrypoint_proposal.json)：入口 `evidence.agent2.phase0_v2_supplement.runtime`，源文件/计划SHA已列齐；建议24次reset尝试、48,000宏、28,800秒、单实例。负责人可明确确认该提案及数字，或提供已有登记文件/提交。登记写入 [registration.json](../evidence/agent2/phase0_v2_supplement/registration.json) 后才能启动；目前status仍pending、actual_limits仍null。新种子也须与团队最新保留登记核对；不擅自改变既定分侧。
+
+确认后从现有WSL MineRL0.4.4/Java8环境、repo根执行入口，每次只运行已分配世界。首先按预排程的survive_day补完整链；随后用自然机会和hunt/eat补物种/肉类，不承诺一定填满稀有物种。按真实结果扩展原始包的episodes/windows及事实统计后交3号。当前verify仍明确是准备阶段入口，不将其当最终真实补采验收器。
+
+## 定位与复验
+
+- [入口审查与限制](../evidence/agent2/phase0_v2_supplement/entrypoint_review.md)、[运行日志](../evidence/agent2/phase0_v2_supplement/runtime_wsl_validation.log)、[补充日志](../evidence/agent2/phase0_v2_supplement/runtime_extra_validation.log)。
+- 新版WSL正常mock：`evidence/agent2/phase0_v2_supplement/runtime_mock/suite_1796905533568505677_normal/001_720100/`，actions.npz动作`[0,8)`，boundaries.npz边界`[0,8]`，trace.json含原始对齐、source_snapshot含当时源码。相邻reset/step/hang目录是故障注入诊断。
+- [旧牛猪回放索引](../evidence/agent2/phase0_v2_supplement/legacy_hunt_index.jsonl)、[五动物覆盖](../evidence/agent2/phase0_v2_supplement/hunt_coverage.csv)、[十肉覆盖](../evidence/agent2/phase0_v2_supplement/meal_coverage.csv)。
+
+只读复验：
 
 ```text
 python -B -m evidence.agent2.phase0_v2_supplement.verify --root runs/demo/phase0_v2_supplement
 ```
 
-应返回 `preparation_verified_live_blocked` 和 `package_verified=true`。校验器当前只接受空真实清单的准备阶段包，不宣称已实现未来全部真实录制验收；待真实控制器及数据落地后扩展。清单 canonical JSON 的编码/排序/序列化设置见 manifest，本 handoff 是负载外收据。
+应返回 preparation_verified_live_blocked、runtime_mock_records_verified=11、package_verified=true。重新运行unittest会新增隔离mock原件，须重建包清单；不会启动真实采集。
