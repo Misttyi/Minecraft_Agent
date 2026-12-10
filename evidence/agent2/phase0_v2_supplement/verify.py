@@ -58,16 +58,15 @@ def main(root):
  check(vector_size()==67 and NUM_MACROS==33,'runtime layout')
  d,b,m=validate_record(H/'mock')
  windows=lines(root/'windows.jsonl');episodes=lines(root/'episodes.jsonl')
- check(not episodes and not windows,'preparation package unexpectedly contains real data')
- check(not (root/'train.txt').read_text().strip() and not (root/'validation.txt').read_text().strip(),'mock entered student lists')
+ check(not any('mock' in p for side in ('train','validation') for p in (root/(side+'.txt')).read_text().splitlines()),'mock entered student lists')
  registry=json.loads((H/'world_registry.json').read_text())['reserved'];plan=lines(root/'collection_plan.jsonl')
  check(len({r['seed'] for r in plan})==len(plan)==24,'duplicate allocation')
  check(sum(p['budget']['proposed_resets'] for p in plan)==24,'reset proposal')
  check(sum(p['budget']['proposed_macro_decisions'] for p in plan)==48000,'macro proposal')
  check(sum(p['budget']['proposed_wall_seconds'] for p in plan)==28800,'wall proposal')
  registration=json.loads((H/'registration.json').read_text())
- check(registration['status']=='pending_project_owner' and registration['actual_limits'] is None,'unexpected real authorization')
- check(not lines(H/'attempts.jsonl'),'unexpected real attempts')
+ if registration['status']!='confirmed':
+  check(registration['actual_limits'] is None and not episodes and not windows and not lines(H/'attempts.jsonl'),'unregistered real collection')
  for p in plan:check(str(p['seed']) not in registry and p['world_id']=='minerl:'+str(p['seed']),'reserved seed')
  failures=[]
  def reject(name,fn):
@@ -88,11 +87,10 @@ def main(root):
  mm=copy.deepcopy(m);mm['trace'][1]['macro']='reset'
  reject('cross_reset',lambda:validate_arrays(d,b,mm))
  ledger=json.loads((H/'mock/ledger.json').read_text());check(ledger['reserved_macros']==ledger['observed_macros']==ledger['macro_limit']==len(d['labels']),'mock cap')
- result=dict(status='preparation_verified_live_blocked',mock_actions=len(d['labels']),boundaries=len(m['trace']),negatives=failures,real_resets=0,real_candidates=0)
- payload=json.dumps(result,indent=2)+'\n'
- target=H/'verification_results.json'
- if not target.exists():target.write_text(payload,encoding='utf8')
- elif target.read_text(encoding='utf8')!=payload:raise ValueError('verification result changed; inspect before rebuilding package')
+ result=dict(status='diagnostic_checks_passed',mock_actions=len(d['labels']),boundaries=len(m['trace']),negatives=failures)
+ if registration['status']=='confirmed' and (H/'live_accounting/ledger.json').exists():
+  from .verify_live import verify_live
+  result.update(verify_live(root))
  print(json.dumps(result))
  # Audit every new recorder fixture, including failed resets with no usable boundaries.
  runtime_records=0

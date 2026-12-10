@@ -1,0 +1,45 @@
+"""Raw supplement audit; student training-interface admission remains Agent 3's responsibility."""
+import json
+import numpy as np
+from pathlib import Path
+from .record import H,ROOT,OUT,digest
+from .verify import check,lines,validate_record,validate_windows
+
+def verify_live(root):
+    r=json.loads((H/'registration.json').read_text(encoding='utf8'))
+    check(r['status']=='confirmed' and r['actual_limits']==dict(reset_attempts=24,teacher_macro_decisions=48000,wall_seconds=28800,concurrency=1),'confirmed actual budget')
+    ledger=json.loads((H/'live_accounting/ledger.json').read_text(encoding='utf8'))
+    check(not (H/'live_accounting/active.lock').exists(),'collection still active; final audit requires closed recorder')
+    check(len(ledger['attempts'])<=24 and ledger['reserved_macros']<=48000,'actual budget exceeded')
+    check(sum(a['reserved_macros'] for a in ledger['attempts'].values())==ledger['reserved_macros'],'macro ledger sum')
+    check(all(a.get('ended') is not None for a in ledger['attempts'].values()),'unfinished attempt')
+    plan={p['seed']:p for p in lines(root/'collection_plan.jsonl')}
+    episodes=lines(root/'episodes.jsonl');windows=lines(root/'windows.jsonl')
+    check({e['episode_id'] for e in episodes}==set(ledger['attempts']),'episode/attempt census mismatch')
+    ann={};seen={};n=0
+    for ep in episodes:
+        p=plan[ep['seed']];check(ep['split']==p['split'] and ep['world_id']==p['world_id'],'episode side mismatch')
+        check(seen.setdefault(ep['world_id'],ep['split'])==ep['split'],'cross-side world')
+        folder=(ROOT/ep['replay']).parent;m=json.loads((folder/'trace.json').read_text(encoding='utf8'))
+        a=ledger['attempts'][ep['episode_id']]
+        check(a['reserved_macros']>=len(m['actions'])+len(m['pending_dispatch']),'unreserved action')
+        check(a['completed_macros']==len(m['actions']),'completed macro count')
+        for f in json.loads((folder/'recording_manifest.json').read_text(encoding='utf8'))['files']:
+            q=folder/f['path'];check(q.stat().st_size==f['size_bytes'] and digest(q)==f['sha256'],'raw recording SHA')
+        for rel,sha in m['source_hashes'].items():check(digest(folder/'source_snapshot'/rel)==sha,'source snapshot SHA')
+        if not ep['has_initial_boundary']:
+            check(not m['actions'],'action without reset observation');continue
+        d,b,m=validate_record(folder);n+=len(d['labels']);ann[ep['source']]=m['actions']
+        check(not any(float(x) for x in m['trace'][0]['standard']['inventory'].values()),'nonempty starting inventory')
+        for t in m['trace'][1:]:
+            check(t['clock']=='survival_steps' and t['base_info']['survival_steps']==t['ticks'],'unmeasured game clock')
+        for w in [w for w in windows if w['source']==ep['source']]:
+            check(w['world_id']==ep['world_id'] and w['split']==ep['split'],'window source identity')
+            check(w['source_sha256']==digest(folder/'actions.npz'),'window source SHA')
+    validate_windows(windows,ann)
+    for side in ('train','validation'):
+        expected=sorted({w['source'] for w in windows if w['split']==side})
+        check((root/(side+'.txt')).read_text(encoding='utf8').splitlines()==expected,'candidate file list mismatch')
+    return dict(status='raw_supplement_audit_passed_coverage_separate',real_resets=len(ledger['attempts']),
+                charged_macros=ledger['reserved_macros'],completed_actions=n,candidate_windows=len(windows),
+                agent3_admission='pending',all_requirements_met=False)
