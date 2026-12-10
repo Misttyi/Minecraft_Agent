@@ -12,7 +12,7 @@ cooked_rabbit,validation,0,0,0,0,0,0,confirmed_by_hand_species_food_deltas
 beef,train,0,0,0,0,0,0,confirmed_by_hand_species_food_deltas
 beef,validation,0,0,0,0,0,0,confirmed_by_hand_species_food_deltas
 porkchop,train,0,0,0,0,0,0,confirmed_by_hand_species_food_deltas
-porkchop,validation,0,0,0,0,0,0,confirmed_by_hand_species_food_deltas
+porkchop,validation,3,4,4,1,2,325,confirmed_by_hand_species_food_deltas
 mutton,train,0,0,0,0,0,0,confirmed_by_hand_species_food_deltas
 mutton,validation,0,0,0,0,0,0,confirmed_by_hand_species_food_deltas
 chicken,train,0,0,0,0,0,0,confirmed_by_hand_species_food_deltas

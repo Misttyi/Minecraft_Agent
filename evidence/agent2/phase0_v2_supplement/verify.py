@@ -109,11 +109,11 @@ def main(root):
   check(all(a['eligibility']=='diagnostic' for a in recorded['actions']),'mock candidate')
   runtime_records+=1
  print(json.dumps(dict(runtime_mock_records_verified=runtime_records)))
- if (H/'revision3_mock/recording_manifest.json').exists():
-  _,_,revision_mock=validate_record(H/'revision3_mock')
+ for revision_manifest in sorted(H.glob('revision*_mock/recording_manifest.json')):
+  _,_,revision_mock=validate_record(revision_manifest.parent)
   check(revision_mock['kind']=='mock' and revision_mock['split']=='diagnostic','revision mock side')
   check(all(a['eligibility']=='diagnostic' for a in revision_mock['actions']),'revision mock candidate')
-  print(json.dumps(dict(revision3_mock_actions_verified=len(revision_mock['actions']))))
+  print(json.dumps(dict(revision_mock=revision_manifest.parent.name,actions_verified=len(revision_mock['actions']))))
  manifest=root/'package_manifest.json'
  if manifest.exists():
   from .manifest import verify

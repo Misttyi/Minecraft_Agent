@@ -1,12 +1,16 @@
 """Synthetic event rejection fixtures, separate from real coverage."""
 import copy,unittest
-from .analyze import factual_events,hunt_attempts,candidate_runs
+from .analyze import factual_events,hunt_attempts,candidate_runs,tick_exposure
 from mc_rl.features import snapshot
 
 def boundary(food=15,hand='rabbit',rabbit=2,tick=0):
  s=snapshot(dict(life_stats={'food':food},equipped_items={'mainhand':{'type':hand}},inventory={'rabbit':rabbit}))
  return dict(state=s,ticks=tick,diagnostic={'priv':{},'packet':{}})
 class EventTests(unittest.TestCase):
+ def test_macro_crossing_time_bin_is_split_at_exact_boundary(self):
+  self.assertEqual(tick_exposure(8992,9008),{'before9000':8,'9000_to_dusk':8,'dusk':0,'night':0})
+  self.assertEqual(sum(tick_exposure(10792,13008).values()),2216)
+  self.assertEqual(tick_exposure(12992,13008)['night'],8)
  def test_meal_requires_matching_species_hand_and_food_gain(self):
   a=boundary();b=boundary(food=18,rabbit=1,tick=40)
   m=dict(trace=[a,b],actions=[dict(macro='eat')])

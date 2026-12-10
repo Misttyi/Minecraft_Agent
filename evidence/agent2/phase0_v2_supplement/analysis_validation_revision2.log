@@ -1,0 +1,12 @@
+Initial offline fixture syntax error (numeric keyword9000_to_dusk) corrected before validation; no real recorder changed.
+test_candidate_runs_exclude_teacher_uncertain_and_setup (evidence.agent2.phase0_v2_supplement.test_analysis.EventTests.test_candidate_runs_exclude_teacher_uncertain_and_setup) ... ok
+test_hunt_full_fact_chain_is_not_student_admission (evidence.agent2.phase0_v2_supplement.test_analysis.EventTests.test_hunt_full_fact_chain_is_not_student_admission) ... ok
+test_macro_crossing_time_bin_is_split_at_exact_boundary (evidence.agent2.phase0_v2_supplement.test_analysis.EventTests.test_macro_crossing_time_bin_is_split_at_exact_boundary) ... ok
+test_meal_requires_matching_species_hand_and_food_gain (evidence.agent2.phase0_v2_supplement.test_analysis.EventTests.test_meal_requires_matching_species_hand_and_food_gain) ... ok
+test_smelting_does_not_become_pickup (evidence.agent2.phase0_v2_supplement.test_analysis.EventTests.test_smelting_does_not_become_pickup) ... ok
+test_swing_and_disappearance_are_not_a_confirmed_hit (evidence.agent2.phase0_v2_supplement.test_analysis.EventTests.test_swing_and_disappearance_are_not_a_confirmed_hit) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.003s
+
+OK

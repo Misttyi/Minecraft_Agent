@@ -12,6 +12,12 @@ SPECIES=dict(zip(ANIMALS,MEAT_DROPS))
 def dump_rows(p,rows):p.write_text(''.join(json.dumps(r,ensure_ascii=False,allow_nan=False)+'\n' for r in rows),encoding='utf8')
 def rel(p):return p.relative_to(ROOT).as_posix()
 def read(p):return json.loads(p.read_text(encoding='utf8'))
+
+def tick_exposure(before,after):
+    if not 0<=before<=after:raise ValueError('invalid measured tick interval')
+    return {name:max(0,min(after,hi)-max(before,lo)) for name,lo,hi in (
+        ('before9000',0,9000),('9000_to_dusk',9000,10800),
+        ('dusk',10800,13000),('night',13000,float('inf')))}
 def bodies(t):
     return {str(e['id']):e for e in t.get('diagnostic',{}).get('packet',{}).get('entities',[])
             if e.get('id') and e.get('name') in ANIMALS and e.get('life') is not None}
@@ -114,8 +120,7 @@ def main():
         episodes.append(ep)
         if not m['has_initial_boundary']:continue
         for a in m['actions']:
-            tick=a['tick_before'];name='before9000' if tick<9000 else '9000_to_dusk' if tick<10800 else 'dusk' if tick<13000 else 'night'
-            tick_bins[name]+=a['tick_after']-a['tick_before']
+            for name,ticks in tick_exposure(a['tick_before'],a['tick_after']).items():tick_bins[name]+=ticks
         facts=factual_events(m)
         common=dict(episode_id=folder.name,source=source,replay=ep['replay'],seed=m['seed'],world_id=m['world_id'],split=m['split'],task=m['task'])
         events_all.extend(dict(common,**e) for e in facts)

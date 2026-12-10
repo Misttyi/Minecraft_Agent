@@ -1,0 +1,4 @@
+2026-12-10 Asia/Shanghai
+Observed unittest test_controller_revision4 -v: 6 tests passed, exit0; includes replay of every low-air/live boundary from real004 reproducing old chopping and rejecting it in revision4.
+New isolated Capture mock: {"actions": 32, "boundaries": 33, "pending": 0, "real_resets": 0}
+validate_record passed all SHA/67-vector/33-mask/N+1 checks. Active controller unchanged during fixture creation.
