@@ -12,3 +12,7 @@ runs/demo/phase0_v2_supplement/candidates/003_720102_001006_001008.npz
 runs/demo/phase0_v2_supplement/candidates/003_720102_001090_001094.npz
 runs/demo/phase0_v2_supplement/candidates/003_720102_001118_001119.npz
 runs/demo/phase0_v2_supplement/candidates/003_720102_001120_001122.npz
+runs/demo/phase0_v2_supplement/candidates/006_720105_000733_000737.npz
+runs/demo/phase0_v2_supplement/candidates/006_720105_000887_000890.npz
+runs/demo/phase0_v2_supplement/candidates/009_720108_000814_000818.npz
+runs/demo/phase0_v2_supplement/candidates/009_720108_000880_000883.npz

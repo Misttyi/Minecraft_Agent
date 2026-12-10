@@ -9,13 +9,13 @@ cooked_chicken,train,0,0,0,0,0,0,confirmed_by_hand_species_food_deltas
 cooked_chicken,validation,0,0,0,0,0,0,confirmed_by_hand_species_food_deltas
 cooked_rabbit,train,0,0,0,0,0,0,confirmed_by_hand_species_food_deltas
 cooked_rabbit,validation,0,0,0,0,0,0,confirmed_by_hand_species_food_deltas
-beef,train,0,0,0,0,0,0,confirmed_by_hand_species_food_deltas
-beef,validation,0,0,0,0,0,0,confirmed_by_hand_species_food_deltas
+beef,train,1,2,2,1,2,445,confirmed_by_hand_species_food_deltas
+beef,validation,1,2,2,1,2,75,confirmed_by_hand_species_food_deltas
 porkchop,train,0,0,0,0,0,0,confirmed_by_hand_species_food_deltas
 porkchop,validation,3,4,4,1,2,325,confirmed_by_hand_species_food_deltas
 mutton,train,0,0,0,0,0,0,confirmed_by_hand_species_food_deltas
-mutton,validation,0,0,0,0,0,0,confirmed_by_hand_species_food_deltas
-chicken,train,0,0,0,0,0,0,confirmed_by_hand_species_food_deltas
+mutton,validation,1,2,2,1,2,0,confirmed_by_hand_species_food_deltas
+chicken,train,2,2,2,1,2,0,confirmed_by_hand_species_food_deltas
 chicken,validation,0,0,0,0,0,0,confirmed_by_hand_species_food_deltas
 rabbit,train,0,0,0,0,0,0,confirmed_by_hand_species_food_deltas
 rabbit,validation,0,0,0,0,0,0,confirmed_by_hand_species_food_deltas

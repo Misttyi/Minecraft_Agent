@@ -22,6 +22,8 @@ def main():
         charged_macros=ledger['reserved_macros'],wall_seconds=round(time.time()-ledger['started']),
         completed_boundaries=len(rows),latest={k:last.get(k) for k in ('ticks','food','life','meat','wooden_sword','x','y','z')},
         minimum_food=min((x['food'] for x in rows),default=None),
+        seen_species=sorted({e['species'] for e in facts if e['event']=='teacher_entity_presence'}),
+        resources={k:last.get('state',{}).get(k) for k in ('log','planks','wooden_pickaxe','crafting_table','cobblestone','furnace','cooked','hand','sealed')},
         recent_macros=dict(Counter(x['macro'] for x in actions[-100:])),
         factual_outcome_counts=dict(Counter(e['event'] for e in outcomes)),recent_factual_outcomes=outcomes[-6:],
         provisional_complete_chains=[h for h in hunts if h['complete_fact_chain']],
