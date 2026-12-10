@@ -1,84 +1,108 @@
-# 2026-12-11：恢复未完成补采（进行中）
+# Phase 0 V2：恢复补采后的 2 号交付
 
-负责人已恢复上次缩减的部分。旧16局原件、初标和上次验收结果直接复用；仅追加原计划未运行的8个世界。总预算恢复24次启动/48000宏/8小时/单实例，原始计时不清零。详见evidence/agent2/phase0_v2_supplement/restoration/。当前新增包尚未关闭，最终合并散列待补采完成后生成。
+真实采集已关闭。旧16局未重采、未重标，旧 Manager 反向签收和已通过的准备工作直接复用；本次仅追加此前缩减掉的原计划世界。原始数据合包校验与覆盖达标分开判断，最终验收及发布 SHA 见页尾外部收据。
 
-以下是上次已交付包的历史收据；其中“不再启动”和90分钟期限仅描述已结束的上一轮。其原件副本位于restoration/baseline/handoff.md。
+**最低覆盖目标：尚未全部达到。** 严格连续窗口签收为训练 1/2 个世界、验证 4/1 个世界。缺少规范装备→进食链的肉类：cooked_beef, cooked_porkchop, cooked_chicken, cooked_rabbit, rabbit。
 
----
+基线 `3add573f62ec1aad576012ef38c02cc73bac0edb`；分支 `agent2/phase0-v2-supplement`。可写范围仅两个补采目录和本 handoff，官方代码、宏动作、训练接口未修改。学生决策与参数更新均为0。
 
-# Phase 0 V2：2号补采原始包交付
+## 预算与复用
 
-本轮采集已关闭，按负责人缩减后的预算交付已取得证据及缺口。**覆盖目标未全部达成，不能据此宣布Phase 0 V2全面通过。** 原始包全量校验已通过：16局、15,394完整动作及513候选窗口通过源散列、N+1对齐、前mask和世界分侧检查；7个反例全部被拒绝，11份runtime mock及8份修订mock通过。最终清单核验结果见下方收据。3号的训练接口适配、准入和版本冻结仍待签收；本包没有学生训练或参数更新。
+负责人先批准24次/48000宏/8小时/单实例，后缩减到16次，再明确恢复缩减部分。恢复登记时间：北京时间 2026-12-11 00:38:07；首次时钟始终为 2026-12-10 20:35:59，原累计截止 2026-12-11 04:35:59，包含局间等待和此前交付间隔，未另开8小时。
 
-原始负载提交：`5f0e5feab30cfff4768ef868db9d166b9d6ec07c`（已推送并从远端回读确认）。包SHA-256：`20e329b35b9f5ca5e3b18b16c427747637b188127b5049affcf3eb3304c2b0dd`。此handoff是负载外收据，不参与包散列，避免循环引用。
+本次新增 8 次启动、10,421 次预扣宏决策；旧16局的15,404次消耗未清零。未运行种子的分侧保持原样，8个新增世界均使用官方survive_day。最后6局单局上限从1200秒分配为1500秒，仍受原全局截止约束。
 
-基线为 `3add573f62ec1aad576012ef38c02cc73bac0edb`，分支 `agent2/phase0-v2-supplement`；独立checkout为 `C:/Users/weixi/.codex/worktrees/agent2-phase0-v2/Minecraft_Agent`。仅写入任务书指定的两个补采目录及本文件。运行入口与官方代码未改，具体源版本见 [source_versions.json](../evidence/agent2/phase0_v2_supplement/source_versions.json) 和逐局source_snapshot。
-
-## 实际额度与提前收尾
-
-负责人先批准24次启动、48,000宏决策、8小时、单实例，后要求减少后续局数并将剩余工作控制在90分钟以内。缩减登记提交 `843a35b07ab4b127744c552a97ec65687053a270`：总启动上限16、宏决策32,000、从首次启动累计12,662秒、单实例；原始计时及已用预算未清零。原24世界计划作为历史原件不改，实际最后四局仅选其已分侧的720112、720113、720118、720123，没有另加种子或重试。
-
-| 项目 | 已用 | 实际上限 | 未用 |
+| 项目 | 已用 | 总上限 | 未用 |
 | --- | ---: | ---: | ---: |
-| 启动/reset尝试 | 16 | 16 | 0 |
-| 预扣宏决策 | 15,404 | 32,000 | 16,596 |
-| 采集累计墙钟（含局间等待、至最后封存） | 11,330.076秒 | 12,662秒 | 1,331.924秒 |
+| 启动/reset | 24 | 24 | 0 |
+| 预扣宏决策 | 25,825 | 48,000 | 22,175 |
+| 至末局封存的累计墙钟/秒 | 26021.732 | 28,800 | 2778.268 |
 | 并发实例 | 1 | 1 | — |
-| 学生决策/参数更新 | 0/0 | 不执行 | — |
 
-缩减请求登记于北京时间2026-12-10 23:02:01，最后一局封存于23:44:49，**缩减后真实采集及封存耗时42.8分钟**。原始包验收、清单及发布另计在本次90分钟交付期限内，截止2026-12-11 00:32。实际交付时间见最终收据。已到16次启动上限，不再采集；有剩余宏额度不表示已获准另开世界。
+原件包含 25,811 个完整宏动作、14 个未完成调度、6 个原始.tmp片段。已返回物理子步骤比完整边界多观测 96 游戏刻，单列核对，不估算未返回步骤。失败、筛查和受控窗口关闭都不返还预算。
 
-总账见 [ledger.json](../evidence/agent2/phase0_v2_supplement/live_accounting/ledger.json)，变更原文、前版注册/账本、历史额度和核对记录均保留。每局提前结束有window_close记录，底层KeyboardInterrupt是受控收尾记录，不能当成成功。原件包括15,394个完整动作、10个未完成调度、3个原始.tmp片段；另有32个已返回子步骤游戏刻超出最后完整宏边界，单列核对，未估算未返回步骤。失败、筛查和中断不退还额度。
+旧负载提交 `5f0e5feab30cfff4768ef868db9d166b9d6ec07c`，旧收据 `ca2ca7d89d594a358309dde6d0f114d8b8813316`，旧包 SHA-256 `20e329b35b9f5ca5e3b18b16c427747637b188127b5049affcf3eb3304c2b0dd`。历史收据及旧清单在 `evidence/agent2/phase0_v2_supplement/restoration/baseline/`。最终校验核对旧16局文件集合及散列未变。
 
-## 成果与缺口
+## 本次新增世界
 
-16个独立世界：14个survive_day、1个hunt、1个eat；训练11、验证5，同世界全部窗口继承既定侧。保留49次自然低饥饿狩猎尝试。严格连续窗口复核后，完整链为**训练1/2世界、验证3/1世界**。
+| 世界 | 侧 | 完整动作/预扣 | 最后游戏刻 | 结束状态 |
+| --- | --- | ---: | ---: | --- |
+| 017_720115 | train | 1450/1450 | 15416 | wall_timeout |
+| 018_720116 | train | 879/880 | 10160 | wall_timeout |
+| 019_720114 | validation | 1414/1414 | 14712 | episode_end |
+| 020_720117 | validation | 1361/1361 | 16336 | KeyboardInterrupt() |
+| 021_720119 | train | 680/681 | 6208 | KeyboardInterrupt() |
+| 022_720120 | validation | 1795/1795 | 17018 | episode_end |
+| 023_720121 | train | 1179/1180 | 15976 | KeyboardInterrupt() |
+| 024_720122 | train | 1659/1660 | 16896 | wall_timeout |
 
-| 世界/侧 | 物种 | 狩猎动作区间 `[start,stop)` | 首次find前态 |
-| --- | --- | --- | --- |
-| 010_720109 / train | Cow | [1022,1056) | tick11376，food13，十肉为0 |
-| 003_720102 / validation | Pig | [640,677) | tick7688，food14，十肉为0 |
-| 006_720105 / validation | Cow | [733,782) | tick8472，food15，十肉为0 |
-| 009_720108 / validation | Sheep | [814,880) | tick9352，food15，十肉为0 |
+每局原始状态保留：KeyboardInterrupt表示有明确理由的受控窗口收尾；wall_timeout表示监督截止，不改写成成功。017的worker报告episode_end且末态生命0，监督器在关闭阶段记录wall_timeout，两种原始记录均保留；024末态生命1，不能记作死亡。逐局source_snapshot说明实际控制器。
 
-连续回放均包含触发前边界及结果后态，逐帧签收及源散列见 [manual_chain_reviews.jsonl](../evidence/agent2/phase0_v2_supplement/manual_chain_reviews.jsonl)。Cow/Pig的同宏命中与入包分别记事实、保留一个strike主标签；以上三条对应独立pickup标签为0，Sheep链为4。005 Chicken与008 Cow在抢占后恢复并拾肉，不拼接计作未中断完整链。013有Pig命中但未入包；014多次低饥饿搜索超时，均保留失败。
+## 事实与连续复核
 
-五种动物按独立世界统计，表内为“确证命中世界数 / 对应生肉入包世界数”，不是仅看见或挥击次数：
+真实世界分母：24，其中survive_day 22、hunt 1、eat 1；训练 16、验证 8。自然低饥饿狩猎尝试 113 次；food≤5触发 0 次，详见events.jsonl/gaps.json。候选窗口 612，实际进食 16 次，显式装备→进食链 15 条。
+
+| 已签收世界 | 物种 | 连续动作区间 | 触发food |
+| --- | --- | --- | ---: |
+| 003_720102 / validation | Pig | [640,677) | 14 |
+| 006_720105 / validation | Cow | [733,782) | 15 |
+| 009_720108 / validation | Sheep | [814,880) | 15 |
+| 010_720109 / train | Cow | [1022,1056) | 13 |
+| 020_720117 / validation | Chicken | [762,815) | 15 |
+
+连续帧复核与散列见manual_chain_reviews.jsonl；进食见manual_meal_reviews.jsonl；回放索引见replay_index.jsonl。画面外坐标、网格、射线和对象ID仅在诊断侧，teacher_only/uncertain/setup不进入学生候选。后来入画不倒推前行动作可见。抢占后恢复不拼接成未中断链。
+
+五动物表内数字为“确证命中世界数 / 对应肉入包世界数”，不是挥击或仅看见次数。
 
 | 物种 | 训练 | 验证 |
 | --- | ---: | ---: |
 | Cow | 2 / 2 | 1 / 1 |
-| Pig | 1 / 0 | 1 / 1 |
-| Sheep | 0 / 0 | 1 / 1 |
-| Chicken | 1 / 1 | 0 / 0 |
+| Pig | 2 / 0 | 1 / 1 |
+| Sheep | 1 / 1 | 1 / 1 |
+| Chicken | 1 / 1 | 1 / 1 |
 | Rabbit | 0 / 0 | 0 / 1 |
 
-016的action306是turn_right_big，rabbit库存0→1，food保持20；之前没有attack动作。它证明拾取兔肉，**不证明代理击杀Rabbit**，掉落物产生原因未知。285..308的24个连续边界已查看，64×64画面不能可靠辨认该微小掉落物，事实依据为标准库存及独立诊断。见 [manual_event_reviews.jsonl](../evidence/agent2/phase0_v2_supplement/manual_event_reviews.jsonl) 和对应连续回放。015为目标缺失失败。旧牛猪索引保留在legacy_hunt_index.jsonl，不冒计新版世界数。
+十种肉表为“实际进食次数 / 显式equip_meat→eat链数”。实际吃下但缺显式装备的010熟牛肉仍不充当规范链；016兔肉拾取前没有任何攻击，仍不充当兔命中。
 
-十种肉共有14次真实吃下，其中13条有显式equip_meat→eat，覆盖beef、porkchop、mutton、chicken四种生肉。**仍缺rabbit及全部五种熟肉的显式装备→进食链**，20个“品种×侧”组合中缺15个。010 action1132确实吃下熟牛肉，food13→20、cooked_beef1→0，但smelt直接改变主手，没有equip_meat宏，因此只计实际吃下，不补写装备标签。016未吃下兔肉：烹饪窗口到期且后续恢复仍food20。满饱食持肉和使用动作不计成功。详见 [meal_coverage.csv](../evidence/agent2/phase0_v2_supplement/meal_coverage.csv)。
+| 肉类 | 训练 | 验证 |
+| --- | ---: | ---: |
+| cooked_beef | 1 / 0 | 0 / 0 |
+| cooked_porkchop | 0 / 0 | 0 / 0 |
+| cooked_mutton | 1 / 1 | 0 / 0 |
+| cooked_chicken | 0 / 0 | 0 / 0 |
+| cooked_rabbit | 0 / 0 | 0 / 0 |
+| beef | 3 / 3 | 2 / 2 |
+| porkchop | 0 / 0 | 4 / 4 |
+| mutton | 0 / 0 | 2 / 2 |
+| chicken | 2 / 2 | 1 / 1 |
+| rabbit | 0 / 0 | 0 / 0 |
 
-训练4个、验证2个世界有新版挖掘/封顶尝试；6次封顶中3次具备材料消耗与同一顶格air→solid证据，分属训练2、验证1世界。005宏级dirt净变化为0，子步骤证明同宏存在拾取后放置，证据原样保留。没有自然food≤5触发，不用构造数据补齐。游戏刻分布：9000前124,753；9000..12000为28,960；12000..13000为7,328；13000后13,523。详见 [gaps.json](../evidence/agent2/phase0_v2_supplement/gaps.json)、hunt_coverage.csv、seal_placement_evidence.jsonl。
+缺失肉类×分侧组合 13/20，详见meal_coverage.csv。挖掘/封顶尝试覆盖训练 5 个世界、验证 3 个世界，其中确证封顶分别为 2 和 1 个世界。物理子步骤材料变化及顶格证据见seal_placement_evidence.jsonl。
 
-## 可复验包与准入边界
+## 入口、修订与签收边界
 
-原始录制保留64×64 RGB、67维向量、33位动作前mask；N个完整动作对应N+1边界，标准库存、主手、生命、food及实测survival_steps可回读。513个候选窗口是原件按行切片；teacher_only、uncertain、setup和纯诊断均隔离。实体位置、射线、ID/血量、网格只能用于教师决策标记和事实核对，不能冒充视觉输入或用动作后入画追认动作前可见。
+runtime保持原提交4607ded及SHA a82485e1f3c500679c642b04f1b2a7066c86bd9b69e4b73412ea1b5d86ec4220。017使用R11；018–019使用R12；020使用R13；021起使用R14。R11补烹饪/显式装备时序，R12补已收集资源后的工具收尾，R13改为四原木即开始制具，R14清除竖井中与玩家身体冲突的放置障碍。仅在已关闭世界边界启用，每版保留检查日志、隔离32/33 mock及源码快照。R13记录中继承的旧理由文字另有correction文件，实际代码和SHA未变。
 
-候选入口：[train.txt](../runs/demo/phase0_v2_supplement/train.txt)、[validation.txt](../runs/demo/phase0_v2_supplement/validation.txt)；完整世界与行区间见episodes.jsonl、windows.jsonl。16个代表性连续HTML回放见 [replay_index.jsonl](../evidence/agent2/phase0_v2_supplement/replay_index.jsonl)，包含成功、失败、未完成宏、熟牛肉缺装备、兔肉拾取及随后烹饪/进食失败。原始整局和末帧均保留，回放只是索引。
+旧Manager ae1911ddc8b14e4c5551777c4812644acf266bb7已审阅、有异议，原36项检查直接复用：9000刻狩猎截止会漏真实晚期饥饿；旧四肉词表/进展判定不覆盖V2兔与熟肉；61→67维及老师诊断边界必须由3号处理。具体例证见manager_review.md。
 
-验收命令（repo根目录）：
+023 Sheep 的同对象命中、羊肉入包与熟羊肉显式进食成立，但全部track标注帧未能可靠辨认目标，故不计入严格完整链；原件及全部追踪帧拼图保留。R15导航修订在离线复现时失败，已拒绝启用，仅作为诊断保留，剩余世界仍用R14。
 
-```text
-python -B -m evidence.agent2.phase0_v2_supplement.verify --root runs/demo/phase0_v2_supplement
-```
+3号仍负责字段映射、掩码重算、准入和版本冻结，本包不替代签收。额度停止后交付已通过部分及缺口，不用mock、挥击、对象消失或满饱食持肉代替成功。
 
-原始校验结果见validation.log；首次Windows复跑因默认GBK读取中文预算失败，已改为显式UTF-8，错误日志保留，不修改录制内容。最终清单在校验日志冻结后生成，再独立执行manifest验收。整包散列对两负载目录的逐文件记录按repo相对POSIX路径排序，以UTF-8 JSON、sort_keys=true、ensure_ascii=false、separators=(',',':')、allow_nan=false计算SHA-256。排除清单自身、pycache及负载外本handoff；原始.tmp也包含散列。历史准备清单另存historical_preparation_package_manifest.json，不与本轮最终清单混用。两个负载目录各自的.gitattributes禁止Git换行转换，保证Windows/Linux检出保留证据字节。
+复验：`python -B -m evidence.agent2.phase0_v2_supplement.verify --root runs/demo/phase0_v2_supplement`。清单对两个补采目录按repo相对路径排序，UTF-8 JSON、sort_keys=true、ensure_ascii=false、separators=(",",":"),allow_nan=false；排除清单自身、pycache和负载外handoff收据。原始.tmp包含在文件散列中。
 
-旧Manager `ae1911ddc8b14e4c5551777c4812644acf266bb7`反向签收结论：**已审阅 / 对直接用于V2有异议**。36项原离线测试通过；旧9000刻狩猎截止、四肉词表、rabbit装备进展误判、61→67维接口边界及老师证据边界均有具体复现，见 [manager_review.md](../evidence/agent2/phase0_v2_supplement/manager_review.md)。本包未改课程评测、宏动作、观测定义、训练接口、旧数据或权重。由3号完成字段映射、掩码重算、数据试读/签收、训练准入及最终版本冻结；本原始包通过校验不代替这些步骤。
+## 最终外部收据
 
-## 最终验收与远端收据
+负载提交：[5c4c88e389e727dff3a599258a6d3ed7d6f6c539](https://github.com/Misttyi/Minecraft_Agent/commit/5c4c88e389e727dff3a599258a6d3ed7d6f6c539)，已推送并在发布时从远端回读确认分支头一致。本文件是负载外收据，不参与包散列。
 
-最终封存后再次执行任务书完整命令 `python -B -m evidence.agent2.phase0_v2_supplement.verify --root runs/demo/phase0_v2_supplement`，退出码0；原件、7个反例、11份runtime mock、8份修订mock和最终package_manifest全部通过。终态为 `raw_supplement_audit_passed_coverage_separate`、`package_verified=true`，`all_requirements_met=false`，`agent3_admission=pending`。该次最终输出作为本负载外收据记录，不修改已封存的validation.log或包字节。
+包 SHA-256：`6aac3f4ec334dce6ece5d22816ab2ca76ea4925d6b8d42c02c7fcbb74968e2fb`。
 
-清单包含77,769个文件，清单列出字节合计1,344,549,897。规范化清单记录SHA-256：`20e329b35b9f5ca5e3b18b16c427747637b188127b5049affcf3eb3304c2b0dd`。负载提交：[5f0e5feab30cfff4768ef868db9d166b9d6ec07c](https://github.com/Misttyi/Minecraft_Agent/commit/5f0e5feab30cfff4768ef868db9d166b9d6ec07c)；远端分支 `agent2/phase0-v2-supplement` 已回读为该提交。Git提交中的清单、中文注册文件和最后一局原始trace字节也已与通过核验的工作区原件比对一致。
+最终清单包含 **128,145 个负载文件、2,314,757,419 字节**，另加清单自身。Git 索引中的两目录文件集合与清单完全一致。路径明确使用区分大小写的 repo 相对 POSIX 字符串、Unicode 码点排序，Windows/POSIX 路径检查一致。此前未发布的 Windows 默认排序试算 SHA 已作废，不能用作本次交付标识；旧16局历史包清单保持原样。
 
-负载远端回读确认时间：**2026-12-11T00:00:53+08:00**，距负责人缩减要求登记 **58.9分钟**，早于90分钟期限。本收据作为随后独立提交发布，不属于该负载散列。当前真实采集已终止，不再启动游戏。
+任务书要求的全量 `verify` 返回0：24局、25,811个完整动作、612个候选窗口通过原件SHA、N+1对齐、前mask、切片边界及世界分侧检查，旧16局文件集合/散列及总账记录未变。7个负例全部被拒绝；15份runtime mock及8份历史修订mock通过复核。最终清单重新逐文件核验通过，确认同一包SHA。两把录制锁均已释放，任务所属worker为0。
+
+本次恢复执行8个此前未运行世界，新增10,421次预扣宏决策。总计24/24次启动、25,825/48,000次宏决策；至末局封存累计7小时13分42秒，仍在原始8小时内。保留14个未完成调度、6个原始残片和96个额外已返回游戏刻；不退款、不估算未返回步骤。
+
+**交接结论：原始包验收通过，覆盖目标未全达成，3号准入待签收。** 新增可签收的验证侧Chicken链、实际生鸡肉进食、训练侧Sheep命中/拾取与熟羊肉规范进食；仍缺1个训练世界严格完整链、Rabbit确证命中，以及cooked_beef、cooked_porkchop、cooked_chicken、cooked_rabbit、rabbit的规范装备→进食链。023追踪画面不充分，已明确拒绝计入严格目标；保留所有事实及失败证据。
+
+负载发布及收据整理时间：北京时间 2026-12-11 04:11:33。收据独立提交后再回读最终分支SHA。
