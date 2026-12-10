@@ -1,0 +1,50 @@
+$ python -m evidence.agent2.phase0.verify --root runs/demo/phase0_v1
+python: Error while finding module specification for 'evidence.agent2.phase0.verify' (ModuleNotFoundError: No module named 'evidence.agent2.phase0')
+exit=1
+
+$ python -m evidence.agent2.dagger01.verify
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "evidence\agent2\dagger01\verify.py", line 10, in <module>
+    from mc_rl.imitation import load_demos
+  File "mc_rl\imitation.py", line 13, in <module>
+    import torch
+ModuleNotFoundError: No module named 'torch'
+exit=1
+
+$ python -m runs.bc.phase0_manager.check_history
+train: 65 files, 10900 actions, 26 worlds, widths={(61, 33): 65}
+  manifest SHA-256 c1405a5c06402b14395e4c462fdaf09df72f2bb9e40bc44b689e3b0a35e4aa28
+validation: 38 files, 4965 actions, 14 worlds, widths={(61, 33): 38}
+  manifest SHA-256 42dd1a2cfbe59e21d67e84a88adba6abdf8e2cc22a3bc29c80d2498a0b07058b
+samples.jsonl SHA-256 58599d9dfec2f455b206fc8061c90a9332d143c8fb1e1aed82d7296079dd40d0
+3958_obstacle train checked original rows [3,41)
+3958_obstacle train checked original rows [45,72)
+3958_obstacle train checked original rows [76,79)
+3958_obstacle: source SHA-256 0e0ca06776c73164764907f95ee724fd5ca9ef4b3f393dfe998862d2386c7a5c
+  row=19 step=64 ticks=1088->1096 action=15(craft_planks) log 4->3, planks 4->8, stick 0->0, crafting_table 0->0
+  row=24 step=69 ticks=1208->1216 action=15(craft_planks) log 4->3, planks 8->12, stick 0->0, crafting_table 0->0
+  row=25 step=70 ticks=1216->1224 action=16(craft_stick) log 3->3, planks 12->10, stick 0->4, crafting_table 0->0
+  row=26 step=71 ticks=1224->1232 action=17(craft_table) log 3->3, planks 10->6, stick 4->4, crafting_table 0->1
+  row=None step=75 ticks=1256->1272 action=19(place_table) log 3->3, planks 6->6, stick 4->4, crafting_table 1->1
+  row=2 step=78 ticks=1288->1304 action=19(place_table) log 3->3, planks 6->6, stick 4->4, crafting_table 1->0
+3972_water train checked original rows [0,16)
+3972_water: source SHA-256 07fa0d99ea94cce4b210b51d77aa31725222e1e9066e5109af3053c840b9be42
+  row=0 step=0 ticks=0->8 action=6(turn_left_big) air 238->230, foot 7->7, ground 9->9, log 0->0
+  row=1 step=1 ticks=8->16 action=2(forward_jump) air 230->300, foot 7->7, ground 9->9, log 0->0
+  row=2 step=2 ticks=16->24 action=2(forward_jump) air 300->300, foot 7->7, ground 9->7, log 0->0
+  row=3 step=3 ticks=24->32 action=2(forward_jump) air 300->300, foot 7->7, ground 7->9, log 0->0
+  row=4 step=4 ticks=32->40 action=2(forward_jump) air 300->300, foot 7->7, ground 9->9, log 0->0
+  row=5 step=5 ticks=40->48 action=4(turn_left) air 300->300, foot 7->7, ground 9->9, log 0->0
+  row=6 step=6 ticks=48->56 action=4(turn_left) air 300->300, foot 7->7, ground 9->9, log 0->0
+  row=7 step=7 ticks=56->64 action=2(forward_jump) air 300->300, foot 7->7, ground 9->9, log 0->0
+  row=8 step=8 ticks=64->72 action=2(forward_jump) air 300->300, foot 7->1, ground 9->7, log 0->0
+  row=9 step=9 ticks=72->80 action=5(turn_right) air 300->300, foot 1->1, ground 7->7, log 0->0
+  row=10 step=10 ticks=80->88 action=5(turn_right) air 300->300, foot 1->1, ground 7->7, log 0->0
+  row=11 step=11 ticks=88->96 action=1(forward) air 300->300, foot 1->1, ground 7->9, log 0->0
+  row=12 step=12 ticks=96->104 action=1(forward) air 300->300, foot 1->1, ground 9->9, log 0->0
+  row=13 step=13 ticks=104->112 action=1(forward) air 300->300, foot 1->1, ground 9->9, log 0->0
+  row=14 step=14 ticks=112->160 action=12(chop) air 300->300, foot 1->1, ground 9->9, log 0->0
+  row=15 step=15 ticks=160->208 action=12(chop) air 300->300, foot 1->1, ground 9->9, log 0->1
+exit=0
