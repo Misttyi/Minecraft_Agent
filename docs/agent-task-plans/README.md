@@ -1,0 +1,21 @@
+# Minecraft Agent 任务安排
+
+本目录记录四人组路线 3 的分阶段任务书。当前发布 Phase 0，2 号整理与补采真实专家示范，3 号设计 Survival Manager 的高层规则。两个任务以同一份接口为准，可并行开始。
+
+| 执行者 | 本阶段任务书 | 交给下一方 |
+| --- | --- | --- |
+| 2 号 lwy | [全技能示范整理与定向补采](phase-0/agent-2.md) | 可读取的示范、逐行动作标注、覆盖与缺口 |
+| 3 号 lqr | [Survival Manager 高层规则设计](phase-0/agent-3.md) | 可执行验收的规则设计、场景和对 2 号数据的接口签收 |
+| 双方 | [Phase 0 共享接口 v1](phase-0/contract.md) | 技能与阶段、观测、动作、进展和交接判定 |
+
+## 作业及后续阶段
+
+- 课程要求在原版 MineRL 0.4.4 生存环境完成路线 3 的五项 TODO，证明学习组件有效。正式入口为 `submission.agent`，经过课程固定十种子评测，全天按 `survival_steps >= 23800` 判定。需交三基线、学习策略和消融结果、回放、看板、报告、展示和提交包。以[课程原文](../../大作业2-Minecraft.md)为准。
+- 1 号负责基线、正式评测、提交接口与打包。2 号负责老师、示范和技能证据。3 号负责 BC、DAgger、报告与看板，本次总体蓝图把 Survival Manager 设计分配给 3 号。4 号负责 PPO、DAPG、联合训练预算、消融和展示。[GitHub 四人分工](https://github.com/Misttyi/Minecraft_Agent/blob/main/handoff/team-plan.md)
+- 本轮总体蓝图先准备示范和规则，再训练技能条件化 BC 并接入 Manager；之后才从新 BC 出发，对学生实际失败且老师能救回的低层技能做定向 DAgger。统一冻结验收比较 `bc0`、新 BC + Manager 与定向 DAgger 候选，覆盖完整技能链和全天生存。路线 3 的 DAPG、消融与课程交付仍按四人分工衔接。本次发布只包含 Phase 0 执行任务。
+
+## 版本与工作目录
+
+- 文档分支 `docs/agent-task-plans` 以 GitHub [`new@aaad523`](https://github.com/Misttyi/Minecraft_Agent/tree/aaad523ede37d2563994422809f26d04d2069fc8) 为项目快照。该提交包含 2 号较新的老师和累积示范。后续任务书按 `docs/agent-task-plans/phase-N/` 放在本分支，并在本页登记任务、基线提交和共享接口版本。
+- 启动时在自己的专用 checkout 中执行 `git rev-parse --show-toplevel`、`git status --short --branch`、`git worktree list`。接下来的任务命令和产物路径均相对 repo 根。基于上述快照或此文档分支的已发布提交建立各自的执行分支，建议 `agent2/phase0-demos`、`agent3/phase0-manager-rules`。已有工作树中的未提交变更交由其所有者保留。执行产物随各自任务交付，规划分支集中维护任务书和合同。
+- 输入基准是已发布的快照和下列已标识的历史证据。同步前遇到分支、向量布局或动作映射冲突，报告具体路径和差异，继续独立可做的部分。两个 Agent 都能从本目录读到完整任务上下文。
