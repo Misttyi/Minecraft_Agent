@@ -20,7 +20,7 @@ def main():
     outcomes=[e for e in facts if e['event'] in ('confirmed_hit','pickup','actual_meal','urgent_food_trigger')]
     result=dict(attempt=key,status=attempt['status'],reset_attempts=len(ledger['attempts']),
         charged_macros=ledger['reserved_macros'],wall_seconds=round(time.time()-ledger['started']),
-        completed_boundaries=len(rows),latest={k:last.get(k) for k in ('ticks','food','life','meat','wooden_sword','x','y','z')},
+        completed_boundaries=len(rows),latest={k:last.get('state',{}).get(k,last.get(k)) for k in ('ticks','food','life','air','meat','wooden_sword','x','y','z')},
         minimum_food=min((x['food'] for x in rows),default=None),
         seen_species=sorted({e['species'] for e in facts if e['event']=='teacher_entity_presence'}),
         resources={k:last.get('state',{}).get(k) for k in ('log','planks','wooden_pickaxe','crafting_table','cobblestone','furnace','cooked','hand','sealed')},
