@@ -1,0 +1,90 @@
+[
+  {
+    "command": [
+      "C:\\Users\\weixi\\anaconda3\\python.exe",
+      "-B",
+      "-m",
+      "evidence.agent2.phase0_v2_supplement.verify",
+      "--root",
+      "runs/demo/phase0_v2_supplement"
+    ],
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "evidence/agent2/phase0_v2_supplement/validation.log"
+  },
+  {
+    "command": [
+      "C:\\Users\\weixi\\anaconda3\\python.exe",
+      "-B",
+      "-m",
+      "evidence.agent2.phase0_v2_supplement.prep_checks"
+    ],
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "evidence/agent2/phase0_v2_supplement/prep_checks.log"
+  },
+  {
+    "command": [
+      "C:\\Users\\weixi\\anaconda3\\python.exe",
+      "-B",
+      "-m",
+      "evidence.agent2.phase0_v2_supplement.record",
+      "--kind",
+      "minerl"
+    ],
+    "exit_code": 1,
+    "expected_exit_code": 1,
+    "log": "evidence/agent2/phase0_v2_supplement/real_gate.log"
+  },
+  {
+    "command": [
+      "python",
+      "-B",
+      "-m",
+      "evidence.agent2.phase0_v2_supplement.record",
+      "--kind",
+      "mock",
+      "--seed",
+      "720100",
+      "--limit",
+      "8"
+    ],
+    "exit_code": 0,
+    "log": "evidence/agent2/phase0_v2_supplement/mock.log",
+    "note": "Executed once before packaging; recorder refuses overwrite. Output retained in mock/."
+  },
+  {
+    "command": [
+      "python",
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "evidence\\agent2\\phase0_v2_supplement\\manager_source",
+      "-p",
+      "test_rules.py",
+      "-v"
+    ],
+    "environment": {
+      "PHASE0_BASELINE_ROOT": "C:\\Users\\weixi\\.codex\\worktrees\\agent2-phase0-v2\\Minecraft_Agent\\evidence\\agent2\\phase0_v2_supplement\\manager_source"
+    },
+    "exit_code": 0,
+    "tests": 36,
+    "log": "evidence/agent2/phase0_v2_supplement/manager_validation.log"
+  },
+  {
+    "command": [
+      "wsl",
+      "-d",
+      "Ubuntu-24.04",
+      "--",
+      "/home/weixi/.local/share/mc-lwy/py38/bin/python",
+      "-B",
+      "-c",
+      "Offline importlib.metadata versions, verify.main(OUT), prep_checks.main() from the checkout; no environment factory."
+    ],
+    "exit_code": 0,
+    "log": "evidence/agent2/phase0_v2_supplement/wsl_validation.log"
+  }
+]

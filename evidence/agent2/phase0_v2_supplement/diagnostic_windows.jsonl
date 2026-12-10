@@ -1,0 +1,1 @@
+{"source": "evidence/agent2/phase0_v2_supplement/mock/actions.npz", "boundaries": "evidence/agent2/phase0_v2_supplement/mock/boundaries.npz", "start": 0, "stop": 8, "kind": "mock", "split": "diagnostic", "eligibility": "diagnostic", "student_candidate": false}

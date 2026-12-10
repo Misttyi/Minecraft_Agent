@@ -1,0 +1,102 @@
+"""Validate V2 source boundaries, eligibility, split isolation and preparation artifacts."""
+import argparse,copy,json,hashlib
+from pathlib import Path
+import numpy as np
+from mc_rl.features import vectorize,MEAT_ITEMS,vector_size,snapshot
+from mc_rl.macros import MACROS,NUM_MACROS,action_mask
+from mc_rl.tasks import TASK_INDEX,TASKS
+from .record import H,ROOT,OUT,digest
+
+def check(x,msg):
+ if not x:raise ValueError(msg)
+def lines(p):return [json.loads(s) for s in p.read_text(encoding='utf8').splitlines() if s.strip()]
+def validate_windows(windows,annotations):
+ sides={}
+ for w in windows:
+  check(sides.setdefault(w['world_id'],w['split'])==w['split'],'cross-side world')
+  check(0<=w['start']<w['stop'],'window bounds')
+  aa=annotations[w['source']]
+  check(w['stop']<=len(aa),'window beyond source')
+  for i in range(w['start'],w['stop']):
+   check(aa[i]['eligibility']=='candidate' and not aa[i]['setup'],'teacher_only or uncertain or setup in student candidate')
+
+def validate_record(folder):
+ manifest=json.loads((folder/'recording_manifest.json').read_text())
+ for r in manifest['files']:
+  p=folder/r['path'];check(p.stat().st_size==r['size_bytes'] and digest(p)==r['sha256'],'recording SHA')
+ with np.load(folder/'actions.npz',allow_pickle=False) as a: data={k:a[k] for k in a.files}
+ with np.load(folder/'boundaries.npz',allow_pickle=False) as a: bounds={k:a[k] for k in a.files}
+ meta=json.loads((folder/'trace.json').read_text());validate_arrays(data,bounds,meta)
+ return data,bounds,meta
+
+def validate_arrays(d,b,m):
+ n=len(d['labels']);check(set(d)=={'pov','vec','mask','labels'},'four keys')
+ for key,shape,dtype in [('pov',(n,64,64,3),'uint8'),('vec',(n,67),'float32'),('mask',(n,33),'bool'),('labels',(n,),'int64')]:
+  check(d[key].shape==shape and d[key].dtype==np.dtype(dtype),'array shape/dtype')
+ check(np.isfinite(d['vec']).all(),'nonfinite')
+ check(((d['labels']>=0)&(d['labels']<33)).all(),'label range')
+ check(d['mask'][np.arange(n),d['labels']].all(),'masked label')
+ check(len(m['trace'])==n+1 and len(m['actions'])==n,'N+1 boundaries')
+ check(m['world_id']=='minerl:'+str(m['seed']),'world identity')
+ for k in ('pov','vec','mask'):
+  check(b[k].shape==(n+1,)+d[k].shape[1:] and b[k].dtype==d[k].dtype,'boundary shape/dtype')
+  check(np.array_equal(d[k],b[k][:-1]),'pre-frame offset')
+ for i,r in enumerate(m['trace']):
+  st=r['state'];check(all(k in st for k in MEAT_ITEMS),'missing meat inventory')
+  standard=snapshot(r['standard'])
+  for key in (*MEAT_ITEMS,'hand','life','food','air'):
+   check(standard[key]==st[key],'standard inventory/hand/life mismatch')
+  check(np.array_equal(b['vec'][i],vectorize(st,TASK_INDEX[m['task']],len(TASKS))),'state vector mismatch')
+  check(np.array_equal(b['mask'][i],action_mask(st)),'pre-mask mismatch')
+  if not i:check(r['macro']=='reset','initial reset');continue
+  a=m['actions'][i-1];prev=m['trace'][i-1]
+  check(r['macro']!='reset','cross-reset recording')
+  check(a['step']==i-1 and a['tick_before']==prev['ticks'] and a['tick_after']==r['ticks'] and r['ticks']>prev['ticks'],'post-state offset')
+  check(a['action']==int(d['labels'][i-1]) and MACROS[a['action']]==r['macro'],'action alignment')
+
+def main(root):
+ check(vector_size()==67 and NUM_MACROS==33,'runtime layout')
+ d,b,m=validate_record(H/'mock')
+ windows=lines(root/'windows.jsonl');episodes=lines(root/'episodes.jsonl')
+ check(not episodes and not windows,'preparation package unexpectedly contains real data')
+ check(not (root/'train.txt').read_text().strip() and not (root/'validation.txt').read_text().strip(),'mock entered student lists')
+ registry=json.loads((H/'world_registry.json').read_text())['reserved'];plan=lines(root/'collection_plan.jsonl')
+ check(len({r['seed'] for r in plan})==len(plan)==24,'duplicate allocation')
+ check(sum(p['budget']['proposed_resets'] for p in plan)==24,'reset proposal')
+ check(sum(p['budget']['proposed_macro_decisions'] for p in plan)==48000,'macro proposal')
+ check(sum(p['budget']['proposed_wall_seconds'] for p in plan)==28800,'wall proposal')
+ registration=json.loads((H/'registration.json').read_text())
+ check(registration['status']=='pending_project_owner' and registration['actual_limits'] is None,'unexpected real authorization')
+ check(not lines(H/'attempts.jsonl'),'unexpected real attempts')
+ for p in plan:check(str(p['seed']) not in registry and p['world_id']=='minerl:'+str(p['seed']),'reserved seed')
+ failures=[]
+ def reject(name,fn):
+  try:fn()
+  except ValueError as e:failures.append(dict(name=name,rejected=True,error=str(e)));return
+  raise AssertionError('negative accepted: '+name)
+ valid=[dict(world_id='minerl:720100',split='train',source='test',start=0,stop=1)]
+ annotations={'test':[dict(eligibility='candidate',setup=False)]}
+ validate_windows(valid,annotations)
+ reject('cross_side_world',lambda:validate_windows(valid+[dict(valid[0],split='validation')],annotations))
+ dd=copy.deepcopy(d);dd['mask'][0,dd['labels'][0]]=False
+ reject('masked_label',lambda:validate_arrays(dd,b,m))
+ mm=copy.deepcopy(m);mm['actions'][0]['tick_after']+=1
+ reject('post_state_offset',lambda:validate_arrays(d,b,mm))
+ reject('teacher_only_candidate',lambda:validate_windows(valid,{'test':[dict(eligibility='teacher_only',setup=False)]}))
+ reject('setup_candidate',lambda:validate_windows(valid,{'test':[dict(eligibility='candidate',setup=True)]}))
+ reject('uncertain_candidate',lambda:validate_windows(valid,{'test':[dict(eligibility='uncertain',setup=False)]}))
+ mm=copy.deepcopy(m);mm['trace'][1]['macro']='reset'
+ reject('cross_reset',lambda:validate_arrays(d,b,mm))
+ ledger=json.loads((H/'mock/ledger.json').read_text());check(ledger['reserved_macros']==ledger['observed_macros']==ledger['macro_limit']==len(d['labels']),'mock cap')
+ result=dict(status='preparation_verified_live_blocked',mock_actions=len(d['labels']),boundaries=len(m['trace']),negatives=failures,real_resets=0,real_candidates=0)
+ payload=json.dumps(result,indent=2)+'\n'
+ target=H/'verification_results.json'
+ if not target.exists():target.write_text(payload,encoding='utf8')
+ elif target.read_text(encoding='utf8')!=payload:raise ValueError('verification result changed; inspect before rebuilding package')
+ print(json.dumps(result))
+ manifest=root/'package_manifest.json'
+ if manifest.exists():
+  from .manifest import verify
+  verify()
+if __name__=='__main__':
+ p=argparse.ArgumentParser();p.add_argument('--root',default='runs/demo/phase0_v2_supplement');a=p.parse_args();main(ROOT/a.root)

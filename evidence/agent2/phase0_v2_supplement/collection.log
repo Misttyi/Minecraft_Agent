@@ -1,0 +1,10 @@
+2026-12-10 Asia/Shanghai | phase=preparation | base=3add573f62ec1aad576012ef38c02cc73bac0edb
+Real reset attempts=0; real macro decisions=0; real ticks=0; student updates=0; paid spend=0.
+Mock only: 8 actions / 9 boundaries, diagnostic budget separate. See mock/ledger.json.
+No registered actual budget or approved live entrypoint. No MineRL environment instantiated.
+Old manager 36/36 tests pass after restoring missing contract snapshot; initial failure retained.
+Offline probes: 8999/9000 hunt cutoff and rabbit equip false progress reproduced.
+WSL Python 3.8.16 / MineRL 0.4.4 / NumPy 1.24.4 offline validation passed; no real reset.
+Initial version probe used minerl.__version__ (absent), exited1; importlib.metadata.version then confirmed0.4.4.
+Plan:24 proposed worlds only. Coverage0/0 attempts is not a failure-rate estimate.
+STOP:pending owner entrypoint and actual budget registration; real controller unfinished.

@@ -1,0 +1,23 @@
+[
+  {
+    "commit": "2f82e0ed8ff485ff19081d4973f09d4f7074b762",
+    "path": "evidence/agent2/phase0/chain_coverage.csv",
+    "sha256": "c770c2a14187920af2c315918c615e34a8394bcbfc94f9d9ca34254d5040bbbd",
+    "bytes": 2594,
+    "role": "frozen_reference_only_not_V2_admission"
+  },
+  {
+    "commit": "2f82e0ed8ff485ff19081d4973f09d4f7074b762",
+    "path": "evidence/agent2/phase0/live_events.jsonl",
+    "sha256": "ef3e2258edf7debe34a615f29091e7c8a0dbbb60c9c19d31e58e0450bc40df5c",
+    "bytes": 18659,
+    "role": "frozen_reference_only_not_V2_admission"
+  },
+  {
+    "commit": "2f82e0ed8ff485ff19081d4973f09d4f7074b762",
+    "path": "runs/demo/phase0_v1/summary.json",
+    "sha256": "adb46a56f9cb0c33b1fb405959dfe2a944fa1d9efc58aa719c9978facac4668a",
+    "bytes": 2444,
+    "role": "frozen_reference_only_not_V2_admission"
+  }
+]

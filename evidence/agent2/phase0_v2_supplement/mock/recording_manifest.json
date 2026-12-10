@@ -1,0 +1,24 @@
+{
+  "files": [
+    {
+      "path": "actions.npz",
+      "size_bytes": 1280,
+      "sha256": "e7fd74a1a17269b2d06162343cc6472ad36c6c52e3914ff3cfe2603fe5cb4015"
+    },
+    {
+      "path": "boundaries.npz",
+      "size_bytes": 1127,
+      "sha256": "164bac1301944d0a2ad06cd4ee15435d8300515506dda09ec649c8207e2d1e53"
+    },
+    {
+      "path": "ledger.json",
+      "size_bytes": 202,
+      "sha256": "cbe32b5417423c8fccf72085d2381c2147ea0b8e95e4260c087521089f60d5a2"
+    },
+    {
+      "path": "trace.json",
+      "size_bytes": 37931,
+      "sha256": "52d18801476838cced0ff287f1f83ccdd71ea539527462fff58c25cee282aa82"
+    }
+  ]
+}

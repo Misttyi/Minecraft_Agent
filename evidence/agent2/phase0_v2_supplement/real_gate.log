@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\weixi\.codex\worktrees\agent2-phase0-v2\Minecraft_Agent\evidence\agent2\phase0_v2_supplement\record.py", line 66, in <module>
+    if a.kind=='minerl':check_registration()
+                        ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\weixi\.codex\worktrees\agent2-phase0-v2\Minecraft_Agent\evidence\agent2\phase0_v2_supplement\record.py", line 26, in check_registration
+    raise RuntimeError('REAL_START_BLOCKED: recording entrypoint and actual budget are not registered by project owner')
+RuntimeError: REAL_START_BLOCKED: recording entrypoint and actual budget are not registered by project owner

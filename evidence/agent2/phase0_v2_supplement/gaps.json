@@ -1,0 +1,25 @@
+{
+  "status": "preparation_only",
+  "denominator_real_attempts": 0,
+  "low_food_complete_worlds": {
+    "train": 0,
+    "validation": 0
+  },
+  "low_food_targets": {
+    "train": 2,
+    "validation": 1
+  },
+  "food_le5_triggers": 0,
+  "tick_bins": {
+    "before9000": 0,
+    "from9000_to_dusk": 0,
+    "dusk": 0,
+    "night": 0
+  },
+  "new_dig_seal": {
+    "train": 0,
+    "validation": 0
+  },
+  "species": "all_five_new_real_coverage_pending",
+  "meals": "all_ten_new_real_coverage_pending"
+}

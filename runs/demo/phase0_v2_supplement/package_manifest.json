@@ -1,0 +1,277 @@
+{
+  "package_kind": "preparation_only_no_real_recordings",
+  "encoding": "UTF-8",
+  "serialization": {
+    "sort_keys": true,
+    "ensure_ascii": false,
+    "separators": [
+      ",",
+      ":"
+    ],
+    "allow_nan": false
+  },
+  "sort": "ascending repo-relative POSIX path",
+  "payload_roots": [
+    "evidence/agent2/phase0_v2_supplement",
+    "runs/demo/phase0_v2_supplement"
+  ],
+  "excluded": [
+    "package_manifest.json itself",
+    "__pycache__/*.pyc",
+    "*.tmp",
+    "handoff/agent2_phase0_v2.md (external receipt, not payload)"
+  ],
+  "files": [
+    {
+      "path": "evidence/agent2/phase0_v2_supplement/attempts.jsonl",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/agent2/phase0_v2_supplement/budget.json",
+      "size_bytes": 261,
+      "sha256": "1a4c6afb9c4f2c204d0a220ae278ed1d4e91bd51fdd30887ac6d94aaee0b0c37"
+    },
+    {
+      "path": "evidence/agent2/phase0_v2_supplement/collection.log",
+      "size_bytes": 933,
+      "sha256": "c65cc267c63f5282643d9394b01732ea15eff9e86e07cc4f2bdf3efb8123849c"
+    },
+    {
+      "path": "evidence/agent2/phase0_v2_supplement/collection_protocol.md",
+      "size_bytes": 2286,
+      "sha256": "c9c3b662b716ef29b39abb548930f11ca6bedd2c083156859fb815d47c1dfad0"
+    },
+    {
+      "path": "evidence/agent2/phase0_v2_supplement/commands.json",
+      "size_bytes": 2312,
+      "sha256": "32ac271d50d7fa26365778f398136b6be0954959a0152aa9e4c4bf2fd06c6a44"
+    },
+    {
+      "path": "evidence/agent2/phase0_v2_supplement/diagnostic_windows.jsonl",
+      "size_bytes": 262,
+      "sha256": "2e5b02de3257eb411bed0236639998fd75b5a1d6087acd87204610c7d83eaff9"
+    },
+    {
+      "path": "evidence/agent2/phase0_v2_supplement/entrypoint_review.md",
+      "size_bytes": 2369,
+      "sha256": "d55508f78a65d059e45b8ce0084396386cae166e58d72ba43baef6676c838763"
+    },
+    {
+      "path": "evidence/agent2/phase0_v2_supplement/environment.json",
+      "size_bytes": 514,
+      "sha256": "11c05f6e7842e5989a3d4a6606aea32b0c1f7b182b225109caee398101ea8e0a"
+    },
+    {
+      "path": "evidence/agent2/phase0_v2_supplement/gaps.json",
+      "size_bytes": 518,
+      "sha256": "cdaa3add9a6181cdd11493436afd26efbca031ee6fd5935caeca7ff5ec0cfd1f"
+    },
+    {
+      "path": "evidence/agent2/phase0_v2_supplement/hunt_coverage.csv",
+      "size_bytes": 1851,
+      "sha256": "a1bbb4feb6492ab7c4814c2e9e4257e0f3b10889770084bb727662d2c0fdbfe2"
+    },
+    {
+      "path": "evidence/agent2/phase0_v2_supplement/legacy_forbidden.py.txt",
+      "size_bytes": 4185,
+      "sha256": "2ce9be58e04815b8fb886ea3d600ce29c9e747d29b5613c0edccbd26d4fef0fa"
+    },
+    {
+      "path": "evidence/agent2/phase0_v2_supplement/legacy_hunt_index.jsonl",
+      "size_bytes": 1199,
+      "sha256": "1910a39b2af8cee84abcd5f68ba2b3adbdb405207703337c0d6d496e5b00a28b"
+    },
+    {
+      "path": "evidence/agent2/phase0_v2_supplement/legacy_sources.json",
+      "size_bytes": 851,
+      "sha256": "da00640631c11476da43238996457e58816bfba0d76debad90ad4ca419b31559"
+    },
+    {
+      "path": "evidence/agent2/phase0_v2_supplement/manager_review.md",
+      "size_bytes": 2231,
+      "sha256": "73cb3fb0758c0ff55f991330b41123cadeb21b54d8e0411d89c282e9745f8993"
+    },
+    {
+      "path": "evidence/agent2/phase0_v2_supplement/manager_source/cases.jsonl",
+      "size_bytes": 22918,
+      "sha256": "da1ac5df4101130342b404795f28b8cf79c8e10eac6d55840cd4dde3d37908e1"
+    },
+    {
+      "path": "evidence/agent2/phase0_v2_supplement/manager_source/config.json",
+      "size_bytes": 1243,
+      "sha256": "28c2cbbececa394a42d9efd6ab348173c8b6312e3188d304c13f62f8560861a9"
+    },
+    {
+      "path": "evidence/agent2/phase0_v2_supplement/manager_source/docs/agent-task-plans/phase-0/contract.md",
+      "size_bytes": 10556,
+      "sha256": "7f6297fcd023761e2473e5a5e3190f50d1ea46826f8bd85dcbd62e5f91cbc458"
+    },
+    {
+      "path": "evidence/agent2/phase0_v2_supplement/manager_source/mc_rl/macros.py",
+      "size_bytes": 8222,
+      "sha256": "a9563322c99e1d37c5530de60560b408a8df1d7785b018c7b211d17265ffa104"
+    },
+    {
+      "path": "evidence/agent2/phase0_v2_supplement/manager_source/reference.py",
+      "size_bytes": 30211,
+      "sha256": "4152f63ea3bd8890690ab79f10db892bf948373319b1e1a572d33591a36087a1"
+    },
+    {
+      "path": "evidence/agent2/phase0_v2_supplement/manager_source/rules.md",
+      "size_bytes": 18026,
+      "sha256": "611bbbc658b14a63fd7520a2906682d7995298b2b95b966afa0472718853300c"
+    },
+    {
+      "path": "evidence/agent2/phase0_v2_supplement/manager_source/test_rules.py",
+      "size_bytes": 5372,
+      "sha256": "741a4c48835918f25431e99cd878b2078a8da4acb3a32bc7326f69d3c8c29c16"
+    },
+    {
+      "path": "evidence/agent2/phase0_v2_supplement/manager_validation.log",
+      "size_bytes": 5062,
+      "sha256": "46e0e546f2176625a880f4e3877b809178a6e763e53a0fe1796e1eef427739b7"
+    },
+    {
+      "path": "evidence/agent2/phase0_v2_supplement/manager_validation_initial_failure.log",
+      "size_bytes": 6421,
+      "sha256": "0bae2e62f480911c9078b0341b10af300119b37f0c7eb9d4017da84dbf2d0e67"
+    },
+    {
+      "path": "evidence/agent2/phase0_v2_supplement/manifest.py",
+      "size_bytes": 1846,
+      "sha256": "778bc741bc6e304bb12a7a92c3733023b048fcb6c210aa2ca80884f409b7268a"
+    },
+    {
+      "path": "evidence/agent2/phase0_v2_supplement/meal_coverage.csv",
+      "size_bytes": 1216,
+      "sha256": "7a337b0663fbc9c35ea68e2bffa879263d7836db644862896e1ea2c286543ad6"
+    },
+    {
+      "path": "evidence/agent2/phase0_v2_supplement/mock/actions.npz",
+      "size_bytes": 1280,
+      "sha256": "e7fd74a1a17269b2d06162343cc6472ad36c6c52e3914ff3cfe2603fe5cb4015"
+    },
+    {
+      "path": "evidence/agent2/phase0_v2_supplement/mock/boundaries.npz",
+      "size_bytes": 1127,
+      "sha256": "164bac1301944d0a2ad06cd4ee15435d8300515506dda09ec649c8207e2d1e53"
+    },
+    {
+      "path": "evidence/agent2/phase0_v2_supplement/mock/ledger.json",
+      "size_bytes": 202,
+      "sha256": "cbe32b5417423c8fccf72085d2381c2147ea0b8e95e4260c087521089f60d5a2"
+    },
+    {
+      "path": "evidence/agent2/phase0_v2_supplement/mock/recording_manifest.json",
+      "size_bytes": 650,
+      "sha256": "6f68fddb1862bd0676dcb17e7a69a942bbd32e2c185f01cc52a6f9c72556f158"
+    },
+    {
+      "path": "evidence/agent2/phase0_v2_supplement/mock/trace.json",
+      "size_bytes": 37931,
+      "sha256": "52d18801476838cced0ff287f1f83ccdd71ea539527462fff58c25cee282aa82"
+    },
+    {
+      "path": "evidence/agent2/phase0_v2_supplement/mock.log",
+      "size_bytes": 175,
+      "sha256": "ce0144a078950a6563aec3ac3139921c8fe9df4ddf2731e04ac54f68b5f5e732"
+    },
+    {
+      "path": "evidence/agent2/phase0_v2_supplement/prep_checks.log",
+      "size_bytes": 1863,
+      "sha256": "798e81417fecf9b8e67ff544703fbbb614cbf074124a4b40345b189e43a36104"
+    },
+    {
+      "path": "evidence/agent2/phase0_v2_supplement/prep_checks.py",
+      "size_bytes": 3110,
+      "sha256": "4e172697951cf1b78bb0c069ec36724e6af20ec1c97dd45f4320bdb6f8b72226"
+    },
+    {
+      "path": "evidence/agent2/phase0_v2_supplement/prep_checks_results.json",
+      "size_bytes": 2576,
+      "sha256": "f360886d90ebd85098d28f71c77b4f4be7ab8d08e1449e9c3e159394f8a04aed"
+    },
+    {
+      "path": "evidence/agent2/phase0_v2_supplement/provenance.json",
+      "size_bytes": 1193,
+      "sha256": "a918b27ed65431dd91d676188fe6c5074769ecca43dbabc8082637972f1441ea"
+    },
+    {
+      "path": "evidence/agent2/phase0_v2_supplement/README.md",
+      "size_bytes": 2184,
+      "sha256": "93f8ac38a7d9a97c53e8cb32aedbb22488ceda683f26332be35f08b06c0b50b6"
+    },
+    {
+      "path": "evidence/agent2/phase0_v2_supplement/real_gate.log",
+      "size_bytes": 774,
+      "sha256": "aa48c2036d875bdbe45e7df0d7ced2f30808fae2c017901e0ddd635ee92215e6"
+    },
+    {
+      "path": "evidence/agent2/phase0_v2_supplement/record.py",
+      "size_bytes": 4445,
+      "sha256": "56b9625333a7a80b309b64dd993fa7cde37f3618aac60dd211223ac34e2f3ee9"
+    },
+    {
+      "path": "evidence/agent2/phase0_v2_supplement/registration.json",
+      "size_bytes": 403,
+      "sha256": "91c508260db60f61c7ddc3dca0154377f5ac174d91c0dc2bbfde77e730387959"
+    },
+    {
+      "path": "evidence/agent2/phase0_v2_supplement/task_book.md",
+      "size_bytes": 9844,
+      "sha256": "2ca051fc43b63f8a5a60d0679657f3f6b62dc81882d58b0ea4a9b2f5e9abed60"
+    },
+    {
+      "path": "evidence/agent2/phase0_v2_supplement/validation.log",
+      "size_bytes": 799,
+      "sha256": "bd49fc54385388e148e07199c5bf8a1f37c62a3c1b5b24317eb2c1f8ac1aa266"
+    },
+    {
+      "path": "evidence/agent2/phase0_v2_supplement/verification_results.json",
+      "size_bytes": 1055,
+      "sha256": "869b853b1ecb27b22107dfd678baaed4589d6d984625240a178c057d5589e8fc"
+    },
+    {
+      "path": "evidence/agent2/phase0_v2_supplement/verify.py",
+      "size_bytes": 6569,
+      "sha256": "d80d09854c66881312a6062c95c7fa637ee09cc312c85c7dab4be5f6edf75078"
+    },
+    {
+      "path": "evidence/agent2/phase0_v2_supplement/world_registry.json",
+      "size_bytes": 732762,
+      "sha256": "1d8371b8f1b3c64966a517e0f8bcde5842b901c2d921bdb2fddb5ea0d93e1f22"
+    },
+    {
+      "path": "evidence/agent2/phase0_v2_supplement/wsl_validation.log",
+      "size_bytes": 3368,
+      "sha256": "aff705cb9fe729bd469fe94889982705d744a7ca7d14eb0e0611db169f93cc76"
+    },
+    {
+      "path": "runs/demo/phase0_v2_supplement/collection_plan.jsonl",
+      "size_bytes": 13261,
+      "sha256": "297118e9eff9c1abbcccdc5c20b306c4a523cf2f97613982bd5f914aca1fd868"
+    },
+    {
+      "path": "runs/demo/phase0_v2_supplement/episodes.jsonl",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "runs/demo/phase0_v2_supplement/train.txt",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "runs/demo/phase0_v2_supplement/validation.txt",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "runs/demo/phase0_v2_supplement/windows.jsonl",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "package_sha256": "fec40c8c5fe0f8df3b8074515c8fec64f9936af95b9cd74cffe1efc667e4101e"
+}

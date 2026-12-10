@@ -1,0 +1,44 @@
+{
+  "status": "preparation_verified_live_blocked",
+  "mock_actions": 8,
+  "boundaries": 9,
+  "negatives": [
+    {
+      "name": "cross_side_world",
+      "rejected": true,
+      "error": "cross-side world"
+    },
+    {
+      "name": "masked_label",
+      "rejected": true,
+      "error": "masked label"
+    },
+    {
+      "name": "post_state_offset",
+      "rejected": true,
+      "error": "post-state offset"
+    },
+    {
+      "name": "teacher_only_candidate",
+      "rejected": true,
+      "error": "teacher_only or uncertain or setup in student candidate"
+    },
+    {
+      "name": "setup_candidate",
+      "rejected": true,
+      "error": "teacher_only or uncertain or setup in student candidate"
+    },
+    {
+      "name": "uncertain_candidate",
+      "rejected": true,
+      "error": "teacher_only or uncertain or setup in student candidate"
+    },
+    {
+      "name": "cross_reset",
+      "rejected": true,
+      "error": "cross-reset recording"
+    }
+  ],
+  "real_resets": 0,
+  "real_candidates": 0
+}

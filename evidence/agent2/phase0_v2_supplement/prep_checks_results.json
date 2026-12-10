@@ -1,0 +1,113 @@
+{
+  "kind": "offline_only",
+  "meat_fixtures": [
+    {
+      "item": "cooked_beef",
+      "equip": true,
+      "eat_food15": true,
+      "eat_food20": false,
+      "kind": "synthetic_not_real_evidence"
+    },
+    {
+      "item": "cooked_porkchop",
+      "equip": true,
+      "eat_food15": true,
+      "eat_food20": false,
+      "kind": "synthetic_not_real_evidence"
+    },
+    {
+      "item": "cooked_mutton",
+      "equip": true,
+      "eat_food15": true,
+      "eat_food20": false,
+      "kind": "synthetic_not_real_evidence"
+    },
+    {
+      "item": "cooked_chicken",
+      "equip": true,
+      "eat_food15": true,
+      "eat_food20": false,
+      "kind": "synthetic_not_real_evidence"
+    },
+    {
+      "item": "cooked_rabbit",
+      "equip": true,
+      "eat_food15": true,
+      "eat_food20": false,
+      "kind": "synthetic_not_real_evidence"
+    },
+    {
+      "item": "beef",
+      "equip": true,
+      "eat_food15": true,
+      "eat_food20": false,
+      "kind": "synthetic_not_real_evidence"
+    },
+    {
+      "item": "porkchop",
+      "equip": true,
+      "eat_food15": true,
+      "eat_food20": false,
+      "kind": "synthetic_not_real_evidence"
+    },
+    {
+      "item": "mutton",
+      "equip": true,
+      "eat_food15": true,
+      "eat_food20": false,
+      "kind": "synthetic_not_real_evidence"
+    },
+    {
+      "item": "chicken",
+      "equip": true,
+      "eat_food15": true,
+      "eat_food20": false,
+      "kind": "synthetic_not_real_evidence"
+    },
+    {
+      "item": "rabbit",
+      "equip": true,
+      "eat_food15": true,
+      "eat_food20": false,
+      "kind": "synthetic_not_real_evidence"
+    }
+  ],
+  "species": {
+    "Cow": "beef",
+    "Pig": "porkchop",
+    "Sheep": "mutton",
+    "Chicken": "chicken",
+    "Rabbit": "rabbit"
+  },
+  "manager_boundary_probes": [
+    {
+      "tick": 8999,
+      "food": 15,
+      "meat": 0,
+      "decision": {
+        "skill_id": "hunting",
+        "phase_id": "find",
+        "reason": "prey_search"
+      }
+    },
+    {
+      "tick": 9000,
+      "food": 15,
+      "meat": 0,
+      "decision": {
+        "skill_id": "navigation",
+        "phase_id": "search",
+        "reason": "day_explore"
+      }
+    }
+  ],
+  "manager_meat_items": [
+    "beef",
+    "cooked_beef",
+    "cooked_porkchop",
+    "porkchop"
+  ],
+  "rabbit_equip_progress": false,
+  "real_gate": "REAL_START_BLOCKED: recording entrypoint and actual budget are not registered by project owner",
+  "real_factory_calls": 0
+}

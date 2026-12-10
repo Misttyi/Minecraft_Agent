@@ -1,0 +1,10 @@
+{
+  "real_reset_attempts": 0,
+  "teacher_macro_decisions": 0,
+  "real_ticks": 0,
+  "student_decisions": 0,
+  "parameter_updates": 0,
+  "paid_spend": 0,
+  "actual_limits": null,
+  "stop_reason": "pending_recording_entrypoint_and_budget_registration"
+}

@@ -1,0 +1,17 @@
+{
+  "base": "3add573f62ec1aad576012ef38c02cc73bac0edb",
+  "tasks_commit": "998d81d0137bd4e0e3a29eb51926983789e25949",
+  "manager_commit": "ae1911ddc8b14e4c5551777c4812644acf266bb7",
+  "old_data_commit": "2f82e0ed8ff485ff19081d4973f09d4f7074b762",
+  "branch": "agent2/phase0-v2-supplement",
+  "checkout": "C:\\Users\\weixi\\.codex\\worktrees\\agent2-phase0-v2\\Minecraft_Agent",
+  "worktrees": "E:/Minecraft大作业/Minecraft_Agent                                aaad523 [new]\nC:/Users/weixi/.codex/worktrees/agent2-phase0-v2/Minecraft_Agent  3add573 [agent2/phase0-v2-supplement]\nE:/Minecraft大作业/Minecraft_Agent_agent2_phase0                  fc153ed [agent2/phase0-demos]\n",
+  "initial_status": "clean",
+  "manager_files": {
+    "cases.jsonl": "da1ac5df4101130342b404795f28b8cf79c8e10eac6d55840cd4dde3d37908e1",
+    "config.json": "28c2cbbececa394a42d9efd6ab348173c8b6312e3188d304c13f62f8560861a9",
+    "reference.py": "4152f63ea3bd8890690ab79f10db892bf948373319b1e1a572d33591a36087a1",
+    "rules.md": "611bbbc658b14a63fd7520a2906682d7995298b2b95b966afa0472718853300c",
+    "test_rules.py": "741a4c48835918f25431e99cd878b2078a8da4acb3a32bc7326f69d3c8c29c16"
+  }
+}

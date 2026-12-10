@@ -1,0 +1,1 @@
+{"kind": "mock", "split": "diagnostic", "reset_attempts": 1, "reserved_macros": 8, "observed_macros": 8, "macro_limit": 8, "real_reset_attempts": 0, "status": "macro_limit"}

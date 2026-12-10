@@ -1,0 +1,16 @@
+{
+  "status": "pending_project_owner",
+  "entrypoint": null,
+  "entrypoint_sha256": null,
+  "controller": null,
+  "confirmed_by": null,
+  "confirmation_reference": null,
+  "actual_limits": null,
+  "proposed_limits": {
+    "reset_attempts": 24,
+    "teacher_macro_decisions": 48000,
+    "wall_seconds": 28800,
+    "concurrency": 1
+  },
+  "unpublished_world_reservations_checked": false
+}

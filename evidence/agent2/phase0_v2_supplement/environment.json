@@ -1,0 +1,20 @@
+{
+  "platform": "WSL2 Ubuntu-24.04",
+  "python": "3.8.16",
+  "python_path": "/home/weixi/.local/share/mc-lwy/py38/bin/python",
+  "numpy": "1.24.4",
+  "minerl": "0.4.4",
+  "java": "1.8.0_442",
+  "java_path": "/home/weixi/.local/share/mc-lwy/jdk8/bin/java",
+  "versions_checked_without_environment_reset": true,
+  "real_environment_readiness": "not_started_or_verified",
+  "pov": [
+    64,
+    64,
+    3
+  ],
+  "vector_size": 67,
+  "macros": 33,
+  "action_repeat": 8,
+  "dependencies_added": 0
+}

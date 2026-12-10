@@ -1,0 +1,41 @@
+test_each_contract_phase_has_a_scenario (test_rules.RuleTests.test_each_contract_phase_has_a_scenario) ... ok
+test_rejects_illegal_pair_duplicate_time_and_clock_switch (test_rules.RuleTests.test_rejects_illegal_pair_duplicate_time_and_clock_switch) ... ok
+test_scenario_air_latch_ignores_small_fluctuation_and_times_out_unknown (test_rules.RuleTests.test_scenario_air_latch_ignores_small_fluctuation_and_times_out_unknown) ... ok
+test_scenario_air_wins_all_then_unknown_exit_and_threat (test_rules.RuleTests.test_scenario_air_wins_all_then_unknown_exit_and_threat) ... ok
+test_scenario_blackness_and_damage_are_not_identified_contact (test_rules.RuleTests.test_scenario_blackness_and_damage_are_not_identified_contact) ... ok
+test_scenario_both_meal_macros_masked (test_rules.RuleTests.test_scenario_both_meal_macros_masked) ... ok
+test_scenario_critical_air_bypasses_backoff (test_rules.RuleTests.test_scenario_critical_air_bypasses_backoff) ... ok
+test_scenario_day_wood_and_safe_lowland (test_rules.RuleTests.test_scenario_day_wood_and_safe_lowland) ... ok
+test_scenario_early_dusk_requires_two_light_signals_and_latches (test_rules.RuleTests.test_scenario_early_dusk_requires_two_light_signals_and_latches) ... ok
+test_scenario_eight_boards_can_process_fourth_log (test_rules.RuleTests.test_scenario_eight_boards_can_process_fourth_log) ... ok
+test_scenario_eight_boards_three_reserved_logs (test_rules.RuleTests.test_scenario_eight_boards_three_reserved_logs) ... ok
+test_scenario_failed_click_vs_selector_omission_reposition_and_return (test_rules.RuleTests.test_scenario_failed_click_vs_selector_omission_reposition_and_return) ... ok
+test_scenario_full_air_with_visible_water_is_still_water (test_rules.RuleTests.test_scenario_full_air_with_visible_water_is_still_water) ... ok
+test_scenario_known_contact_assess_engage_and_escape (test_rules.RuleTests.test_scenario_known_contact_assess_engage_and_escape) ... ok
+test_scenario_masked_planks_do_not_enter_recipe (test_rules.RuleTests.test_scenario_masked_planks_do_not_enter_recipe) ... ok
+test_scenario_masked_table_does_not_enter_recipe (test_rules.RuleTests.test_scenario_masked_table_does_not_enter_recipe) ... ok
+test_scenario_materials_table_and_tools (test_rules.RuleTests.test_scenario_materials_table_and_tools) ... ok
+test_scenario_meal_full_then_equip_consume_and_return (test_rules.RuleTests.test_scenario_meal_full_then_equip_consume_and_return) ... ok
+test_scenario_movement_stall_ignores_chop_and_resumes_after_displacement (test_rules.RuleTests.test_scenario_movement_stall_ignores_chop_and_resumes_after_displacement) ... ok
+test_scenario_navigation_idle_boundary (test_rules.RuleTests.test_scenario_navigation_idle_boundary) ... ok
+test_scenario_observable_obstacle (test_rules.RuleTests.test_scenario_observable_obstacle) ... ok
+test_scenario_persistent_threat_times_out_to_shelter (test_rules.RuleTests.test_scenario_persistent_threat_times_out_to_shelter) ... ok
+test_scenario_prey_visibility_and_loss_then_pickup (test_rules.RuleTests.test_scenario_prey_visibility_and_loss_then_pickup) ... ok
+test_scenario_recipe_eligibility_deferred_by_urgent_need (test_rules.RuleTests.test_scenario_recipe_eligibility_deferred_by_urgent_need) ... ok
+test_scenario_recipe_idle_even_if_valid_but_no_macro_selected (test_rules.RuleTests.test_scenario_recipe_idle_even_if_valid_but_no_macro_selected) ... ok
+test_scenario_seal_failure_has_hard_limit_and_no_same_site_restart (test_rules.RuleTests.test_scenario_seal_failure_has_hard_limit_and_no_same_site_restart) ... ok
+test_scenario_shelter_depth_without_cover_material_is_not_confirmation (test_rules.RuleTests.test_scenario_shelter_depth_without_cover_material_is_not_confirmation) ... ok
+test_scenario_sun_and_dusk_food_conflict_shelter_three_seal_night_dawn (test_rules.RuleTests.test_scenario_sun_and_dusk_food_conflict_shelter_three_seal_night_dawn) ... ok
+test_scenario_terminal_and_episode_reset_do_not_leak (test_rules.RuleTests.test_scenario_terminal_and_episode_reset_do_not_leak) ... ok
+test_scenario_three_blocks_seal_masked (test_rules.RuleTests.test_scenario_three_blocks_seal_masked) ... ok
+test_scenario_torch_extension_legal (test_rules.RuleTests.test_scenario_torch_extension_legal) ... ok
+test_scenario_trace_unknown_does_not_become_fake_effect (test_rules.RuleTests.test_scenario_trace_unknown_does_not_become_fake_effect) ... ok
+test_scenario_two_and_four_blocks_do_not_seal (test_rules.RuleTests.test_scenario_two_and_four_blocks_do_not_seal) ... ok
+test_scenario_unknown_prey_bounded_and_attack_is_not_success (test_rules.RuleTests.test_scenario_unknown_prey_bounded_and_attack_is_not_success) ... ok
+test_scenario_visual_hunt_requires_opt_in_and_still_leaves_hit_unknown (test_rules.RuleTests.test_scenario_visual_hunt_requires_opt_in_and_still_leaves_hit_unknown) ... ok
+test_shared_contract_and_macro_indices (test_rules.RuleTests.test_shared_contract_and_macro_indices) ... ok
+
+----------------------------------------------------------------------
+Ran 36 tests in 0.073s
+
+OK
