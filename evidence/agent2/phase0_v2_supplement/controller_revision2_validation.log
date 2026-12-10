@@ -1,0 +1,8 @@
+test_air_recovery_still_preempts_hunger (evidence.agent2.phase0_v2_supplement.test_controller_revision2.RevisionTests.test_air_recovery_still_preempts_hunger) ... ok
+test_empty_unarmed_food15_starts_public_find (evidence.agent2.phase0_v2_supplement.test_controller_revision2.RevisionTests.test_empty_unarmed_food15_starts_public_find) ... ok
+test_resource_search_does_not_block_natural_consumption (evidence.agent2.phase0_v2_supplement.test_controller_revision2.RevisionTests.test_resource_search_does_not_block_natural_consumption) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.001s
+
+OK

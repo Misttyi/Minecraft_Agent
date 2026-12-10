@@ -36,9 +36,13 @@ def verify_live(root):
         for w in [w for w in windows if w['source']==ep['source']]:
             check(w['world_id']==ep['world_id'] and w['split']==ep['split'],'window source identity')
             check(w['source_sha256']==digest(folder/'actions.npz'),'window source SHA')
+            check(digest(ROOT/w['path'])==w['sha256'],'candidate SHA')
+            with np.load(ROOT/w['path'],allow_pickle=False) as candidate:
+                check(set(candidate.files)==set(d),'candidate four keys')
+                for key in d:check(np.array_equal(candidate[key],d[key][w['start']:w['stop']]),'candidate raw-row offset')
     validate_windows(windows,ann)
     for side in ('train','validation'):
-        expected=sorted({w['source'] for w in windows if w['split']==side})
+        expected=sorted({w['path'] for w in windows if w['split']==side})
         check((root/(side+'.txt')).read_text(encoding='utf8').splitlines()==expected,'candidate file list mismatch')
     return dict(status='raw_supplement_audit_passed_coverage_separate',real_resets=len(ledger['attempts']),
                 charged_macros=ledger['reserved_macros'],completed_actions=n,candidate_windows=len(windows),

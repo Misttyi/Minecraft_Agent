@@ -1,5 +1,6 @@
 """Conservative, replay-addressable factual events and candidates. Never modifies raw recordings."""
 import csv,json,math
+import numpy as np
 from collections import defaultdict
 from pathlib import Path
 from .record import ROOT,H,OUT,digest
@@ -35,6 +36,8 @@ def factual_events(m):
         pre,post=tr[i],tr[i+1];s,t=pre['state'],post['state'];action=a['macro']
         common=dict(step=i,tick_before=pre['ticks'],tick_after=post['ticks'],macro=action)
         def emit(kind,**data):events.append(dict(common,event=kind,**data))
+        present={e.get('name') for e in pre.get('diagnostic',{}).get('priv',{}).get('entities',[]) if e.get('name') in ANIMALS}
+        for species in present:emit('teacher_entity_presence',species=species,visual_confirmed=False)
         ray=pre.get('diagnostic',{}).get('priv',{}).get('ray') or {}
         if ray.get('hit')=='entity' and ray.get('type') in ANIMALS:
             emit('aim',species=ray['type'],distance=ray.get('distance'),basis='teacher_ray_not_visual_confirmation')
@@ -96,7 +99,7 @@ def hunt_attempts(m,events):
     return attempts
 
 def main():
-    episodes=[];windows=[];events_all=[];hunts=[];diagnostic=[];annotations={};meal_chains=[]
+    episodes=[];windows=[];events_all=[];hunts=[];diagnostic=[];annotations={};meal_chains=[];tick_bins=defaultdict(int)
     for folder in sorted((OUT/'raw').glob('*')):
         if not (folder/'recording_manifest.json').exists():continue
         m=read(folder/'trace.json');n=len(m['actions']);source=rel(folder/'actions.npz')
@@ -110,13 +113,27 @@ def main():
                       source_sha256=digest(folder/'actions.npz'))
         episodes.append(ep)
         if not m['has_initial_boundary']:continue
+        for a in m['actions']:
+            tick=a['tick_before'];name='before9000' if tick<9000 else '9000_to_dusk' if tick<10800 else 'dusk' if tick<13000 else 'night'
+            tick_bins[name]+=a['tick_after']-a['tick_before']
         facts=factual_events(m)
         common=dict(episode_id=folder.name,source=source,replay=ep['replay'],seed=m['seed'],world_id=m['world_id'],split=m['split'],task=m['task'])
         events_all.extend(dict(common,**e) for e in facts)
         hunts.extend(dict(common,**h) for h in hunt_attempts(m,facts))
-        for start,stop in candidate_runs(m['actions']):
-            windows.append(dict(common,start=start,stop=stop,source_sha256=ep['source_sha256'],eligibility='candidate',
-                                status='preliminary_requires_agent3_admission',evidence_frames=[start,stop],setup=False))
+        ranges=candidate_runs(m['actions'])
+        if ranges:
+            with np.load(folder/'actions.npz',allow_pickle=False) as data:arrays={k:data[k] for k in data.files}
+        for start,stop in ranges:
+            target=OUT/'candidates'/(folder.name+'_%06d_%06d.npz'%(start,stop));target.parent.mkdir(exist_ok=True)
+            sliced={k:v[start:stop] for k,v in arrays.items()}
+            if target.exists():
+                with np.load(target,allow_pickle=False) as existing:
+                    if set(existing.files)!=set(sliced) or any(not np.array_equal(existing[k],v) for k,v in sliced.items()):
+                        raise ValueError('candidate export changed; review before replacing')
+            else:np.savez_compressed(target,**sliced)
+            windows.append(dict(common,path=rel(target),sha256=digest(target),start=start,stop=stop,
+                boundary_source=rel(folder/'boundaries.npz'),source_sha256=ep['source_sha256'],eligibility='candidate',
+                status='preliminary_requires_agent3_admission',evidence_frames=[start,stop],setup=False))
         annotations[source]=m['actions']
         diagnostic.append(dict(common,start=0,stop=n,eligibility='mixed_diagnostic',teacher_only=sum(a['eligibility']=='teacher_only' for a in m['actions'])))
         equips={}
@@ -128,12 +145,12 @@ def main():
                     student_eligible=all(a['eligibility']=='candidate' and not a.get('setup') for a in m['actions'][begin:end])))
     dump_rows(OUT/'episodes.jsonl',episodes);dump_rows(OUT/'windows.jsonl',windows)
     for side in ('train','validation'):
-        # File pointers require windows.jsonl; full recordings may contain excluded rows.
-        (OUT/(side+'.txt')).write_text(''.join(p+'\n' for p in sorted({w['source'] for w in windows if w['split']==side})),encoding='utf8')
+        # Only materialized, eligible rows enter these lists; raw mixed recordings stay diagnostic.
+        (OUT/(side+'.txt')).write_text(''.join(p+'\n' for p in sorted({w['path'] for w in windows if w['split']==side})),encoding='utf8')
     dump_rows(H/'events.jsonl',events_all);dump_rows(H/'hunt_attempts.jsonl',hunts)
     dump_rows(H/'meal_chains.jsonl',meal_chains);dump_rows(H/'real_diagnostic_windows.jsonl',diagnostic)
     summary=dict(real_episodes=len(episodes),completed_actions=sum(e['completed_actions'] for e in episodes),candidate_windows=len(windows),
-                 actual_meals=sum(e['event']=='actual_meal' for e in events_all),equip_eat_chains=len(meal_chains),
+                 observed_game_ticks_by_bin=dict(tick_bins),actual_meals=sum(e['event']=='actual_meal' for e in events_all),equip_eat_chains=len(meal_chains),
                  low_food_hunt_attempts=sum(h['low_food_survive_day'] for h in hunts),
                  full_low_food_worlds={s:len({h['world_id'] for h in hunts if h['split']==s and h['low_food_survive_day'] and h['complete_fact_chain']}) for s in ('train','validation')})
     # Matrices count distinct worlds separately from events; absent coverage stays explicit.

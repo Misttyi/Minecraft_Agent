@@ -59,13 +59,17 @@ class SupplementTeacher(Expert):
         if self.hunt_started is not None and state['meat'] > 0:
             self.outcomes.append(dict(event='hunt_has_meat', tick=mem.ticks))
             self.hunt_started = None
-        if state['air'] < 290 or state['dy'] < -8:
+        if state['air'] < 290:
             if self.hunt_started is not None:
                 self.outcomes.append(dict(event='hunt_preempted_air_or_depth', tick=mem.ticks))
                 self.hunt_started = None
             return self.label(self.go_home(state, mem), 'recovery',
-                              'restore_air' if state['air'] < 290 else 'unstick',
+                              'restore_air',
                               'standard_air_position_public_spawn', 'candidate')
+        if state['dy'] < -8:
+            # Legal obstacle clearing may escape a dry depression; endlessly walking home did not.
+            action = self._go(state, priv)
+            return self.label(action, 'recovery', 'unstick', 'teacher_obstacle_grid_standard_depth')
         enemies = [e for e in (priv or {}).get('entities', [])
                    if e['name'] in HOSTILES and math.hypot(e['dx'], e['dz']) < 6]
         if enemies:
@@ -90,7 +94,7 @@ class SupplementTeacher(Expert):
             action = self.shelter(state, tracker, priv)
             phase = 'dig' if action == 'dig_down' else 'seal' if action == 'seal_above' else 'site'
             return self.label(action, 'shelter', phase, 'teacher_ground_public_shaft_history')
-        if state['wooden_sword'] < 1 and state['food'] > 5:
+        if state['wooden_sword'] < 1 and state['food'] > 15 and mem.ticks < 1600:
             action = self.get_sword(state, priv, tracker)
             phases = dict(craft_planks='process_materials', craft_stick='process_materials',
                           craft_table='make_table', place_table='place_table',

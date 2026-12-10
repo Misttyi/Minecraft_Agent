@@ -4,6 +4,7 @@ from .runtime import supervise,authorize,read,remaining,Lock
 from .record import H,OUT
 from .verify import validate_record
 from .analyze import main as analyze
+from .render_windows import main as render_windows
 
 def main():
     authorize()
@@ -22,6 +23,7 @@ def main():
         with Lock(H/'batch_collect.lock'):
             # A manually started first attempt is allowed to finish; no concurrent Minecraft instance.
             while (H/'live_accounting/active.lock').exists():time.sleep(2)
+            analyze();render_windows()
             plan=[json.loads(s) for s in (OUT/'collection_plan.jsonl').read_text(encoding='utf8').splitlines()]
             for p in plan:
                 ledger=read(H/'live_accounting/ledger.json')
@@ -34,7 +36,7 @@ def main():
                 folder=OUT/'raw'/row['folder'].split('/')[-1]
                 m=read(folder/'trace.json')
                 if m['has_initial_boundary']:validate_record(folder)
-                analyze()
+                analyze();render_windows()
                 if row['status'] in ('error','worker_failed'):break
             print('BATCH_FINISHED',flush=True)
     finally:finished.set()
