@@ -71,7 +71,15 @@ def main(root):
   check(all(p==old[p['seed']] for p in plan if p['seed'] in used),'restoration rewrote completed plan rows')
  else:
   check(sum(p['budget']['proposed_macro_decisions'] for p in plan)==48000,'macro proposal')
- check(sum(p['budget']['proposed_wall_seconds'] for p in plan)==28800,'wall proposal')
+ wall_revision=H/'restoration/wall_reallocation_proposal.json'
+ if wall_revision.exists() and json.loads(wall_revision.read_text(encoding='utf8')).get('status')=='applied_at_closed018':
+  wall=json.loads(wall_revision.read_text(encoding='utf8'))
+  old_wall={p['seed']:p for p in lines(H/'restoration/collection_plan_before_wall_reallocation.jsonl')}
+  check(sum(p['budget']['proposed_wall_seconds'] for p in plan if p['seed'] in wall['seeds'])==wall['remaining_plan_seconds'],'remaining wall proposal sum')
+  check(wall['remaining_plan_seconds']+wall['reserve_finalization_seconds']<=wall['available_wall_seconds_at_application'],'wall reallocation exceeded remaining original budget')
+  check(all(p==old_wall[p['seed']] for p in plan if p['seed'] not in wall['seeds']),'wall reallocation changed used worlds')
+ else:
+  check(sum(p['budget']['proposed_wall_seconds'] for p in plan)==28800,'wall proposal')
  registration=json.loads((H/'registration.json').read_text(encoding='utf8'))
  if registration['status']!='confirmed':
   check(registration['actual_limits'] is None and not episodes and not windows and not lines(H/'attempts.jsonl'),'unregistered real collection')
