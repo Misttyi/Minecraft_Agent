@@ -1,0 +1,216 @@
+$ Python package versions
+3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]
+torch 2.14.1+cpu numpy 2.5.4
+exit=0 (expected=0)
+
+$ python -m evidence.agent2.phase0.manifest
+{"package_sha256": "21a71dcd484bdae933e0d4a5372f35ab6a0625044700bca8149a69ef45359089", "files": 559, "size_bytes": 476377484, "status": "blocked"}
+exit=0 (expected=0)
+
+$ python -m evidence.agent2.phase0.verify --root runs/demo/phase0_v1
+{'train': 13514, 'validation': 6252}
+exit=0 (expected=0)
+
+$ python -m evidence.agent2.dagger01.verify
+train 65 files, 10900 decisions
+validation 38 files, 4965 decisions
+17 raw captures verified
+exit=0 (expected=0)
+
+$ python -m evidence.agent2.phase0.verify --negative duplicate --skip-loader
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "evidence\agent2\phase0\verify.py", line 111, in <module>
+    print(verify(ROOT/args.root,args.negative,not args.skip_loader))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "evidence\agent2\phase0\verify.py", line 77, in verify
+    ids=set(range(a,b));check(not ids&seen[w['trajectory_id']],'duplicate source interval');seen[w['trajectory_id']]|=ids
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "evidence\agent2\phase0\verify.py", line 15, in check
+    if not ok: raise ValueError(message)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: duplicate source interval
+exit=1 (expected=1)
+
+$ python -m evidence.agent2.phase0.verify --negative leak --skip-loader
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "evidence\agent2\phase0\verify.py", line 111, in <module>
+    print(verify(ROOT/args.root,args.negative,not args.skip_loader))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "evidence\agent2\phase0\verify.py", line 37, in verify
+    check(x['seed'] not in forbidden_seeds,'leaked forbidden seed')
+  File "evidence\agent2\phase0\verify.py", line 15, in check
+    if not ok: raise ValueError(message)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: leaked forbidden seed
+exit=1 (expected=1)
+
+$ python -m evidence.agent2.phase0.verify --negative mask --skip-loader
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "evidence\agent2\phase0\verify.py", line 111, in <module>
+    print(verify(ROOT/args.root,args.negative,not args.skip_loader))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "evidence\agent2\phase0\verify.py", line 84, in verify
+    array_check(d,x['task'])
+  File "evidence\agent2\phase0\verify.py", line 23, in array_check
+    check(d['mask'][np.arange(n),d['labels']].all(), 'illegal label under pre-mask')
+  File "evidence\agent2\phase0\verify.py", line 15, in check
+    if not ok: raise ValueError(message)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: illegal label under pre-mask
+exit=1 (expected=1)
+
+$ python -m evidence.agent2.phase0.verify --negative offset --skip-loader
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "evidence\agent2\phase0\verify.py", line 111, in <module>
+    print(verify(ROOT/args.root,args.negative,not args.skip_loader))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "evidence\agent2\phase0\verify.py", line 92, in verify
+    check(ann['tick_before']==int(t[i]['ticks']) and ann['tick_after']==int(t[i+1]['ticks']),'post-state offset')
+  File "evidence\agent2\phase0\verify.py", line 15, in check
+    if not ok: raise ValueError(message)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: post-state offset
+exit=1 (expected=1)
+
+$ python -m unittest evidence.agent2.phase0.test_contacts evidence.agent2.phase0.test_priority_audit -v
+test_different_id_swing_disappearance (evidence.agent2.phase0.test_contacts.ContactTests.test_different_id_swing_disappearance) ... ok
+test_disappearance_or_other_enemy (evidence.agent2.phase0.test_contacts.ContactTests.test_disappearance_or_other_enemy) ... ok
+test_observed_hit (evidence.agent2.phase0.test_contacts.ContactTests.test_observed_hit) ... ok
+test_observed_retreat (evidence.agent2.phase0.test_contacts.ContactTests.test_observed_retreat) ... ok
+test_air_restoration_does_not_imply_dry_ground (evidence.agent2.phase0.test_priority_audit.PriorityChains.test_air_restoration_does_not_imply_dry_ground) ... ok
+test_attempted_pickaxe_without_gain_is_not_success (evidence.agent2.phase0.test_priority_audit.PriorityChains.test_attempted_pickaxe_without_gain_is_not_success) ... ok
+test_changed_table_identity_is_not_original_table (evidence.agent2.phase0.test_priority_audit.PriorityChains.test_changed_table_identity_is_not_original_table) ... ok
+test_missing_final_pickup_boundary_cannot_complete (evidence.agent2.phase0.test_priority_audit.PriorityChains.test_missing_final_pickup_boundary_cannot_complete) ... ok
+test_real_air_dry_resource_and_left_censoring (evidence.agent2.phase0.test_priority_audit.PriorityChains.test_real_air_dry_resource_and_left_censoring) ... ok
+test_real_return_has_both_inventory_products (evidence.agent2.phase0.test_priority_audit.PriorityChains.test_real_return_has_both_inventory_products) ... ok
+test_split_at_return_cannot_join_across_gap (evidence.agent2.phase0.test_priority_audit.PriorityChains.test_split_at_return_cannot_join_across_gap) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.060s
+
+OK
+exit=0 (expected=0)
+
+$ python -m evidence.agent3.phase0.audit_joint
+sample row=00 step=00 ticks=0->8 action=06:turn_left_big navigation/approach progress=None success=None
+sample row=01 step=01 ticks=8->16 action=06:turn_left_big navigation/approach progress=None success=None
+sample row=02 step=02 ticks=16->24 action=06:turn_left_big navigation/approach progress=None success=None
+sample row=03 step=03 ticks=24->32 action=02:forward_jump navigation/approach progress=None success=None
+sample row=04 step=04 ticks=32->40 action=01:forward navigation/approach progress=None success=None
+sample row=05 step=05 ticks=40->48 action=01:forward navigation/approach progress=None success=None
+sample row=06 step=06 ticks=48->56 action=01:forward navigation/approach progress=None success=None
+sample row=07 step=07 ticks=56->104 action=12:chop gathering/harvest progress=None success=None
+sample row=08 step=08 ticks=104->152 action=12:chop gathering/harvest progress=None success=None
+sample row=09 step=09 ticks=152->160 action=02:forward_jump navigation/approach progress=None success=None
+sample row=10 step=10 ticks=160->168 action=01:forward navigation/approach progress=None success=None
+sample row=11 step=11 ticks=168->216 action=12:chop gathering/harvest progress=None success=None
+sample row=12 step=12 ticks=216->264 action=12:chop gathering/harvest progress=True success=None
+sample row=13 step=13 ticks=264->272 action=09:look_down navigation/approach progress=None success=None
+sample row=14 step=14 ticks=272->280 action=09:look_down navigation/approach progress=None success=None
+sample row=15 step=15 ticks=280->328 action=12:chop gathering/harvest progress=None success=None
+sample row=16 step=16 ticks=328->376 action=12:chop gathering/harvest progress=None success=None
+sample row=17 step=17 ticks=376->384 action=08:look_up navigation/approach progress=None success=None
+sample row=18 step=18 ticks=384->392 action=08:look_up navigation/approach progress=None success=None
+sample row=19 step=19 ticks=392->400 action=08:look_up navigation/approach progress=None success=None
+sample row=20 step=20 ticks=400->408 action=08:look_up navigation/approach progress=None success=None
+sample row=21 step=21 ticks=408->416 action=08:look_up navigation/approach progress=None success=None
+sample row=22 step=22 ticks=416->424 action=08:look_up navigation/approach progress=None success=None
+sample row=23 step=23 ticks=424->472 action=12:chop gathering/harvest progress=None success=None
+sample row=24 step=24 ticks=472->520 action=12:chop gathering/harvest progress=True success=None
+sample row=25 step=25 ticks=520->528 action=15:craft_planks crafting/process_materials progress=True success=True
+sample row=26 step=26 ticks=528->536 action=15:craft_planks crafting/process_materials progress=True success=True
+sample row=27 step=27 ticks=536->544 action=16:craft_stick crafting/process_materials progress=True success=True
+sample row=28 step=28 ticks=544->552 action=17:craft_table crafting/make_table progress=True success=True
+sample row=29 step=29 ticks=552->560 action=15:craft_planks crafting/process_materials progress=True success=True
+sample row=30 step=30 ticks=560->576 action=19:place_table crafting/place_table progress=True success=None
+sample runs/demo/phase0_v1/slices/craft_3102_bd14b1d7493e_0_31.npz sha256 73ada61fe11912bb2683b14c67226c06fed95d6810489e112591881f74f29c06
+chain train materials_make_place_table 3100 [43,52) 864->960
+chain validation meat_source_full_to_actual_meal 3102 [182,560) 1952->5880
+chain train meat_source_full_to_actual_meal 3317 [123,531) 1288->6536
+chain validation meat_source_full_to_actual_meal 3412 [87,302) 1064->3600
+negative control: open roof after failed placement 3142 [942, 943]
+chain validation actual_seal 3142 [941,945) 11160->11256
+chain validation materials_make_place_table 3920 [25,64) 840->1800
+chain train leave_water_then_resource 3131 [90,130) 720->1440
+chain train actual_seal 3926 [8,12) 144->304
+chain validation leave_water_then_resource 3965 [0,101) 0->1208
+chain train leave_water_then_resource 3972 [0,16) 0->208
+chain train meat_source_full_to_actual_meal 2600 [38,455) 520->4832
+chain train meat_source_full_to_actual_meal 2603 [45,494) 584->5416
+chain train meat_source_full_to_actual_meal 2604 [105,567) 1280->6264
+chain validation meat_source_full_to_actual_meal 2611 [209,535) 2344->5888
+chain train hunting_find_track_strike_pickup 2601 [324,598) 2896->5880
+chain train hunting_find_track_strike_pickup 2600 [28,83) 576->1048
+chain validation hunting_find_track_strike_pickup 2605 [35,173) 664->1904
+night train 3101 [1335,1350) 13000->13120
+night validation 3142 [1163,1178) 13000->13120
+standard-only water replay 16 ('restore_air', 'air_recover', True, None)
+standard-only water replay 24 ('leave_water', 'water_evidence_pending', None, None)
+standard-only water replay 96 ('leave_water', 'water_evidence_pending', None, None)
+train windows 97 annotations 13514 worlds 33
+unrepresented phases train ['navigation/avoid', 'navigation/reacquire', 'gathering/locate', 'combat/assess', 'recovery/reorient', 'survival/plan_dusk', 'survival/resume_day']
+hold_night rows train 3939
+validation windows 44 annotations 6252 worlds 21
+unrepresented phases validation ['navigation/avoid', 'navigation/reacquire', 'gathering/locate', 'combat/assess', 'recovery/reorient', 'survival/plan_dusk', 'survival/resume_day']
+hold_night rows validation 1313
+train food/consume pre_food {12: 1, 16: 1, 17: 1, 19: 4}
+train food/equip pre_food {12: 1, 16: 1, 20: 13}
+train food/prepare pre_food {20: 1736}
+train hunting/find pre_food {20: 148}
+validation food/consume pre_food {19: 3}
+validation food/equip pre_food {20: 9}
+validation food/prepare pre_food {20: 910}
+validation hunting/find pre_food {20: 17}
+exit=0 (expected=0)
+
+$ python -m unittest discover -s runs/bc/phase0_manager -p 'test_*.py' -v
+test_each_contract_phase_has_a_scenario (test_rules.RuleTests.test_each_contract_phase_has_a_scenario) ... ok
+test_rejects_illegal_pair_duplicate_time_and_clock_switch (test_rules.RuleTests.test_rejects_illegal_pair_duplicate_time_and_clock_switch) ... ok
+test_scenario_air_latch_ignores_small_fluctuation_and_times_out_unknown (test_rules.RuleTests.test_scenario_air_latch_ignores_small_fluctuation_and_times_out_unknown) ... ok
+test_scenario_air_wins_all_then_unknown_exit_and_threat (test_rules.RuleTests.test_scenario_air_wins_all_then_unknown_exit_and_threat) ... ok
+test_scenario_blackness_and_damage_are_not_identified_contact (test_rules.RuleTests.test_scenario_blackness_and_damage_are_not_identified_contact) ... ok
+test_scenario_both_meal_macros_masked (test_rules.RuleTests.test_scenario_both_meal_macros_masked) ... ok
+test_scenario_critical_air_bypasses_backoff (test_rules.RuleTests.test_scenario_critical_air_bypasses_backoff) ... ok
+test_scenario_day_wood_and_safe_lowland (test_rules.RuleTests.test_scenario_day_wood_and_safe_lowland) ... ok
+test_scenario_early_dusk_requires_two_light_signals_and_latches (test_rules.RuleTests.test_scenario_early_dusk_requires_two_light_signals_and_latches) ... ok
+test_scenario_eight_boards_can_process_fourth_log (test_rules.RuleTests.test_scenario_eight_boards_can_process_fourth_log) ... ok
+test_scenario_eight_boards_three_reserved_logs (test_rules.RuleTests.test_scenario_eight_boards_three_reserved_logs) ... ok
+test_scenario_failed_click_vs_selector_omission_reposition_and_return (test_rules.RuleTests.test_scenario_failed_click_vs_selector_omission_reposition_and_return) ... ok
+test_scenario_full_air_with_visible_water_is_still_water (test_rules.RuleTests.test_scenario_full_air_with_visible_water_is_still_water) ... ok
+test_scenario_known_contact_assess_engage_and_escape (test_rules.RuleTests.test_scenario_known_contact_assess_engage_and_escape) ... ok
+test_scenario_masked_planks_do_not_enter_recipe (test_rules.RuleTests.test_scenario_masked_planks_do_not_enter_recipe) ... ok
+test_scenario_masked_table_does_not_enter_recipe (test_rules.RuleTests.test_scenario_masked_table_does_not_enter_recipe) ... ok
+test_scenario_materials_table_and_tools (test_rules.RuleTests.test_scenario_materials_table_and_tools) ... ok
+test_scenario_meal_full_then_equip_consume_and_return (test_rules.RuleTests.test_scenario_meal_full_then_equip_consume_and_return) ... ok
+test_scenario_movement_stall_ignores_chop_and_resumes_after_displacement (test_rules.RuleTests.test_scenario_movement_stall_ignores_chop_and_resumes_after_displacement) ... ok
+test_scenario_navigation_idle_boundary (test_rules.RuleTests.test_scenario_navigation_idle_boundary) ... ok
+test_scenario_observable_obstacle (test_rules.RuleTests.test_scenario_observable_obstacle) ... ok
+test_scenario_persistent_threat_times_out_to_shelter (test_rules.RuleTests.test_scenario_persistent_threat_times_out_to_shelter) ... ok
+test_scenario_prey_visibility_and_loss_then_pickup (test_rules.RuleTests.test_scenario_prey_visibility_and_loss_then_pickup) ... ok
+test_scenario_recipe_eligibility_deferred_by_urgent_need (test_rules.RuleTests.test_scenario_recipe_eligibility_deferred_by_urgent_need) ... ok
+test_scenario_recipe_idle_even_if_valid_but_no_macro_selected (test_rules.RuleTests.test_scenario_recipe_idle_even_if_valid_but_no_macro_selected) ... ok
+test_scenario_seal_failure_has_hard_limit_and_no_same_site_restart (test_rules.RuleTests.test_scenario_seal_failure_has_hard_limit_and_no_same_site_restart) ... ok
+test_scenario_shelter_depth_without_cover_material_is_not_confirmation (test_rules.RuleTests.test_scenario_shelter_depth_without_cover_material_is_not_confirmation) ... ok
+test_scenario_sun_and_dusk_food_conflict_shelter_three_seal_night_dawn (test_rules.RuleTests.test_scenario_sun_and_dusk_food_conflict_shelter_three_seal_night_dawn) ... ok
+test_scenario_terminal_and_episode_reset_do_not_leak (test_rules.RuleTests.test_scenario_terminal_and_episode_reset_do_not_leak) ... ok
+test_scenario_three_blocks_seal_masked (test_rules.RuleTests.test_scenario_three_blocks_seal_masked) ... ok
+test_scenario_torch_extension_legal (test_rules.RuleTests.test_scenario_torch_extension_legal) ... ok
+test_scenario_trace_unknown_does_not_become_fake_effect (test_rules.RuleTests.test_scenario_trace_unknown_does_not_become_fake_effect) ... ok
+test_scenario_two_and_four_blocks_do_not_seal (test_rules.RuleTests.test_scenario_two_and_four_blocks_do_not_seal) ... ok
+test_scenario_unknown_prey_bounded_and_attack_is_not_success (test_rules.RuleTests.test_scenario_unknown_prey_bounded_and_attack_is_not_success) ... ok
+test_scenario_visual_hunt_requires_opt_in_and_still_leaves_hit_unknown (test_rules.RuleTests.test_scenario_visual_hunt_requires_opt_in_and_still_leaves_hit_unknown) ... ok
+test_shared_contract_and_macro_indices (test_rules.RuleTests.test_shared_contract_and_macro_indices) ... ok
+
+----------------------------------------------------------------------
+Ran 36 tests in 0.034s
+
+OK
+exit=0 (expected=0)
