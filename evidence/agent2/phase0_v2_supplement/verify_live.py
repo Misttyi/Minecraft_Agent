@@ -21,12 +21,19 @@ def verify_live(root):
         if i:check(a['started']>=ordered[i-1]['ended'],'overlapping single-instance attempts')
     plan={p['seed']:p for p in lines(root/'collection_plan.jsonl')}
     episodes=lines(root/'episodes.jsonl');windows=lines(root/'windows.jsonl')
+    versions=json.loads((H/'source_versions.json').read_text(encoding='utf8'))
+    teachers={x['sha256']:x for x in versions['teachers']}
     check({e['episode_id'] for e in episodes}==set(ledger['attempts']),'episode/attempt census mismatch')
     ann={};seen={};n=0
     for ep in episodes:
         p=plan[ep['seed']];check(ep['split']==p['split'] and ep['world_id']==p['world_id'],'episode side mismatch')
         check(seen.setdefault(ep['world_id'],ep['split'])==ep['split'],'cross-side world')
         folder=(ROOT/ep['replay']).parent;m=json.loads((folder/'trace.json').read_text(encoding='utf8'))
+        teacher_sha=m['source_hashes'][(H/'controller.py').relative_to(ROOT).as_posix()]
+        check(teacher_sha in teachers and ep['teacher_source_sha256']==teacher_sha,'teacher source version unknown')
+        check(ep['teacher_commit']==teachers[teacher_sha]['commit'],'teacher commit index mismatch')
+        check(ep['recorder_commit']==versions['recorder']['commit'],'recorder commit index mismatch')
+        check(m['source_hashes'][versions['recorder']['path']]==versions['recorder']['sha256'],'registered recorder changed')
         a=ledger['attempts'][ep['episode_id']]
         check(a['reserved_macros']<=p['budget']['proposed_macro_decisions'],'per-world macro cap')
         check(a['reserved_macros']>=len(m['actions'])+len(m['pending_dispatch']),'unreserved action')

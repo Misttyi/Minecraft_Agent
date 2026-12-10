@@ -111,6 +111,8 @@ def hunt_attempts(m,events):
 
 def main():
     episodes=[];windows=[];events_all=[];hunts=[];diagnostic=[];annotations={};meal_chains=[];tick_bins=defaultdict(int)
+    versions=read(H/'source_versions.json') if (H/'source_versions.json').exists() else {}
+    teacher_versions={v['sha256']:v for v in versions.get('teachers',[])}
     for folder in sorted((OUT/'raw').glob('*')):
         if not (folder/'recording_manifest.json').exists():continue
         m=read(folder/'trace.json');n=len(m['actions']);source=rel(folder/'actions.npz')
@@ -118,6 +120,9 @@ def main():
                 source=source if m['has_initial_boundary'] else None,replay=rel(folder/'trace.json'),
                 has_initial_boundary=m['has_initial_boundary'],completed_actions=n,pending_dispatch=len(m['pending_dispatch']),
                 stop=m['recording_stop'],error=m.get('error'),official_commit=m['official_commit'],source_hashes=m['source_hashes'])
+        teacher_sha=m['source_hashes'].get((H/'controller.py').relative_to(ROOT).as_posix())
+        ep.update(teacher_source_sha256=teacher_sha,teacher_commit=teacher_versions.get(teacher_sha,{}).get('commit'),
+            recorder_commit=versions.get('recorder',{}).get('commit'))
         if m['has_initial_boundary']:
             ep.update(first_food=m['trace'][0]['state']['food'],last_food=m['trace'][-1]['state']['food'],
                       last_life=m['trace'][-1]['state']['life'],last_tick=m['trace'][-1]['ticks'],

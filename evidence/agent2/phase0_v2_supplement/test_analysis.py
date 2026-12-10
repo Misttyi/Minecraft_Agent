@@ -29,6 +29,15 @@ class EventTests(unittest.TestCase):
  def test_smelting_does_not_become_pickup(self):
   a=boundary(rabbit=0);b=boundary(rabbit=1,tick=16)
   self.assertFalse(any(e['event']=='pickup' for e in factual_events(dict(trace=[a,b],actions=[dict(macro='smelt_meat')]))))
+ def test_independent_pickup_label_is_not_inventory_success(self):
+  a=boundary(rabbit=0);b=boundary(rabbit=0,tick=8)
+  a['diagnostic']['priv']['entities']=[dict(name='rabbit',dx=1,dy=0,dz=1)]
+  m=dict(trace=[a,b],actions=[dict(macro='turn_left',skill_id='hunting',phase_id='pickup')])
+  events=factual_events(m)
+  self.assertEqual(sum(e['event']=='independent_pickup_label' for e in events),1)
+  self.assertFalse(any(e['event']=='pickup' for e in events))
+  a['diagnostic']['priv']['entities'][0]['name']='item'
+  self.assertFalse(any(e['event']=='independent_pickup_label' for e in factual_events(m)))
  def test_candidate_runs_exclude_teacher_uncertain_and_setup(self):
   actions=[dict(eligibility=e,setup=False) for e in ('candidate','candidate','teacher_only','uncertain','candidate')]
   actions.append(dict(eligibility='candidate',setup=True))
