@@ -10,9 +10,15 @@ def verify_live(root):
     check(r['status']=='confirmed' and r['actual_limits']==dict(reset_attempts=24,teacher_macro_decisions=48000,wall_seconds=28800,concurrency=1),'confirmed actual budget')
     ledger=json.loads((H/'live_accounting/ledger.json').read_text(encoding='utf8'))
     check(not (H/'live_accounting/active.lock').exists(),'collection still active; final audit requires closed recorder')
+    check(not (H/'batch_collect.lock').exists(),'batch still active')
     check(len(ledger['attempts'])<=24 and ledger['reserved_macros']<=48000,'actual budget exceeded')
     check(sum(a['reserved_macros'] for a in ledger['attempts'].values())==ledger['reserved_macros'],'macro ledger sum')
     check(all(a.get('ended') is not None for a in ledger['attempts'].values()),'unfinished attempt')
+    ordered=sorted(ledger['attempts'].values(),key=lambda a:a['started'])
+    for i,a in enumerate(ordered):
+        check(a['started']<ledger['started']+ledger['limits']['wall_seconds'],'startup after global wall cap')
+        check(a['deadline']<=ledger['started']+ledger['limits']['wall_seconds'],'watchdog beyond global cap')
+        if i:check(a['started']>=ordered[i-1]['ended'],'overlapping single-instance attempts')
     plan={p['seed']:p for p in lines(root/'collection_plan.jsonl')}
     episodes=lines(root/'episodes.jsonl');windows=lines(root/'windows.jsonl')
     check({e['episode_id'] for e in episodes}==set(ledger['attempts']),'episode/attempt census mismatch')
@@ -22,6 +28,7 @@ def verify_live(root):
         check(seen.setdefault(ep['world_id'],ep['split'])==ep['split'],'cross-side world')
         folder=(ROOT/ep['replay']).parent;m=json.loads((folder/'trace.json').read_text(encoding='utf8'))
         a=ledger['attempts'][ep['episode_id']]
+        check(a['reserved_macros']<=p['budget']['proposed_macro_decisions'],'per-world macro cap')
         check(a['reserved_macros']>=len(m['actions'])+len(m['pending_dispatch']),'unreserved action')
         check(a['completed_macros']==len(m['actions']),'completed macro count')
         for f in json.loads((folder/'recording_manifest.json').read_text(encoding='utf8'))['files']:
@@ -44,6 +51,12 @@ def verify_live(root):
     for side in ('train','validation'):
         expected=sorted({w['path'] for w in windows if w['split']==side})
         check((root/(side+'.txt')).read_text(encoding='utf8').splitlines()==expected,'candidate file list mismatch')
+    for review in lines(H/'manual_chain_reviews.jsonl') if (H/'manual_chain_reviews.jsonl').exists() else []:
+        folder=root/'raw'/review['episode_id']
+        for b in review.get('boundary_hashes',[]):
+            stem='%06d'%b['step']
+            check(digest(folder/'boundaries'/(stem+'.json'))==b['json_sha256'],'review boundary JSON changed')
+            check(digest(folder/'boundaries'/(stem+'.npz'))==b['pov_npz_sha256'],'review POV changed')
     return dict(status='raw_supplement_audit_passed_coverage_separate',real_resets=len(ledger['attempts']),
                 charged_macros=ledger['reserved_macros'],completed_actions=n,candidate_windows=len(windows),
                 agent3_admission='pending',all_requirements_met=False)

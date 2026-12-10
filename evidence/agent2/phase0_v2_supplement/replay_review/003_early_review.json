@@ -1,0 +1,21 @@
+{
+  "episode": "003_720102",
+  "reviewer": "agent2",
+  "kind": "sampled_visual_diagnostic_not_continuous_chain_acceptance",
+  "contact_sheet": "003_early_contact.png",
+  "range": [
+    0,
+    403
+  ],
+  "findings": [
+    "Natural waterfront/forest spawn visible",
+    "Early wood gathering and subsequent ground movement visible",
+    "Repeated shoreline running with actual viewpoint changes",
+    "No low-food hunting event at this checkpoint"
+  ],
+  "not_claimed": [
+    "prey visibility",
+    "full hunting chain",
+    "student admission"
+  ]
+}

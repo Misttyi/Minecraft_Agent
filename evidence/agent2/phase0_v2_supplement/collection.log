@@ -14,3 +14,8 @@ Windows11/11 core; WSL11/11 core plus2/2 extra tests passed. Real resets/macros/
 Failure-injection mock files retained: reset failure, pending step, hung reset, partial macro.
 Owner registration remains unchanged pending; no actual limits inferred from follow-up instruction.
 2026-12-10 | Explicit user approval registered for runtime and actual24/48000/28800/1. Preliminary audit commit4bbd108 contained only audit due numeric false-positive assertion; seed-field inspection cleared metric-decimal hits. Source hashes remain exact approved revision. No real startup occurred before registration.
+
+2026-12-10 Asia/Shanghai | Live checkpoint07f64b8cd7de78a29043e579c52a5eaf83c9e495 pushed and remote read back.
+Closed attempts001/002: charged1365+346 macros, completed1364+345, pending1+1. Failed exploration evidence retained. ControllerR2/R3 maintenance archives original registration and source hashes, unchanged firstclock/limits/plan/runtime.
+Attempt003 validation: natural food15/no-meat trigger6968, timeout7608; food14/no-meat retry7688 completed teacher Pig chain at8032, equip8032..8048, actual eat8048..8088 food14->17. Continuous boundary639..680 reviewed; explicit occlusion/target switch, teacher_only retained.
+Current totals: {"resets": 3, "macros": 2822, "elapsed_seconds": 2350}

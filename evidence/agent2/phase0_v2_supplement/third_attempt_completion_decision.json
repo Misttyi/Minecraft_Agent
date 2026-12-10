@@ -1,0 +1,12 @@
+{
+  "attempt": "003_720102",
+  "operator": "agent2",
+  "reason": "Priority validation-world hunting/actual meal/full-food controls and legal dig/seal windows captured; stable sealed observation over1600ticks. End representative window and proceed to fixed next training world.",
+  "not_user_cancellation": true,
+  "mechanism": "SIGINT to owned supervisor: kills only owned worker group and durably finalizes completed prefix",
+  "charged_macros": 3157,
+  "elapsed_seconds": 2462.3740043640137,
+  "last_completed_tick": 15472.0,
+  "no_refund": true,
+  "source_review": "manual_chain_reviews.jsonl"
+}

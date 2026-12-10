@@ -17,6 +17,6 @@ def main():
         completed_boundaries=len(rows),latest={k:last.get(k) for k in ('ticks','food','life','meat','wooden_sword','x','y','z')},
         minimum_food=min((x['food'] for x in rows),default=None),
         recent_macros=dict(Counter(x['macro'] for x in actions[-100:])),
-        controller_events=[dict(step=x['step'],**e) for x in actions for e in x.get('controller_events',[])])
+        controller_events=[dict(step=x['step'],**e) for x in actions for e in x.get('controller_events',[])][-12:])
     print(json.dumps(result,ensure_ascii=False))
 if __name__=='__main__':main()
