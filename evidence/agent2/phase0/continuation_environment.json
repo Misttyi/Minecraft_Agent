@@ -1,0 +1,1 @@
+{"checked_at": "2026-12-10T06:19:06.287326+00:00", "command": "wsl --list --quiet", "exit_code": 1, "error_code": "Wsl/E_ACCESSDENIED", "real_start_attempts": 0, "student_decisions": 0, "parameter_updates": 0, "network_phase0_branches": [], "collection_status": "blocked_no_usable_WSL_entry", "work": "offline_priority_chain_audit_and_package_integrity"}

@@ -1,0 +1,26 @@
+/home/weixi/.local/share/mc-lwy/py38/lib/python3.8/site-packages/sitecustomize.py:12: FutureWarning: In the future `np.bool` will be defined as the corresponding NumPy scalar.
+  if not hasattr(_np, _name):
+/home/weixi/.local/share/mc-lwy/py38/lib/python3.8/site-packages/sitecustomize.py:12: FutureWarning: In the future `np.object` will be defined as the corresponding NumPy scalar.
+  if not hasattr(_np, _name):
+/home/weixi/.local/share/mc-lwy/py38/lib/python3.8/site-packages/sitecustomize.py:12: FutureWarning: In the future `np.str` will be defined as the corresponding NumPy scalar.
+  if not hasattr(_np, _name):
+/home/weixi/.local/share/mc-lwy/py38/lib/python3.8/site-packages/gym/logger.py:30: UserWarning: [33mWARN: Box bound precision lowered by casting to float32[0m
+  warnings.warn(colorize('%s: %s'%('WARN', msg % args), 'yellow'))
+/home/weixi/.local/share/mc-lwy/py38/lib/python3.8/site-packages/sitecustomize.py:12: FutureWarning: In the future `np.bool` will be defined as the corresponding NumPy scalar.
+  if not hasattr(_np, _name):
+/home/weixi/.local/share/mc-lwy/py38/lib/python3.8/site-packages/sitecustomize.py:12: FutureWarning: In the future `np.object` will be defined as the corresponding NumPy scalar.
+  if not hasattr(_np, _name):
+/home/weixi/.local/share/mc-lwy/py38/lib/python3.8/site-packages/sitecustomize.py:12: FutureWarning: In the future `np.str` will be defined as the corresponding NumPy scalar.
+  if not hasattr(_np, _name):
+/home/weixi/.local/share/mc-lwy/py38/lib/python3.8/site-packages/gym/logger.py:30: UserWarning: [33mWARN: Box bound precision lowered by casting to float32[0m
+  warnings.warn(colorize('%s: %s'%('WARN', msg % args), 'yellow'))
+/home/weixi/.local/share/mc-lwy/py38/lib/python3.8/runpy.py:127: RuntimeWarning: 'minerl.utils.process_watcher' found in sys.modules after import of package 'minerl.utils', but prior to execution of 'minerl.utils.process_watcher'; this may result in unpredictable behaviour
+  warn(RuntimeWarning(msg))
+61240 250 2680
+61240 500 4680
+61240 750 6680
+61240 1000 8680
+61240 1250 10680
+61240 1500 12720
+61240 1750 15168
+{'seed': 61240, 'task': 'combat', 'split': 'train', 'kind': 'minerl', 'started': 1796884419.0034537, 'reserved_macros': 1763, 'observed_ticks': 15329, 'status': 'episode_end', 'observed_actions': 1763, 'ended': 1796885076.7510922}

@@ -1,0 +1,20 @@
+Historical WSL access failure resolved. Ubuntu-24.04 WSL2, Python 3.8.16, OpenJDK 1.8.0_442, MineRL 0.4.4; existing installation only.
+Frozen allocations in collection_plan.jsonl. Linux exclusive lock; precharge before reset and macro. Real episodes, one instance at a time.
+Original teacher on natural starts with local combat corrector, no terrain edits or injected inventory. Diagnostic mock excluded.
+61240 train combat episode_end macros=1763 observed_ticks=15329
+61241 validation combat episode_end macros=1863 observed_ticks=15540
+61243 validation hunt macro_limit macros=200 observed_ticks=2352
+61244 train hunt macro_limit macros=200 observed_ticks=3856
+61245 validation hunt macro_limit macros=200 observed_ticks=1696
+61242 train combat episode_end macros=2204 observed_ticks=20008
+61246 train combat episode_end macros=1825 observed_ticks=15749
+61247 validation combat episode_end macros=1942 observed_ticks=20000
+61301 validation survive_day failed macros=24 observed_ticks=464
+61303 validation survive_day macro_limit macros=180 observed_ticks=2664
+61305 validation survive_day macro_limit macros=180 observed_ticks=3120
+61307 validation survive_day macro_limit macros=180 observed_ticks=3040
+3965 validation survive_day macro_limit macros=235 observed_ticks=2080
+3951 validation survive_day macro_limit macros=235 observed_ticks=3104
+2600 train hunt episode_end macros=114 observed_ticks=1328
+2605 validation hunt episode_end macros=173 observed_ticks=1904
+{"real_start_attempts": 16, "real_completed": 7, "recordings": 15, "teacher_macros": 11518, "confirmed_macros_dispatched": 11517, "actual_ticks": 112234, "collection_wall_seconds": 5899.97, "active_attempt_seconds": 5575.45, "student_decisions": 0, "student_episodes": 0, "parameter_updates": 0, "paid_spend": 0, "limits": {"real_start_attempts": 16, "teacher_macros": 12000, "wall_seconds": 14400, "concurrency": 1}, "remaining_starts": 0, "remaining_macros": 482, "stop_reason": "start_cap", "clock_definition": "first reservation to final recorded end including idle time; natural end distinct from truncated recording"}

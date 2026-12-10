@@ -1,0 +1,1 @@
+{"start": 1796886651.4053617, "attempts": {"61300": {"seed": 61300, "task": "survive_day", "split": "diagnostic", "kind": "mock", "started": 1796886651.4054098, "reserved_macros": 4, "observed_ticks": 112, "status": "macro_limit", "observed_actions": 4, "ended": 1796886651.562321}}}

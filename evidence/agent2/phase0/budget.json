@@ -1,0 +1,24 @@
+{
+  "real_start_attempts": 16,
+  "real_completed": 7,
+  "recordings": 15,
+  "teacher_macros": 11518,
+  "confirmed_macros_dispatched": 11517,
+  "actual_ticks": 112234,
+  "collection_wall_seconds": 5899.97,
+  "active_attempt_seconds": 5575.45,
+  "student_decisions": 0,
+  "student_episodes": 0,
+  "parameter_updates": 0,
+  "paid_spend": 0,
+  "limits": {
+    "real_start_attempts": 16,
+    "teacher_macros": 12000,
+    "wall_seconds": 14400,
+    "concurrency": 1
+  },
+  "remaining_starts": 0,
+  "remaining_macros": 482,
+  "stop_reason": "start_cap",
+  "clock_definition": "first reservation to final recorded end including idle time; natural end distinct from truncated recording"
+}

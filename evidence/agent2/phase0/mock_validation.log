@@ -1,0 +1,23 @@
+/home/weixi/.local/share/mc-lwy/py38/lib/python3.8/site-packages/sitecustomize.py:12: FutureWarning: In the future `np.bool` will be defined as the corresponding NumPy scalar.
+  if not hasattr(_np, _name):
+/home/weixi/.local/share/mc-lwy/py38/lib/python3.8/site-packages/sitecustomize.py:12: FutureWarning: In the future `np.object` will be defined as the corresponding NumPy scalar.
+  if not hasattr(_np, _name):
+/home/weixi/.local/share/mc-lwy/py38/lib/python3.8/site-packages/sitecustomize.py:12: FutureWarning: In the future `np.str` will be defined as the corresponding NumPy scalar.
+  if not hasattr(_np, _name):
+test_failure_is_charged (evidence.agent2.phase0.test_budget_linux.BudgetTests) ... /home/weixi/.local/share/mc-lwy/py38/lib/python3.8/traceback.py:220: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpxonv2l2t/run.lock' mode='a' encoding='UTF-8'>
+  tb.tb_frame.clear()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+{'seed': 61240, 'task': 'combat', 'split': 'diagnostic', 'kind': 'mock', 'started': 1796884703.4789243, 'reserved_macros': 4, 'observed_ticks': 32, 'status': 'macro_limit', 'observed_actions': 4, 'ended': 1796884703.5591133}
+test_limit_replay_and_repeat (evidence.agent2.phase0.test_budget_linux.BudgetTests) ... /mnt/e/Minecraft大作业/Minecraft_Agent_agent2_phase0/evidence/agent2/phase0/test_budget_linux.py:15: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp14ct10i2/run.lock' mode='a' encoding='UTF-8'>
+  run('mock',61240,f)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/weixi/.local/share/mc-lwy/py38/lib/python3.8/traceback.py:220: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp14ct10i2/run.lock' mode='a' encoding='UTF-8'>
+  tb.tb_frame.clear()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.868s
+
+OK

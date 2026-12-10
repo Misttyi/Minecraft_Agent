@@ -1,0 +1,14 @@
+/home/weixi/.local/share/mc-lwy/py38/lib/python3.8/site-packages/sitecustomize.py:12: FutureWarning: In the future `np.bool` will be defined as the corresponding NumPy scalar.
+  if not hasattr(_np, _name):
+/home/weixi/.local/share/mc-lwy/py38/lib/python3.8/site-packages/sitecustomize.py:12: FutureWarning: In the future `np.object` will be defined as the corresponding NumPy scalar.
+  if not hasattr(_np, _name):
+/home/weixi/.local/share/mc-lwy/py38/lib/python3.8/site-packages/sitecustomize.py:12: FutureWarning: In the future `np.str` will be defined as the corresponding NumPy scalar.
+  if not hasattr(_np, _name):
+test_failure_is_charged (evidence.agent2.phase0.test_budget_linux.BudgetTests) ... ok
+{'seed': 61240, 'task': 'combat', 'split': 'diagnostic', 'kind': 'mock', 'started': 1796884724.8239532, 'reserved_macros': 4, 'observed_ticks': 32, 'status': 'macro_limit', 'observed_actions': 4, 'ended': 1796884724.8692038}
+test_limit_replay_and_repeat (evidence.agent2.phase0.test_budget_linux.BudgetTests) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.515s
+
+OK
