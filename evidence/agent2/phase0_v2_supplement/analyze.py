@@ -183,11 +183,16 @@ def main():
         (OUT/(side+'.txt')).write_text(''.join(p+'\n' for p in sorted({w['path'] for w in windows if w['split']==side})),encoding='utf8')
     dump_rows(H/'events.jsonl',events_all);dump_rows(H/'hunt_attempts.jsonl',hunts)
     dump_rows(H/'meal_chains.jsonl',meal_chains);dump_rows(H/'real_diagnostic_windows.jsonl',diagnostic)
+    review_path=H/'manual_chain_reviews.jsonl'
+    reviews=[json.loads(s) for s in review_path.read_text(encoding='utf8').splitlines() if s.strip()] if review_path.exists() else []
+    accepted={(r['episode_id'],r['start'],r['stop']) for r in reviews if r.get('complete_chain_confirmed') is True}
     summary=dict(real_episodes=len(episodes),completed_actions=sum(e['completed_actions'] for e in episodes),candidate_windows=len(windows),
                  observed_game_ticks_by_bin=dict(tick_bins),game_tick_bin_edges=[0,9000,SUNSET_TICK,NIGHT_TICK],
                  actual_meals=sum(e['event']=='actual_meal' for e in events_all),equip_eat_chains=len(meal_chains),
                  low_food_hunt_attempts=sum(h['low_food_survive_day'] for h in hunts),
-                 full_low_food_worlds={s:len({h['world_id'] for h in hunts if h['split']==s and h['low_food_survive_day'] and h['complete_fact_chain']}) for s in ('train','validation')})
+                 full_low_food_worlds={s:len({h['world_id'] for h in hunts if h['split']==s and h['low_food_survive_day'] and h['complete_fact_chain']}) for s in ('train','validation')},
+                 full_low_food_worlds_basis='provisional_fact_chains_not_visual_acceptance',
+                 reviewed_full_low_food_worlds={s:len({h['world_id'] for h in hunts if h['split']==s and h['low_food_survive_day'] and h['complete_fact_chain'] and (h['episode_id'],h['start'],h['stop']) in accepted}) for s in ('train','validation')})
     # Matrices count distinct worlds separately from events; absent coverage stays explicit.
     hunt_rows=[]
     for species,meat in SPECIES.items():
@@ -197,14 +202,16 @@ def main():
                 fs=[e for e in events_all if e['split']==side and e.get('species')==species and any(
                     e['episode_id']==x['episode_id'] and x['start']<=e['step']<x['stop'] for x in hs)]
                 good=[x for x in hs if x['complete_fact_chain'] and species in x['confirmed_hit_species'] and species in x['pickup_species']]
+                reviewed=[x for x in good if (x['episode_id'],x['start'],x['stop']) in accepted]
                 hunt_rows.append(dict(species=species,raw_meat=meat,split=side,scenario=scene,
                     hunt_attempts_all_species=len(hs),independent_worlds=len({e['world_id'] for e in fs}),
                     aim_confirmed=sum(e['event']=='aim' for e in fs),contact_attempts=sum(e['event']=='contact_attempt' for e in fs),
                     hit_confirmed=sum(e['event']=='confirmed_hit' for e in fs),pickup_confirmed=sum(e['event']=='pickup' for e in fs),
                     full_chains=len(good),full_chain_worlds=len({x['world_id'] for x in good}),
+                    reviewed_full_chains=len(reviewed),reviewed_full_chain_worlds=len({x['world_id'] for x in reviewed}),
                     independent_pickup_labels=sum(e['event']=='independent_pickup_label' for e in fs),
                     independent_pickup_labels_in_full_chains=sum(x['independent_pickup_labels'] for x in good),
-                    status='factual_teacher_evidence_visual_admission_separate'))
+                    status='full_fields_are_provisional_facts_use_reviewed_fields_for_strict_world_target_student_admission_separate'))
     meal_rows=[]
     for meat in MEAT_ITEMS:
         for side in ('train','validation'):

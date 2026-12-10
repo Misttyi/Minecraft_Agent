@@ -70,7 +70,11 @@ def main():
         interrupted_resumed_reviews=[dict(episode_id=r['episode_id'],start=r['start'],stop=r['stop'],
             species=r.get('species'),counted_toward_complete_target=False,
             review_source='evidence/agent2/phase0_v2_supplement/manual_chain_reviews.jsonl')
-            for r in reviews if r.get('complete_chain_confirmed') is False],
+            for r in reviews if r.get('complete_chain_confirmed') is False and r.get('review_failure')!='visual_track_unconfirmed'],
+        unaccepted_visual_track_reviews=[dict(episode_id=r['episode_id'],start=r['start'],stop=r['stop'],
+            species=r.get('species'),reason=r['review_failure'],factual_hit_pickup_retained=True,
+            counted_toward_complete_target=False,review_source='evidence/agent2/phase0_v2_supplement/manual_chain_reviews.jsonl')
+            for r in reviews if r.get('review_failure')=='visual_track_unconfirmed'],
         low_food_hunt_attempts=sum(h['low_food_survive_day'] for h in hunts),
         provisional_fact_chains=sum(h['low_food_survive_day'] and h['complete_fact_chain'] for h in hunts),
         food_le5_triggers=[e for e in events if e['event']=='urgent_food_trigger'],

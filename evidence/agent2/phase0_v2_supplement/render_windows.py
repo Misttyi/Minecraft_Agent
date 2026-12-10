@@ -59,6 +59,19 @@ def main():
             choices.append((x['source'],max(0,min(e['step'] for e in same)-1),
                 min(count,max(e['step'] for e in same)+6),side+'_dig_seal_attempt'))
     episodes=lines(ROOT/'runs/demo/phase0_v2_supplement/episodes.jsonl')
+    # Append restored-world reviews; keep the original representative replay names.
+    for review in lines(H/'manual_chain_reviews.jsonl'):
+        if int(review['episode_id'].split('_')[0])<=16:continue
+        ep=next(e for e in episodes if e['episode_id']==review['episode_id'])
+        result='reviewed_chain' if review.get('complete_chain_confirmed') else review.get('review_failure','unaccepted_chain')
+        title=ep['split']+'_'+review['episode_id']+'_'+review.get('species','hunt')+'_'+result
+        choices.append((ep['source'],review.get('replay_start',max(0,review['start']-1)),
+                        min(ep['completed_actions'],review.get('replay_stop',review['stop'])),title))
+    for review in lines(H/'manual_meal_reviews.jsonl'):
+        if int(review['episode_id'].split('_')[0])<=16:continue
+        ep=next(e for e in episodes if e['episode_id']==review['episode_id'])
+        choices.append((ep['source'],review['start'],min(ep['completed_actions'],review['stop']),
+                        ep['split']+'_'+review['episode_id']+'_reviewed_meal_'+review['meat']))
     for review in lines(H/'manual_event_reviews.jsonl'):
         ep=next(e for e in episodes if e['episode_id']==review['episode_id'])
         title=ep['split']+'_'+review['event']
