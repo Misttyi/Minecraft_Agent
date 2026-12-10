@@ -21,12 +21,12 @@ def validate_windows(windows,annotations):
    check(aa[i]['eligibility']=='candidate' and not aa[i]['setup'],'teacher_only or uncertain or setup in student candidate')
 
 def validate_record(folder):
- manifest=json.loads((folder/'recording_manifest.json').read_text())
+ manifest=json.loads((folder/'recording_manifest.json').read_text(encoding='utf8'))
  for r in manifest['files']:
   p=folder/r['path'];check(p.stat().st_size==r['size_bytes'] and digest(p)==r['sha256'],'recording SHA')
  with np.load(folder/'actions.npz',allow_pickle=False) as a: data={k:a[k] for k in a.files}
  with np.load(folder/'boundaries.npz',allow_pickle=False) as a: bounds={k:a[k] for k in a.files}
- meta=json.loads((folder/'trace.json').read_text());validate_arrays(data,bounds,meta)
+ meta=json.loads((folder/'trace.json').read_text(encoding='utf8'));validate_arrays(data,bounds,meta)
  return data,bounds,meta
 
 def validate_arrays(d,b,m):
@@ -58,13 +58,13 @@ def main(root):
  check(vector_size()==67 and NUM_MACROS==33,'runtime layout')
  d,b,m=validate_record(H/'mock')
  windows=lines(root/'windows.jsonl');episodes=lines(root/'episodes.jsonl')
- check(not any('mock' in p for side in ('train','validation') for p in (root/(side+'.txt')).read_text().splitlines()),'mock entered student lists')
- registry=json.loads((H/'world_registry.json').read_text())['reserved'];plan=lines(root/'collection_plan.jsonl')
+ check(not any('mock' in p for side in ('train','validation') for p in (root/(side+'.txt')).read_text(encoding='utf8').splitlines()),'mock entered student lists')
+ registry=json.loads((H/'world_registry.json').read_text(encoding='utf8'))['reserved'];plan=lines(root/'collection_plan.jsonl')
  check(len({r['seed'] for r in plan})==len(plan)==24,'duplicate allocation')
  check(sum(p['budget']['proposed_resets'] for p in plan)==24,'reset proposal')
  check(sum(p['budget']['proposed_macro_decisions'] for p in plan)==48000,'macro proposal')
  check(sum(p['budget']['proposed_wall_seconds'] for p in plan)==28800,'wall proposal')
- registration=json.loads((H/'registration.json').read_text())
+ registration=json.loads((H/'registration.json').read_text(encoding='utf8'))
  if registration['status']!='confirmed':
   check(registration['actual_limits'] is None and not episodes and not windows and not lines(H/'attempts.jsonl'),'unregistered real collection')
  for p in plan:check(str(p['seed']) not in registry and p['world_id']=='minerl:'+str(p['seed']),'reserved seed')
@@ -86,7 +86,7 @@ def main(root):
  reject('uncertain_candidate',lambda:validate_windows(valid,{'test':[dict(eligibility='uncertain',setup=False)]}))
  mm=copy.deepcopy(m);mm['trace'][1]['macro']='reset'
  reject('cross_reset',lambda:validate_arrays(d,b,mm))
- ledger=json.loads((H/'mock/ledger.json').read_text());check(ledger['reserved_macros']==ledger['observed_macros']==ledger['macro_limit']==len(d['labels']),'mock cap')
+ ledger=json.loads((H/'mock/ledger.json').read_text(encoding='utf8'));check(ledger['reserved_macros']==ledger['observed_macros']==ledger['macro_limit']==len(d['labels']),'mock cap')
  result=dict(status='diagnostic_checks_passed',mock_actions=len(d['labels']),boundaries=len(m['trace']),negatives=failures)
  if registration['status']=='confirmed' and (H/'live_accounting/ledger.json').exists():
   from .verify_live import verify_live

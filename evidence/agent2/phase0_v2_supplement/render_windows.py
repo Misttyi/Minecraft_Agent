@@ -59,6 +59,12 @@ def main():
             choices.append((x['source'],max(0,min(e['step'] for e in same)-1),
                 min(count,max(e['step'] for e in same)+6),side+'_dig_seal_attempt'))
     episodes=lines(ROOT/'runs/demo/phase0_v2_supplement/episodes.jsonl')
+    for review in lines(H/'manual_event_reviews.jsonl'):
+        ep=next(e for e in episodes if e['episode_id']==review['episode_id'])
+        title=ep['split']+'_'+review['event']
+        choices.append((ep['source'],review['start'],review['last'],title))
+        if ep['completed_actions']>review['last']:
+            choices.append((ep['source'],review['last'],ep['completed_actions'],title+'_subsequent_attempt'))
     for side in ('train','validation'):
         deaths=[e for e in episodes if e['split']==side and e.get('last_life',1)<=0 and e['completed_actions']>0]
         if deaths:

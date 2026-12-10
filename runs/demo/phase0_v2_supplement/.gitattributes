@@ -1,0 +1,2 @@
+# Preserve original recording bytes and SHA-256 across checkouts.
+* -text

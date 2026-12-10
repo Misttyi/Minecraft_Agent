@@ -98,7 +98,7 @@ def verify_live(root):
         expected=sorted({w['path'] for w in windows if w['split']==side})
         check((root/(side+'.txt')).read_text(encoding='utf8').splitlines()==expected,'candidate file list mismatch')
     reviews=[]
-    for name in ('manual_chain_reviews.jsonl','manual_meal_reviews.jsonl'):
+    for name in ('manual_chain_reviews.jsonl','manual_meal_reviews.jsonl','manual_event_reviews.jsonl'):
         if (H/name).exists():reviews.extend(lines(H/name))
     for review in reviews:
         check(review['episode_id'] in ledger['attempts'],'unknown reviewed episode')
