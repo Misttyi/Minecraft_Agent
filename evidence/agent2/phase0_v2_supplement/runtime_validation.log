@@ -1,0 +1,21 @@
+test_all_five_hidden_targets_remain_teacher_only (evidence.agent2.phase0_v2_supplement.test_runtime.RuntimeTests.test_all_five_hidden_targets_remain_teacher_only) ... ok
+test_approval_must_bind_code_plan_budget_and_reservations (evidence.agent2.phase0_v2_supplement.test_runtime.RuntimeTests.test_approval_must_bind_code_plan_budget_and_reservations) ... ok
+{"deadline": 1796905511.1913002, "folder": "evidence/agent2/phase0_v2_supplement/runtime_mock/suite_1796905481155616700_reset/001_720101", "kind": "mock", "reserved_macros": 0, "seed": 720101, "split": "train", "started": 1796905481.2043858, "status": "error", "task": "survive_day", "world_id": "minerl:720101", "ended": 1796905481.7209241, "error": "RuntimeError('injected reset failure')", "completed_macros": 0, "pending_dispatch": 0, "worker_exit": 1}
+{"deadline": 1796905511.1913002, "folder": "evidence/agent2/phase0_v2_supplement/runtime_mock/suite_1796905481155616700_reset/002_720101", "kind": "mock", "reserved_macros": 0, "seed": 720101, "split": "train", "started": 1796905481.7447414, "status": "error", "task": "survive_day", "world_id": "minerl:720101", "ended": 1796905482.2668526, "error": "RuntimeError('injected reset failure')", "completed_macros": 0, "pending_dispatch": 0, "worker_exit": 1}
+test_failed_reset_counts_and_cap_blocks_third_attempt (evidence.agent2.phase0_v2_supplement.test_runtime.RuntimeTests.test_failed_reset_counts_and_cap_blocks_third_attempt) ... ok
+test_lock_rejects_concurrent_process (evidence.agent2.phase0_v2_supplement.test_runtime.RuntimeTests.test_lock_rejects_concurrent_process) ... ok
+test_low_food_first_find_at_8999_9000_and_night (evidence.agent2.phase0_v2_supplement.test_runtime.RuntimeTests.test_low_food_first_find_at_8999_9000_and_night) ... ok
+test_macro_reservation_survives_reopen_and_never_exceeds_limit (evidence.agent2.phase0_v2_supplement.test_runtime.RuntimeTests.test_macro_reservation_survives_reopen_and_never_exceeds_limit) ... ok
+test_missing_registration_blocks_before_any_creation (evidence.agent2.phase0_v2_supplement.test_runtime.RuntimeTests.test_missing_registration_blocks_before_any_creation) ... ok
+{"deadline": 1796905512.390666, "folder": "evidence/agent2/phase0_v2_supplement/runtime_mock/suite_1796905481155616700_normal/001_720100", "kind": "mock", "reserved_macros": 8, "seed": 720100, "split": "train", "started": 1796905482.4000723, "status": "macro_limit", "task": "survive_day", "world_id": "minerl:720100", "ended": 1796905483.5926642, "error": null, "completed_macros": 8, "pending_dispatch": 0, "worker_exit": 0}
+test_normal_pipeline_eight_actions_nine_boundaries (evidence.agent2.phase0_v2_supplement.test_runtime.RuntimeTests.test_normal_pipeline_eight_actions_nine_boundaries) ... ok
+test_public_scan_cannot_turn_toward_hidden_target (evidence.agent2.phase0_v2_supplement.test_runtime.RuntimeTests.test_public_scan_cannot_turn_toward_hidden_target) ... ok
+{"deadline": 1796905513.6931157, "folder": "evidence/agent2/phase0_v2_supplement/runtime_mock/suite_1796905481155616700_step/001_720102", "kind": "mock", "reserved_macros": 1, "seed": 720102, "split": "validation", "started": 1796905483.7060935, "status": "error", "task": "survive_day", "world_id": "minerl:720102", "ended": 1796905484.338118, "error": "RuntimeError('injected step failure')", "completed_macros": 0, "pending_dispatch": 1, "worker_exit": 1}
+test_step_failure_keeps_initial_frame_and_pending_dispatch (evidence.agent2.phase0_v2_supplement.test_runtime.RuntimeTests.test_step_failure_keeps_initial_frame_and_pending_dispatch) ... ok
+{"deadline": 1796905486.3629668, "folder": "evidence/agent2/phase0_v2_supplement/runtime_mock/suite_1796905481155616700_hang/001_720103", "kind": "mock", "reserved_macros": 0, "seed": 720103, "split": "train", "started": 1796905484.3722005, "status": "wall_timeout", "task": "survive_day", "world_id": "minerl:720103", "ended": 1796905486.41312, "error": "wall_timeout", "completed_macros": 0, "pending_dispatch": 0, "worker_exit": 1}
+test_watchdog_covers_hung_reset (evidence.agent2.phase0_v2_supplement.test_runtime.RuntimeTests.test_watchdog_covers_hung_reset) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 5.264s
+
+OK

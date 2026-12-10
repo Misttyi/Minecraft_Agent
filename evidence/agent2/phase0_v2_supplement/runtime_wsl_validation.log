@@ -1,0 +1,27 @@
+/home/weixi/.local/share/mc-lwy/py38/lib/python3.8/site-packages/sitecustomize.py:12: FutureWarning: In the future `np.bool` will be defined as the corresponding NumPy scalar.
+  if not hasattr(_np, _name):
+/home/weixi/.local/share/mc-lwy/py38/lib/python3.8/site-packages/sitecustomize.py:12: FutureWarning: In the future `np.object` will be defined as the corresponding NumPy scalar.
+  if not hasattr(_np, _name):
+/home/weixi/.local/share/mc-lwy/py38/lib/python3.8/site-packages/sitecustomize.py:12: FutureWarning: In the future `np.str` will be defined as the corresponding NumPy scalar.
+  if not hasattr(_np, _name):
+test_all_five_hidden_targets_remain_teacher_only (evidence.agent2.phase0_v2_supplement.test_runtime.RuntimeTests) ... ok
+test_approval_must_bind_code_plan_budget_and_reservations (evidence.agent2.phase0_v2_supplement.test_runtime.RuntimeTests) ... ok
+{"deadline": 1796905563.7786753, "folder": "evidence/agent2/phase0_v2_supplement/runtime_mock/suite_1796905533568505677_reset/001_720101", "kind": "mock", "reserved_macros": 0, "seed": 720101, "split": "train", "started": 1796905533.8654792, "status": "error", "task": "survive_day", "world_id": "minerl:720101", "observed_ticks": 0, "ended": 1796905535.8774278, "error": "RuntimeError('injected reset failure')", "completed_macros": 0, "pending_dispatch": 0, "worker_exit": 1}
+{"deadline": 1796905563.7786753, "folder": "evidence/agent2/phase0_v2_supplement/runtime_mock/suite_1796905533568505677_reset/002_720101", "kind": "mock", "reserved_macros": 0, "seed": 720101, "split": "train", "started": 1796905535.9660816, "status": "error", "task": "survive_day", "world_id": "minerl:720101", "observed_ticks": 0, "ended": 1796905537.4613922, "error": "RuntimeError('injected reset failure')", "completed_macros": 0, "pending_dispatch": 0, "worker_exit": 1}
+test_failed_reset_counts_and_cap_blocks_third_attempt (evidence.agent2.phase0_v2_supplement.test_runtime.RuntimeTests) ... ok
+test_lock_rejects_concurrent_process (evidence.agent2.phase0_v2_supplement.test_runtime.RuntimeTests) ... ok
+test_low_food_first_find_at_8999_9000_and_night (evidence.agent2.phase0_v2_supplement.test_runtime.RuntimeTests) ... ok
+test_macro_reservation_survives_reopen_and_never_exceeds_limit (evidence.agent2.phase0_v2_supplement.test_runtime.RuntimeTests) ... ok
+test_missing_registration_blocks_before_any_creation (evidence.agent2.phase0_v2_supplement.test_runtime.RuntimeTests) ... ok
+{"deadline": 1796905567.7426062, "folder": "evidence/agent2/phase0_v2_supplement/runtime_mock/suite_1796905533568505677_normal/001_720100", "kind": "mock", "reserved_macros": 8, "seed": 720100, "split": "train", "started": 1796905537.821513, "status": "macro_limit", "task": "survive_day", "world_id": "minerl:720100", "observed_ticks": 224.0, "ended": 1796905541.1428506, "error": null, "completed_macros": 8, "pending_dispatch": 0, "worker_exit": 0}
+test_normal_pipeline_eight_actions_nine_boundaries (evidence.agent2.phase0_v2_supplement.test_runtime.RuntimeTests) ... ok
+test_public_scan_cannot_turn_toward_hidden_target (evidence.agent2.phase0_v2_supplement.test_runtime.RuntimeTests) ... ok
+{"deadline": 1796905571.8847716, "folder": "evidence/agent2/phase0_v2_supplement/runtime_mock/suite_1796905533568505677_step/001_720102", "kind": "mock", "reserved_macros": 1, "seed": 720102, "split": "validation", "started": 1796905541.956307, "status": "error", "task": "survive_day", "world_id": "minerl:720102", "observed_ticks": 0.0, "ended": 1796905543.6658368, "error": "RuntimeError('injected step failure')", "completed_macros": 0, "pending_dispatch": 1, "worker_exit": 1}
+test_step_failure_keeps_initial_frame_and_pending_dispatch (evidence.agent2.phase0_v2_supplement.test_runtime.RuntimeTests) ... ok
+{"deadline": 1796905545.940297, "folder": "evidence/agent2/phase0_v2_supplement/runtime_mock/suite_1796905533568505677_hang/001_720103", "kind": "mock", "reserved_macros": 0, "seed": 720103, "split": "train", "started": 1796905544.0292907, "status": "wall_timeout", "task": "survive_day", "world_id": "minerl:720103", "observed_ticks": 0, "ended": 1796905546.3569517, "error": "wall_timeout", "completed_macros": 0, "pending_dispatch": 0, "worker_exit": -9}
+test_watchdog_covers_hung_reset (evidence.agent2.phase0_v2_supplement.test_runtime.RuntimeTests) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 12.812s
+
+OK

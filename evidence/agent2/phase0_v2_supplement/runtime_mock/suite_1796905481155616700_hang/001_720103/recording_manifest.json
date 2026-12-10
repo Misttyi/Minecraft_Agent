@@ -1,0 +1,1 @@
+{"files": [{"path": "request.json", "sha256": "5ea0a0fe7d20b3ff85aad5b32a67ec4cd4e6eb1d6082d21eee3d7cd302d9baf3", "size_bytes": 909}, {"path": "trace.json", "sha256": "c695e96d32b3f462cd97f3d800cffc26c82e105b42ba845fd633b73e0c5e6c01", "size_bytes": 1958}, {"path": "worker.log", "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "size_bytes": 0}]}

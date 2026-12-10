@@ -1,0 +1,1 @@
+{"skill_id": "gathering", "phase_id": "locate", "basis": "teacher_resource_geometry", "eligibility": "diagnostic", "setup": false, "visual_target_verified": false, "step": 0, "action": 5, "macro": "turn_right", "tick_before": 0, "evidence_frames": [0], "controller_events": [], "food_le5": false, "food_available": false}

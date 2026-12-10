@@ -86,5 +86,25 @@
     ],
     "exit_code": 0,
     "log": "evidence/agent2/phase0_v2_supplement/wsl_validation.log"
+  },
+  {
+    "command": "python -B -m unittest evidence.agent2.phase0_v2_supplement.test_runtime -v",
+    "environment": "Windows",
+    "exit_code": 0,
+    "tests": 11,
+    "log": "evidence/agent2/phase0_v2_supplement/runtime_validation.log"
+  },
+  {
+    "command": "WSL Python3.8 unittest loader: evidence.agent2.phase0_v2_supplement.test_runtime",
+    "environment": "Ubuntu-24.04 existing Python3.8",
+    "exit_code": 0,
+    "tests": 11,
+    "log": "evidence/agent2/phase0_v2_supplement/runtime_wsl_validation.log"
+  },
+  {
+    "command": "WSL Python3.8 unittest: test_partial_macro_preserves_returned_substep; test_ten_meats_choose_legal_consumption_and_full_food_does_not",
+    "exit_code": 0,
+    "tests": 2,
+    "log": "evidence/agent2/phase0_v2_supplement/runtime_extra_validation.log"
   }
 ]

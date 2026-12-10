@@ -94,6 +94,23 @@ def main(root):
  if not target.exists():target.write_text(payload,encoding='utf8')
  elif target.read_text(encoding='utf8')!=payload:raise ValueError('verification result changed; inspect before rebuilding package')
  print(json.dumps(result))
+ # Audit every new recorder fixture, including failed resets with no usable boundaries.
+ runtime_records=0
+ for path in sorted((H/'runtime_mock').glob('*/[0-9]*_*/recording_manifest.json')):
+  folder=path.parent
+  recorded=json.loads((folder/'trace.json').read_text(encoding='utf8'))
+  for row in json.loads(path.read_text(encoding='utf8'))['files']:
+   source=folder/row['path']
+   check(source.stat().st_size==row['size_bytes'] and digest(source)==row['sha256'],'runtime raw SHA mismatch')
+  check(recorded['kind']=='mock' and recorded['split']=='diagnostic','runtime mock entered real side')
+  if (folder/'source_snapshot').exists():
+   for rel,sha in recorded['source_hashes'].items():
+    check(digest(folder/'source_snapshot'/rel)==sha,'source snapshot mismatch')
+  if recorded['has_initial_boundary']:validate_record(folder)
+  else:check(not recorded['actions'],'actions without initial observation')
+  check(all(a['eligibility']=='diagnostic' for a in recorded['actions']),'mock candidate')
+  runtime_records+=1
+ print(json.dumps(dict(runtime_mock_records_verified=runtime_records)))
  manifest=root/'package_manifest.json'
  if manifest.exists():
   from .manifest import verify

@@ -1,0 +1,13 @@
+/home/weixi/.local/share/mc-lwy/py38/lib/python3.8/site-packages/sitecustomize.py:12: FutureWarning: In the future `np.bool` will be defined as the corresponding NumPy scalar.
+  if not hasattr(_np, _name):
+/home/weixi/.local/share/mc-lwy/py38/lib/python3.8/site-packages/sitecustomize.py:12: FutureWarning: In the future `np.object` will be defined as the corresponding NumPy scalar.
+  if not hasattr(_np, _name):
+/home/weixi/.local/share/mc-lwy/py38/lib/python3.8/site-packages/sitecustomize.py:12: FutureWarning: In the future `np.str` will be defined as the corresponding NumPy scalar.
+  if not hasattr(_np, _name):
+test_partial_macro_preserves_returned_substep (evidence.agent2.phase0_v2_supplement.test_runtime.RuntimeTests) ... ok
+test_ten_meats_choose_legal_consumption_and_full_food_does_not (evidence.agent2.phase0_v2_supplement.test_runtime.RuntimeTests) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.101s
+
+OK

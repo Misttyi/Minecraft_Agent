@@ -8,3 +8,8 @@ WSL Python 3.8.16 / MineRL 0.4.4 / NumPy 1.24.4 offline validation passed; no re
 Initial version probe used minerl.__version__ (absent), exited1; importlib.metadata.version then confirmed0.4.4.
 Plan:24 proposed worlds only. Coverage0/0 attempts is not a failure-rate estimate.
 STOP:pending owner entrypoint and actual budget registration; real controller unfinished.
+2026-12-10 Asia/Shanghai | preparation revision2
+Implemented SupplementTeacher and runtime supervisor within allowed evidence directory.
+Windows11/11 core; WSL11/11 core plus2/2 extra tests passed. Real resets/macros/ticks still0.
+Failure-injection mock files retained: reset failure, pending step, hung reset, partial macro.
+Owner registration remains unchanged pending; no actual limits inferred from follow-up instruction.
