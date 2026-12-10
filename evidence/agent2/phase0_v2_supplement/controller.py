@@ -1458,6 +1458,18 @@ class SupplementTeacher(Expert):
         entities = (priv or {}).get('entities', [])
         drops = [e for e in entities if e['name'] in MEAT_DROPS]
         animals = [e for e in entities if e['name'] in ANIMALS]
+        if action == 'attack' and animals:
+            target=min(animals,key=lambda e:math.hypot(e['dx'],e['dz']))
+            ray=(priv or {}).get('ray') or {}
+            if target['name'] in ('Chicken','Rabbit') and not (
+                    ray.get('hit')=='entity' and ray.get('type')==target['name'] and ray.get('distance',100)<=3.2):
+                # Small prey needs a narrower vertical aim than the old cow/pig tolerance.
+                center=.35 if target['name']=='Chicken' else .25
+                yaw,pitch,horiz=target_angles(target['dx'],target['dy']+center,target['dz'])
+                action=self._turn_towards(state,yaw) or self._pitch_towards(state,pitch,tolerance=7.5)
+                if action is None:
+                    # A discrete15-degree camera can still miss; change viewing distance instead of swinging forever.
+                    action='forward' if horiz>1.3 else 'back'
         if action == 'attack': phase = 'strike'
         elif drops: phase = 'pickup'
         elif animals: phase = 'track' if action.startswith(('turn_', 'look_')) else 'approach'
@@ -1476,7 +1488,7 @@ class SupplementTeacher(Expert):
             if self.hunt_started is not None:
                 self.outcomes.append(dict(event='hunt_preempted_air_or_depth', tick=mem.ticks))
                 self.hunt_started = None
-            return self.label(self.explore_land(state, priv), 'recovery',
+            return self.label(self.swim_to_shore(state, np.asarray(priv['grid']).reshape(9,21,21)) if priv and priv.get('grid') is not None else self.go_home(state, mem), 'recovery',
                               'restore_air',
                               'teacher_grid_shore_recovery')
         enemies = [e for e in (priv or {}).get('entities', [])
