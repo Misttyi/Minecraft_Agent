@@ -48,6 +48,12 @@ def verify_live(root):
             for p in [folder/'recording_manifest.json',*folder.rglob('*.tmp')]:
                 check(digest(p)==records[p.relative_to(ROOT).as_posix()]['sha256'],'old raw manifest or fragment changed')
     check(sum(a['reserved_macros'] for a in ledger['attempts'].values())==ledger['reserved_macros'],'macro ledger sum')
+    if r.get('plan_reallocation_reference'):
+        wall=json.loads((ROOT/r['plan_reallocation_reference']).read_text(encoding='utf8'))
+        before=json.loads((H/'restoration/ledger_before_wall_reallocation.json').read_text(encoding='utf8'))
+        check(wall['status']=='applied_at_closed018' and ledger['limits']==wall['limits_unchanged']==before['limits'],'wall scheduling changed cumulative limits')
+        check(ledger['started']==before['started']==wall['original_clock'],'wall scheduling reset original clock')
+        check(all(ledger['attempts'][k]==v for k,v in before['attempts'].items()),'wall scheduling modified completed attempts')
     check(all(a.get('ended') is not None for a in ledger['attempts'].values()),'unfinished attempt')
     ordered=sorted(ledger['attempts'].values(),key=lambda a:a['started'])
     for i,a in enumerate(ordered):
@@ -73,6 +79,7 @@ def verify_live(root):
         check(ep['recorder_commit']==versions['recorder']['commit'],'recorder commit index mismatch')
         check(m['source_hashes'][versions['recorder']['path']]==versions['recorder']['sha256'],'registered recorder changed')
         a=ledger['attempts'][ep['episode_id']]
+        check(a['deadline']<=a['started']+p['budget']['proposed_wall_seconds'],'per-world watchdog beyond plan')
         check(a['reserved_macros']<=p['budget']['proposed_macro_decisions'],'per-world macro cap')
         check(a['reserved_macros']>=len(m['actions'])+len(m['pending_dispatch']),'unreserved action')
         check(a['completed_macros']==len(m['actions']),'completed macro count')
