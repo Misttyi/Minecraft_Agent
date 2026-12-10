@@ -1,0 +1,22 @@
+.........F....
+======================================================================
+FAIL: test_ready_stone_can_finish_furnace_after_old_2400_tick_cutoff (__main__.Revision14Tests.test_ready_stone_can_finish_furnace_after_old_2400_tick_cutoff)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\weixi\.codex\worktrees\agent2-phase0-v2\Minecraft_Agent\evidence\agent2\phase0_v2_supplement\test_controller_revision11.py", line 31, in test_ready_stone_can_finish_furnace_after_old_2400_tick_cutoff
+    self.assertEqual(a,'place_table');self.assertTrue(action_mask(s)[MACROS.index(a)])
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'look_up' != 'place_table'
+- look_up
++ place_table
+
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.375s
+
+FAILED (failures=1)
+..............
+----------------------------------------------------------------------
+Ran 14 tests in 0.369s
+
+OK
