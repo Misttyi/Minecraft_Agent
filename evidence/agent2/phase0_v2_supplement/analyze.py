@@ -7,6 +7,7 @@ from .record import ROOT,H,OUT,digest
 from .live_io import write_json
 from mc_rl.features import MEAT_ITEMS
 from mc_rl.privileged import ANIMALS,MEAT_DROPS
+from mc_rl.tasks import SUNSET_TICK,NIGHT_TICK
 
 SPECIES=dict(zip(ANIMALS,MEAT_DROPS))
 def dump_rows(p,rows):p.write_text(''.join(json.dumps(r,ensure_ascii=False,allow_nan=False)+'\n' for r in rows),encoding='utf8')
@@ -16,8 +17,8 @@ def read(p):return json.loads(p.read_text(encoding='utf8'))
 def tick_exposure(before,after):
     if not 0<=before<=after:raise ValueError('invalid measured tick interval')
     return {name:max(0,min(after,hi)-max(before,lo)) for name,lo,hi in (
-        ('before9000',0,9000),('9000_to_dusk',9000,10800),
-        ('dusk',10800,13000),('night',13000,float('inf')))}
+        ('before9000',0,9000),('9000_to_dusk',9000,SUNSET_TICK),
+        ('dusk',SUNSET_TICK,NIGHT_TICK),('night',NIGHT_TICK,float('inf')))}
 def bodies(t):
     return {str(e['id']):e for e in t.get('diagnostic',{}).get('packet',{}).get('entities',[])
             if e.get('id') and e.get('name') in ANIMALS and e.get('life') is not None}
@@ -44,6 +45,10 @@ def factual_events(m):
         def emit(kind,**data):events.append(dict(common,event=kind,**data))
         present={e.get('name') for e in pre.get('diagnostic',{}).get('priv',{}).get('entities',[]) if e.get('name') in ANIMALS}
         for species in present:emit('teacher_entity_presence',species=species,visual_confirmed=False)
+        if a.get('skill_id')=='hunting' and a.get('phase_id')=='pickup':
+            drops={e.get('name') for e in pre.get('diagnostic',{}).get('priv',{}).get('entities',[])}
+            for species,meat in SPECIES.items():
+                if meat in drops:emit('independent_pickup_label',species=species,meat=meat,basis='teacher_drop_type_not_inventory_gain')
         ray=pre.get('diagnostic',{}).get('priv',{}).get('ray') or {}
         if ray.get('hit')=='entity' and ray.get('type') in ANIMALS:
             emit('aim',species=ray['type'],distance=ray.get('distance'),basis='teacher_ray_not_visual_confirmation')
@@ -99,7 +104,7 @@ def hunt_attempts(m,events):
                 close(i,'restarted');s=m['trace'][i]['state']
                 active=dict(start=i,trigger_tick=m['trace'][i]['ticks'],food=s['food'],meat=sum(s[k] for k in MEAT_ITEMS),
                     weapon=s['hand'],low_food_survive_day=m['task']=='survive_day' and s['food']<=15 and sum(s[k] for k in MEAT_ITEMS)==0,
-                    tick_bin='before9000' if a['tick_before']<9000 else '9000_to_dusk' if a['tick_before']<10800 else 'dusk' if a['tick_before']<13000 else 'night')
+                    tick_bin='before9000' if a['tick_before']<9000 else '9000_to_dusk' if a['tick_before']<SUNSET_TICK else 'dusk' if a['tick_before']<NIGHT_TICK else 'night')
             elif e['event'].startswith(('hunt_timeout','hunt_preempted','hunt_has_meat')):close(i,e['event'])
     close(len(m['actions']),m['recording_stop'])
     return attempts
@@ -155,7 +160,8 @@ def main():
     dump_rows(H/'events.jsonl',events_all);dump_rows(H/'hunt_attempts.jsonl',hunts)
     dump_rows(H/'meal_chains.jsonl',meal_chains);dump_rows(H/'real_diagnostic_windows.jsonl',diagnostic)
     summary=dict(real_episodes=len(episodes),completed_actions=sum(e['completed_actions'] for e in episodes),candidate_windows=len(windows),
-                 observed_game_ticks_by_bin=dict(tick_bins),actual_meals=sum(e['event']=='actual_meal' for e in events_all),equip_eat_chains=len(meal_chains),
+                 observed_game_ticks_by_bin=dict(tick_bins),game_tick_bin_edges=[0,9000,SUNSET_TICK,NIGHT_TICK],
+                 actual_meals=sum(e['event']=='actual_meal' for e in events_all),equip_eat_chains=len(meal_chains),
                  low_food_hunt_attempts=sum(h['low_food_survive_day'] for h in hunts),
                  full_low_food_worlds={s:len({h['world_id'] for h in hunts if h['split']==s and h['low_food_survive_day'] and h['complete_fact_chain']}) for s in ('train','validation')})
     # Matrices count distinct worlds separately from events; absent coverage stays explicit.
@@ -172,7 +178,8 @@ def main():
                     aim_confirmed=sum(e['event']=='aim' for e in fs),contact_attempts=sum(e['event']=='contact_attempt' for e in fs),
                     hit_confirmed=sum(e['event']=='confirmed_hit' for e in fs),pickup_confirmed=sum(e['event']=='pickup' for e in fs),
                     full_chains=len(good),full_chain_worlds=len({x['world_id'] for x in good}),
-                    independent_pickup_labels=sum(x['independent_pickup_labels'] for x in good),
+                    independent_pickup_labels=sum(e['event']=='independent_pickup_label' for e in fs),
+                    independent_pickup_labels_in_full_chains=sum(x['independent_pickup_labels'] for x in good),
                     status='factual_teacher_evidence_visual_admission_separate'))
     meal_rows=[]
     for meat in MEAT_ITEMS:

@@ -113,6 +113,9 @@ def main(root):
   _,_,revision_mock=validate_record(revision_manifest.parent)
   check(revision_mock['kind']=='mock' and revision_mock['split']=='diagnostic','revision mock side')
   check(all(a['eligibility']=='diagnostic' for a in revision_mock['actions']),'revision mock candidate')
+  if (revision_manifest.parent/'source_snapshot').exists():
+   for rel,sha in revision_mock['source_hashes'].items():
+    check(digest(revision_manifest.parent/'source_snapshot'/rel)==sha,'revision source snapshot mismatch')
   print(json.dumps(dict(revision_mock=revision_manifest.parent.name,actions_verified=len(revision_mock['actions']))))
  manifest=root/'package_manifest.json'
  if manifest.exists():

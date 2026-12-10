@@ -1,0 +1,66 @@
+"""Offline tests for frozen-teacher recovery reuse. Never calls a real environment."""
+import unittest
+from types import SimpleNamespace
+from mc_rl.features import snapshot,MEAT_ITEMS
+from mc_rl.tasks import get_task
+from mc_rl.privileged import ANIMALS
+from .controller_revision5 import SupplementTeacher
+class Revision5Tests(unittest.TestCase):
+ def make(self,food=20,dy=-12,tick=2000):
+  t=SupplementTeacher(720102);t.reset(get_task('survive_day'));s=snapshot({});s.update(food=food,dy=dy,ticks=tick)
+  return t,s,SimpleNamespace(ticks=tick,last_macro='noop',spawn=None)
+ def test_low_relative_altitude_does_not_force_home(self):
+  t,s,m=self.make();self.assertEqual(t.act(s,{},m,SimpleNamespace()),'sprint_jump')
+ def test_unarmed_hunger_starts_scan(self):
+  t,s,m=self.make(food=15);t.act(s,{},m,SimpleNamespace());self.assertEqual(t.intent['phase_id'],'find')
+ def test_all_species_use_updated_hidden_target_set(self):
+  for species in ANIMALS:
+   t,s,m=self.make(food=15,dy=0);t.hunt_started=2000;t.search_steps=4
+   t.act(s,{'entities':[dict(name=species,dx=10,dy=0,dz=2)]},m,SimpleNamespace())
+   self.assertEqual(t.intent['eligibility'],'teacher_only');self.assertEqual(t.intent['phase_id'],'track')
+ def test_all_ten_meats_use_existing_standard_inventory(self):
+  for meat in MEAT_ITEMS:
+   t,s,m=self.make(food=15,dy=0);s=snapshot(dict(inventory={meat:2},equipped_items={'mainhand':{'type':meat}},life_stats={'food':15}))
+   self.assertEqual(t.act(s,{},m,SimpleNamespace()),'eat')
+ def test_shore_recovery_keeps_privileged_basis_out_of_candidates(self):
+  t,s,m=self.make(food=5);s['air']=250
+  t.act(s,{},m,SimpleNamespace());self.assertEqual(t.intent['phase_id'],'restore_air');self.assertEqual(t.intent['eligibility'],'teacher_only')
+ def test_recorded_low_air_does_not_repeat_land_chopping(self):
+  import json
+  from pathlib import Path
+  from mc_rl.macros import MACROS,action_mask
+  from .controller_revision3 import SupplementTeacher as PreviousTeacher
+  folder=Path(__file__).resolve().parents[3]/'runs/demo/phase0_v2_supplement/raw/004_720103/boundaries'
+  examples=[]
+  for p in sorted(folder.glob('*.json')):
+   b=json.loads(p.read_text(encoding='utf8'))
+   if b['state']['air']<80 and b['state']['life']>0:examples.append(b)
+  self.assertTrue(examples)
+  reproduced=False
+  for b in examples:
+   state=b['state'];priv=b['diagnostic']['priv'];mem=SimpleNamespace(ticks=state['ticks'],last_macro='noop',spawn=None)
+   old=PreviousTeacher(720103);old.reset(get_task('survive_day'))
+   reproduced |= old.act(state,priv,mem,SimpleNamespace())=='chop'
+   t=SupplementTeacher(720103);t.reset(get_task('survive_day'));a=t.act(state,priv,mem,SimpleNamespace())
+   self.assertIn(a,('forward_jump','look_level'));self.assertTrue(action_mask(state)[MACROS.index(a)])
+   self.assertEqual(t.intent['eligibility'],'teacher_only')
+  self.assertTrue(reproduced)
+ def test_recorded_chicken_miss_requires_aim_correction(self):
+  import json,copy
+  from pathlib import Path
+  from .controller_revision3 import SupplementTeacher as PreviousTeacher
+  b=json.loads((Path(__file__).resolve().parents[3]/'runs/demo/phase0_v2_supplement/raw/005_720104/boundaries/001140.json').read_text())
+  s=b['state'];priv=b['diagnostic']['priv'];m=SimpleNamespace(ticks=s['ticks'],last_macro='attack',spawn=None)
+  old=PreviousTeacher(720104);old.reset(get_task('survive_day'));old.mem=m;old.hunt_started=s['ticks'];old.search_steps=4
+  self.assertEqual(old.hunt(s,priv),'attack')
+  t=SupplementTeacher(720104);t.reset(get_task('survive_day'));t.mem=m;t.hunt_started=s['ticks'];t.search_steps=4
+  self.assertEqual(t.hunt(s,priv),'look_down');self.assertEqual(t.intent['eligibility'],'teacher_only')
+  aligned=dict(s,pitch=30);self.assertIn(t.hunt(aligned,priv),('forward','back'))
+  hit=copy.deepcopy(priv);hit['ray']=dict(hit='entity',type='Chicken',distance=1.9)
+  self.assertEqual(t.hunt(aligned,hit),'attack')
+ def test_small_prey_geometry_has_no_endless_unconfirmed_attack(self):
+  for species in ('Chicken','Rabbit'):
+   t,s,m=self.make(food=15,dy=0);s.update(pitch=30,yaw=0);t.mem=m;t.hunt_started=m.ticks;t.search_steps=4
+   priv=dict(entities=[dict(name=species,dx=0,dy=0,dz=1.9)],ray=None)
+   self.assertNotEqual(t.hunt(s,priv),'attack')
+if __name__=='__main__':unittest.main()

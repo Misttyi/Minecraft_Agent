@@ -1,0 +1,13 @@
+test_all_species_use_updated_hidden_target_set (evidence.agent2.phase0_v2_supplement.test_controller_revision5.Revision5Tests.test_all_species_use_updated_hidden_target_set) ... ok
+test_all_ten_meats_use_existing_standard_inventory (evidence.agent2.phase0_v2_supplement.test_controller_revision5.Revision5Tests.test_all_ten_meats_use_existing_standard_inventory) ... ok
+test_low_relative_altitude_does_not_force_home (evidence.agent2.phase0_v2_supplement.test_controller_revision5.Revision5Tests.test_low_relative_altitude_does_not_force_home) ... ok
+test_recorded_chicken_miss_requires_aim_correction (evidence.agent2.phase0_v2_supplement.test_controller_revision5.Revision5Tests.test_recorded_chicken_miss_requires_aim_correction) ... ok
+test_recorded_low_air_does_not_repeat_land_chopping (evidence.agent2.phase0_v2_supplement.test_controller_revision5.Revision5Tests.test_recorded_low_air_does_not_repeat_land_chopping) ... ok
+test_shore_recovery_keeps_privileged_basis_out_of_candidates (evidence.agent2.phase0_v2_supplement.test_controller_revision5.Revision5Tests.test_shore_recovery_keeps_privileged_basis_out_of_candidates) ... ok
+test_small_prey_geometry_has_no_endless_unconfirmed_attack (evidence.agent2.phase0_v2_supplement.test_controller_revision5.Revision5Tests.test_small_prey_geometry_has_no_endless_unconfirmed_attack) ... ok
+test_unarmed_hunger_starts_scan (evidence.agent2.phase0_v2_supplement.test_controller_revision5.Revision5Tests.test_unarmed_hunger_starts_scan) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.073s
+
+OK

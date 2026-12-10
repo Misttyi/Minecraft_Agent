@@ -11,6 +11,7 @@ class EventTests(unittest.TestCase):
   self.assertEqual(tick_exposure(8992,9008),{'before9000':8,'9000_to_dusk':8,'dusk':0,'night':0})
   self.assertEqual(sum(tick_exposure(10792,13008).values()),2216)
   self.assertEqual(tick_exposure(12992,13008)['night'],8)
+  self.assertEqual(tick_exposure(11992,12008)['dusk'],8)
  def test_meal_requires_matching_species_hand_and_food_gain(self):
   a=boundary();b=boundary(food=18,rabbit=1,tick=40)
   m=dict(trace=[a,b],actions=[dict(macro='eat')])
