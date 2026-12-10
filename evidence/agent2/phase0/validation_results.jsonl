@@ -1,0 +1,16 @@
+{"command": "python -m evidence.agent2.dagger01.verify", "exit_code": 0, "expected_exit_code": 0, "passed": true}
+{"command": "python -m evidence.agent2.phase0.build --root runs/demo/phase0_v1", "exit_code": 0, "expected_exit_code": 0, "passed": true}
+{"command": "python -m evidence.agent2.phase0.verify --root runs/demo/phase0_v1", "exit_code": 0, "expected_exit_code": 0, "passed": true}
+{"command": "python -m evidence.agent2.phase0.verify --negative duplicate --skip-loader", "exit_code": 1, "expected_exit_code": 1, "passed": true}
+{"command": "python -m evidence.agent2.phase0.verify --negative leak --skip-loader", "exit_code": 1, "expected_exit_code": 1, "passed": true}
+{"command": "python -m evidence.agent2.phase0.verify --negative mask --skip-loader", "exit_code": 1, "expected_exit_code": 1, "passed": true}
+{"command": "python -m evidence.agent2.phase0.verify --negative offset --skip-loader", "exit_code": 1, "expected_exit_code": 1, "passed": true}
+{"command": "python -m evidence.agent2.phase0.live_events", "exit_code": 0, "expected_exit_code": 0, "passed": true}
+{"command": "python -m evidence.agent2.phase0.recovery_events", "exit_code": 0, "expected_exit_code": 0, "passed": true}
+{"command": "python -m evidence.agent2.phase0.shore", "exit_code": 0, "expected_exit_code": 0, "passed": true}
+{"command": "python -m evidence.agent2.phase0.audit", "exit_code": 0, "expected_exit_code": 0, "passed": true}
+{"command": "python -m unittest evidence.agent2.phase0.test_contacts -v", "exit_code": 0, "expected_exit_code": 0, "passed": true}
+{"command": "python -m evidence.agent2.phase0.priority_audit", "exit_code": 0, "expected_exit_code": 0, "passed": true}
+{"command": "python -m unittest evidence.agent2.phase0.test_priority_audit -v", "exit_code": 0, "expected_exit_code": 0, "passed": true}
+{"command": "python -m evidence.agent2.phase0.priority_review", "exit_code": 0, "expected_exit_code": 0, "passed": true}
+{"command": "python -m evidence.agent2.phase0.review_live", "exit_code": 0, "expected_exit_code": 0, "passed": true}

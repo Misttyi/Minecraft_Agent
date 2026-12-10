@@ -1,0 +1,180 @@
+$ python -m evidence.agent2.dagger01.verify
+train 65 files, 10900 decisions
+validation 38 files, 4965 decisions
+17 raw captures verified
+
+exit_code=0
+
+$ python -m evidence.agent2.phase0.build --root runs/demo/phase0_v1
+{'train': {'files': 97, 'actions': 13514, 'worlds': 33}, 'validation': {'files': 44, 'actions': 6252, 'worlds': 21}}
+
+exit_code=0
+
+$ python -m evidence.agent2.phase0.verify --root runs/demo/phase0_v1
+{'train': 13514, 'validation': 6252}
+
+exit_code=0
+
+$ python -m evidence.agent2.phase0.verify --negative duplicate --skip-loader
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "E:\Minecraft����ҵ\Minecraft_Agent_agent2_phase0\evidence\agent2\phase0\verify.py", line 111, in <module>
+    print(verify(ROOT/args.root,args.negative,not args.skip_loader))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Minecraft����ҵ\Minecraft_Agent_agent2_phase0\evidence\agent2\phase0\verify.py", line 77, in verify
+    ids=set(range(a,b));check(not ids&seen[w['trajectory_id']],'duplicate source interval');seen[w['trajectory_id']]|=ids
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Minecraft����ҵ\Minecraft_Agent_agent2_phase0\evidence\agent2\phase0\verify.py", line 15, in check
+    if not ok: raise ValueError(message)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: duplicate source interval
+
+exit_code=1
+
+$ python -m evidence.agent2.phase0.verify --negative leak --skip-loader
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "E:\Minecraft����ҵ\Minecraft_Agent_agent2_phase0\evidence\agent2\phase0\verify.py", line 111, in <module>
+    print(verify(ROOT/args.root,args.negative,not args.skip_loader))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Minecraft����ҵ\Minecraft_Agent_agent2_phase0\evidence\agent2\phase0\verify.py", line 37, in verify
+    check(x['seed'] not in forbidden_seeds,'leaked forbidden seed')
+  File "E:\Minecraft����ҵ\Minecraft_Agent_agent2_phase0\evidence\agent2\phase0\verify.py", line 15, in check
+    if not ok: raise ValueError(message)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: leaked forbidden seed
+
+exit_code=1
+
+$ python -m evidence.agent2.phase0.verify --negative mask --skip-loader
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "E:\Minecraft����ҵ\Minecraft_Agent_agent2_phase0\evidence\agent2\phase0\verify.py", line 111, in <module>
+    print(verify(ROOT/args.root,args.negative,not args.skip_loader))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Minecraft����ҵ\Minecraft_Agent_agent2_phase0\evidence\agent2\phase0\verify.py", line 84, in verify
+    array_check(d,x['task'])
+  File "E:\Minecraft����ҵ\Minecraft_Agent_agent2_phase0\evidence\agent2\phase0\verify.py", line 23, in array_check
+    check(d['mask'][np.arange(n),d['labels']].all(), 'illegal label under pre-mask')
+  File "E:\Minecraft����ҵ\Minecraft_Agent_agent2_phase0\evidence\agent2\phase0\verify.py", line 15, in check
+    if not ok: raise ValueError(message)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: illegal label under pre-mask
+
+exit_code=1
+
+$ python -m evidence.agent2.phase0.verify --negative offset --skip-loader
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "E:\Minecraft����ҵ\Minecraft_Agent_agent2_phase0\evidence\agent2\phase0\verify.py", line 111, in <module>
+    print(verify(ROOT/args.root,args.negative,not args.skip_loader))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Minecraft����ҵ\Minecraft_Agent_agent2_phase0\evidence\agent2\phase0\verify.py", line 92, in verify
+    check(ann['tick_before']==int(t[i]['ticks']) and ann['tick_after']==int(t[i+1]['ticks']),'post-state offset')
+  File "E:\Minecraft����ҵ\Minecraft_Agent_agent2_phase0\evidence\agent2\phase0\verify.py", line 15, in check
+    if not ok: raise ValueError(message)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: post-state offset
+
+exit_code=1
+
+$ python -m evidence.agent2.phase0.live_events
+61240 1763 15329.0 17 [('combat_retreat', 1731, 1744)]
+61241 1863 15540.0 46 [('combat_confirmed_hit', 1800, 1804), ('combat_confirmed_hit', 1829, 1832)]
+61242 2204 20008.0 31 [('combat_retreat', 1753, 1762), ('combat_confirmed_hit', 1779, 1780), ('combat_retreat', 1780, 1796), ('combat_retreat', 1807, 1816), ('combat_retreat', 1825, 1831)]
+61246 1825 15749.0 52 [('combat_confirmed_hit', 1723, 1724), ('combat_confirmed_hit', 1743, 1746), ('combat_retreat', 1746, 1763), ('combat_confirmed_hit', 1786, 1789), ('combat_retreat', 1789, 1797), ('combat_confirmed_hit', 1810, 1813)]
+61247 1942 20000.0 17 [('combat_retreat', 1823, 1830)]
+2600 114 1328.0 0 [('new_hunt_from_initial_search', 28, 83)]
+2605 173 1904.0 0 [('new_hunt_from_initial_search', 35, 173)]
+61243 200 2352.0 0 [('underwater_air_restored', 155, 157)]
+61244 200 3856.0 0 []
+61245 200 1696.0 0 [('recovery_unstick_sustained_motion', 69, 82)]
+3951 235 3104.0 0 [('recovery_unstick_to_resource', 40, 79)]
+3965 235 2080.0 0 [('underwater_air_restored', 0, 4)]
+61303 180 2664.0 0 []
+61305 180 3120.0 0 []
+61307 180 3040.0 0 []
+
+exit_code=0
+
+$ python -m evidence.agent2.phase0.recovery_events
+chain,split,chains,worlds,seeds
+recovery_unstick_to_resource,train,2,1,3101
+recovery_unstick_to_resource,validation,1,1,3122
+land_enter_water_exit_to_resource,train,0,0,
+land_enter_water_exit_to_resource,validation,0,0,
+active_reacquire_same_prey,train,1,1,2604
+active_reacquire_same_prey,validation,0,0,
+post_setup_reacquire_same_prey,train,2,2,2700 2703
+post_setup_reacquire_same_prey,validation,1,1,2702
+recovery_unstick_sustained_motion,train,2,1,3317
+recovery_unstick_sustained_motion,validation,2,2,3142 61245
+
+
+exit_code=0
+
+$ python -m evidence.agent2.phase0.shore
+[('validation', 3951), ('train', 3972), ('train', 3120), ('train', 3972)]
+
+exit_code=0
+
+$ python -m evidence.agent2.phase0.audit
+events 5948 chains 126 historical_attempts 24
+
+exit_code=0
+
+$ python -m unittest evidence.agent2.phase0.test_contacts -v
+test_different_id_swing_disappearance (evidence.agent2.phase0.test_contacts.ContactTests.test_different_id_swing_disappearance) ... ok
+test_disappearance_or_other_enemy (evidence.agent2.phase0.test_contacts.ContactTests.test_disappearance_or_other_enemy) ... ok
+test_observed_hit (evidence.agent2.phase0.test_contacts.ContactTests.test_observed_hit) ... ok
+test_observed_retreat (evidence.agent2.phase0.test_contacts.ContactTests.test_observed_retreat) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.000s
+
+OK
+
+exit_code=0
+
+$ python -m evidence.agent2.phase0.priority_audit
+collect_process_place_make_tools train 12/26 chains; 11 worlds; 2600 2603 2604 3100 3101 3110 3131 3140 3160 3922 3924
+collect_process_place_make_tools validation 7/16 chains; 7 worlds; 2602 2605 3102 3122 3132 3142 3920
+resupply_return_original_table_make_tools train 4/11 chains; 4 worlds; 2600 2603 2604 3131
+resupply_return_original_table_make_tools validation 3/4 chains; 3 worlds; 2602 2605 3132
+air_restored_then_resource train 3/11 chains; 2 worlds; 3120 3972
+air_restored_then_resource validation 1/21 chains; 1 worlds; 3965
+air_restored_dry_then_resource train 3/5 chains; 2 worlds; 3120 3972
+air_restored_dry_then_resource validation 1/4 chains; 1 worlds; 3965
+
+exit_code=0
+
+$ python -m unittest evidence.agent2.phase0.test_priority_audit -v
+test_air_restoration_does_not_imply_dry_ground (evidence.agent2.phase0.test_priority_audit.PriorityChains.test_air_restoration_does_not_imply_dry_ground) ... ok
+test_attempted_pickaxe_without_gain_is_not_success (evidence.agent2.phase0.test_priority_audit.PriorityChains.test_attempted_pickaxe_without_gain_is_not_success) ... ok
+test_changed_table_identity_is_not_original_table (evidence.agent2.phase0.test_priority_audit.PriorityChains.test_changed_table_identity_is_not_original_table) ... ok
+test_missing_final_pickup_boundary_cannot_complete (evidence.agent2.phase0.test_priority_audit.PriorityChains.test_missing_final_pickup_boundary_cannot_complete) ... ok
+test_real_air_dry_resource_and_left_censoring (evidence.agent2.phase0.test_priority_audit.PriorityChains.test_real_air_dry_resource_and_left_censoring) ... ok
+test_real_return_has_both_inventory_products (evidence.agent2.phase0.test_priority_audit.PriorityChains.test_real_return_has_both_inventory_products) ... ok
+test_split_at_return_cannot_join_across_gap (evidence.agent2.phase0.test_priority_audit.PriorityChains.test_split_at_return_cannot_join_across_gap) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.039s
+
+OK
+
+exit_code=0
+
+$ python -m evidence.agent2.phase0.priority_review
+rendered 3 cases
+
+exit_code=0
+
+$ python -m evidence.agent2.phase0.review_live
+Rendered 8 representative cases
+
+exit_code=0
+

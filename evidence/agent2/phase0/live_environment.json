@@ -1,0 +1,25 @@
+{
+  "local_checkout": "agent2/phase0-demos",
+  "base": "aaad523ede37d2563994422809f26d04d2069fc8",
+  "contract": "3d4dc8db199c0df548ec29d11053f675ae79b027",
+  "initial_git_status": [
+    "?? evidence/agent2/phase0/",
+    "?? handoff/agent2_phase0.md",
+    "?? runs/demo/phase0_v1/"
+  ],
+  "initial_worktrees": [
+    "Minecraft_Agent new@aaad523",
+    "Minecraft_Agent_agent2_phase0 agent2/phase0-demos@aaad523"
+  ],
+  "preexisting_snapshot_sha256": "a264b9e959fc275a5854106af1845af2ced8009f03f3f03702c6889dbcc4bb6d",
+  "wsl": "Ubuntu-24.04 (WSL 2)",
+  "kernel": "6.18.58.1-microsoft-standard-WSL2",
+  "python_packages": [
+    "3.8.16 (default, Jan 17 2023, 23:13:24) ",
+    "[GCC 11.2.0]",
+    "{'minerl': '0.4.4', 'numpy': '1.24.4', 'gym': '0.17.3', 'torch': '2.4.1+cpu'}"
+  ],
+  "java": "openjdk version \"1.8.0_442\"\nOpenJDK Runtime Environment (Zulu 8.84.0.15-CA-linux64) (build 1.8.0_442-b06)\nOpenJDK 64-Bit Server VM (Zulu 8.84.0.15-CA-linux64) (build 25.442-b06, mixed mode)",
+  "release_mode": "Existing local tools/assets; no installation. Natural worlds, task wrapper repeat=8, measured ticks.",
+  "sample_commit": "a75a38596dd9a124859736c1291de0b4c66929a5"
+}

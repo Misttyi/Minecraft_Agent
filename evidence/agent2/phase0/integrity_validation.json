@@ -1,0 +1,19 @@
+{
+  "scope": "Verified full provisional snapshot and two in-memory corruption counterexamples before final freeze; final snapshot includes this log.",
+  "provisional_package_sha256": "0be8fab344c80282d9f6f0690856f4bb625a5eda03ebec3f539834ec29ef0cbb",
+  "positive_verified": true,
+  "negative_tests": [
+    {
+      "command": "python -m evidence.agent2.phase0.manifest --negative aggregate",
+      "exit_code": 1,
+      "passed": true,
+      "output": "Traceback (most recent call last):\n  File \"<frozen runpy>\", line 198, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"E:\\Minecraft\ufffd\ufffd\ufffd\ufffd\u04b5\\Minecraft_Agent_agent2_phase0\\evidence\\agent2\\phase0\\manifest.py\", line 90, in <module>\n    main()\n  File \"E:\\Minecraft\ufffd\ufffd\ufffd\ufffd\u04b5\\Minecraft_Agent_agent2_phase0\\evidence\\agent2\\phase0\\manifest.py\", line 84, in main\n    verify(package)\n  File \"E:\\Minecraft\ufffd\ufffd\ufffd\ufffd\u04b5\\Minecraft_Agent_agent2_phase0\\evidence\\agent2\\phase0\\manifest.py\", line 59, in verify\n    raise ValueError('manifest aggregate identity mismatch')\nValueError: manifest aggregate identity mismatch\n"
+    },
+    {
+      "command": "python -m evidence.agent2.phase0.manifest --negative content",
+      "exit_code": 1,
+      "passed": true,
+      "output": "Traceback (most recent call last):\n  File \"<frozen runpy>\", line 198, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"E:\\Minecraft\ufffd\ufffd\ufffd\ufffd\u04b5\\Minecraft_Agent_agent2_phase0\\evidence\\agent2\\phase0\\manifest.py\", line 90, in <module>\n    main()\n  File \"E:\\Minecraft\ufffd\ufffd\ufffd\ufffd\u04b5\\Minecraft_Agent_agent2_phase0\\evidence\\agent2\\phase0\\manifest.py\", line 84, in main\n    verify(package)\n  File \"E:\\Minecraft\ufffd\ufffd\ufffd\ufffd\u04b5\\Minecraft_Agent_agent2_phase0\\evidence\\agent2\\phase0\\manifest.py\", line 66, in verify\n    raise ValueError('manifest content mismatch: ' + r['path'])\nValueError: manifest content mismatch: evidence/agent2/dagger01/build.py\n"
+    }
+  ]
+}

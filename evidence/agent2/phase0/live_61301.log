@@ -1,0 +1,34 @@
+/home/weixi/.local/share/mc-lwy/py38/lib/python3.8/site-packages/sitecustomize.py:12: FutureWarning: In the future `np.bool` will be defined as the corresponding NumPy scalar.
+  if not hasattr(_np, _name):
+/home/weixi/.local/share/mc-lwy/py38/lib/python3.8/site-packages/sitecustomize.py:12: FutureWarning: In the future `np.object` will be defined as the corresponding NumPy scalar.
+  if not hasattr(_np, _name):
+/home/weixi/.local/share/mc-lwy/py38/lib/python3.8/site-packages/sitecustomize.py:12: FutureWarning: In the future `np.str` will be defined as the corresponding NumPy scalar.
+  if not hasattr(_np, _name):
+/home/weixi/.local/share/mc-lwy/py38/lib/python3.8/site-packages/gym/logger.py:30: UserWarning: [33mWARN: Box bound precision lowered by casting to float32[0m
+  warnings.warn(colorize('%s: %s'%('WARN', msg % args), 'yellow'))
+/home/weixi/.local/share/mc-lwy/py38/lib/python3.8/site-packages/sitecustomize.py:12: FutureWarning: In the future `np.bool` will be defined as the corresponding NumPy scalar.
+  if not hasattr(_np, _name):
+/home/weixi/.local/share/mc-lwy/py38/lib/python3.8/site-packages/sitecustomize.py:12: FutureWarning: In the future `np.object` will be defined as the corresponding NumPy scalar.
+  if not hasattr(_np, _name):
+/home/weixi/.local/share/mc-lwy/py38/lib/python3.8/site-packages/sitecustomize.py:12: FutureWarning: In the future `np.str` will be defined as the corresponding NumPy scalar.
+  if not hasattr(_np, _name):
+/home/weixi/.local/share/mc-lwy/py38/lib/python3.8/site-packages/gym/logger.py:30: UserWarning: [33mWARN: Box bound precision lowered by casting to float32[0m
+  warnings.warn(colorize('%s: %s'%('WARN', msg % args), 'yellow'))
+/home/weixi/.local/share/mc-lwy/py38/lib/python3.8/runpy.py:127: RuntimeWarning: 'minerl.utils.process_watcher' found in sys.modules after import of package 'minerl.utils', but prior to execution of 'minerl.utils.process_watcher'; this may result in unpredictable behaviour
+  warn(RuntimeWarning(msg))
+Traceback (most recent call last):
+  File "/home/weixi/.local/share/mc-lwy/py38/lib/python3.8/runpy.py", line 194, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/home/weixi/.local/share/mc-lwy/py38/lib/python3.8/runpy.py", line 87, in _run_code
+    exec(code, run_globals)
+  File "/mnt/e/Minecraft大作业/Minecraft_Agent_agent2_phase0/evidence/agent2/phase0/shore_collect.py", line 52, in <module>
+    run(a.kind,a.seed,a.output or (recorder.REAL if a.kind=='minerl' else recorder.HERE/'shore_mock'))
+  File "/mnt/e/Minecraft大作业/Minecraft_Agent_agent2_phase0/evidence/agent2/phase0/shore_collect.py", line 41, in run
+    recorder.run(kind,seed,folder)
+  File "/mnt/e/Minecraft大作业/Minecraft_Agent_agent2_phase0/evidence/agent2/phase0/collect_v2.py", line 48, in run
+    return locked_run(lock, kind, real, seed, folder, p)
+  File "/mnt/e/Minecraft大作业/Minecraft_Agent_agent2_phase0/evidence/agent2/phase0/collect_v2.py", line 132, in locked_run
+    commit(journal,state)
+  File "/mnt/e/Minecraft大作业/Minecraft_Agent_agent2_phase0/evidence/agent2/phase0/collect_v2.py", line 31, in commit
+    os.replace(tmp, path)
+PermissionError: [Errno 13] Permission denied: '/mnt/e/Minecraft大作业/Minecraft_Agent_agent2_phase0/runs/demo/phase0_v1/raw/live/ledger.tmp' -> '/mnt/e/Minecraft大作业/Minecraft_Agent_agent2_phase0/runs/demo/phase0_v1/raw/live/ledger.json'

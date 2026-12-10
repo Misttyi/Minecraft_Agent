@@ -1,0 +1,11 @@
+chain,split,chains,worlds,seeds
+recovery_unstick_to_resource,train,2,1,3101
+recovery_unstick_to_resource,validation,1,1,3122
+land_enter_water_exit_to_resource,train,0,0,
+land_enter_water_exit_to_resource,validation,0,0,
+active_reacquire_same_prey,train,1,1,2604
+active_reacquire_same_prey,validation,0,0,
+post_setup_reacquire_same_prey,train,2,2,2700 2703
+post_setup_reacquire_same_prey,validation,1,1,2702
+recovery_unstick_sustained_motion,train,2,1,3317
+recovery_unstick_sustained_motion,validation,2,2,3142 61245

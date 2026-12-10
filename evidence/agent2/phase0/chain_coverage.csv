@@ -1,0 +1,37 @@
+chain,split,continuous_windows,independent_worlds,seeds,status
+confirmed_hit_to_pickup,train,19,12,2600 2601 2603 2604 2703 3100 3101 3316 3317 3665 3670 3673,candidate_evidence
+confirmed_hit_to_pickup,validation,11,6,2605 2611 2702 3102 3342 3412,candidate_evidence
+meat_source_full_to_actual_meal,train,4,4,2600 2603 2604 3317,candidate_evidence
+meat_source_full_to_actual_meal,validation,3,3,2611 3102 3412,candidate_evidence
+leave_water_then_resource,train,3,2,3131 3972,candidate_evidence
+leave_water_then_resource,validation,1,1,3965,candidate_evidence
+actual_seal,train,1,1,3926,candidate_evidence
+actual_seal,validation,2,2,3102 3142,candidate_evidence
+materials_make_place_table,train,24,15,2600 2601 2603 2604 3100 3101 3110 3131 3140 3160 3317 3665 3922 3924 3970,candidate_evidence
+materials_make_place_table,validation,13,9,2602 2605 2611 3102 3122 3132 3142 3412 3920,candidate_evidence
+combat_retreat,train,7,3,61240 61242 61246,candidate_evidence
+combat_retreat,validation,1,1,61247,candidate_evidence
+combat_confirmed_hit,train,5,2,61242 61246,candidate_evidence
+combat_confirmed_hit,validation,2,1,61241,candidate_evidence
+recovery_unstick,train,2,1,3101,candidate_evidence
+recovery_unstick,validation,1,1,3122,candidate_evidence
+hunting_find_track_strike_pickup,train,2,2,2600 2601,candidate_evidence
+hunting_find_track_strike_pickup,validation,1,1,2605,candidate_evidence
+land_enter_water_exit_to_resource,train,0,0,,not_confirmed
+land_enter_water_exit_to_resource,validation,0,0,,not_confirmed
+active_reacquire_same_prey,train,1,1,2604,candidate_evidence
+active_reacquire_same_prey,validation,0,0,,not_confirmed
+post_setup_reacquire_same_prey,train,2,2,2700 2703,candidate_evidence
+post_setup_reacquire_same_prey,validation,1,1,2702,candidate_evidence
+shore_detour_to_log,train,1,1,3972,candidate_evidence
+shore_detour_to_log,validation,1,1,3951,candidate_evidence
+underwater_air_restored,train,0,0,,not_confirmed
+underwater_air_restored,validation,2,2,3965 61243,candidate_evidence
+post_setup_water_exit_to_log,train,2,2,3120 3972,candidate_evidence
+post_setup_water_exit_to_log,validation,0,0,,not_confirmed
+recovery_unstick_sustained_motion,train,2,1,3317,candidate_evidence
+recovery_unstick_sustained_motion,validation,2,2,3142 61245,candidate_evidence
+recovery_unstick_verified,train,4,2,3101 3317,candidate_evidence
+recovery_unstick_verified,validation,3,3,3122 3142 61245,candidate_evidence
+reacquire_same_prey_track_hit_pickup,train,0,0,,not_confirmed
+reacquire_same_prey_track_hit_pickup,validation,1,1,2702,candidate_evidence

@@ -1,0 +1,1 @@
+{"start": 1796890033.2034328, "attempts": {"2600": {"seed": 2600, "task": "hunt", "split": "diagnostic", "kind": "mock", "started": 1796890033.2034743, "reserved_macros": 4, "observed_ticks": 32, "status": "macro_limit", "observed_actions": 4, "ended": 1796890033.491112}}}
