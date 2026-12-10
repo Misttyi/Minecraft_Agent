@@ -12,9 +12,13 @@
 
 联合交付分支为 `integration/phase0`，冻结提交 `2f82e0e`。核心数据验收和 3 号数据签收已完成。合同状态为 `blocked`，等待 2 号对 Manager 的反向签收。签收后的覆盖结论为 `ready_with_gaps`。交付报告列出产物、复验入口、阶段覆盖与 Phase 1 的前置事项。[Phase 0 联合交付与验收](https://github.com/Misttyi/Minecraft_Agent/blob/2f82e0ed8ff485ff19081d4973f09d4f7074b762/handoff/phase0_delivery.md)
 
+## 课程 v1.2.0 迁移
+
+已锁定官方 `SeasonMist/Homework2-MC@3add573`，新版代码在组内 `integration/course-v1.2.0`。2 号补采后将原始录制与证据统一交给集成负责人，接口与 Phase 1 配置由同一人定版。 [迁移与交接安排](course-v1.2-migration.md)
+
 ## Phase 1 任务安排
 
-[3 号任务书 · 技能条件化 BC 与 Survival Manager 接线](phase-1/agent-3.md)。执行基线为 `integration/phase0@2f82e0e`。技术结论为核心数据足以接续，先完成 2 号反向签收，逐项落实零样本阶段、全天搜猎触发错位和稀少进食样本的运行时回退。
+[3 号任务书 · 技能条件化 BC 与 Survival Manager 接线](phase-1/agent-3.md)。原执行基线为 `integration/phase0@2f82e0e`，目前保留为技术参考。新版补采和接口验收完成后，更新 Phase 1 执行基线与预算登记。此前确认的运行时缺口仍作为新版检查项。
 
 ## 作业及后续阶段
 
