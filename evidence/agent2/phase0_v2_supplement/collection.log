@@ -13,3 +13,4 @@ Implemented SupplementTeacher and runtime supervisor within allowed evidence dir
 Windows11/11 core; WSL11/11 core plus2/2 extra tests passed. Real resets/macros/ticks still0.
 Failure-injection mock files retained: reset failure, pending step, hung reset, partial macro.
 Owner registration remains unchanged pending; no actual limits inferred from follow-up instruction.
+2026-12-10 | Explicit user approval registered for runtime and actual24/48000/28800/1. Preliminary audit commit4bbd108 contained only audit due numeric false-positive assertion; seed-field inspection cleared metric-decimal hits. Source hashes remain exact approved revision. No real startup occurred before registration.
