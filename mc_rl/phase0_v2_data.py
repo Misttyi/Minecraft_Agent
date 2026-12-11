@@ -120,8 +120,8 @@ def inventory_count(value):
     return rounded
 
 
-def legacy_candidate(arrays, task, *, columns, verified_sha256):
-    """Return all candidate rows and admission reasons. Unproven masks remain diagnostic."""
+def legacy_candidate(arrays, task, *, columns, verified_sha256, front_states=None):
+    """Intersect the original mask with every relevant compatible V2 mask."""
     if verified_sha256 != V1_SHA256 or tuple(columns) != LEGACY_COLUMNS:
         raise ValueError("legacy layout requires verified package provenance")
     validate_arrays(arrays, task, columns)
@@ -132,30 +132,39 @@ def legacy_candidate(arrays, task, *, columns, verified_sha256):
     reasons = []
     for i, vec in enumerate(arrays["vec"]):
         hand = VECTOR_HAND_ITEMS[int(np.argmax(vec[list(HAND_COLS)]))]
-        if hand == "other":
-            reasons.append("unknown_standard_hand")
-            continue
-        if MACROS[arrays["labels"][i]] in RECIPE_CHANGE:
-            reasons.append("changed_macro_effect")
-            continue
         state = {name: inventory_count(vec[index]) for name, index in INVENTORY_COLS.items()}
-        state.update(hand=hand, food=float(vec[COLUMN_NAMES.index("food")]) * 20,
+        state.update(food=float(vec[COLUMN_NAMES.index("food")]) * 20,
                      table_near=vec[COLUMN_NAMES.index("table_near")],
                      furnace_near=vec[COLUMN_NAMES.index("furnace_near")])
-        variants = []
-        # Unknown counts only affect existence tests in the official mask. Check both extrema.
-        for value in (0, 1):
-            state.update(dict.fromkeys(APPENDED_MEAT_ITEMS, value))
-            state["meat"] = sum(state[item] for item in MEAT_ITEMS)
-            state["raw_meat"] = sum(state[item] for item in ANIMAL_MEAT.values())
-            variants.append(action_mask(state))
-        if not np.array_equal(*variants):
-            reasons.append("unknown_meat_changes_mask")
-        elif not variants[0][arrays["labels"][i]]:
+        raw = {} if front_states is None else front_states[i]
+        known = {item: raw[item] for item in APPENDED_MEAT_ITEMS if item in raw and raw[item] is not None}
+        unknown = set(APPENDED_MEAT_ITEMS) - set(known)
+        explicit_hand = raw.get("hand")
+        if hand == "other" and explicit_hand in APPENDED_MEAT_ITEMS:
+            hand = explicit_hand
+        hands = ("other", *APPENDED_MEAT_ITEMS) if hand == "other" else (hand,)
+        # For a fixed hand, equip/eat depend on held-item existence and total meat;
+        # smelting depends on raw-meat existence. Bound both held-item cases and
+        # the all-empty/all-present extremes of the remaining unknown counts.
+        allowed = arrays["mask"][i].copy()
+        for held in hands:
+            for rest in (0, 1):
+                for held_count in ((0, 1) if held in unknown else (None,)):
+                    state.update(dict.fromkeys(unknown, rest), **known)
+                    if held_count is not None:
+                        state[held] = held_count
+                    state.update(hand=held, meat=sum(state[item] for item in MEAT_ITEMS),
+                                 raw_meat=sum(state[item] for item in ANIMAL_MEAT.values()))
+                    allowed &= action_mask(state)
+        for j, item in enumerate(APPENDED_MEAT_ITEMS, len(LEGACY_COLUMNS)):
+            if item in known:
+                result["vec"][i, j] = np.log1p(known[item]) / 3
+        if not allowed[arrays["labels"][i]]:
             reasons.append("label_masked_in_v2")
         else:
-            result["mask"][i] = variants[0]
-            reasons.append("legacy_zero_fill_mask_proven")
+            result["mask"][i] = allowed
+            reasons.append("legacy_conservative_mask" if unknown or hand == "other"
+                           else "legacy_rebuilt_mask")
     return result, reasons
 
 

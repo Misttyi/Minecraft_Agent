@@ -1,0 +1,53 @@
+$ python -B scripts/phase0_v2.py build --legacy LEGACY_CHECKOUT --supplement SUPPLEMENT_DATA
+train candidate windows 549 actions 967 recorded worlds 16
+validation candidate windows 63 actions 183 recorded worlds 8
+train 673 12832 44
+validation 132 5454 28
+source rows {('v1_migrated', 'train'): 11857, ('v1_migrated', 'validation'): 5267, ('v2_native', 'train'): 975, ('v2_native', 'validation'): 187}
+package 5b8d57eeab9fc49fa58196e3f91f755a93f3cdd430d111deda69d1a16df8fe9e dispatch 5bb36236770abf8a746347a9c460cbd6d38c512c59846e714958e9336d4be5d5
+exit=0
+
+$ python -B scripts/phase0_v2.py verify --data runs/demo/phase0_v2
+train 673 12832
+validation 132 5454
+verified package 5b8d57eeab9fc49fa58196e3f91f755a93f3cdd430d111deda69d1a16df8fe9e dispatch 5bb36236770abf8a746347a9c460cbd6d38c512c59846e714958e9336d4be5d5
+exit=0
+
+$ python -B -m unittest discover -s runs/bc/phase0_manager_v2/tests -p 'test_*.py' -v
+test_invalid_layout_task_label_and_mask (test_adaptation.DataTests.test_invalid_layout_task_label_and_mask) ... ok
+test_legacy_only_proven_masks_enter_candidates (test_adaptation.DataTests.test_legacy_only_proven_masks_enter_candidates) ... ok
+test_legacy_preserves_proven_label_without_opening_unknown_bits (test_adaptation.DataTests.test_legacy_preserves_proven_label_without_opening_unknown_bits) ... ok
+test_named_67_layout_and_new_hand_other_slot (test_adaptation.DataTests.test_named_67_layout_and_new_hand_other_slot) ... ok
+test_native_recomputes_features_and_mask (test_adaptation.DataTests.test_native_recomputes_features_and_mask) ... ok
+test_official_cnn_without_updates_and_differentiable_mask (test_adaptation.DataTests.test_official_cnn_without_updates_and_differentiable_mask) ... ok
+test_blocked_dispatch_is_empty (test_adaptation.LifecycleTests.test_blocked_dispatch_is_empty) ... ok
+test_private_fields_and_outcome_cannot_influence_model_or_control (test_adaptation.LifecycleTests.test_private_fields_and_outcome_cannot_influence_model_or_control) ... ok
+test_repeat_and_single_place_and_recipe_instruction (test_adaptation.LifecycleTests.test_repeat_and_single_place_and_recipe_instruction) ... ok
+test_repeats_give_same_camera_rotation_and_turn_duration (test_adaptation.LifecycleTests.test_repeats_give_same_camera_rotation_and_turn_duration) ... ok
+test_seven_control_phases_never_call_bc (test_adaptation.LifecycleTests.test_seven_control_phases_never_call_bc) ... ok
+test_termination_reset_and_clock_sources (test_adaptation.LifecycleTests.test_termination_reset_and_clock_sources) ... ok
+test_eating_requires_same_inventory_item_and_food_increase (test_adaptation.MeatTests.test_eating_requires_same_inventory_item_and_food_increase) ... ok
+test_equipment_and_actual_mock_meals_for_ten_meats (test_adaptation.MeatTests.test_equipment_and_actual_mock_meals_for_ten_meats) ... ok
+test_five_smelt_recipes (test_adaptation.MeatTests.test_five_smelt_recipes) ... ok
+test_full_empty_stale_hand_and_cooked_priority (test_adaptation.MeatTests.test_full_empty_stale_hand_and_cooked_priority) ... ok
+test_all_species_tracking_pickup_and_interrupt (test_adaptation.RuleTests.test_all_species_tracking_pickup_and_interrupt) ... ok
+test_five_diagnostic_rgb_sequences_use_only_adjacent_images (test_adaptation.RuleTests.test_five_diagnostic_rgb_sequences_use_only_adjacent_images) ... ok
+test_hunt_closed_by_default_and_switches_independent (test_adaptation.RuleTests.test_hunt_closed_by_default_and_switches_independent) ... ok
+test_unknown_water_and_open_roof_stay_unknown (test_adaptation.RuleTests.test_unknown_water_and_open_roof_stay_unknown) ... ok
+train candidate windows 1 actions 2 recorded worlds 1
+validation candidate windows 0 actions 0 recorded worlds 0
+test_world_conflict_and_overlap_fail_closed (test_joint_acceptance.SupplementIndexTests.test_world_conflict_and_overlap_fail_closed) ... ok
+test_current_dusk_has_priority_over_continuing_hunt (test_release.ReleaseTests.test_current_dusk_has_priority_over_continuing_hunt) ... ok
+test_frozen_training_pairs_do_not_enable_online_routes (test_release.ReleaseTests.test_frozen_training_pairs_do_not_enable_online_routes) ... ok
+test_relabel_pins_current_frame_and_never_fills_gaps (test_release.ReleaseTests.test_relabel_pins_current_frame_and_never_fills_gaps) ... ok
+
+----------------------------------------------------------------------
+Ran 24 tests in 1.884s
+
+OK
+exit=0
+
+$ python -B (mc_rl.imitation.load_demos for both splits)
+train {'vec': (12832, 67), 'pov': (12832, 64, 64, 3), 'mask': (12832, 33), 'labels': (12832,)}
+validation {'vec': (5454, 67), 'pov': (5454, 64, 64, 3), 'mask': (5454, 33), 'labels': (5454,)}
+exit=0

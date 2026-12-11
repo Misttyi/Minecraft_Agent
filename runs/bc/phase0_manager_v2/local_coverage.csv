@@ -1,0 +1,17 @@
+split,task,context,phase_or_chain,opportunities,confirmed_successes,worlds
+train,hunt,other_or_v1,find,16,0,1
+train,hunt,other_or_v1,strike,1,0,1
+train,survive_day,low_food_survive_day,approach,2,0,1
+train,survive_day,low_food_survive_day,find,308,0,9
+train,survive_day,low_food_survive_day,interrupted_recovery_fact,2,2,2
+train,survive_day,low_food_survive_day,pickup,1,1,1
+train,survive_day,low_food_survive_day,reviewed_uninterrupted,2,1,1
+train,survive_day,low_food_survive_day,strike,3,3,2
+train,survive_day,low_food_survive_day,track,2,0,1
+validation,eat,other_or_v1,find,12,0,1
+validation,hunt,other_or_v1,strike,1,0,1
+validation,survive_day,low_food_survive_day,find,138,0,6
+validation,survive_day,low_food_survive_day,pickup,2,1,1
+validation,survive_day,low_food_survive_day,reviewed_uninterrupted,4,4,4
+validation,survive_day,low_food_survive_day,strike,1,1,1
+validation,survive_day,low_food_survive_day,track,1,0,1

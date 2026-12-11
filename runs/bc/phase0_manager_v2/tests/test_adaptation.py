@@ -82,8 +82,8 @@ class DataTests(unittest.TestCase):
                     validate_arrays(changed, "hunt")
 
     def test_legacy_only_proven_masks_enter_candidates(self):
-        for args, expected in (({"beef": 1}, "legacy_zero_fill_mask_proven"),
-                               ({}, "unknown_meat_changes_mask")):
+        for args, expected in (({"beef": 1}, "legacy_conservative_mask"),
+                               ({}, "legacy_conservative_mask")):
             data = sample(**args)
             data["vec"] = data["vec"][:, :61]
             mapped, reasons = legacy_candidate(data, "survive_day", columns=LEGACY_COLUMNS,
@@ -94,9 +94,21 @@ class DataTests(unittest.TestCase):
         data = sample(macro="dig_down", beef=1)
         data["vec"] = data["vec"][:, :61]
         self.assertEqual(legacy_candidate(data, "survive_day", columns=LEGACY_COLUMNS,
-                                          verified_sha256=V1_SHA256)[1], ["changed_macro_effect"])
+                                          verified_sha256=V1_SHA256)[1], ["legacy_conservative_mask"])
         with self.assertRaises(ValueError):
             legacy_candidate(data, "survive_day", columns=LEGACY_COLUMNS, verified_sha256="wrong")
+
+    def test_legacy_preserves_proven_label_without_opening_unknown_bits(self):
+        data = sample(macro="forward")
+        data["vec"] = data["vec"][:, :61].copy()
+        data["vec"][0, COLUMN_NAMES.index("hand.air")] = 0
+        data["vec"][0, COLUMN_NAMES.index("hand.other")] = 1
+        data["mask"][0, MACRO_INDEX["equip_meat"]] = True
+        mapped, reasons = legacy_candidate(data, "survive_day", columns=LEGACY_COLUMNS,
+                                           verified_sha256=V1_SHA256)
+        self.assertEqual(reasons, ["legacy_conservative_mask"])
+        self.assertFalse(mapped["mask"][0, MACRO_INDEX["equip_meat"]])
+        self.assertFalse(np.any(mapped["mask"] & ~data["mask"]))
 
     def test_native_recomputes_features_and_mask(self):
         env, state = mock_state(chicken=3, rabbit=2)
