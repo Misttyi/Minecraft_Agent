@@ -76,6 +76,8 @@ class Memory:
     seen_prey: str = None
     seen_resource: bool = False
     table_anchor: tuple = None
+    table_recalled: bool = False
+    rejected_table: tuple = None
     shaft: tuple = None
     rejected_site: tuple = None
     seal_proxy: bool = False
@@ -170,6 +172,7 @@ def settle(context, state, memory):
     cfg = CONFIG
     outcome = {"progress": None, "success": None, "failure": None}
     memory.outcome = outcome
+    memory.table_recalled = False
     if last is None:
         return
 
@@ -217,6 +220,18 @@ def settle(context, state, memory):
 
     if action == "place_table" and fell(state, before, "crafting_table"):
         memory.table_anchor = before.get("pos")
+    # A placed crafting table is only broken and picked back up when its inventory
+    # count rises without a matching craft_table action. Crafting a fresh table is
+    # the one legitimate same-boundary increase and must not invalidate the anchor.
+    recalled = rose(state, before, "crafting_table") and not (
+        last.skill_id == "crafting" and last.phase_id == "make_table" and action == "craft_table")
+    if recalled:
+        memory.table_recalled = True
+        memory.rejected_table = memory.table_anchor or before.get("pos")
+        memory.table_anchor = None
+        state["table_near"] = False
+        state["table_offset"] = None
+        report(memory, "table_recall")
     if last.skill_id == "crafting":
         if action in OUTPUT_ITEM:
             outcome["progress"] = positive(change(state, before, OUTPUT_ITEM[action]))
@@ -719,6 +734,14 @@ def phase1_day_rule(context, state, memory, cycle_tick, routes):
 
     phase, recipe = recipe_rule(context, state, memory)
     if revised:
+        if memory.table_recalled:
+            # Do not immediately re-place at the recalled spot. Reposition away from
+            # the stale anchor with the bounded recovery sequence, then either carry
+            # the table while gathering or re-place at a fresh location afterwards.
+            if not cooling(memory, "crafting"):
+                step = start_recovery(memory, "crafting", "table_recall", revised)
+                return step or Decision("navigation", "avoid", "production_cooldown")
+            return Decision("navigation", "avoid", "production_cooldown")
         if memory.recovery_goal and memory.recovery_goal != "shelter":
             # A newly feasible recipe supersedes a wood/navigation recovery.
             if phase not in (None, "gather") and memory.recovery_goal in ("gathering", "navigation"):
@@ -781,6 +804,11 @@ def phase1_day_rule(context, state, memory, cycle_tick, routes):
                 if step:
                     return step
         if goal == "gathering" and not cooling(memory, goal):
+            # Chopping next to a valid table risks breaking it. Move away before
+            # gathering wood, so the BC never swings at the placed crafting table.
+            if state.get("table_near") is True and not cooling(memory, "crafting"):
+                step = start_recovery(memory, "crafting", "table_clear", revised)
+                return step or Decision("navigation", "avoid", "production_cooldown")
             return Decision("gathering", "locate", "wood_needed")
         if cooling(memory, "navigation"):
             return Decision("navigation", "avoid", "navigation_cooldown")

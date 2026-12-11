@@ -245,6 +245,17 @@ class SkillAgent(MacroAgent):
                     self._torch_placed = True
                 self._placement_before = None
 
+    def _shaft_depth(self, state):
+        """Depth below the shaft mouth from standard position observations."""
+        origin = self._dig_origin
+        pos = state.get("pos")
+        if origin is None or pos is None:
+            return None
+        drift = math.hypot(origin[0] - pos[0], origin[2] - pos[2])
+        if drift > CONFIG["shaft_radius"]:
+            return None
+        return origin[1] - pos[1]
+
     def _choose_macro(self, decision, obs, state):
         pair = decision.skill_id, decision.phase_id
         if self.policy is not None and pair in self.dispatch.supported and pair not in CONTROL_ONLY:
@@ -277,6 +288,11 @@ class SkillAgent(MacroAgent):
         # Attack availability also requires that the Manager selected this specific goal.
         if skill == "hunting" and not self.routes["hunt"]["enabled"]:
             effective[MACRO_INDEX["attack"]] = False
+        # Site selection is BC-visible; digging and sealing stay Manager rules. Never
+        # let the BC dig during site selection, especially right after an overshoot.
+        if skill == "shelter" and phase == "site":
+            effective[MACRO_INDEX["dig_down"]] = False
+            effective[MACRO_INDEX["seal_above"]] = False
         log.update(candidate_condition=name, dispatch_status=status, actual_condition=None,
                    course_mask=obs["mask"].tolist(), effective_mask=effective.tolist(),
                    bc_selected=None, bc_called=False)
@@ -386,6 +402,17 @@ class SkillAgent(MacroAgent):
             if self.queue and danger and self._decision.skill_id not in ("recovery", "combat"):
                 self.boundaries[-1]["interrupted"] = "danger_preempted"
                 self.queue.clear()
+        if (self.routes is not None and self.queue and self.pending == "dig_down"
+                and self._dig_origin is not None):
+            # dig_down expands to several low-level swings; check the new observation
+            # after each one so the macro stops as soon as the shaft reaches the legal
+            # sealing depth instead of running all remaining swings past depth_max.
+            dig_depth = self._shaft_depth(projected)
+            if dig_depth is not None and dig_depth >= CONFIG["depth_min"]:
+                self.boundaries[-1]["interrupted"] = ("dig_overshot" if dig_depth > CONFIG["depth_max"]
+                                                       else "dig_target_reached")
+                self.boundaries[-1]["dig_depth"] = dig_depth
+                self.queue.clear()
         if self.queue and not terminal:
             return self._emit_next(observation, env)
         if self.queue and terminal:
@@ -423,6 +450,8 @@ class SkillAgent(MacroAgent):
             "hunt_window_supported": hunt, "hunt_strike_species": species,
             **phase1_context,
         }, self.rule_memory)
+        if self.rule_memory.table_recalled:
+            self.mem.table_pos = None
         log = {"tick": self.mem.ticks, "clock": self._clock, "previous_macro": self.pending,
                "previous_result": deepcopy(self.rule_memory.outcome), "requested": request}
         if self.routes is not None:
