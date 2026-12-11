@@ -1,0 +1,17 @@
+/venv/lib/python3.8/site-packages/gym/logger.py:30: UserWarning: [33mWARN: Box bound precision lowered by casting to float32[0m
+  warnings.warn(colorize('%s: %s'%('WARN', msg % args), 'yellow'))
+test_empty_chops_switch_to_navigation_before_retrying_wood (test_boundaries.BoundaryTests) ... ok
+test_hidden_fields_irrelevant (test_boundaries.BoundaryTests) ... ok
+test_hunt_timeout_no_inventory_progress (test_boundaries.BoundaryTests) ... ok
+test_hunt_window_and_independent_attack_switch (test_boundaries.BoundaryTests) ... ok
+test_invalid_policy_and_old_dispatch (test_boundaries.BoundaryTests) ... ok
+test_low_air_and_damage_preempt_queued_macro (test_boundaries.BoundaryTests) ... ok
+test_multiple_macro_boundaries_and_reset_both_repeats (test_boundaries.BoundaryTests) ... ok
+test_shelter_can_enter_dry_shaft_under_canopy (test_boundaries.BoundaryTests) ... ok
+test_tool_equip_previous_action_settles_in_python38 (test_boundaries.BoundaryTests) ... ok
+test_trained_checkpoint_on_real_dispatch (test_boundaries.BoundaryTests) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.261s
+
+OK

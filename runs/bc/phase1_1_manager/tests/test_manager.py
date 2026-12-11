@@ -191,6 +191,36 @@ class ManagerTests(unittest.TestCase):
         self.assertFalse(route_mask("goal:hunting", np.ones(33, bool), disabled_hunt)[MACRO_INDEX["attack"]])
         self.assertTrue(route_mask("combat/engage", np.ones(33, bool), disabled_hunt)[MACRO_INDEX["attack"]])
 
+    def test_new_routes_preempt_and_reset(self):
+        for field, value, requested in (("air", 50, "recovery"), ("life", 15, "combat")):
+            with self.subTest(field=field):
+                a, env, raw, view = self.rig(repeat=1, choice="chop")
+                a(raw, view, tick=0)
+                self.assertTrue(a.queue)
+                raw["life_stats"][field] = value
+                a(raw, view, tick=1)
+                self.assertEqual(a.boundaries[0]["interrupted"], "danger_preempted")
+                self.assertEqual(a.boundaries[1]["requested"].skill_id, requested)
+                if field == "air":
+                    self.assertEqual(a.boundaries[1]["fallback_reason"], "emergency")
+                    self.assertEqual(a.boundaries[1]["source"], "controller")
+                a(env.reset(), AgentEnvView(env), tick=0)
+                self.assertEqual(len(a.boundaries), 1)
+                self.assertEqual(a.boundaries[0]["requested"].reason, "wood_needed")
+                self.assertFalse(a.rule_memory.history)
+                self.assertFalse(a.rule_memory.recovery_attempts)
+                self.assertFalse(a._trial_calls)
+
+    def test_continuing_hunt_yields_to_dusk(self):
+        a, _, raw, view = self.rig(choice="attack")
+        raw["life_stats"]["food"] = 15
+        for tick in (10496, 10504, 10512, 10800, 10808):
+            a(raw, view, tick=tick)
+        requests = [row["requested"].reason for row in a.boundaries]
+        self.assertEqual(requests[:2], ["hunt_start", "hunt_continue"])
+        self.assertIn("dusk_commit", requests)
+        self.assertEqual(a.routes["hunt"]["continue_until"], 11500)
+
     def test_meal_requires_same_meat_decrease_and_food_gain(self):
         for repeat in (1, 8):
             a, env, raw, view = self.rig(repeat, choice=lambda mode: "eat" if mode.endswith("/consume")

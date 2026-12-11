@@ -1,0 +1,111 @@
+{
+  "contract_version": "phase1.1.v1",
+  "candidate_commit": "94e3c018337cca0dbd25b77e802ca9195912a1e9",
+  "handoff_status": "ready_for_b",
+  "lock_sha256": "68f199418dbb5e4cdc5c3f0a1f195f48e166654905862c9a9a1d5d34e50d5bc9",
+  "totals": {
+    "seeds": 2,
+    "game_ticks": 26000,
+    "macro_decisions": 1712,
+    "bc_macros": 939,
+    "illegal_macros": 0,
+    "saved_measured_food_ticks": 26000,
+    "food_eligible_macros": 0,
+    "skills_without_real_opportunity": [
+      "meal",
+      "low_food_hunt",
+      "acute_damage_or_low_air"
+    ],
+    "offline_tests_passed": 25
+  },
+  "windows": {
+    "91031347": {
+      "episode": "minerl/seed_91031347.json",
+      "first_log": 272,
+      "first_planks": {
+        "legal_tick": 272,
+        "dispatch_tick": 272,
+        "macro": 9,
+        "macro_tick": 272,
+        "native_tick": 272,
+        "observed_tick": 280,
+        "log": [
+          1,
+          0
+        ],
+        "planks": [
+          0,
+          4
+        ]
+      },
+      "new_table_macro": 10,
+      "first_placed_table_macro": 11,
+      "stick_macro": 159,
+      "sword_no_effect_macros": [
+        191,
+        192,
+        193,
+        194
+      ],
+      "successful_sword_macro": 214,
+      "gather_chopped_table_pickups": 16,
+      "table_placements": 19,
+      "shaft_overshoot": {
+        "macros": [
+          655,
+          656
+        ],
+        "y": [
+          78,
+          76,
+          74
+        ]
+      }
+    },
+    "91031409": {
+      "episode": "minerl/seed_91031409.json",
+      "first_log": 7184,
+      "first_planks": {
+        "legal_tick": 7184,
+        "dispatch_tick": 7184,
+        "macro": 428,
+        "macro_tick": 7184,
+        "native_tick": 7184,
+        "observed_tick": 7192,
+        "log": [
+          1,
+          0
+        ],
+        "planks": [
+          0,
+          4
+        ]
+      },
+      "new_table_macro": 429,
+      "placed_table_macro": 430,
+      "seal": {
+        "macro": 650,
+        "native_place_tick": 11136,
+        "observed_tick": 11144,
+        "dirt": [
+          21,
+          20
+        ],
+        "depth": 3,
+        "pov_indices": [
+          650,
+          651
+        ],
+        "stabilization_macro": 651,
+        "verify_tick": 11152,
+        "hold_tick": 11160
+      }
+    }
+  },
+  "notes": [
+    "macros index respectively into the local seed .macros.jsonl.gz and .pov.npz; native ticks index .steps.jsonl.gz",
+    "live observations are evaluation evidence; training data stays frozen",
+    "both seeds reach 13,000 ticks alive with 20 health; no full-day run was scheduled in A",
+    "standard food measurements were 20 at every saved step; no real meal or low-food hunt"
+  ]
+}

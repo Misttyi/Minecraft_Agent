@@ -1,0 +1,22 @@
+/venv/lib/python3.8/site-packages/gym/logger.py:30: UserWarning: [33mWARN: Box bound precision lowered by casting to float32[0m
+  warnings.warn(colorize('%s: %s'%('WARN', msg % args), 'yellow'))
+test_mock_and_collected_real_evidence (test_evidence.EvidenceTests) ... ok
+test_old_replay_uses_five_real_worlds (test_evidence.EvidenceTests) ... ok
+test_real_budget_when_collected (test_evidence.EvidenceTests) ... ok
+test_actual_mock_production_and_two_wrong_actions_both_repeats (test_manager.ManagerTests) ... ok
+test_alternating_camera_and_repeated_turns_are_bounded (test_manager.ManagerTests) ... ok
+test_chop_threshold_allows_long_macro_and_recovers_at_144 (test_manager.ManagerTests) ... ok
+test_chop_with_horizontal_travel_does_not_trigger (test_manager.ManagerTests) ... ok
+test_continuing_hunt_yields_to_dusk (test_manager.ManagerTests) ... ok
+test_food_projection_thresholds_and_hunt_cutoffs (test_manager.ManagerTests) ... ok
+test_meal_requires_same_meat_decrease_and_food_gain (test_manager.ManagerTests) ... ok
+test_new_routes_preempt_and_reset (test_manager.ManagerTests) ... ok
+test_production_priority_resources (test_manager.ManagerTests) ... ok
+test_shaft_seal_needs_stability_before_verify_and_hold (test_manager.ManagerTests) ... ok
+test_site_wait_regression_from_frozen_replay (test_manager.ManagerTests) ... ok
+test_two_ineffective_placements_relocate (test_manager.ManagerTests) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.844s
+
+OK

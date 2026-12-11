@@ -1,0 +1,30 @@
+{
+  "lock_sha256": "68f199418dbb5e4cdc5c3f0a1f195f48e166654905862c9a9a1d5d34e50d5bc9",
+  "max": {
+    "instances": 1,
+    "max_macros": 3250,
+    "max_starts": 2,
+    "max_ticks": 26000,
+    "seeds": [
+      91031347,
+      91031409
+    ],
+    "ticks_per_world": 13000,
+    "wall_seconds": 1800
+  },
+  "runtime": {
+    "minerl": "0.4.4+local.1",
+    "python": "3.8.20"
+  },
+  "session_wall_seconds": 529.7476660749999,
+  "spent": {
+    "elapsed_seconds": 529.7243083310004,
+    "game_ticks": 26000,
+    "macro_decisions": 1712,
+    "real_launches": 2
+  },
+  "training": {
+    "decisions": 0,
+    "episodes": 0
+  }
+}

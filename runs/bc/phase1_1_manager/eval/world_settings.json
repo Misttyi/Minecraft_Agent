@@ -1,0 +1,49 @@
+{
+  "source": "offline inspection of the existing MineRL runtime and actual level.dat; fields never supplied to the policy",
+  "runtime": "MineRL 0.4.4+local.1",
+  "course": "v1.2.0",
+  "world_samples": [
+    {
+      "seed": 91031347,
+      "difficulty": 2,
+      "mode": 0,
+      "day_time": 0,
+      "doMobSpawning": "true",
+      "naturalRegeneration": "true",
+      "food": null,
+      "saturation": null
+    },
+    {
+      "seed": 91031409,
+      "difficulty": 2,
+      "mode": 0,
+      "day_time": 4484,
+      "doMobSpawning": "true",
+      "naturalRegeneration": "true",
+      "food": 20,
+      "saturation": 20
+    }
+  ],
+  "installed_sources": [
+    {
+      "path": "minerl/Malmo/Minecraft/src/main/java/com/microsoft/Malmo/Server/ServerStateMachine.java",
+      "lines": "886-893",
+      "observation": "initializes FoodStats with addStats(20, 40); optional StartingFood can override"
+    },
+    {
+      "path": "minerl/Malmo/Minecraft/src/main/java/com/microsoft/Malmo/Utils/JSONWorldDataHelper.java",
+      "lines": "180-181",
+      "observation": "serializes game FoodStats food and saturation"
+    },
+    {
+      "path": "minerl/herobraine/hero/handlers/agent/observations/lifestats.py",
+      "symbol": "_FoodObservation",
+      "observation": "maps the hero food key and can default to MAX_FOOD when it is absent"
+    },
+    {
+      "path": "survive_day/survive_specs.py",
+      "symbol": "SurviveDayEnvSpec.create_agent_start",
+      "observation": "course does not supply StartingFood"
+    }
+  ]
+}
