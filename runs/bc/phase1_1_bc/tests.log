@@ -1,0 +1,13 @@
+/venv/lib/python3.8/site-packages/gym/logger.py:30: UserWarning: [33mWARN: Box bound precision lowered by casting to float32[0m
+  warnings.warn(colorize('%s: %s'%('WARN', msg % args), 'yellow'))
+test_allocation_and_weight_budget (test_candidate.FrozenCandidateTests) ... ok
+test_bc_policy_legality_and_reset_at_both_repeats (test_candidate.FrozenCandidateTests) ... ok
+test_dusk_maps_to_active_site_without_verify (test_candidate.FrozenCandidateTests) ... ok
+test_frozen_dispatch_conditions_and_active_shelter (test_candidate.FrozenCandidateTests) ... ok
+test_low_air_interrupts_queued_macro (test_candidate.FrozenCandidateTests) ... ok
+test_macro_cap_blocks_new_macro_even_with_queued_actions (test_candidate.FrozenCandidateTests) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.482s
+
+OK

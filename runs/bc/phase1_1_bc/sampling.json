@@ -1,0 +1,59 @@
+{
+  "coarse_targets": {
+    "goal:gathering": {
+      "approach": 400,
+      "harvest": 250,
+      "pickup": 350
+    },
+    "goal:navigation": {
+      "big_turn": 300,
+      "moving": 500,
+      "other": 200
+    }
+  },
+  "hierarchy": [
+    "skill",
+    "condition_slice",
+    "original_phase",
+    "world",
+    "window",
+    "physical_row"
+  ],
+  "hunting_coarse_every_other_draw": true,
+  "overflow": [
+    "navigation",
+    "gathering",
+    "recovery"
+  ],
+  "phase_weight": "sqrt(frozen_train_rows)",
+  "rare_stage_max_rows": 5,
+  "rare_stage_repeat_max": 2,
+  "repeat_max": 4,
+  "shelter_coarse_source": [
+    "shelter/site"
+  ],
+  "shelter_dig_seal": "fine diagnostic; rules in A",
+  "skill_order": [
+    "navigation",
+    "gathering",
+    "crafting",
+    "recovery",
+    "shelter",
+    "food",
+    "survival",
+    "hunting",
+    "combat"
+  ],
+  "skill_targets": {
+    "combat": 60,
+    "crafting": 720,
+    "food": 360,
+    "gathering": 1380,
+    "hunting": 60,
+    "navigation": 1800,
+    "recovery": 840,
+    "shelter": 600,
+    "survival": 180
+  },
+  "verify_cap": 150
+}

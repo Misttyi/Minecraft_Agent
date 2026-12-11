@@ -1,0 +1,447 @@
+{
+  "action": {
+    "attack": 13,
+    "back": 9,
+    "chop": 799,
+    "craft_pickaxe": 48,
+    "craft_planks": 161,
+    "craft_stick": 56,
+    "craft_sword": 88,
+    "craft_table": 104,
+    "craft_torch": 2,
+    "dig_down": 60,
+    "eat": 25,
+    "equip_meat": 32,
+    "equip_pickaxe": 1,
+    "equip_sword": 5,
+    "forward": 465,
+    "forward_jump": 1119,
+    "look_down": 300,
+    "look_level": 103,
+    "look_up": 218,
+    "place_table": 179,
+    "place_torch": 2,
+    "seal_above": 24,
+    "sneak": 330,
+    "sprint_jump": 193,
+    "turn_left": 260,
+    "turn_left_big": 381,
+    "turn_right": 322,
+    "turn_right_big": 701
+  },
+  "condition_actions": {
+    "combat/assess": {},
+    "combat/engage": {
+      "attack": 6,
+      "forward": 1,
+      "turn_left": 3,
+      "turn_right": 2,
+      "turn_right_big": 3
+    },
+    "combat/retreat": {
+      "sprint_jump": 30,
+      "turn_left_big": 4,
+      "turn_right": 2,
+      "turn_right_big": 9
+    },
+    "crafting/make_supplies": {
+      "craft_torch": 2,
+      "place_torch": 2
+    },
+    "crafting/make_table": {
+      "craft_table": 104
+    },
+    "crafting/make_tools": {
+      "craft_pickaxe": 48,
+      "craft_sword": 88
+    },
+    "crafting/place_table": {
+      "place_table": 179
+    },
+    "crafting/process_materials": {
+      "craft_planks": 161,
+      "craft_stick": 56
+    },
+    "crafting/return_table": {
+      "forward": 12,
+      "forward_jump": 8,
+      "look_level": 8,
+      "sprint_jump": 12,
+      "turn_left": 4,
+      "turn_left_big": 20,
+      "turn_right": 8,
+      "turn_right_big": 8
+    },
+    "food/consume": {
+      "eat": 25
+    },
+    "food/equip": {
+      "equip_meat": 32
+    },
+    "food/prepare": {
+      "forward": 53,
+      "forward_jump": 20,
+      "sprint_jump": 100,
+      "turn_left": 39,
+      "turn_left_big": 32,
+      "turn_right": 24,
+      "turn_right_big": 35
+    },
+    "gathering/harvest": {
+      "chop": 545
+    },
+    "gathering/locate": {},
+    "gathering/pickup": {
+      "forward": 27,
+      "forward_jump": 29,
+      "look_down": 39,
+      "look_level": 22,
+      "look_up": 21,
+      "turn_left": 35,
+      "turn_left_big": 44,
+      "turn_right": 48,
+      "turn_right_big": 47
+    },
+    "goal:gathering": {
+      "back": 4,
+      "chop": 250,
+      "forward": 96,
+      "forward_jump": 75,
+      "look_down": 116,
+      "look_level": 18,
+      "look_up": 130,
+      "sprint_jump": 5,
+      "turn_left": 72,
+      "turn_left_big": 76,
+      "turn_right": 82,
+      "turn_right_big": 76
+    },
+    "goal:hunting": {
+      "attack": 4,
+      "forward": 2,
+      "forward_jump": 1,
+      "look_level": 15,
+      "turn_right_big": 8
+    },
+    "goal:navigation": {
+      "back": 4,
+      "equip_pickaxe": 1,
+      "equip_sword": 3,
+      "forward": 218,
+      "forward_jump": 282,
+      "look_down": 14,
+      "look_level": 21,
+      "look_up": 32,
+      "sprint_jump": 29,
+      "turn_left": 38,
+      "turn_left_big": 87,
+      "turn_right": 58,
+      "turn_right_big": 213
+    },
+    "goal:shelter": {
+      "chop": 4,
+      "forward": 4,
+      "forward_jump": 4,
+      "look_down": 100,
+      "turn_left": 8,
+      "turn_left_big": 4,
+      "turn_right": 4,
+      "turn_right_big": 12
+    },
+    "hunting/approach": {
+      "forward": 1
+    },
+    "hunting/find": {
+      "look_level": 10,
+      "turn_right_big": 12
+    },
+    "hunting/pickup": {},
+    "hunting/strike": {
+      "attack": 3
+    },
+    "hunting/track": {
+      "look_down": 2,
+      "turn_left": 2
+    },
+    "navigation/approach": {
+      "back": 1,
+      "equip_sword": 2,
+      "forward": 28,
+      "forward_jump": 40,
+      "look_down": 29,
+      "look_level": 5,
+      "look_up": 35,
+      "sprint_jump": 13,
+      "turn_left": 29,
+      "turn_left_big": 17,
+      "turn_right": 56,
+      "turn_right_big": 22
+    },
+    "navigation/avoid": {},
+    "navigation/reacquire": {},
+    "navigation/search": {
+      "forward": 19,
+      "forward_jump": 27,
+      "sprint_jump": 4,
+      "turn_left": 5,
+      "turn_left_big": 18,
+      "turn_right": 1,
+      "turn_right_big": 154
+    },
+    "recovery/leave_water": {
+      "forward": 4,
+      "forward_jump": 52,
+      "turn_left": 16,
+      "turn_right": 8,
+      "turn_right_big": 12
+    },
+    "recovery/reorient": {},
+    "recovery/restore_air": {
+      "forward_jump": 213,
+      "look_level": 4,
+      "turn_left": 4,
+      "turn_left_big": 16,
+      "turn_right": 28,
+      "turn_right_big": 44
+    },
+    "recovery/unstick": {
+      "forward_jump": 368,
+      "turn_left": 5,
+      "turn_left_big": 63,
+      "turn_right": 1,
+      "turn_right_big": 46
+    },
+    "shelter/dig": {
+      "dig_down": 60
+    },
+    "shelter/seal": {
+      "seal_above": 24
+    },
+    "shelter/site": {},
+    "shelter/verify": {
+      "sneak": 150
+    },
+    "survival/hold_night": {
+      "sneak": 180
+    },
+    "survival/plan_dusk": {},
+    "survival/resume_day": {}
+  },
+  "condition_unique": {
+    "combat/assess": 0,
+    "combat/engage": 7,
+    "combat/retreat": 32,
+    "crafting/make_supplies": 2,
+    "crafting/make_table": 26,
+    "crafting/make_tools": 34,
+    "crafting/place_table": 58,
+    "crafting/process_materials": 84,
+    "crafting/return_table": 20,
+    "food/consume": 9,
+    "food/equip": 13,
+    "food/prepare": 245,
+    "gathering/harvest": 288,
+    "gathering/locate": 0,
+    "gathering/pickup": 124,
+    "goal:gathering": 443,
+    "goal:hunting": 27,
+    "goal:navigation": 566,
+    "goal:shelter": 35,
+    "hunting/approach": 1,
+    "hunting/find": 20,
+    "hunting/pickup": 0,
+    "hunting/strike": 2,
+    "hunting/track": 2,
+    "navigation/approach": 209,
+    "navigation/avoid": 0,
+    "navigation/reacquire": 0,
+    "navigation/search": 126,
+    "recovery/leave_water": 23,
+    "recovery/reorient": 0,
+    "recovery/restore_air": 127,
+    "recovery/unstick": 256,
+    "shelter/dig": 15,
+    "shelter/seal": 6,
+    "shelter/site": 0,
+    "shelter/verify": 137,
+    "survival/hold_night": 173,
+    "survival/plan_dusk": 0,
+    "survival/resume_day": 0
+  },
+  "conditions": {
+    "combat/engage": 15,
+    "combat/retreat": 45,
+    "crafting/make_supplies": 4,
+    "crafting/make_table": 104,
+    "crafting/make_tools": 136,
+    "crafting/place_table": 179,
+    "crafting/process_materials": 217,
+    "crafting/return_table": 80,
+    "food/consume": 25,
+    "food/equip": 32,
+    "food/prepare": 303,
+    "gathering/harvest": 545,
+    "gathering/pickup": 312,
+    "goal:gathering": 1000,
+    "goal:hunting": 30,
+    "goal:navigation": 1000,
+    "goal:shelter": 140,
+    "hunting/approach": 1,
+    "hunting/find": 22,
+    "hunting/strike": 3,
+    "hunting/track": 4,
+    "navigation/approach": 277,
+    "navigation/search": 228,
+    "recovery/leave_water": 92,
+    "recovery/restore_air": 309,
+    "recovery/unstick": 483,
+    "shelter/dig": 60,
+    "shelter/seal": 24,
+    "shelter/verify": 150,
+    "survival/hold_night": 180
+  },
+  "epoch": 2,
+  "fine": {
+    "combat/engage": 15,
+    "combat/retreat": 45,
+    "crafting/make_supplies": 4,
+    "crafting/make_table": 104,
+    "crafting/make_tools": 136,
+    "crafting/place_table": 179,
+    "crafting/process_materials": 217,
+    "crafting/return_table": 80,
+    "food/consume": 25,
+    "food/equip": 32,
+    "food/prepare": 303,
+    "gathering/harvest": 795,
+    "gathering/pickup": 662,
+    "hunting/approach": 3,
+    "hunting/find": 45,
+    "hunting/pickup": 1,
+    "hunting/strike": 7,
+    "hunting/track": 4,
+    "navigation/approach": 1277,
+    "navigation/search": 628,
+    "recovery/leave_water": 92,
+    "recovery/restore_air": 309,
+    "recovery/unstick": 483,
+    "shelter/dig": 60,
+    "shelter/seal": 24,
+    "shelter/site": 140,
+    "shelter/verify": 150,
+    "survival/hold_night": 180
+  },
+  "origin": {
+    "v1_migrated": 5158,
+    "v2_native": 842
+  },
+  "redistribution": [
+    {
+      "from": "shelter",
+      "rows": 105,
+      "to": "navigation"
+    },
+    {
+      "from": "shelter",
+      "rows": 77,
+      "to": "gathering"
+    },
+    {
+      "from": "shelter",
+      "rows": 44,
+      "to": "recovery"
+    }
+  ],
+  "rows": 6000,
+  "sequence_sha256": "e4619e11b79e9bfbbddc0643b379c5f1823915868628628ca09ca8aabfa80443",
+  "shortages": {},
+  "skill_actual": {
+    "combat": 60,
+    "crafting": 720,
+    "food": 360,
+    "gathering": 1457,
+    "hunting": 60,
+    "navigation": 1905,
+    "recovery": 884,
+    "shelter": 374,
+    "survival": 180
+  },
+  "skill_targets": {
+    "combat": 60,
+    "crafting": 720,
+    "food": 360,
+    "gathering": 1380,
+    "hunting": 60,
+    "navigation": 1800,
+    "recovery": 840,
+    "shelter": 600,
+    "survival": 180
+  },
+  "slices": {
+    "fine:combat": 60,
+    "fine:crafting": 720,
+    "fine:food": 360,
+    "fine:gathering": 857,
+    "fine:hunting": 30,
+    "fine:navigation": 505,
+    "fine:recovery": 884,
+    "fine:shelter": 84,
+    "fine:survival": 180,
+    "goal:gathering:approach": 400,
+    "goal:gathering:harvest": 250,
+    "goal:gathering:pickup": 350,
+    "goal:hunting": 30,
+    "goal:navigation:big_turn": 300,
+    "goal:navigation:moving": 500,
+    "goal:navigation:other": 200,
+    "goal:shelter": 140,
+    "verify": 150
+  },
+  "unique": 2745,
+  "world": {
+    "minerl:2600": 274,
+    "minerl:2601": 243,
+    "minerl:2603": 236,
+    "minerl:2604": 239,
+    "minerl:2703": 42,
+    "minerl:3100": 333,
+    "minerl:3101": 448,
+    "minerl:3110": 406,
+    "minerl:3120": 142,
+    "minerl:3131": 315,
+    "minerl:3140": 183,
+    "minerl:3160": 196,
+    "minerl:3316": 2,
+    "minerl:3317": 191,
+    "minerl:3665": 95,
+    "minerl:3670": 4,
+    "minerl:3671": 20,
+    "minerl:3673": 72,
+    "minerl:3921": 76,
+    "minerl:3922": 126,
+    "minerl:3924": 274,
+    "minerl:3926": 24,
+    "minerl:3931": 52,
+    "minerl:3950": 85,
+    "minerl:3956": 220,
+    "minerl:3962": 140,
+    "minerl:3964": 52,
+    "minerl:3970": 376,
+    "minerl:3972": 232,
+    "minerl:61240": 7,
+    "minerl:61242": 22,
+    "minerl:61246": 31,
+    "minerl:720100": 451,
+    "minerl:720101": 121,
+    "minerl:720104": 27,
+    "minerl:720106": 25,
+    "minerl:720107": 21,
+    "minerl:720109": 36,
+    "minerl:720112": 36,
+    "minerl:720113": 19,
+    "minerl:720115": 32,
+    "minerl:720118": 17,
+    "minerl:720121": 24,
+    "minerl:720122": 33
+  }
+}
