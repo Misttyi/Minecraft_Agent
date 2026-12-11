@@ -34,3 +34,9 @@
 - `116f53a` 在连续 3 个挥砍无原木、或已配置位移窗口失效时转向，再由 `goal:navigation` 驱动 3 个宏后恢复采木。允许气量充足、危险闸门通过时在树荫下入坑。权重、数据、训练条件、路由掩码和评测种子冻结值均未变。
 - `ef91ca0` 新增两项回归，总共 9 项边界测试退出 0。更新后的 mock 在 1,100 刻内实际执行 109 个 BC 宏。开发结果与新留出候选分别用各自代码指纹登记。
 - 开发尚在运行。容器内已安排在开发成功退出后执行 lock + holdout。日志与退出码位置为 `/phase1/lock.stdout`、`/phase1/lock.exit`、`/phase1/holdout.stdout`、`/phase1/holdout.exit`。同一实际世界账本存在时避免重复启动。
+
+### 开发已退出，留出运行中
+
+- 开发与 lock 均退出 0。开发共 3 个真实启动、39,000 次 wrapper 调用和游戏刻、2,688 个宏、2,135 个 BC 实际宏。3 局都存活到短局终点。仅 `91031347` 在 4,336 刻拾到原木，证据对应 `goal:navigation` 的转身宏。各局均未制台放台或封顶。
+- 开发回放和留出锁在提交 `7cf3a4147cc9b86ef2b40ae1b1c0d10b35b0bd6f`。锁 SHA-256 `3e247a84c8f7450e42296d657ef6427de70a9b270da703b8b98e694a3b57b8d6`。
+- 留出已启动。进度账本 `/phase1/runs/bc/phase1_skill_bc_v2/eval/holdout/seed_*.launch.json` 每 1,000 刻写一次。结束后将这整个目录、`/phase1/holdout.stdout`、`/phase1/holdout.exit` 复制回 worktree 的对应路径。当前冻结评测只使用协议里的 6 个 seed。

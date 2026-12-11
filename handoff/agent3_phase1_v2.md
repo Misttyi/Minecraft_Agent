@@ -26,4 +26,8 @@ Windows 本机保留所有 `conditional/epoch_NN.pt`，包含 Adam 和随机状�
 
 ## 联调与真机进度
 
-7 项 Phase 1 联调测试及 24 项 Phase 0 兼容单测退出 0。Mock 评测在 1,100 刻中执行了 114 个 BC 宏。真实开发局已启动，真机验收结论待评测完成。[联调日志](../runs/bc/phase1_skill_bc_v2/tests.log) · [冻结协议](../runs/bc/phase1_skill_bc_v2/protocol.json) · [Mock 结果](../runs/bc/phase1_skill_bc_v2/eval/smoke/summary.json)
+最终候选的 9 项 Phase 1 联调测试退出 0，旧 dispatch 的 24 项 Phase 0 测试也通过。最终候选在 1,100 刻 mock 中执行了 109 个 BC 宏。[联调日志](../runs/bc/phase1_skill_bc_v2/tests.log) · [冻结协议](../runs/bc/phase1_skill_bc_v2/protocol.json) · [Mock 结果](../runs/bc/phase1_skill_bc_v2/eval/smoke/summary.json)
+
+### 真实开发结果
+
+3 个世界各运行 13,000 刻并存活，总计 2,135 个 BC 实际宏。只有 `91031347` 在第 4,336 刻出现原木入包，没有验证制台放台或封顶。修正无效挥砍和树荫庇护进场后，同一离线权重经新版 mock 检查并锁定。开发和留出的代码指纹分别登记，留出正在运行。[开发汇总](../runs/bc/phase1_skill_bc_v2/eval/development/summary.json) · [留出锁](../runs/bc/phase1_skill_bc_v2/lock.json)
