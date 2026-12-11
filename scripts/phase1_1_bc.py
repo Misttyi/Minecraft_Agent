@@ -22,7 +22,7 @@ from mc_rl.models import to_tensors
 from mc_rl.phase0_v2_data import file_sha
 from mc_rl.skill_agent import Dispatch, SkillAgent
 from mc_rl.skill_bc import PACKAGE, ConditionalBC, FrozenData, read_json, route_mask
-from scripts.phase1_1_manager import episode, wall_timeout, dump_line, serial
+from scripts.phase1_1_manager import episode, wall_timeout, dump_line
 from scripts.phase1_skill_bc import save_pt, write_json
 
 RUN = ROOT / "runs/bc/phase1_1_bc"
@@ -500,14 +500,254 @@ def train(run, source, manager):
             publish(output, history, binding)
 
 
+
+STANDARD_FIELDS = ("life_stats", "location_stats", "inventory", "equipped_items")
+
+
+class RecordedAgent(SkillAgent):
+    """Record only the standard boundary observation and the policy input."""
+    def reset(self):
+        super().reset()
+        self.observations = []
+        self.model_input = None
+
+    def __call__(self, obs, env, *, tick=None, terminal=False):
+        if (not terminal and self._env is env and len(self.macros) >= self.decision_limit):
+            return None
+        last = len(self.boundaries) if self._env is env else 0
+        self.model_input = None
+        action = super().__call__(obs, env, tick=tick, terminal=terminal)
+        if len(self.boundaries) > last:
+            # A's POV NPZ uses the same boundary indexes as its macro trace.
+            self.observations.append(dict(tick=self.mem.ticks, raw={k: obs[k] for k in STANDARD_FIELDS
+                                      if k in obs}, actual_model_input=self.model_input))
+        return action
+
+
+def candidate(run, manager):
+    _, routes = manager_contract(manager)
+    report = read_json(run / "conditional/offline_metrics.json")
+    weight = run / "conditional/bc.pt"
+    if (file_sha(weight) != report["weight_sha256"] or report["updates"] > CONFIG["max_updates"]
+            or report["completed_epochs"] > CONFIG["epochs"]):
+        raise ValueError("candidate exceeds budget or differs from offline selection")
+    names = ("config", "sampling", "condition_map", "dispatch", "protocol")
+    binding = {name: file_sha(run / (name + ".json")) for name in names}
+    if {name: report["fingerprints"][name] for name in names} != binding:
+        raise ValueError("candidate differs from trained configuration")
+    return dict(binding, weight=file_sha(weight), manager_commit=MANAGER_COMMIT, manager_inputs=A_HASHES,
+                offline_report=file_sha(run / "conditional/offline_metrics.json"),
+                code=file_sha(Path(__file__)), data=PACKAGE), routes
+
+
+def load_candidate(run, manager):
+    _, routes = candidate(run, manager)
+    cp = torch.load(run / "conditional/bc.pt", map_location="cpu", weights_only=True)
+    dispatch = Dispatch.load(run / "dispatch.json", condition_map=run / "condition_map.json")
+    ids = {name: cid for cid, name in cp["conditions"].items()}
+    if ids != {name: row["id"] for name, row in dispatch.conditions.items()}:
+        raise ValueError("policy and runtime dispatch IDs differ")
+    torch.set_num_threads(2)
+    model = ConditionalBC(len(ids))
+    model.load_state_dict(cp["model"], strict=True)
+    model.eval()
+
+    @torch.inference_mode()
+    def policy(obs, condition):
+        agent.model_input = dict(condition=condition, vec=obs["vec"].copy(),
+                                 effective_mask=obs["mask"].copy())
+        batch = to_tensors({k: array[None] for k, array in obs.items()}, "cpu")
+        return model(batch, torch.tensor([ids[condition]], dtype=torch.long))[0].numpy()
+
+    agent = RecordedAgent(policy, routes=routes, dispatch=dispatch, detector=None)
+    agent.decision_limit = PROTOCOL["minerl"]["max_macros"]
+    return agent
+
+
+def lock(run, manager):
+    frozen, _ = candidate(run, manager)
+    observed = read_json(run / "eval/mock/smoke_gate.json")
+    if observed["candidate"] != frozen or observed["bc_macros"] < 2 or observed["illegal_macros"]:
+        raise ValueError("candidate lacks a legal multi-boundary smoke result")
+    write_json(run / "lock.json", dict(candidate=frozen,
+               smoke=file_sha(run / "eval/mock/smoke_gate.json")), freeze=True)
+
+
+def read_gzip(path):
+    if path.is_file():
+        with gzip.open(path, "rt", encoding="utf-8") as stream:
+            return [json.loads(line) for line in stream]
+    return []
+
+
+def review_episode(output, result, agent, macro_cap):
+    seed = result["seed"]
+    base = output / ("seed_%s" % seed)
+    if agent.observations:
+        with gzip.open(base.with_suffix(".observations.jsonl.gz"), "wt", encoding="utf-8") as stream:
+            for index, row in enumerate(agent.observations):
+                dump_line(stream, dict(index=index, pov_index=index, **row))
+    macros = read_gzip(base.with_suffix(".macros.jsonl.gz"))
+    skill = defaultdict(Counter)
+    roles, table_chops, short_cycles = Counter(), [], []
+    first_planks = reported_gold = None
+    legal_planks = Counter()
+    for row in macros:
+        request, action, source = row["requested"]["skill_id"], row["action"], row["action_source"]
+        stat = skill[request]
+        stat["requested"] += 1
+        stat["emitted"] += bool(row["emitted_steps"])
+        stat["bc_called"] += bool(row.get("bc_called"))
+        stat["bc_executed" if source == "bc" else "rules_executed"] += 1
+        stat[row["status"]] += 1
+        if row["actual_condition"]:
+            roles[row["actual_condition"]] += 1
+        if row["course_mask"][MACRO_INDEX["craft_planks"]]:
+            legal_planks["all"] += 1
+            legal_planks["dispatched"] += row.get("recipe_opportunity") == "craft_planks"
+            if reported_gold is None:
+                reported_gold = row["tick_before"]
+        if action == "craft_planks" and first_planks is None and row["state_after"]["planks"] > row["state"]["planks"]:
+            first_planks = row["tick_after"]
+        if (request == "gathering" and action == "chop" and
+                row["state_after"]["crafting_table"] > row["state"]["crafting_table"]):
+            table_chops.append({k: row[k] for k in ("macro_step", "tick_before", "tick_after",
+                                "actual_condition", "action_source", "state", "state_after", "pov", "pov_after")})
+        if row["requested"]["reason"] == "short_cycle":
+            short_cycles.append(row["tick_before"])
+    if result["macro_decisions"] >= macro_cap and result["game_ticks"] < PROTOCOL["minerl"]["ticks_per_world"]:
+        result["budget_limit"] = "macro_cap"
+    fine = result["skills"]
+    all_skills = ("navigation", "gathering", "crafting", "recovery", "shelter", "food",
+                  "survival", "hunting", "combat")
+    per_skill = {name: dict(skill[name], intervals=fine.get(name, {}).get("opportunities", 0),
+                 proven_intervals=fine.get(name, {}).get("success_opportunities", 0))
+                 for name in all_skills}
+    events = result["events"]
+    produced = {row["event"] for row in events}
+    needed = {"planks", "table", "table_placed", "sticks"}
+    craft_complete = needed <= produced and bool(produced & {"pickaxe", "sword"})
+    alive = result["life"] is not None and result["life"] > 0
+    result.update(completed_day=alive and result["game_ticks"] >= 23800,
+        alive=alive, complete_craft_chain=craft_complete, bc_conditions=roles, per_skill=per_skill,
+        table_chops=table_chops, first_planks_legal_tick=reported_gold, first_planks_tick=first_planks,
+        planks_latency=None if reported_gold is None or first_planks is None else first_planks - reported_gold,
+        planks_opportunities=legal_planks, reactions=Counter(row["requested"]["reason"] for row in macros),
+        environmental_evidence=sorted(produced), short_cycle_ticks=short_cycles)
+    # A's boundary event says air increased. Require a real low-to-restored
+    # transition or documented movement from a stuck state for this gate.
+    result["recovery_evidence"] = [dict(tick=row["tick_after"], kind=("air" if
+        row["state"]["air"] is not None and row["state"]["air"] < 270 else "unstick"),
+        source=row["action_source"], macro=row["macro_step"]) for row in macros if
+        row["requested"]["skill_id"] == "recovery" and
+        ((row["state"]["air"] is not None and row["state_after"]["air"] is not None
+          and row["state"]["air"] < 270 and row["state_after"]["air"] >= 295) or
+         (row["requested"]["phase_id"] == "unstick" and row["success"] is True))]
+    write_json(base.with_suffix(".json"), result)
+    return result
+
+
+def summary(output, max_cost, elapsed, run):
+    costs = Counter()
+    results = []
+    for path in sorted(output.glob("*.launch.json")):
+        receipt = read_json(path)
+        for key in ("real_launches", "game_ticks", "macro_decisions", "elapsed_seconds", "wrapper_calls"):
+            costs[key] += receipt[key]
+        base = output / ("seed_%s.json" % receipt["seed"])
+        if base.exists():
+            results.append(read_json(base))
+    totals = defaultdict(Counter)
+    for result in results:
+        for skill, values in result.get("per_skill", {}).items():
+            totals[skill].update(values)
+    skills = {skill: {**count,
+             "worlds_with_opportunity": sum(r["per_skill"][skill]["intervals"] > 0 for r in results)}
+              for skill, count in totals.items()}
+    gates = dict(offline=read_json(run / "conditional/offline_metrics.json")["retained"],
+        wood_worlds=sum(r.get("first_wood_tick") is not None for r in results),
+        full_craft_worlds=sum(r.get("complete_craft_chain", False) for r in results),
+        shelter_worlds=sum("shaft_sealed" in r.get("environmental_evidence", []) for r in results),
+        recovery_worlds=sum(bool(r.get("recovery_evidence")) for r in results),
+        completed_days=sum(r.get("completed_day", False) for r in results),
+        bc_progress=sum(sum(x["source"] == "bc" and x["event"] != "displacement"
+                       for x in r["events"]) for r in results))
+    passed = gates["offline"] and gates["wood_worlds"] >= 2 and gates["full_craft_worlds"] >= 1 and (
+        gates["shelter_worlds"] or gates["recovery_worlds"]) and gates["completed_days"] >= 1 and gates["bc_progress"] > 0
+    write_json(output / "budget.json", dict(spent=costs, max=max_cost, training=PROTOCOL["training"],
+                                               session_wall_seconds=elapsed))
+    write_json(output / "summary.json", dict(gates=gates, recommended=bool(passed), skills=skills,
+        episodes=[{key: r.get(key) for key in ("seed", "stop", "budget_limit", "first_wood_tick", "bc_macros",
+                 "game_ticks", "macro_decisions", "life", "error", "completed_day", "complete_craft_chain",
+                 "environmental_evidence", "recovery_evidence", "planks_latency")} for r in results],
+        table_chops=sum(len(r.get("table_chops", [])) for r in results)))
+
+
+def evaluate(run, manager, kind):
+    frozen, _ = candidate(run, manager)
+    agent = load_candidate(run, manager)
+    output = run / "eval" / kind
+    output.mkdir(parents=True, exist_ok=True)
+    spec = PROTOCOL[kind]
+    if kind == "mock":
+        result = episode(output, kind, spec["seeds"][0], spec["ticks_per_world"], 8925,
+                         agent, frozen["weight"], None)
+        review_episode(output, result, agent, 8925)
+        if result["error"] or result["bc_macros"] < 2 or result["illegal_macros"]:
+            raise ValueError("smoke failed: " + str(result["error"]))
+        write_json(output / "smoke_gate.json", {"candidate": frozen, "bc_macros": result["bc_macros"],
+                                                "illegal_macros": result["illegal_macros"]})
+        return
+    from survive_day.survive_specs import require_java8
+    if (sys.version_info[:2] != (3, 8) or version("minerl") not in ("0.4.4", "0.4.4+local.1")
+            or read_json(run / "protocol.json") != PROTOCOL):
+        raise ValueError("real runtime or protocol mismatch")
+    require_java8()
+    lock_path = run / "lock.json"
+    if read_json(lock_path)["candidate"] != frozen:
+        raise ValueError("evaluation candidate is not the frozen tuple")
+    lock_sha = file_sha(lock_path)
+    with (output / ".session").open("a") as session:
+        fcntl.flock(session, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        receipts = {p["seed"]: p for p in map(read_json, output.glob("*.launch.json"))}
+        if any(r["status"] in ("launching", "running") or r["lock_sha256"] != lock_sha for r in receipts.values()):
+            raise ValueError("previous launch is unresolved or bound to another candidate")
+        keys = ("real_launches", "game_ticks", "macro_decisions", "elapsed_seconds")
+        spent = Counter({key: sum(r[key] for r in receipts.values()) for key in keys})
+        start = monotonic()
+        deadline = start + spec["wall_seconds"] - spent["elapsed_seconds"]
+        signal.signal(signal.SIGALRM, wall_timeout)
+        for seed in spec["seeds"]:
+            if seed in receipts:
+                continue
+            tick_cap = min(spec["ticks_per_world"], spec["max_ticks"] - spent["game_ticks"])
+            macro_cap = spec["max_macros"] - spent["macro_decisions"]
+            if min(tick_cap, macro_cap) <= 0 or monotonic() >= deadline or spent["real_launches"] >= spec["max_starts"]:
+                break
+            agent.decision_limit = macro_cap
+            result = episode(output, kind, seed, tick_cap, macro_cap, agent, lock_sha, deadline)
+            review_episode(output, result, agent, macro_cap)
+            spent.update({key: result[key] for key in keys})
+            if candidate(run, manager)[0] != frozen:
+                raise ValueError("locked candidate changed")
+            summary(output, spec, monotonic() - start, run)
+        summary(output, spec, monotonic() - start, run)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=("preflight", "train"))
+    parser.add_argument("command", choices=("preflight", "train", "eval", "lock"))
     parser.add_argument("--run", type=Path, default=RUN)
     parser.add_argument("--manager-run", type=Path, default=MANAGER)
     parser.add_argument("--data", type=Path, default=DATA)
+    parser.add_argument("--env", choices=("mock", "minerl"), default="mock")
     args = parser.parse_args()
-    {"preflight": preflight, "train": train}[args.command](args.run, args.data, args.manager_run)
+    if args.command == "eval":
+        evaluate(args.run, args.manager_run, args.env)
+    elif args.command == "lock":
+        lock(args.run, args.manager_run)
+    else:
+        {"preflight": preflight, "train": train}[args.command](args.run, args.data, args.manager_run)
 
 
 if __name__ == "__main__":
