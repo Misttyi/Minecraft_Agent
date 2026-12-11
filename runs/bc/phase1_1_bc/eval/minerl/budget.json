@@ -1,0 +1,27 @@
+{
+  "max": {
+    "instances": 1,
+    "max_macros": 8925,
+    "max_starts": 3,
+    "max_ticks": 71400,
+    "seeds": [
+      91031521,
+      91031537,
+      91031551
+    ],
+    "ticks_per_world": 23800,
+    "wall_seconds": 3600
+  },
+  "session_wall_seconds": 1226.8586557119997,
+  "spent": {
+    "elapsed_seconds": 1225.6175940890007,
+    "game_ticks": 71400,
+    "macro_decisions": 6756,
+    "real_launches": 3,
+    "wrapper_calls": 71400
+  },
+  "training": {
+    "decisions": 0,
+    "episodes": 0
+  }
+}
