@@ -1,0 +1,16 @@
+{
+  "bc_boundaries": 1927,
+  "error": null,
+  "expert_macros": 0,
+  "in_scope_boundaries": 443,
+  "macros": 2171,
+  "queries": 443,
+  "rejected": {
+    "expert_unsupported": 409,
+    "no_disagreement": 34
+  },
+  "seed": 91032002,
+  "status": "completed",
+  "ticks": 23800,
+  "wall_seconds": 459.7125214340049
+}

@@ -1,0 +1,18 @@
+{
+  "eligible": 27,
+  "eligible_after_dedup": 27,
+  "eligible_before_dedup": 27,
+  "executed": 30,
+  "filter_reasons": {
+    "outcome_unverified": 3
+  },
+  "rejections": {
+    "condition": 49,
+    "expert_unsupported": 1303,
+    "no_disagreement": 146
+  },
+  "worlds": [
+    "91032001",
+    "91032003"
+  ]
+}

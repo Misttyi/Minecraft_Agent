@@ -1,0 +1,10 @@
+{
+  "baseline_primary": 0.07311025517573423,
+  "completed_epochs": 3,
+  "retained": true,
+  "selected": 1,
+  "selected_primary": 0.062421762156957154,
+  "selected_updates": 32,
+  "selection": "qualified",
+  "updates": 96
+}
