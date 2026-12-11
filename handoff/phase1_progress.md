@@ -26,4 +26,11 @@
 - `83955be` 冻结协议并通过全部 7 项边界测试。覆盖 repeat=1/8、多宏边界、老空 dispatch、训练与在线有效 mask、隐藏字段扰动、NaN 回退、缺氧/掉血、超时、狩猎昼夜窗口及跨局重置。真实已训权重在 mock 1,100 刻内执行 114 个 BC 宏。
 - 开发世界 `91031311, 91031323, 91031347`，各自 0 到 13,000 刻。留出世界 `91031383, 91031397, 91031409`，各自 0 到 23,800 刻。协议 `runs/bc/phase1_skill_bc_v2/protocol.json`。候选为 CPU 确定性选动作、64×64、repeat=1。
 - 已用 `docker exec -d` 在 `minecraft-agent3-route3-runtime:/phase1` 启动真实开发评测，stdout 为 `/phase1/development.stdout`、退出码为 `/phase1/development.exit`。每世界启动账本、步骤与宏 trace、边界 POV 在 `/phase1/runs/bc/phase1_skill_bc_v2/eval/development/`。
-- 下一步：读取开发退出码和 summary。开发通过并确认同一候选后用 `python -B scripts/phase1_skill_bc.py lock` 固定该候选，再以 xvfb-run 启动 holdout。实际世界账本已经存在的局不会重开。
+
+
+### 开发回放后的调整
+
+- 首局 `91031311` 完成预定 13,000 刻，存活，640 次 BC 实际宏，原木增长 0。采集选择 143 次 `chop`，出现无位移、无原木而继续挥砍。黄昏庇护多次前跳。
+- `116f53a` 在连续 3 个挥砍无原木、或已配置位移窗口失效时转向，再由 `goal:navigation` 驱动 3 个宏后恢复采木。允许气量充足、危险闸门通过时在树荫下入坑。权重、数据、训练条件、路由掩码和评测种子冻结值均未变。
+- `ef91ca0` 新增两项回归，总共 9 项边界测试退出 0。更新后的 mock 在 1,100 刻内实际执行 109 个 BC 宏。开发结果与新留出候选分别用各自代码指纹登记。
+- 开发尚在运行。容器内已安排在开发成功退出后执行 lock + holdout。日志与退出码位置为 `/phase1/lock.stdout`、`/phase1/lock.exit`、`/phase1/holdout.stdout`、`/phase1/holdout.exit`。同一实际世界账本存在时避免重复启动。
