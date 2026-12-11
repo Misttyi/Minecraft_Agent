@@ -1,0 +1,58 @@
+{
+  "91031537": {
+    "table": {
+      "recall_windows": 0,
+      "immediate_replaces_after_recall": 0,
+      "reposition_after_recall": 0,
+      "place_table_macros": 1,
+      "tool_craft_macros": 0,
+      "recall_ticks": []
+    },
+    "shaft": {
+      "truncated_dig_macros": [],
+      "shaft_overshot_windows": 1,
+      "site_dig_down_macros": 0,
+      "dig_macros": 6,
+      "seal_macros": 0
+    },
+    "macros": 2243
+  },
+  "91031551": {
+    "table": {
+      "recall_windows": 0,
+      "immediate_replaces_after_recall": 0,
+      "reposition_after_recall": 0,
+      "place_table_macros": 1,
+      "tool_craft_macros": 1,
+      "recall_ticks": []
+    },
+    "shaft": {
+      "truncated_dig_macros": [],
+      "shaft_overshot_windows": 1,
+      "site_dig_down_macros": 0,
+      "dig_macros": 9,
+      "seal_macros": 2
+    },
+    "macros": 2730
+  },
+  "91031611": {
+    "table": {
+      "recall_windows": 1,
+      "immediate_replaces_after_recall": 0,
+      "reposition_after_recall": 0,
+      "place_table_macros": 8,
+      "tool_craft_macros": 1,
+      "recall_ticks": [
+        968
+      ]
+    },
+    "shaft": {
+      "truncated_dig_macros": [],
+      "shaft_overshot_windows": 0,
+      "site_dig_down_macros": 0,
+      "dig_macros": 26,
+      "seal_macros": 0
+    },
+    "macros": 1487
+  }
+}

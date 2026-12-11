@@ -1,0 +1,77 @@
+{
+  "alive": false,
+  "bc_conditions": {},
+  "bc_macros": 0,
+  "complete_after_states": 0,
+  "complete_craft_chain": false,
+  "completed_day": false,
+  "elapsed_seconds": 14.223510073999933,
+  "env": "minerl",
+  "environmental_evidence": [],
+  "error": "RuntimeError(\"ERROR! MineRL could not detect an X Server, Monitor, or Virtual Monitor! \\n\\nIn order to run minerl environments WITHOUT A HEAD use a software renderer such as 'xvfb':\\n\\t\\txvfb-run python3 <your_script.py>\\n\\t! NOTE: xvfb conflicts with NVIDIA-drivers! \\n\\t! To run headless MineRL on a system with NVIDIA-drivers, please start a \\n\\t! vnc server of your choosing and then `export DISPLAY=:<insert ur vnc server #>\\n\\nIf you're receiving this error and there is a monitor attached, make sure your current displayvariable is set correctly: \\n\\t\\t DISPLAY=:0 python3 <your_script.py>\\n\\t! NOTE: For this to work your account must be logged on the physical monitor.\\n\\nIf none of these steps work, please complain in the discord!\\nIf all else fails, JUST PUT THIS IN A DOCKER CONTAINER! :)\")",
+  "events": [],
+  "first_planks_legal_tick": null,
+  "first_planks_tick": null,
+  "first_wood_tick": null,
+  "food_observations": {},
+  "game_ticks": 0,
+  "illegal_macros": 0,
+  "life": null,
+  "lock_sha256": "c5e1354149437148f9025f3a84bc3eb092311b47e4f7d27028a0f89e9c2c9843",
+  "macro_decisions": 0,
+  "outcomes": {},
+  "per_skill": {
+    "combat": {
+      "intervals": 0,
+      "proven_intervals": 0
+    },
+    "crafting": {
+      "intervals": 0,
+      "proven_intervals": 0
+    },
+    "food": {
+      "intervals": 0,
+      "proven_intervals": 0
+    },
+    "gathering": {
+      "intervals": 0,
+      "proven_intervals": 0
+    },
+    "hunting": {
+      "intervals": 0,
+      "proven_intervals": 0
+    },
+    "navigation": {
+      "intervals": 0,
+      "proven_intervals": 0
+    },
+    "recovery": {
+      "intervals": 0,
+      "proven_intervals": 0
+    },
+    "shelter": {
+      "intervals": 0,
+      "proven_intervals": 0
+    },
+    "survival": {
+      "intervals": 0,
+      "proven_intervals": 0
+    }
+  },
+  "planks_latency": null,
+  "planks_opportunities": {},
+  "reactions": {},
+  "real_launches": 1,
+  "recovery_evidence": [],
+  "seed": 91031551,
+  "short_cycle_ticks": [],
+  "skills": {},
+  "status": "failed",
+  "stop": "failed",
+  "table_chops": [],
+  "windows": {
+    "opportunities": {},
+    "recipes": {}
+  },
+  "wrapper_calls": 0
+}

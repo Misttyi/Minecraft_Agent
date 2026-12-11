@@ -1,0 +1,358 @@
+{
+  "episodes": [
+    {
+      "bc_macros": 1028,
+      "budget_limit": null,
+      "complete_craft_chain": false,
+      "completed_day": true,
+      "environmental_evidence": [
+        "air_recovered",
+        "displacement",
+        "planks",
+        "table",
+        "table_placed",
+        "wood"
+      ],
+      "error": null,
+      "first_wood_tick": 8536,
+      "game_ticks": 23800,
+      "life": 20.0,
+      "macro_decisions": 2243,
+      "planks_latency": 8,
+      "recovery_evidence": [
+        {
+          "kind": "air",
+          "macro": 709,
+          "source": "bc",
+          "tick": 10944
+        },
+        {
+          "kind": "air",
+          "macro": 753,
+          "source": "bc",
+          "tick": 11392
+        }
+      ],
+      "seed": 91031537,
+      "stop": "tick_cap"
+    },
+    {
+      "bc_macros": 2134,
+      "budget_limit": null,
+      "complete_craft_chain": true,
+      "completed_day": true,
+      "environmental_evidence": [
+        "displacement",
+        "planks",
+        "shaft_sealed",
+        "sticks",
+        "sword",
+        "table",
+        "table_placed",
+        "wood"
+      ],
+      "error": null,
+      "first_wood_tick": 1920,
+      "game_ticks": 23800,
+      "life": 20.0,
+      "macro_decisions": 2730,
+      "planks_latency": 8,
+      "recovery_evidence": [],
+      "seed": 91031551,
+      "stop": "tick_cap"
+    },
+    {
+      "bc_macros": 1076,
+      "budget_limit": null,
+      "complete_craft_chain": true,
+      "completed_day": false,
+      "environmental_evidence": [
+        "air_recovered",
+        "displacement",
+        "planks",
+        "sticks",
+        "sword",
+        "table",
+        "table_placed",
+        "wood"
+      ],
+      "error": null,
+      "first_wood_tick": 448,
+      "game_ticks": 17697,
+      "life": 0.0,
+      "macro_decisions": 1487,
+      "planks_latency": 8,
+      "recovery_evidence": [
+        {
+          "kind": "air",
+          "macro": 167,
+          "source": "bc",
+          "tick": 2768
+        },
+        {
+          "kind": "air",
+          "macro": 367,
+          "source": "bc",
+          "tick": 5208
+        },
+        {
+          "kind": "air",
+          "macro": 775,
+          "source": "bc",
+          "tick": 10960
+        },
+        {
+          "kind": "air",
+          "macro": 793,
+          "source": "bc",
+          "tick": 11320
+        },
+        {
+          "kind": "air",
+          "macro": 803,
+          "source": "bc",
+          "tick": 11400
+        },
+        {
+          "kind": "air",
+          "macro": 812,
+          "source": "bc",
+          "tick": 11472
+        },
+        {
+          "kind": "air",
+          "macro": 822,
+          "source": "bc",
+          "tick": 11552
+        },
+        {
+          "kind": "air",
+          "macro": 836,
+          "source": "bc",
+          "tick": 11744
+        },
+        {
+          "kind": "air",
+          "macro": 879,
+          "source": "bc",
+          "tick": 12168
+        },
+        {
+          "kind": "air",
+          "macro": 922,
+          "source": "bc",
+          "tick": 12592
+        },
+        {
+          "kind": "air",
+          "macro": 979,
+          "source": "controller",
+          "tick": 13128
+        },
+        {
+          "kind": "air",
+          "macro": 1008,
+          "source": "controller",
+          "tick": 13422
+        },
+        {
+          "kind": "air",
+          "macro": 1040,
+          "source": "controller",
+          "tick": 13716
+        },
+        {
+          "kind": "air",
+          "macro": 1072,
+          "source": "controller",
+          "tick": 14010
+        },
+        {
+          "kind": "air",
+          "macro": 1104,
+          "source": "controller",
+          "tick": 14304
+        },
+        {
+          "kind": "air",
+          "macro": 1136,
+          "source": "controller",
+          "tick": 14598
+        },
+        {
+          "kind": "air",
+          "macro": 1168,
+          "source": "controller",
+          "tick": 14892
+        },
+        {
+          "kind": "air",
+          "macro": 1200,
+          "source": "controller",
+          "tick": 15186
+        },
+        {
+          "kind": "air",
+          "macro": 1232,
+          "source": "controller",
+          "tick": 15480
+        },
+        {
+          "kind": "air",
+          "macro": 1264,
+          "source": "controller",
+          "tick": 15774
+        },
+        {
+          "kind": "air",
+          "macro": 1296,
+          "source": "controller",
+          "tick": 16068
+        },
+        {
+          "kind": "air",
+          "macro": 1328,
+          "source": "controller",
+          "tick": 16362
+        },
+        {
+          "kind": "air",
+          "macro": 1360,
+          "source": "controller",
+          "tick": 16656
+        },
+        {
+          "kind": "air",
+          "macro": 1392,
+          "source": "controller",
+          "tick": 16950
+        },
+        {
+          "kind": "air",
+          "macro": 1414,
+          "source": "bc",
+          "tick": 17126
+        },
+        {
+          "kind": "air",
+          "macro": 1450,
+          "source": "controller",
+          "tick": 17414
+        },
+        {
+          "kind": "air",
+          "macro": 1474,
+          "source": "bc",
+          "tick": 17606
+        }
+      ],
+      "seed": 91031611,
+      "stop": "terminal"
+    }
+  ],
+  "gates": {
+    "bc_progress": 51,
+    "completed_days": 2,
+    "full_craft_worlds": 2,
+    "offline": true,
+    "recovery_worlds": 2,
+    "shelter_worlds": 1,
+    "wood_worlds": 3
+  },
+  "recommended": true,
+  "skills": {
+    "combat": {
+      "bc_called": 18,
+      "bc_executed": 18,
+      "emitted": 18,
+      "intervals": 2,
+      "not_triggered": 18,
+      "proven_intervals": 0,
+      "requested": 18,
+      "worlds_with_opportunity": 1
+    },
+    "crafting": {
+      "action_no_effect": 2,
+      "bc_called": 20,
+      "bc_executed": 20,
+      "bc_success": 15,
+      "bc_wrong_action": 3,
+      "emitted": 228,
+      "intervals": 24,
+      "mixed_success": 2,
+      "not_triggered": 206,
+      "proven_intervals": 9,
+      "requested": 228,
+      "rules_executed": 208,
+      "worlds_with_opportunity": 3
+    },
+    "food": {
+      "intervals": 0,
+      "proven_intervals": 0,
+      "worlds_with_opportunity": 0
+    },
+    "gathering": {
+      "bc_called": 936,
+      "bc_executed": 936,
+      "bc_success": 5,
+      "emitted": 936,
+      "intervals": 117,
+      "not_triggered": 931,
+      "proven_intervals": 5,
+      "requested": 936,
+      "worlds_with_opportunity": 3
+    },
+    "hunting": {
+      "intervals": 0,
+      "proven_intervals": 0,
+      "worlds_with_opportunity": 0
+    },
+    "navigation": {
+      "bc_called": 734,
+      "bc_executed": 734,
+      "emitted": 812,
+      "intervals": 121,
+      "not_triggered": 812,
+      "proven_intervals": 106,
+      "requested": 812,
+      "rules_executed": 78,
+      "worlds_with_opportunity": 3
+    },
+    "recovery": {
+      "bc_called": 662,
+      "bc_executed": 662,
+      "emitted": 1592,
+      "intervals": 232,
+      "not_triggered": 1535,
+      "proven_intervals": 215,
+      "requested": 1592,
+      "rule_success": 57,
+      "rules_executed": 930,
+      "worlds_with_opportunity": 3
+    },
+    "shelter": {
+      "bc_called": 708,
+      "bc_executed": 708,
+      "emitted": 1324,
+      "intervals": 65,
+      "not_triggered": 1311,
+      "preempted": 13,
+      "proven_intervals": 1,
+      "requested": 1324,
+      "rules_executed": 616,
+      "worlds_with_opportunity": 3
+    },
+    "survival": {
+      "bc_called": 1160,
+      "bc_executed": 1160,
+      "emitted": 1550,
+      "intervals": 18,
+      "not_triggered": 1550,
+      "proven_intervals": 0,
+      "requested": 1550,
+      "rules_executed": 390,
+      "worlds_with_opportunity": 3
+    }
+  },
+  "table_chops": 1
+}

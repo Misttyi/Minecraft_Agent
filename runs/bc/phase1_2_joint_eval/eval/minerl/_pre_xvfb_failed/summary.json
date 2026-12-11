@@ -1,0 +1,110 @@
+{
+  "episodes": [
+    {
+      "bc_macros": 0,
+      "budget_limit": null,
+      "complete_craft_chain": false,
+      "completed_day": false,
+      "environmental_evidence": [],
+      "error": "RuntimeError(\"ERROR! MineRL could not detect an X Server, Monitor, or Virtual Monitor! \\n\\nIn order to run minerl environments WITHOUT A HEAD use a software renderer such as 'xvfb':\\n\\t\\txvfb-run python3 <your_script.py>\\n\\t! NOTE: xvfb conflicts with NVIDIA-drivers! \\n\\t! To run headless MineRL on a system with NVIDIA-drivers, please start a \\n\\t! vnc server of your choosing and then `export DISPLAY=:<insert ur vnc server #>\\n\\nIf you're receiving this error and there is a monitor attached, make sure your current displayvariable is set correctly: \\n\\t\\t DISPLAY=:0 python3 <your_script.py>\\n\\t! NOTE: For this to work your account must be logged on the physical monitor.\\n\\nIf none of these steps work, please complain in the discord!\\nIf all else fails, JUST PUT THIS IN A DOCKER CONTAINER! :)\")",
+      "first_wood_tick": null,
+      "game_ticks": 0,
+      "life": null,
+      "macro_decisions": 0,
+      "planks_latency": null,
+      "recovery_evidence": [],
+      "seed": 91031537,
+      "stop": "failed"
+    },
+    {
+      "bc_macros": 0,
+      "budget_limit": null,
+      "complete_craft_chain": false,
+      "completed_day": false,
+      "environmental_evidence": [],
+      "error": "RuntimeError(\"ERROR! MineRL could not detect an X Server, Monitor, or Virtual Monitor! \\n\\nIn order to run minerl environments WITHOUT A HEAD use a software renderer such as 'xvfb':\\n\\t\\txvfb-run python3 <your_script.py>\\n\\t! NOTE: xvfb conflicts with NVIDIA-drivers! \\n\\t! To run headless MineRL on a system with NVIDIA-drivers, please start a \\n\\t! vnc server of your choosing and then `export DISPLAY=:<insert ur vnc server #>\\n\\nIf you're receiving this error and there is a monitor attached, make sure your current displayvariable is set correctly: \\n\\t\\t DISPLAY=:0 python3 <your_script.py>\\n\\t! NOTE: For this to work your account must be logged on the physical monitor.\\n\\nIf none of these steps work, please complain in the discord!\\nIf all else fails, JUST PUT THIS IN A DOCKER CONTAINER! :)\")",
+      "first_wood_tick": null,
+      "game_ticks": 0,
+      "life": null,
+      "macro_decisions": 0,
+      "planks_latency": null,
+      "recovery_evidence": [],
+      "seed": 91031551,
+      "stop": "failed"
+    },
+    {
+      "bc_macros": 0,
+      "budget_limit": null,
+      "complete_craft_chain": false,
+      "completed_day": false,
+      "environmental_evidence": [],
+      "error": "RuntimeError(\"ERROR! MineRL could not detect an X Server, Monitor, or Virtual Monitor! \\n\\nIn order to run minerl environments WITHOUT A HEAD use a software renderer such as 'xvfb':\\n\\t\\txvfb-run python3 <your_script.py>\\n\\t! NOTE: xvfb conflicts with NVIDIA-drivers! \\n\\t! To run headless MineRL on a system with NVIDIA-drivers, please start a \\n\\t! vnc server of your choosing and then `export DISPLAY=:<insert ur vnc server #>\\n\\nIf you're receiving this error and there is a monitor attached, make sure your current displayvariable is set correctly: \\n\\t\\t DISPLAY=:0 python3 <your_script.py>\\n\\t! NOTE: For this to work your account must be logged on the physical monitor.\\n\\nIf none of these steps work, please complain in the discord!\\nIf all else fails, JUST PUT THIS IN A DOCKER CONTAINER! :)\")",
+      "first_wood_tick": null,
+      "game_ticks": 0,
+      "life": null,
+      "macro_decisions": 0,
+      "planks_latency": null,
+      "recovery_evidence": [],
+      "seed": 91031611,
+      "stop": "failed"
+    }
+  ],
+  "gates": {
+    "bc_progress": 0,
+    "completed_days": 0,
+    "full_craft_worlds": 0,
+    "offline": true,
+    "recovery_worlds": 0,
+    "shelter_worlds": 0,
+    "wood_worlds": 0
+  },
+  "recommended": false,
+  "skills": {
+    "combat": {
+      "intervals": 0,
+      "proven_intervals": 0,
+      "worlds_with_opportunity": 0
+    },
+    "crafting": {
+      "intervals": 0,
+      "proven_intervals": 0,
+      "worlds_with_opportunity": 0
+    },
+    "food": {
+      "intervals": 0,
+      "proven_intervals": 0,
+      "worlds_with_opportunity": 0
+    },
+    "gathering": {
+      "intervals": 0,
+      "proven_intervals": 0,
+      "worlds_with_opportunity": 0
+    },
+    "hunting": {
+      "intervals": 0,
+      "proven_intervals": 0,
+      "worlds_with_opportunity": 0
+    },
+    "navigation": {
+      "intervals": 0,
+      "proven_intervals": 0,
+      "worlds_with_opportunity": 0
+    },
+    "recovery": {
+      "intervals": 0,
+      "proven_intervals": 0,
+      "worlds_with_opportunity": 0
+    },
+    "shelter": {
+      "intervals": 0,
+      "proven_intervals": 0,
+      "worlds_with_opportunity": 0
+    },
+    "survival": {
+      "intervals": 0,
+      "proven_intervals": 0,
+      "worlds_with_opportunity": 0
+    }
+  },
+  "table_chops": 0
+}

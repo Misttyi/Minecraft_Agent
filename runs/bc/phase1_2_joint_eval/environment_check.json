@@ -1,0 +1,37 @@
+{
+  "condition_ids_match": true,
+  "java": "/opt/java/openjdk/bin/java",
+  "minerl": "0.4.4+local.1",
+  "numpy": "1.23.5",
+  "policy_output_shapes": {
+    "goal:gathering": [
+      33
+    ],
+    "goal:navigation": [
+      33
+    ],
+    "goal:shelter": [
+      33
+    ],
+    "shelter/verify": [
+      33
+    ]
+  },
+  "python": "3.8.20",
+  "tests": {
+    "runs/bc/phase0_manager_v2/tests": {
+      "returncode": 0,
+      "tail": "train candidate windows 1 actions 2 recorded worlds 1\nvalidation candidate windows 0 actions 0 recorded worlds 0"
+    },
+    "runs/bc/phase1_1_manager/tests": {
+      "returncode": 0,
+      "tail": ""
+    },
+    "runs/bc/phase1_2_manager/tests": {
+      "returncode": 0,
+      "tail": ""
+    }
+  },
+  "torch": "2.4.1+cpu",
+  "weights_sha256": "0f19ffd6f94b7934ae78c51531cacb10844158184dc48b57d221051af6ee53b6"
+}

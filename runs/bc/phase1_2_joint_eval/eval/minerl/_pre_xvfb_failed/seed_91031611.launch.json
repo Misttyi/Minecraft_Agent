@@ -1,0 +1,12 @@
+{
+  "elapsed_seconds": 13.96978253099951,
+  "env": "minerl",
+  "error": "RuntimeError(\"ERROR! MineRL could not detect an X Server, Monitor, or Virtual Monitor! \\n\\nIn order to run minerl environments WITHOUT A HEAD use a software renderer such as 'xvfb':\\n\\t\\txvfb-run python3 <your_script.py>\\n\\t! NOTE: xvfb conflicts with NVIDIA-drivers! \\n\\t! To run headless MineRL on a system with NVIDIA-drivers, please start a \\n\\t! vnc server of your choosing and then `export DISPLAY=:<insert ur vnc server #>\\n\\nIf you're receiving this error and there is a monitor attached, make sure your current displayvariable is set correctly: \\n\\t\\t DISPLAY=:0 python3 <your_script.py>\\n\\t! NOTE: For this to work your account must be logged on the physical monitor.\\n\\nIf none of these steps work, please complain in the discord!\\nIf all else fails, JUST PUT THIS IN A DOCKER CONTAINER! :)\")",
+  "game_ticks": 0,
+  "lock_sha256": "c5e1354149437148f9025f3a84bc3eb092311b47e4f7d27028a0f89e9c2c9843",
+  "macro_decisions": 0,
+  "real_launches": 1,
+  "seed": 91031611,
+  "status": "failed",
+  "wrapper_calls": 0
+}
