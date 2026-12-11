@@ -274,14 +274,314 @@ def publish_history(output, history, binding):
                checkpoint_sha256=file_sha(output / "bc.pt"), validation=selected["validation"]))
 
 
+def eval_binding(run):
+    paths = ("conditional/bc.pt", "config.json", "condition_map.json", "dispatch.json",
+             "routes.json", "sampling.json", "protocol.json")
+    return {**{name: file_sha(run / name) for name in paths}, **{
+        name: file_sha(ROOT / name) for name in ("mc_rl/skill_bc.py", "mc_rl/skill_agent.py",
+                                                 "mc_rl/survival_manager.py", "scripts/phase1_skill_bc.py")}}
+
+
+def evaluation_protocol(run, source):
+    from survive_day.constants import EVAL_SEEDS
+    # Predeclared seed range lies outside all historical course/demo ranges.
+    protocol = dict(pov_size=64, action_repeat=1, deterministic=True, detector=None,
+                    training=dict(decisions=0, episodes=0),
+                    development=dict(seeds=[91031311, 91031323, 91031347], start_tick=0, end_tick=13000),
+                    holdout=dict(seeds=[91031383, 91031397, 91031409], start_tick=0, end_tick=23800),
+                    smoke=dict(seeds=[91031001], start_tick=0, end_tick=1100))
+    reserved = set(EVAL_SEEDS)
+    for line in (source / "trajectories.jsonl").read_text(encoding="utf-8").splitlines():
+        reserved.add(json.loads(line)["seed"])
+    reserved.update(read_json(source / "exclusions.json")["seeds"])
+    seeds = [seed for kind in ("development", "holdout", "smoke") for seed in protocol[kind]["seeds"]]
+    if len(set(seeds)) != len(seeds) or reserved.intersection(seeds):
+        raise ValueError("evaluation seed overlaps a reserved seed")
+    write_json(run / "protocol.json", protocol, freeze=True)
+    return protocol
+
+
+def load_agent(run):
+    from mc_rl.models import to_tensors
+    from mc_rl.skill_agent import Dispatch, SkillAgent
+    torch.set_num_threads(2)
+    root = run / "conditional"
+    metrics = read_json(root / "offline_metrics.json")
+    if metrics["completed_epochs"] != CONFIG["epochs"]:
+        raise ValueError("candidate has not completed the fixed training run")
+    if metrics["checkpoint_sha256"] != file_sha(root / "bc.pt"):
+        raise ValueError("candidate weight fingerprint mismatch")
+    for name in ("config", "sampling", "condition_map", "routes", "dispatch"):
+        if metrics["fingerprints"][name] != file_sha(run / (name + ".json")):
+            raise ValueError("candidate configuration fingerprint mismatch: " + name)
+    cp = torch.load(root / "bc.pt", map_location="cpu", weights_only=True)
+    model = ConditionalBC(len(cp["conditions"]))
+    model.load_state_dict(cp["model"])
+    model.eval()
+    ids = {name: cid for cid, name in cp["conditions"].items()}
+
+    @torch.inference_mode()
+    def policy(obs, condition):
+        batch = to_tensors({key: value[None] for key, value in obs.items()}, "cpu")
+        return model(batch, torch.tensor([ids[condition]], dtype=torch.long))[0].numpy()
+
+    dispatch = Dispatch.load(run / "dispatch.json")
+    if {name: entry["id"] for name, entry in dispatch.conditions.items()} != ids:
+        raise ValueError("model and dispatch condition IDs differ")
+    return SkillAgent(policy, detector=None, dispatch=dispatch, routes=read_json(run / "routes.json"))
+
+
+def transition_events(before, after):
+    state, new = before["state"], after["state"]
+    action, evidence = before["action"], after["evidence"]
+
+    def delta(key):
+        if new.get(key) is None or state.get(key) is None:
+            return 0
+        return new[key] - state[key]
+
+    events = [name for key, name in (
+        ("log", "wood"), ("planks", "planks"), ("stick", "sticks"), ("crafting_table", "table"),
+        ("wooden_pickaxe", "pickaxe"), ("wooden_sword", "sword"), ("coal", "coal"),
+        ("torch", "torch"), ("furnace", "furnace"), ("cooked", "cooked_meat"))
+        if delta(key) > 0]
+    if evidence.get("placement_consumed"):
+        placement = {"place_table": "table_placed", "place_torch": "torch_placed",
+                     "place_furnace": "furnace_placed"}.get(action)
+        if placement:
+            events.append(placement)
+        if action == "seal_above" and evidence["three_deep"] and new["sky"] is False:
+            events.append("shaft_sealed")
+    if action == "eat" and state["hand"] in new and delta(state["hand"]) < 0 and delta("food") > 0:
+        # Consumed raw meats can increase food even if poisoning follows later.
+        events.append("meal")
+    if before["executed"].skill_id == "hunting" and delta("meat") > 0:
+        events.append("hunt_meat")
+    if delta("air") > 0:
+        events.append("air_recovered")
+    if state["pos"] is not None and new["pos"] is not None:
+        distance = sum((b - a) ** 2 for a, b in zip(state["pos"], new["pos"])) ** 0.5
+        if distance >= 0.15:
+            events.append("displacement")
+    if action in ("equip_pickaxe", "equip_sword") and state["hand"] != new["hand"]:
+        events.append("tool_equipped")
+    return events
+
+
+SKILL_EVENTS = {
+    "navigation": {"displacement"}, "gathering": {"wood", "coal"},
+    "crafting": {"planks", "sticks", "table", "table_placed", "pickaxe", "sword", "torch",
+                 "torch_placed", "furnace", "furnace_placed", "tool_equipped"},
+    "food": {"meal", "cooked_meat"}, "hunting": {"hunt_meat"}, "combat": set(),
+    "recovery": {"air_recovered", "displacement"},
+    "shelter": {"shaft_sealed"}, "survival": {"completed_day"},
+}
+
+
+def summarize_episode(logs):
+    from dataclasses import asdict
+    skills = {name: dict(opportunities=0, boundaries=0, bc_calls=0, bc_selected=0,
+                         bc_executed=0, controller_executed=0, success_opportunities=0,
+                         uncertain_opportunities=0, failures=Counter(),
+                         phases=Counter(), conditions=Counter())
+              for name in SKILL_EVENTS}
+    events, opportunities = [], []
+    opportunity = None
+    for a, b in zip(logs, logs[1:]):
+        requested = a["requested"]
+        skill = requested.skill_id
+        stat = skills[skill]
+        if opportunity is None or opportunity["skill"] != skill:
+            opportunity = dict(skill=skill, start_tick=a["tick"], end_tick=b["tick"],
+                               bc_calls=0, bc_executed=0, evidence=[], failure_reasons=[])
+            opportunities.append(opportunity)
+            stat["opportunities"] += 1
+        opportunity["end_tick"] = b["tick"]
+        stat["boundaries"] += 1
+        stat["phases"][requested.phase_id] += 1
+        if a.get("candidate_condition"):
+            stat["conditions"][a["candidate_condition"]] += 1
+        for field, value in (
+                ("bc_calls", a.get("bc_called")), ("bc_selected", a.get("bc_selected")),
+                ("bc_executed", a.get("source") == "bc" and a["emitted_steps"]),
+                ("controller_executed", a.get("source") != "bc" and a["emitted_steps"])):
+            if value:
+                stat[field] += 1
+                if field in opportunity:
+                    opportunity[field] += 1
+        if b.get("previous_result", {}).get("failure") or a.get("interrupted"):
+            reason = a.get("interrupted") or b["requested"].reason
+            opportunity["failure_reasons"].append(reason)
+            stat["failures"][reason] += 1
+        for name in transition_events(a, b):
+            if name in SKILL_EVENTS[skill]:
+                opportunity["evidence"].append(name)
+            events.append(dict(event=name, tick=b["tick"], action=a["action"], source=a["source"],
+                               condition=a.get("actual_condition"), route=asdict(a["executed"])))
+    for record in opportunities:
+        stat = skills[record["skill"]]
+        if record["evidence"]:
+            stat["success_opportunities"] += 1
+        elif not record["failure_reasons"]:
+            stat["uncertain_opportunities"] += 1
+    return skills, events, opportunities
+
+
+def run_episode(run, kind, split, seed, cap, agent, binding, repeat):
+    import gzip
+    from dataclasses import asdict, is_dataclass
+    from survive_day import make_env
+    from survive_day.constants import DAY_COMPLETION_STEPS
+    from survive_day.eval import AgentEnvView
+    from mc_rl.mock_env import MockSurviveEnv
+
+    def serial(value):
+        if is_dataclass(value):
+            return asdict(value)
+        if isinstance(value, np.ndarray):
+            return value.tolist()
+        if isinstance(value, np.generic):
+            return value.item()
+        raise TypeError(type(value).__name__)
+
+    output = run / "eval" / split
+    output.mkdir(parents=True, exist_ok=True)
+    base = output / ("seed_%s" % seed)
+    ledger = base.with_suffix(".launch.json")
+    if kind == "minerl" and ledger.exists():
+        stale = base.with_suffix(".json")
+        if stale.exists():
+            old = read_json(stale)
+            if old["binding"] != binding:
+                raise ValueError("completed evaluation belongs to another candidate")
+            return old
+        raise ValueError("launch was already charged; inspect its ledger and trace: " + str(ledger))
+    receipt = dict(seed=seed, env=kind, split=split, start_tick=0, end_tick=cap,
+                   binding=binding, real_launches=int(kind == "minerl"), wrapper_calls=0,
+                   bc_macros=0, game_ticks=0, status="launching")
+    write_json(ledger, receipt)
+    start = monotonic()
+    steps = tick = 0
+    env = None
+    frames, frame_ticks = [], []
+    try:
+        env = (make_env(seed, action_repeat=repeat, strip_reward=True, resolution=(64, 64))
+               if kind == "minerl" else MockSurviveEnv(seed=seed, action_repeat=repeat, privileged=False))
+        view = AgentEnvView(env)
+        raw = env.reset()
+        if raw["pov"].shape != (64, 64, 3):
+            raise ValueError("unexpected course POV resolution")
+        done = False
+        info = {}
+        with gzip.open(base.with_suffix(".steps.jsonl.gz"), "wt", encoding="utf-8") as replay:
+            while not done and tick < cap:
+                observed = len(agent.boundaries) if agent._env is view else 0
+                action = agent(raw, view, tick=tick)
+                if len(agent.boundaries) > observed:
+                    frames.append(raw["pov"].copy())
+                    frame_ticks.append(tick)
+                if action is None:
+                    break
+                action_record = dict(tick=tick, macro=len(agent.boundaries) - 1, native=action)
+                raw, _, done, info = env.step(action)
+                steps += 1
+                tick = int(info.get("episode_steps", steps * repeat))
+                replay.write(json.dumps(action_record, default=serial, separators=(",", ":")) + "\n")
+                if steps % 1000 == 0:
+                    write_json(ledger, dict(receipt, wrapper_calls=steps, game_ticks=tick, status="running"))
+        if not agent._ended:
+            agent(raw, view, tick=tick, terminal=True)
+        logs = agent.boundaries
+        with gzip.open(base.with_suffix(".macros.jsonl.gz"), "wt", encoding="utf-8") as trace:
+            for row in logs:
+                trace.write(json.dumps(row, default=serial, separators=(",", ":")) + "\n")
+        np.savez_compressed(base.with_suffix(".pov.npz"), ticks=np.asarray(frame_ticks), pov=np.asarray(frames))
+        skills, events, opportunities = summarize_episode(logs)
+        life = float(info.get("life", 0))
+        alive = life > 0 and bool(info.get("alive", True))
+        completed = alive and int(info.get("survival_steps", tick)) >= DAY_COMPLETION_STEPS
+        if completed:
+            events.append(dict(event="completed_day", tick=tick, source="environment"))
+            if skills["survival"]["opportunities"]:
+                skills["survival"]["success_opportunities"] += 1
+        result = dict(receipt, status="complete", elapsed_seconds=monotonic() - start,
+                      wrapper_calls=steps, game_ticks=tick, macro_decisions=sum(s["boundaries"] for s in skills.values()),
+                      bc_macros=sum(s["bc_executed"] for s in skills.values()),
+                      alive=alive, life=life, food=float(info.get("food", 0)), completed_day=completed,
+                      first_wood_tick=next((row["tick"] for row in events if row["event"] == "wood"), None),
+                      skills=skills, events=events, opportunities=opportunities)
+        write_json(base.with_suffix(".json"), result)
+        write_json(ledger, {key: result[key] for key in receipt})
+        print(split, seed, "ticks", tick, "BC macros", result["bc_macros"], "alive", alive,
+              "completed day", completed, flush=True)
+        return result
+    except BaseException as err:
+        write_json(ledger, dict(receipt, wrapper_calls=steps, game_ticks=tick,
+                                status="failed", error=str(err), elapsed_seconds=monotonic() - start))
+        raise
+    finally:
+        if env is not None:
+            env.close()
+
+
+def evaluate(run, source, kind, split):
+    if (kind == "mock") != (split == "smoke"):
+        raise ValueError("smoke uses mock; development and holdout use the real course environment")
+    protocol = evaluation_protocol(run, source)
+    binding = eval_binding(run)
+    if split == "holdout" and read_json(run / "lock.json")["binding"] != binding:
+        raise ValueError("holdout candidate differs from the locked version")
+    agent = load_agent(run)
+    phase = protocol[split]
+    results = [run_episode(run, kind, split, seed, phase["end_tick"], agent, binding,
+                           protocol["action_repeat"]) for seed in phase["seeds"]]
+    skills = {}
+    for name in SKILL_EVENTS:
+        rows = [r["skills"][name] for r in results]
+        fields = ("opportunities", "boundaries", "bc_calls", "bc_selected", "bc_executed",
+                  "controller_executed", "success_opportunities", "uncertain_opportunities")
+        skills[name] = {key: sum(row[key] for row in rows) for key in fields}
+        skills[name]["worlds_with_opportunity"] = sum(row["opportunities"] > 0 for row in rows)
+        skills[name]["worlds_without_opportunity"] = len(results) - skills[name]["worlds_with_opportunity"]
+        for key in ("failures", "phases", "conditions"):
+            total = Counter()
+            for row in rows:
+                total.update(row[key])
+            skills[name][key] = total
+    summary = dict(binding=binding, env=kind, split=split, skills=skills,
+                   completed_days=sum(r["completed_day"] for r in results),
+                   episodes=[{key: r[key] for key in ("seed", "alive", "life", "food",
+                              "first_wood_tick", "completed_day", "bc_macros", "game_ticks")} for r in results],
+                   costs={key: sum(r[key] for r in results) for key in
+                          ("real_launches", "wrapper_calls", "macro_decisions", "game_ticks", "elapsed_seconds")})
+    write_json(run / "eval" / split / "summary.json", summary)
+    if split == "smoke" and sum(r["bc_macros"] for r in results) < 2:
+        raise ValueError("smoke did not execute BC on multiple macro boundaries")
+
+
+def lock_candidate(run, source):
+    evaluation_protocol(run, source)
+    binding = eval_binding(run)
+    summary = read_json(run / "eval" / "development" / "summary.json")
+    if summary["binding"] != binding:
+        raise ValueError("development evidence refers to a different candidate")
+    write_json(run / "lock.json", {"binding": binding, "development_summary_sha256":
+               file_sha(run / "eval" / "development" / "summary.json")}, freeze=True)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=("preflight", "train"))
+    parser.add_argument("command", choices=("preflight", "train", "eval", "lock"))
     parser.add_argument("--run", type=Path, default=DEFAULT_RUN)
     parser.add_argument("--data", type=Path, default=ROOT / "runs/demo/phase0_v2")
     parser.add_argument("--variant", choices=("conditional",), default="conditional")
+    parser.add_argument("--env", choices=("mock", "minerl"), default="mock")
+    parser.add_argument("--split", choices=("smoke", "development", "holdout"), default="smoke")
     args = parser.parse_args()
-    {"preflight": preflight, "train": train}[args.command](args.run, args.data)
+    if args.command == "eval":
+        evaluate(args.run, args.data, args.env, args.split)
+    else:
+        {"preflight": preflight, "train": train, "lock": lock_candidate}[args.command](args.run, args.data)
 
 
 if __name__ == "__main__":
