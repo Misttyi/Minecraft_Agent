@@ -1,7 +1,7 @@
 {
   "bc_macros": 70,
   "complete_after_states": 138,
-  "elapsed_seconds": 0.32531750300040585,
+  "elapsed_seconds": 0.3239905220007131,
   "env": "mock",
   "error": null,
   "events": [
@@ -433,7 +433,7 @@
   "game_ticks": 1100,
   "illegal_macros": 0,
   "life": 20.0,
-  "lock_sha256": "5e8f320f0281216779b7ddcd860e26cb9cb5439fea9393ff30e0b31262375a11",
+  "lock_sha256": "68f199418dbb5e4cdc5c3f0a1f195f48e166654905862c9a9a1d5d34e50d5bc9",
   "macro_decisions": 138,
   "outcomes": {
     "not_triggered": 138

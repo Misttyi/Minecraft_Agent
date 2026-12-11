@@ -1,0 +1,10 @@
+/venv/lib/python3.8/site-packages/gym/logger.py:30: UserWarning: [33mWARN: Box bound precision lowered by casting to float32[0m
+  warnings.warn(colorize('%s: %s'%('WARN', msg % args), 'yellow'))
+Traceback (most recent call last):
+  File "scripts/phase1_1_manager.py", line 430, in <module>
+    main()
+  File "scripts/phase1_1_manager.py", line 426, in main
+    evaluate(args.run, args.weights, args.env)
+  File "scripts/phase1_1_manager.py", line 374, in evaluate
+    raise ValueError("real evaluation requires Python 3.8 and MineRL 0.4.4")
+ValueError: real evaluation requires Python 3.8 and MineRL 0.4.4

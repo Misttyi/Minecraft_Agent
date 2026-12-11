@@ -370,8 +370,10 @@ def evaluate(run, weights, kind):
     from importlib.metadata import version
     from survive_day.survive_specs import require_java8
 
-    if sys.version_info[:2] != (3, 8) or version("minerl") != "0.4.4":
-        raise ValueError("real evaluation requires Python 3.8 and MineRL 0.4.4")
+    runtime = dict(python=sys.version.split()[0], minerl=version("minerl"))
+    if sys.version_info[:2] != (3, 8) or runtime["minerl"] not in ("0.4.4", "0.4.4+local.1"):
+        raise ValueError("real evaluation requires Python 3.8 and the MineRL 0.4.4 course runtime")
+    print("real runtime:", runtime, flush=True)
     if protocol != EXPECTED_PROTOCOL:
         raise ValueError("real protocol differs from the authorized budget")
     require_java8()
@@ -402,7 +404,7 @@ def evaluate(run, weights, kind):
                 raise ValueError("checkpoint changed during evaluation")
         write_json(output / "budget.json", dict(lock_sha256=lock, spent=spent,
                                                 session_wall_seconds=monotonic() - start,
-                                                training=protocol["training"], max=spec))
+                                                training=protocol["training"], runtime=runtime, max=spec))
 
 
 def wall_timeout(signum, frame):
