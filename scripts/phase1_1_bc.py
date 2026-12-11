@@ -289,3 +289,226 @@ def sampling(run, data, vocab, epoch):
     report["sequence_sha256"] = file_sha(path)
     write_json(path.with_suffix(".json"), report, freeze=True)
     return sequence, report
+
+
+def training_binding(run, data):
+    return {"package": PACKAGE, "starting_checkpoint": SOURCE_SHA, "manager_commit": MANAGER_COMMIT,
+            "vector": data.schema["columns_sha256"], "actions": data.schema["macros_sha256"],
+            "manager_inputs": A_HASHES, **{name: file_sha(run / (name + ".json")) for name in
+                ("config", "condition_map", "dispatch", "sampling", "protocol")}}
+
+
+def setup_model(vocab, model=None):
+    names = {v["id"]: k for k, v in vocab.items()}
+    torch.set_num_threads(2)
+    torch.manual_seed(CONFIG["seed"])
+    torch.use_deterministic_algorithms(True)
+    checkpoint = torch.load(WEIGHTS, map_location="cpu", weights_only=True)
+    if checkpoint["epoch"] != 4 or names != checkpoint["conditions"]:
+        raise ValueError("frozen checkpoint and condition map differ")
+    if model is None:
+        model = ConditionalBC(len(names))
+    model.load_state_dict(checkpoint["model"], strict=True)
+    return model, names
+
+
+def preflight(run, source, manager):
+    data, routes, vocab, _, criteria = prepare(run, source, manager)
+    sequence, summary = sampling(run, data, vocab, 1)
+    if summary["rows"] != 6000:
+        raise ValueError("preflight did not meet the fixed first-epoch size")
+    for name, slices in COARSE.items():
+        if any(summary["slices"][name + ":" + stage] != target for stage, target in slices.items()):
+            raise ValueError("coarse allocation does not match targets: " + name)
+    chosen = list(range(16))
+    for name in ("goal:gathering", "goal:navigation", "goal:shelter", "goal:hunting",
+                 "crafting/process_materials", "recovery/restore_air", "survival/hold_night"):
+        chosen.append(int(np.flatnonzero(sequence[:, 1] == vocab[name]["id"])[0]))
+    model, names = setup_model(vocab)
+    x, c, target = data.batch("train", sequence[sorted(set(chosen))], names, routes, "cpu")
+    preds = model(x, c)
+    if (x["vec"].shape[-1] != 67 or x["pov"].shape[1:] != (64, 64, 3)
+            or preds.shape != x["mask"].shape or preds.shape[-1] != 33
+            or not x["mask"].gather(1, target[:, None]).all()):
+        raise ValueError("invalid frozen training batch")
+    initial = torch.load(WEIGHTS, map_location="cpu", weights_only=True)
+    ref = ConditionalBC(len(names))
+    ref.load_state_dict(initial["model"])
+    if not torch.equal(preds.detach(), ref(x, c).detach()):
+        raise ValueError("initial model forward differs from epoch 4")
+    loss = F.cross_entropy(preds, target)
+    loss.backward()
+    if not torch.isfinite(loss) or not all(torch.isfinite(p.grad).all() for p in model.parameters()):
+        raise ValueError("nonfinite backward")
+    write_json(run / "preflight.log", dict(binding=training_binding(run, data),
+               rows={s: len(r) for s, r in data.rows.items()},
+               worlds={s: len({r.world for r in rows}) for s, rows in data.rows.items()},
+               batch=len(c), loss=float(loss), updates=0, copied_forward_equal=True,
+               first_sampling=summary, selected_slices=criteria,
+               python=sys.version.split()[0], torch=str(torch.__version__), numpy=np.__version__))
+    print("preflight passed; first epoch", summary["rows"], "unique", summary["unique"],
+          "batch", len(c), "loss", float(loss), "updates 0", flush=True)
+
+
+@torch.inference_mode()
+def validate(model, data, routes, names, points, criteria):
+    group_stats = defaultdict(lambda: defaultdict(lambda: [0, 0, 0, 0.0]))
+    confusions = Counter()
+    for start in range(0, len(points), CONFIG["batch"]):
+        part = points[start:start + CONFIG["batch"]]
+        seq = np.array([(i, cid) for i, cid, _ in part], dtype=np.int64)
+        obs, conditions, labels = data.batch("validation", seq, names, routes, "cpu")
+        logits = model(obs, conditions)
+        vals, indices = logits.topk(3)
+        raw_loss = F.cross_entropy(logits, labels, reduction="none").tolist()
+        correct1 = (indices[:, 0] == labels).tolist()
+        correct3 = ((indices == labels[:, None]) & (vals > -1e7)).any(dim=1).tolist()
+        for (i, cid, groups), pick, hit1, hit3, nll in zip(part, indices[:, 0].tolist(),
+                                                        correct1, correct3, raw_loss):
+            row = data.rows["validation"][i]
+            name = names[cid]
+            view = "coarse" if name.startswith("goal:") else "fine"
+            label, prediction = MACROS[row.action], MACROS[pick]
+            if label != prediction and (label in MOVING or view == "coarse" or name in
+                    ("crafting/process_materials", "crafting/make_tools", "shelter/seal", "shelter/dig")):
+                confusions[name, label, prediction] += 1
+            keys = [*groups, view + "/all", view + "/" + row.origin]
+            for key in keys:
+                counts = group_stats[key][row.world]
+                counts[0] += 1
+                counts[1] += int(hit1)
+                counts[2] += int(hit3)
+                counts[3] += nll
+    metrics = {}
+    for key, worlds in group_stats.items():
+        n, hit1, hit3, nll = map(sum, zip(*worlds.values()))
+        metrics[key] = dict(rows=n, hits=hit1, hits_top3=hit3, nll=nll / n,
+            top1=hit1 / n, top3=hit3 / n, worlds=len(worlds),
+            world_top1=sum(h / count for count, h, _, _ in worlds.values()) / len(worlds))
+    scores = {}
+    for group, slices in criteria.items():
+        available = [metrics[key] for key, row in slices.items() if row["scored"]]
+        if available:
+            scores[group] = {key: sum(x[key] for x in available) / len(available)
+                             for key in ("world_top1", "nll")}
+    norm = sum(WEIGHTING[key] for key in scores)
+    active = sum(WEIGHTING[key] * val["world_top1"] for key, val in scores.items()) / norm
+    nll = sum(WEIGHTING[key] * val["nll"] for key, val in scores.items()) / norm
+    floors = {key: dict(hits=metrics[key]["hits"], rows=metrics[key]["rows"], minimum=floor,
+                        passed=metrics[key]["rows"] == denom and metrics[key]["hits"] >= floor)
+              for key, (floor, denom) in PRESERVE.items()}
+    return dict(active=active, core_nll=nll, group_scores=scores, metrics=metrics, retention=floors,
+                retained=all(v["passed"] for v in floors.values()),
+                confusion=[dict(condition=c, label=a, prediction=b, count=n)
+                           for (c, a, b), n in confusions.most_common()])
+
+
+def rank(row):
+    m = row["validation"]
+    return -m["active"], m["core_nll"], row["epoch"]
+
+
+def should_stop(history):
+    if len(history) < 3:
+        return False
+    qualified = [r for r in history if r["validation"]["retained"]]
+    best_epoch = min(qualified, key=rank)["epoch"] if qualified else 1
+    return history[-1]["epoch"] - best_epoch >= 2
+
+
+def publish(output, history, binding):
+    qualified = [r for r in history if r["validation"]["retained"]]
+    chosen = min(qualified or history, key=rank)
+    path = output / ("epoch_%02d.pt" % chosen["epoch"])
+    checkpoint = torch.load(path, map_location="cpu", weights_only=True)
+    save_pt(output / "bc.pt", {k: checkpoint[k] for k in
+            ("model", "conditions", "fingerprints", "epoch", "updates", "init_seed")})
+    for row in history:
+        write_json(output / ("validation_%02d.json" % row["epoch"]), row["validation"], freeze=True)
+    receipt = dict(selected=chosen["epoch"], selected_updates=chosen["updates"],
+                   completed_epochs=len(history), updates=history[-1]["updates"],
+                   elapsed_seconds=history[-1]["elapsed_seconds"], retained=bool(qualified),
+                   selection="qualified" if qualified else "diagnostic_only",
+                   early_stop=should_stop(history), fingerprints=binding,
+                   weight_sha256=file_sha(output / "bc.pt"), validation=chosen["validation"])
+    write_json(output / "offline_metrics.json", receipt)
+    lines = [{**row, "validation": {k: row["validation"][k] for k in
+              ("active", "core_nll", "retained", "retention", "group_scores")}} for row in history]
+    temp = output / "train.tmp"
+    temp.write_text("".join(json.dumps(row, allow_nan=False) + "\n" for row in lines), encoding="utf-8")
+    temp.replace(output / "train.jsonl")
+
+
+def train(run, source, manager):
+    output = run / "conditional"
+    output.mkdir(parents=True, exist_ok=True)
+    with (output / "training.lock").open("a") as guard:
+        fcntl.flock(guard, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        data, routes, vocab, points, criteria = prepare(run, source, manager)
+        binding = training_binding(run, data)
+        if read_json(run / "preflight.log")["binding"] != binding:
+            raise ValueError("train inputs differ from real-batch preflight")
+        model, names = setup_model(vocab)
+        opt = torch.optim.Adam(model.parameters(), lr=CONFIG["lr"])
+        history, updates, elapsed = [], 0, 0.0
+        for path in sorted(output.glob("epoch_*.pt")):
+            cp = torch.load(path, map_location="cpu", weights_only=True)
+            if (cp["fingerprints"] != binding or cp["epoch"] != len(history) + 1
+                    or cp["report"]["sampling"]["sequence_sha256"] != file_sha(
+                        run / "sampling" / ("epoch_%02d.npy" % cp["epoch"]))):
+                raise ValueError("cannot resume mismatched checkpoint")
+            history.append(cp["report"])
+        if history:
+            model.load_state_dict(cp["model"])
+            opt.load_state_dict(cp["optimizer"])
+            torch.set_rng_state(cp["rng"])
+            updates, elapsed = cp["updates"], cp["elapsed_seconds"]
+        for epoch in range(len(history) + 1, CONFIG["epochs"] + 1):
+            if updates >= CONFIG["max_updates"] or should_stop(history):
+                break
+            start = monotonic()
+            sequence, sample = sampling(run, data, vocab, epoch)
+            model.train()
+            sum_loss = seen = 0
+            for offset in range(0, len(sequence), CONFIG["batch"]):
+                if updates >= CONFIG["max_updates"]:
+                    break
+                x, c, y = data.batch("train", sequence[offset:offset + CONFIG["batch"]], names, routes, "cpu")
+                if not x["mask"].gather(1, y[:, None]).all():
+                    raise ValueError("illegal sampled label")
+                opt.zero_grad(set_to_none=True)
+                value = F.cross_entropy(model(x, c), y)
+                if not torch.isfinite(value):
+                    raise ValueError("nonfinite loss")
+                value.backward()
+                opt.step()
+                updates += 1
+                seen += len(y)
+                sum_loss += value.detach().item() * len(y)
+            validation = validate(model.eval(), data, routes, names, points, criteria)
+            elapsed += monotonic() - start
+            row = dict(epoch=epoch, updates=updates, seen=seen, elapsed_seconds=elapsed,
+                       train_nll=sum_loss / seen, validation=validation, sampling=sample)
+            history.append(row)
+            save_pt(output / ("epoch_%02d.pt" % epoch), dict(epoch=epoch, updates=updates,
+                elapsed_seconds=elapsed, fingerprints=binding, conditions=names, init_seed=CONFIG["seed"],
+                model=model.state_dict(), optimizer=opt.state_dict(), rng=torch.get_rng_state(), report=row))
+            publish(output, history, binding)
+            print("epoch", epoch, "updates", updates, "active", round(validation["active"], 6),
+                  "retained", validation["retained"], flush=True)
+        if not (output / "bc.pt").exists():
+            publish(output, history, binding)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("command", choices=("preflight", "train"))
+    parser.add_argument("--run", type=Path, default=RUN)
+    parser.add_argument("--manager-run", type=Path, default=MANAGER)
+    parser.add_argument("--data", type=Path, default=DATA)
+    args = parser.parse_args()
+    {"preflight": preflight, "train": train}[args.command](args.run, args.data, args.manager_run)
+
+
+if __name__ == "__main__":
+    main()
