@@ -1,0 +1,28 @@
+{
+  "hunt": {
+    "enabled": true,
+    "attack": true,
+    "start_until": 10500,
+    "continue_until": 11500,
+    "max_macros": 24,
+    "max_ticks": 600,
+    "cooldown": 900
+  },
+  "combat": {
+    "attack": true
+  },
+  "trial": {
+    "max_macros_per_condition": 4,
+    "max_macros_per_episode": 16,
+    "min_validation": 3
+  },
+  "gather": {
+    "max_macros": 40,
+    "move_window": 8,
+    "min_displacement": 0.8
+  },
+  "resources": {
+    "coal_torch": true,
+    "furnace": true
+  }
+}
