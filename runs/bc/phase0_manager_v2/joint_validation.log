@@ -1,0 +1,59 @@
+Joint evidence audit for 1f39de9b8449d0ad011ceedf4ce53141da6719c0
+
+legacy 21a71dcd484bdae933e0d4a5372f35ab6a0625044700bca8149a69ef45359089 verified columns 61 worlds 54
+train 13514 {'changed_macro_effect': 35, 'legacy_zero_fill_mask_proven': 6714, 'unknown_meat_changes_mask': 5480, 'unknown_standard_hand': 1285}
+validation 6252 {'changed_macro_effect': 9, 'legacy_zero_fill_mask_proven': 931, 'unknown_meat_changes_mask': 4130, 'unknown_standard_hand': 1182}
+train candidate windows 549 actions 967 recorded worlds 16
+validation candidate windows 63 actions 183 recorded worlds 8
+published strict chain worlds {'train': [720109], 'validation': [720102, 720105, 720108, 720117]}
+strict reviewed chains beyond historical cutoff {'validation': 1, 'train': 1}
+strict chain / candidate overlap 003_720102 validation Pig 7688 37 4 {'find': 4, 'visual_track': 0, 'approach': 0, 'strike': 0, 'pickup': 0}
+strict chain / candidate overlap 006_720105 validation Cow 8472 49 4 {'find': 4, 'visual_track': 0, 'approach': 0, 'strike': 0, 'pickup': 0}
+strict chain / candidate overlap 009_720108 validation Sheep 9352 66 4 {'find': 4, 'visual_track': 0, 'approach': 0, 'strike': 0, 'pickup': 0}
+strict chain / candidate overlap 010_720109 train Cow 11376 34 4 {'find': 4, 'visual_track': 0, 'approach': 0, 'strike': 0, 'pickup': 0}
+
+Independent streamed SHA-256 verification over the entire archive payload: exit=0
+128145 files, 2314757419 bytes, package 6aac3f4ec334dce6ece5d22816ab2ca76ea4925d6b8d42c02c7fcbb74968e2fb.
+Independent per-episode run of original validate_arrays and validate_windows on raw recordings: exit=0
+25811 original actions; all 612 candidate slices equal source arrays.
+Candidate native array SHA, task one-hot, label range and pre-mask: exit=0
+train 549 windows / 967 rows, validation 63 windows / 183 rows.
+hunting/find candidate rows 324/150; track, approach, strike, pickup each 0/0.
+Direct GitHub readback: 16 original NPZ/JSON pairs matched review digests. 023 all 19 tracking POV frames inspected.
+Actual eat spot checks: 010 cooked_beef 1->0, food 13->20, no explicit equip;
+020 chicken 1->0, food 15->17, explicit equip; 023 cooked_mutton 1->0, food 14->20, explicit equip.
+Seal substep verification: 003/1186, 005/1295, 008/1205 roof blocks 1->4 and dirt falls by one at placement.
+
+python -B -m unittest discover -s runs/bc/phase0_manager_v2/tests -p 'test_*.py' -v
+test_invalid_layout_task_label_and_mask (test_adaptation.DataTests.test_invalid_layout_task_label_and_mask) ... ok
+test_legacy_only_proven_masks_enter_candidates (test_adaptation.DataTests.test_legacy_only_proven_masks_enter_candidates) ... ok
+test_named_67_layout_and_new_hand_other_slot (test_adaptation.DataTests.test_named_67_layout_and_new_hand_other_slot) ... ok
+test_native_recomputes_features_and_mask (test_adaptation.DataTests.test_native_recomputes_features_and_mask) ... ok
+test_official_cnn_without_updates_and_differentiable_mask (test_adaptation.DataTests.test_official_cnn_without_updates_and_differentiable_mask) ... ok
+test_blocked_dispatch_is_empty (test_adaptation.LifecycleTests.test_blocked_dispatch_is_empty) ... ok
+test_private_fields_and_outcome_cannot_influence_model_or_control (test_adaptation.LifecycleTests.test_private_fields_and_outcome_cannot_influence_model_or_control) ... ok
+test_repeat_and_single_place_and_recipe_instruction (test_adaptation.LifecycleTests.test_repeat_and_single_place_and_recipe_instruction) ... ok
+test_repeats_give_same_camera_rotation_and_turn_duration (test_adaptation.LifecycleTests.test_repeats_give_same_camera_rotation_and_turn_duration) ... ok
+test_seven_control_phases_never_call_bc (test_adaptation.LifecycleTests.test_seven_control_phases_never_call_bc) ... ok
+test_termination_reset_and_clock_sources (test_adaptation.LifecycleTests.test_termination_reset_and_clock_sources) ... ok
+test_eating_requires_same_inventory_item_and_food_increase (test_adaptation.MeatTests.test_eating_requires_same_inventory_item_and_food_increase) ... ok
+test_equipment_and_actual_mock_meals_for_ten_meats (test_adaptation.MeatTests.test_equipment_and_actual_mock_meals_for_ten_meats) ... ok
+test_five_smelt_recipes (test_adaptation.MeatTests.test_five_smelt_recipes) ... ok
+test_full_empty_stale_hand_and_cooked_priority (test_adaptation.MeatTests.test_full_empty_stale_hand_and_cooked_priority) ... ok
+test_all_species_tracking_pickup_and_interrupt (test_adaptation.RuleTests.test_all_species_tracking_pickup_and_interrupt) ... ok
+test_five_diagnostic_rgb_sequences_use_only_adjacent_images (test_adaptation.RuleTests.test_five_diagnostic_rgb_sequences_use_only_adjacent_images) ... ok
+test_hunt_closed_by_default_and_switches_independent (test_adaptation.RuleTests.test_hunt_closed_by_default_and_switches_independent) ... ok
+test_unknown_water_and_open_roof_stay_unknown (test_adaptation.RuleTests.test_unknown_water_and_open_roof_stay_unknown) ... ok
+test_world_conflict_and_overlap_fail_closed (test_joint_acceptance.SupplementIndexTests.test_world_conflict_and_overlap_fail_closed) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 3.304s
+
+OK
+train candidate windows 1 actions 2 recorded worlds 1
+validation candidate windows 0 actions 0 recorded worlds 0
+exit=0
+
+python -B scripts/phase0_v2.py verify --data runs/demo/phase0_v2
+blocked: V2 training package has not been admitted
+exit=1 (expected; training data not admitted)

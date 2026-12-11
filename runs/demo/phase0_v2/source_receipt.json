@@ -1,0 +1,24 @@
+{
+  "schema_version": "phase0.v2",
+  "status": "blocked",
+  "source_commit": "1f39de9b8449d0ad011ceedf4ce53141da6719c0",
+  "payload_commit": "5c4c88e389e727dff3a599258a6d3ed7d6f6c539",
+  "published_package_sha256": "6aac3f4ec334dce6ece5d22816ab2ca76ea4925d6b8d42c02c7fcbb74968e2fb",
+  "source": "https://github.com/Misttyi/Minecraft_Agent/tree/1f39de9/runs/demo/phase0_v2_supplement",
+  "candidate_arrays_independently_verified": {
+    "train": {
+      "windows": 549,
+      "rows": 967
+    },
+    "validation": {
+      "windows": 63,
+      "rows": 183
+    }
+  },
+  "minimum_low_food_training_worlds": 2,
+  "reviewed_low_food_training_worlds": 1,
+  "raw_payload_files_independently_verified": 128145,
+  "raw_payload_bytes_independently_verified": 2314757419,
+  "raw_actions_independently_aligned": 25811,
+  "admitted_package_sha256": null
+}

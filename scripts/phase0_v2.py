@@ -2,6 +2,7 @@
 
 import argparse
 from collections import Counter, defaultdict
+import csv
 import json
 from pathlib import Path
 import subprocess
@@ -12,14 +13,18 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import numpy as np
 
 from mc_rl.features import vectorize
-from mc_rl.phase0_v2_data import (LEGACY_COLUMNS, V1_SHA256, VERSION, canonical, digest,
+from mc_rl.phase0_v2_data import (ANIMAL_MEAT, LEGACY_COLUMNS, V1_SHA256, VERSION, canonical, digest,
                                   file_sha, legacy_candidate, schema, validate_arrays)
 from mc_rl.survival_manager import PHASES
+from mc_rl.skill_agent import CONTROL_ONLY
 from mc_rl.tasks import TASK_INDEX
 from survive_day.constants import EVAL_SEEDS
 
 
 ROOT = Path(__file__).resolve().parents[1]
+SUPPLEMENT_SHA = "6aac3f4ec334dce6ece5d22816ab2ca76ea4925d6b8d42c02c7fcbb74968e2fb"
+SUPPLEMENT_COMMIT = "1f39de9b8449d0ad011ceedf4ce53141da6719c0"
+SIDES = ("train", "validation")
 
 
 def read_json(path):
@@ -196,6 +201,178 @@ def verify_output(data):
         print(split, len(listed), sum(len(annotation[name]) for name in listed))
 
 
+def supplement_index(package, legacy, excluded):
+    episodes = {}
+    seeds = set()
+    plan = {item["seed"]: item for item in rows(package / "collection_plan.jsonl")}
+    for episode in rows(package / "episodes.jsonl"):
+        seed, side = episode["seed"], episode["split"]
+        if (type(seed) is not int or seed in seeds or seed in excluded or seed in legacy
+                or episode["world_id"] != f"minerl:{seed}" or side not in SIDES
+                or episode["episode_id"] in episodes
+                or any(episode[k] != plan[seed][k] for k in ("world_id", "split", "task"))):
+            raise ValueError(f"world identity or split collision: {seed}")
+        seeds.add(seed)
+        episodes[episode["episode_id"]] = episode
+    if seeds != set(plan):
+        raise ValueError("episode/plan census")
+    used = defaultdict(set)
+    windows = {}
+    for w in rows(package / "windows.jsonl"):
+        episode = episodes[w["episode_id"]]
+        if any(w[k] != episode[k] for k in ("source", "replay", "source_sha256", "seed", "world_id", "split", "task")):
+            raise ValueError("source/window identity")
+        a, b = w["start"], w["stop"]
+        if (w["path"] in windows or w["eligibility"] != "candidate" or w["setup"]
+                or not 0 <= a < b <= episode["completed_actions"]):
+            raise ValueError("window bounds or eligibility")
+        selected = set(range(a, b))
+        if used[w["source_sha256"]] & selected:
+            raise ValueError("overlapping original actions")
+        used[w["source_sha256"]].update(selected)
+        windows[w["path"]] = w
+    for side in SIDES:
+        listed = paths(package / (side + ".txt"))
+        relevant = [w for w in windows.values() if w["split"] == side]
+        if len(listed) != len(relevant) or set(listed) != {w["path"] for w in relevant}:
+            raise ValueError("candidate lists do not match windows")
+        print(side, "candidate windows", len(relevant), "actions", sum(w["stop"]-w["start"] for w in relevant),
+              "recorded worlds", sum(e["split"] == side for e in episodes.values()))
+    return episodes, windows
+
+
+def check_candidate_arrays(windows, root):
+    checked = Counter()
+    for name, w in windows.items():
+        path = repo_path(root, name)
+        if file_sha(path) != w["sha256"]:
+            raise ValueError("published candidate SHA-256 mismatch: " + name)
+        with np.load(path, allow_pickle=False) as arrays:
+            validate_arrays(dict(arrays), w["task"])
+            n = len(arrays["labels"])
+        if n != w["stop"] - w["start"]:
+            raise ValueError("candidate row count differs from original interval")
+        checked[w["split"], "rows"] += n
+        checked[w["split"], "windows"] += 1
+    for side in SIDES:
+        print("checked candidate arrays", side, checked[side, "windows"], checked[side, "rows"])
+
+
+def joint_audit(package, legacy, excluded, *, metadata_only=False, report_dir=None, candidate_root=None):
+    root = package.parents[2]
+    evidence = root / "evidence/agent2/phase0_v2_supplement"
+    episodes, windows = supplement_index(package, legacy, excluded)
+    review_text = (evidence / "manager_review.md").read_text(encoding="utf-8")
+    if "ae1911ddc8b14e4c5551777c4812644acf266bb7" not in review_text or "已审阅" not in review_text:
+        raise ValueError("missing exact Manager cross-signoff")
+    reviews = rows(evidence / "manual_chain_reviews.jsonl")
+    confirmed = defaultdict(set)
+    cut_off = Counter()
+    by_episode = defaultdict(list)
+    for w in windows.values():
+        by_episode[w["episode_id"]].append((w["start"], w["stop"]))
+    review_rows = []
+    for review in reviews:
+        ep = episodes[review["episode_id"]]
+        if review["complete_chain_confirmed"] is not True:
+            continue
+        trigger = review["trigger"]
+        a, b = review["start"], review["stop"]
+        if (ep["task"] != "survive_day" or not 0 <= a < b <= ep["completed_actions"]
+                or not 0 <= trigger["food"] <= 15 or trigger["all_ten_meats"] != 0):
+            raise ValueError("chain outside the required running conditions")
+        confirmed[ep["split"]].add(ep["seed"])
+        if trigger["tick"] >= 9000:
+            cut_off[ep["split"]] += 1
+        ranges = by_episode[ep["episode_id"]]
+        phase_rows = {name: sum(any(lo <= step < hi for lo, hi in ranges) for step in set(steps))
+                      for name, steps in review["phase_evidence"].items()}
+        retained = sum(max(0, min(hi, b) - max(lo, a)) for lo, hi in ranges)
+        review_rows.append((ep["episode_id"], ep["split"], review["species"], trigger["tick"],
+                            b - a, retained, phase_rows))
+    print("published strict chain worlds", {s: sorted(confirmed[s]) for s in SIDES})
+    print("strict reviewed chains beyond historical cutoff", dict(cut_off))
+    for entry in review_rows:
+        print("strict chain / candidate overlap", *entry)
+    if candidate_root is not None:
+        check_candidate_arrays(windows, candidate_root.resolve())
+    if report_dir:
+        report_dir.mkdir(parents=True, exist_ok=True)
+        with (report_dir / "world_registry.csv").open("w", encoding="utf-8", newline="") as out:
+            writer = csv.writer(out, lineterminator="\n")
+            writer.writerow(("world_id", "split", "source"))
+            writer.writerows((f"minerl:{seed}", side, "v1") for seed, side in sorted(legacy.items()))
+            writer.writerows((f"minerl:{seed}", "excluded", "v1_registry_or_official") for seed in sorted(excluded))
+            writer.writerows((e["world_id"], e["split"], "v2") for e in episodes.values())
+    if not metadata_only:
+        # The original verifier rechecks frame bytes, all N+1 pre/post boundaries,
+        # the vector and mask of every standard state, and the canonical payload.
+        package_manifest = read_json(package / "package_manifest.json")
+        pinned = package_manifest["package_sha256"]
+        if pinned != SUPPLEMENT_SHA or digest(canonical(package_manifest["files"])) != pinned:
+            raise ValueError("supplement receipt mismatch")
+        subprocess.run([sys.executable, "-B", "-m", "evidence.agent2.phase0_v2_supplement.verify",
+                        "--root", package.relative_to(root).as_posix()], cwd=root, check=True)
+        print("verified supplement", SUPPLEMENT_COMMIT, pinned)
+        for review in reviews:
+            ep = episodes[review["episode_id"]]
+            path = repo_path(root, ep["replay"])
+            trace = read_json(path)["trace"]
+            for entry in review["boundary_hashes"]:
+                filename = path.parent / "boundaries" / f'{entry["step"]:06d}'
+                if (file_sha(filename.with_suffix(".json")) != entry["json_sha256"]
+                        or file_sha(filename.with_suffix(".npz")) != entry["pov_npz_sha256"]):
+                    raise ValueError("manual review bound to the wrong original frame")
+            if review["complete_chain_confirmed"] is True:
+                start, stop, item = review["start"], review["stop"], ANIMAL_MEAT[review["species"]]
+                state = trace[start]["state"]
+                if (trace[start]["ticks"] != review["trigger"]["tick"] or state["food"] != review["trigger"]["food"]
+                        or state["meat"] != 0 or trace[stop]["state"][item] <= state[item]):
+                    raise ValueError("strict chain start or inventory evidence changed")
+            print("replay receipt", review["episode_id"], len(review["boundary_hashes"]),
+                  "frame pairs", review["complete_chain_confirmed"])
+        for review in rows(evidence / "manual_meal_reviews.jsonl"):
+            if review["actual_meal_confirmed"] is not True:
+                continue
+            ep = episodes[review["episode_id"]]
+            trace = read_json(repo_path(root, ep["replay"]))["trace"]
+            step, item = review["eat_step"], review["meat"]
+            pre, post = (boundary["state"] for boundary in trace[step:step + 2])
+            if (trace[step + 1]["macro"] != "eat" or pre["hand"] != item
+                    or not (post[item] < pre[item] and post["food"] > pre["food"])):
+                raise ValueError("meal receipt disagrees with measured boundaries")
+            print("measured meal", review["episode_id"], item, step, pre["food"], post["food"])
+        support = Counter()
+        previous_source, trace = None, None
+        for w in windows.values():
+            if previous_source != w["source"]:
+                trace = read_json(repo_path(root, w["replay"]))
+                previous_source = w["source"]
+            a, b = w["start"], w["stop"]
+            with np.load(repo_path(root, w["path"]), allow_pickle=False) as npz:
+                validate_arrays(dict(npz), w["task"])
+                if list(npz["labels"]) != [x["action"] for x in trace["actions"][a:b]]:
+                    raise ValueError("candidate action alignment")
+            for record in trace["actions"][a:b]:
+                pair = record["skill_id"], record["phase_id"]
+                if record["eligibility"] != "candidate" or record["setup"]:
+                    raise ValueError("private or setup row")
+                support[w["split"], pair] += 1
+        if report_dir:
+            with (report_dir / "support.csv").open("w", encoding="utf-8", newline="") as out:
+                writer = csv.writer(out, lineterminator="\n")
+                writer.writerow(("skill_id", "phase_id", "train_rows", "validation_rows", "dispatch", "verification"))
+                for skill, phases in PHASES.items():
+                    for phase in phases:
+                        pair = skill, phase
+                        writer.writerow((*pair, *(support[s, pair] for s in SIDES),
+                                         "controller_only" if pair in CONTROL_ONLY else "closed",
+                                         "verified_candidate_rows_not_admitted"))
+    if len(confirmed["train"]) < 2 or not confirmed["validation"]:
+        raise SystemExit("blocked: insufficient strict low-food training-world coverage")
+    raise SystemExit("blocked: candidate evidence requires final admissions review")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
@@ -205,6 +382,9 @@ def main():
     audit = sub.add_parser("audit")
     audit.add_argument("--legacy", required=True, type=Path)
     audit.add_argument("--supplement", required=True, type=Path)
+    audit.add_argument("--metadata-only", action="store_true")
+    audit.add_argument("--report-dir", type=Path)
+    audit.add_argument("--candidate-root", type=Path)
     verify = sub.add_parser("verify")
     verify.add_argument("--data", required=True, type=Path)
     args = parser.parse_args()
@@ -213,13 +393,13 @@ def main():
     elif args.command == "verify":
         verify_output(args.data)
     else:
-        audit_legacy(args.legacy.resolve())
+        allocation, excluded = audit_legacy(args.legacy.resolve())
         if args.command == "audit":
-            if not (args.supplement / "package_manifest.json").is_file():
+            package = args.supplement.resolve()
+            if not (package / "episodes.jsonl").is_file():
                 parser.exit(1, "blocked: Agent 2 supplement manifest not present\n")
-            pinned, members = manifest(args.supplement / "package_manifest.json", ROOT)
-            print("supplement bytes verified", pinned, len(members), "manifest members")
-            parser.exit(1, "blocked: pin Agent 2's published commit and cross-signoff before native review\n")
+            joint_audit(package, allocation, excluded, metadata_only=args.metadata_only,
+                        report_dir=args.report_dir, candidate_root=args.candidate_root)
 
 
 if __name__ == "__main__":
