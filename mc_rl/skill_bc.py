@@ -97,34 +97,10 @@ class FrozenData:
             by_row[row["row"]] = row
         if len(windows) != len(window_records) or set(windows) != set(annotations):
             raise ValueError("window and annotation keys differ")
-        # Navigation connects to gathering only for an explicit wood source
-        # task or a continuous approach leading straight to a known log chop.
-        ordered = defaultdict(dict)
-        for path, rows in annotations.items():
-            for row in rows.values():
-                trajectory_rows = ordered[row["trajectory_id"]]
-                if row["step"] in trajectory_rows:
-                    raise ValueError("duplicate source step")
-                trajectory_rows[row["step"]] = row
-        wood_paths = set()
-        for trajectory_rows in ordered.values():
-            next_log = False
-            next_step = None
-            for step, row in sorted(trajectory_rows.items(), reverse=True):
-                if next_step != step + 1:
-                    next_log = False
-                pair = (row["skill_id"], row["phase_id"])
-                if pair == ("gathering", "harvest"):
-                    next_log = row["expert_action"] == MACRO_INDEX["chop"]
-                elif pair[0] == "navigation" and pair[1] in ("search", "approach"):
-                    if next_log:
-                        wood_paths.add((row["path"], row["row"]))
-                else:
-                    next_log = False
-                next_step = step
-
         self.rows, self.arrays = {}, {}
         world_side = {}
+        steps = defaultdict(dict)
+        log_col = next(c["column"] for c in self.schema["columns"] if c["name"] == "inventory.log")
         for side, expected in (("train", 12832), ("validation", 5454)):
             paths = index(side + ".txt").splitlines()
             if len(paths) != len(set(paths)) or set(paths) != {
@@ -155,7 +131,11 @@ class FrozenData:
                     fine = skill + "/" + phase
                     coarse = {"navigation": "goal:navigation", "gathering": "goal:gathering",
                               "hunting": "goal:hunting", "shelter": "goal:shelter"}.get(skill, "")
-                    if skill == "navigation" and (tr["task"] == "wood" or (path, i) in wood_paths):
+                    step = row["step"]
+                    if step in steps[side, w["trajectory_id"]]:
+                        raise ValueError("duplicate source step")
+                    steps[side, w["trajectory_id"]][step] = (len(metadata), float(values["vec"][i, log_col]))
+                    if skill == "navigation" and tr["task"] == "wood":
                         coarse = "goal:gathering"
                     metadata.append(SourceRow(path, i, world, row["origin"], fine, coarse, int(action)))
                 for key in KEYS:
@@ -164,6 +144,27 @@ class FrozenData:
                 raise ValueError("frozen row total mismatch")
             self.rows[side] = metadata
             self.arrays[side] = {key: np.concatenate(arrays[key]) for key in KEYS}
+
+        # Connect a contiguous navigation approach to a gathering segment only
+        # when standard inventory in that segment confirms an actual log gain.
+        for (side, _), by_step in steps.items():
+            rows = self.rows[side]
+            tail = None
+            wood = False
+            for step, (i, logs) in sorted(by_step.items(), reverse=True):
+                row = rows[i]
+                following = by_step.get(step + 1)
+                if following is None:
+                    wood = False
+                elif row.skill == "gathering":
+                    wood = (logs < following[1] or (tail == "gathering" and wood))
+                elif row.skill == "navigation":
+                    if wood:
+                        rows[i] = SourceRow(row.path, row.row, row.world, row.origin,
+                                            row.fine, "goal:gathering", row.action)
+                else:
+                    wood = False
+                tail = row.skill
 
     def conditions(self, routes):
         names = list(dict.fromkeys(
