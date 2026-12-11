@@ -18,4 +18,12 @@
 - `6150db6` 冻结离线产物。预检退出 0，12,832 / 5,454 行，抽样 8,000 行，预检 loss 2.909235，首轮粗条件采样数 gathering 965、hunting 122、navigation 1,011、shelter 299。
 - 训练退出 0，10 轮，每轮 63 次更新，总计 630，训练与验证累计 23.13 秒。训练交互 0 决策 / 0 局。选中第 4 轮，核心 995 个验证实例，按世界宏平均准确率 65.39%，核心 NLL 1.524737。
 - `bc.pt` SHA-256 `6ab01d8e523fcef935240fd75b760bc86458304d94377e8ac6f88b498c61d883`。十个 epoch 检查点及 Adam / RNG 状态同时在 worktree 的 `runs/bc/phase1_skill_bc_v2/conditional/` 及容器 `/phase1/runs/bc/phase1_skill_bc_v2/conditional/`，训练进程已退出。Git 保存选中权重、完整每轮抽样序列与统计、选点记录。
-- `0bbe9bc`、`ae9c87e` 接入 B 方案和派发。下一步执行无 detector 的 mock/边界测试及开发和留出局。
+- `0bbe9bc`、`ae9c87e` 接入 B 方案和派发。已接线无 detector 的 Phase 1 dispatch。
+
+## 无 detector 联调及真实评测
+
+- `89d12ec` 增加真实与 mock 评测、运行路由和动作来源记录、POV 回放与事件证据、候选绑定与留出锁。
+- `83955be` 冻结协议并通过全部 7 项边界测试。覆盖 repeat=1/8、多宏边界、老空 dispatch、训练与在线有效 mask、隐藏字段扰动、NaN 回退、缺氧/掉血、超时、狩猎昼夜窗口及跨局重置。真实已训权重在 mock 1,100 刻内执行 114 个 BC 宏。
+- 开发世界 `91031311, 91031323, 91031347`，各自 0 到 13,000 刻。留出世界 `91031383, 91031397, 91031409`，各自 0 到 23,800 刻。协议 `runs/bc/phase1_skill_bc_v2/protocol.json`。候选为 CPU 确定性选动作、64×64、repeat=1。
+- 已用 `docker exec -d` 在 `minecraft-agent3-route3-runtime:/phase1` 启动真实开发评测，stdout 为 `/phase1/development.stdout`、退出码为 `/phase1/development.exit`。每世界启动账本、步骤与宏 trace、边界 POV 在 `/phase1/runs/bc/phase1_skill_bc_v2/eval/development/`。
+- 下一步：读取开发退出码和 summary。开发通过并确认同一候选后用 `python -B scripts/phase1_skill_bc.py lock` 固定该候选，再以 xvfb-run 启动 holdout。实际世界账本已经存在的局不会重开。
