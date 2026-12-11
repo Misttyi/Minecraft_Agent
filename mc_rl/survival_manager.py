@@ -29,6 +29,7 @@ MOVEMENT = {"forward", "forward_jump", "back", "sprint_jump"}
 OUTPUT_ITEM = {
     "craft_planks": "planks", "craft_stick": "stick", "craft_table": "crafting_table",
     "craft_pickaxe": "wooden_pickaxe", "craft_sword": "wooden_sword", "craft_torch": "torch",
+    "craft_furnace": "furnace",
 }
 
 
@@ -81,6 +82,8 @@ class Memory:
     planned_day: int = -1
     resumed_day: int = -1
     night_seen: bool = False
+    skill_started_decision: int = 0
+    gather_anchor: tuple = None
 
 
 def can(context, macro):
@@ -232,6 +235,18 @@ def settle(context, state, memory):
 
     if last.skill_id == "gathering" and rose(state, before, "log"):
         outcome.update(progress=True, success=True)
+    if context.get("phase1_routes") and last.skill_id == "hunting":
+        if any(rose(state, before, item) for item in MEAT_ITEMS):
+            outcome.update(progress=True, success=True)
+    if context.get("phase1_routes") and action in ("place_furnace", "place_torch"):
+        placed = context.get("placement_consumed")
+        if placed is not None:
+            outcome.update(progress=placed, success=placed)
+    if context.get("phase1_routes") and action == "smelt_meat" and rose(state, before, "cooked"):
+        outcome.update(progress=True, success=True)
+    if context.get("phase1_routes") and action in ("equip_pickaxe", "equip_sword"):
+        equipped = state.get("hand") == "wooden_" + action.removeprefix("equip_")
+        outcome.update(progress=equipped, success=equipped)
     expected_meat = ANIMAL_MEAT.get(memory.seen_prey)
     if last.skill_id == "hunting" and expected_meat and rose(state, before, expected_meat):
         outcome.update(progress=True, success=True)
@@ -468,7 +483,77 @@ def recipe_rule(context, state, memory):
     return ("make_table", "craft_table") if can(context, "craft_table") else ("gather", None)
 
 
+def phase1_day_rule(context, state, memory, cycle_tick, routes):
+    hunt = routes["hunt"]
+    continuing = memory.last is not None and memory.last.skill_id == "hunting"
+    if continuing and (memory.outcome["success"] or
+                       memory.decisions - memory.skill_started_decision > hunt["max_macros"] or
+                       memory.tick - memory.skill_tick >= hunt["max_ticks"] or
+                       cycle_tick >= hunt["continue_until"]):
+        reason = "hunt_inventory_gain" if memory.outcome["success"] else "hunt_timeout"
+        if reason == "hunt_timeout":
+            memory.outcome.update(failure=True)
+        cool(memory, "hunting", hunt["cooldown"])
+        report(memory, reason)
+        continuing = False
+    cutoff = hunt["continue_until"] if continuing else hunt["start_until"]
+    food = state.get("food")
+    if (hunt["enabled"] and context["goal_hunting_supported"] and not cooling(memory, "hunting")
+            and food is not None and food <= CONFIG["food_enter"] and state.get("meat") == 0
+            and cycle_tick < cutoff and state.get("sun") is not None
+            and state["sun"] >= CONFIG["sun_day"] and not memory.low_life):
+        return Decision("hunting", "find", "hunt_continue" if continuing else "hunt_start")
+
+    phase, recipe = recipe_rule(context, state, memory)
+    if phase not in (None, "gather") and not cooling(memory, "crafting"):
+        state["recipe_opportunity"] = recipe
+        return Decision("crafting", phase, "recipe_" + recipe if recipe else "table_return")
+
+    if phase is None and not cooling(memory, "crafting"):
+        options = []
+        if routes["resources"]["furnace"] and count(state, "raw_meat"):
+            if not state.get("furnace_known"):
+                options.append("place_furnace")
+                if not count(state, "furnace"):
+                    options.append("craft_furnace")
+            options.append("smelt_meat")
+        if routes["resources"]["coal_torch"]:
+            if not count(state, "torch") and not state.get("torch_placed"):
+                options.append("craft_torch")
+            if not state.get("torch_placed"):
+                options.append("place_torch")
+        if state.get("hand") not in ("wooden_pickaxe", "wooden_sword"):
+            options.append("equip_pickaxe")
+        for macro in options:
+            if can(context, macro):
+                state["recipe_opportunity"] = macro
+                return Decision("crafting", "make_supplies", "recipe_" + macro)
+
+    if phase == "gather" and not cooling(memory, "gathering"):
+        gather = routes["gather"]
+        active = memory.last is not None and memory.last.skill_id == "gathering"
+        if not active or memory.outcome["success"]:
+            memory.gather_anchor = state.get("pos")
+            if active:
+                memory.skill_started_decision = memory.decisions
+        attempts = memory.decisions - memory.skill_started_decision if active else 0
+        if attempts >= gather["max_macros"]:
+            cool(memory, "gathering", CONFIG["retry_cooldown"])
+            memory.outcome["failure"] = True
+            report(memory, "gather_timeout")
+            return Decision("navigation", "avoid", "gather_reposition")
+        if attempts and attempts % gather["move_window"] == 0:
+            moved = distance(memory.gather_anchor, state.get("pos"))
+            memory.gather_anchor = state.get("pos")
+            if moved is not None and moved < gather["min_displacement"]:
+                return Decision("gathering", "locate", "gather_stalled")
+        return Decision("gathering", "locate", "wood_needed")
+    return Decision("navigation", "search", "day_explore")
+
+
 def day_rule(context, state, memory, cycle_tick):
+    if context.get("phase1_routes"):
+        return phase1_day_rule(context, state, memory, cycle_tick, context["phase1_routes"])
     cfg = CONFIG
     food = state.get("food")
     completed_hunt = memory.last and memory.last.skill_id == "hunting" and memory.outcome["success"] is True
@@ -658,7 +743,12 @@ def decide(context, memory):
         memory.outcome["progress"] = True
     if first or (decision.skill_id, decision.phase_id) != (memory.last.skill_id, memory.last.phase_id):
         memory.phase_tick = memory.tick
+    if context.get("phase1_routes") and memory.last and memory.last.skill_id == "hunting":
+        if decision.skill_id != "hunting" and not memory.outcome["success"]:
+            cool(memory, "hunting", context["phase1_routes"]["hunt"]["cooldown"])
+            report(memory, "hunt_preempted")
     if first or decision.skill_id != memory.last.skill_id:
+        memory.skill_started_decision = memory.decisions
         memory.previous_skill = memory.last.skill_id if memory.last else None
         memory.entered_reason = decision.reason
         memory.skill_tick = memory.tick
