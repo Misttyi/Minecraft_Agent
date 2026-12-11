@@ -1,0 +1,25 @@
+{
+  "bc_macros": 640,
+  "binding": {
+    "condition_map.json": "695c6c3c13ae19a1ab5d8d975f4036d05a89ec3c2a445c84f0b55ddb5d018dc2",
+    "conditional/bc.pt": "6ab01d8e523fcef935240fd75b760bc86458304d94377e8ac6f88b498c61d883",
+    "config.json": "d8d57c32207429a1143fc6bc48e2807a052c72a2f01d25b30cce1a787efca700",
+    "dispatch.json": "368b2e9b387b62d243bba234b848c9c5c7f5434b8f99e056c83f04675a6fc157",
+    "mc_rl/skill_agent.py": "8c605c900cf25ebe360cf33815550a1e94f16b60cbeb89441bfff4bdd8050c7f",
+    "mc_rl/skill_bc.py": "bde36c41b71514666bf3a664e6cef05dbb81dd56e83d1fa972cdd7040571fede",
+    "mc_rl/survival_manager.py": "11fd648bdf019180b83bd536310a95241fb9fc190d073ade6934d4e9073b9d89",
+    "protocol.json": "111a5f624f2c033ba107c6883261375161378546b12790b26fcbe1c52c753e83",
+    "routes.json": "ab552b86ee9a1e02c4193904282048161a8859377115f0f7a2563dc6b3302e7c",
+    "sampling.json": "a0dab72d362a561d8559dc168e3b733f27f3682b4b29fd48429c7f5af04037ea",
+    "scripts/phase1_skill_bc.py": "20d6d84affc56620a642416cea8b904ce5836c6bbe63b3395f4eb9be914285b7"
+  },
+  "end_tick": 13000,
+  "env": "minerl",
+  "game_ticks": 13000,
+  "real_launches": 1,
+  "seed": 91031311,
+  "split": "development",
+  "start_tick": 0,
+  "status": "complete",
+  "wrapper_calls": 13000
+}
