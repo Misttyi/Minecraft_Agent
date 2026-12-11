@@ -1,0 +1,21 @@
+{
+  "base_commit": "cf2eb4538774914665974c0b0b424fdbc4200cf5",
+  "checkpoint_sha256": "6ab01d8e523fcef935240fd75b760bc86458304d94377e8ac6f88b498c61d883",
+  "contract_version": "phase1.1.v1",
+  "data_sha256": "5b8d57eeab9fc49fa58196e3f91f755a93f3cdd430d111deda69d1a16df8fe9e",
+  "files": {
+    "dispatch_epoch04.json": "368b2e9b387b62d243bba234b848c9c5c7f5434b8f99e056c83f04675a6fc157",
+    "interface.json": "d539a87948b118183aae14001322794abf880adb693dae30ba47674ef9728e47",
+    "mc_rl/features.py": "95aff7a927aa4fd9b540a463d4d5422676595f579627e4bb6de5be6cd0952de3",
+    "mc_rl/macros.py": "4c9e6125fb665353b80bb58da59ebd983d2efbf93e7ffcf51e094b19712d7902",
+    "mc_rl/skill_agent.py": "c5162c29114b8f016696dab56f4c623d2a1443d0c3872f423ffa99564fd8d576",
+    "mc_rl/skill_bc.py": "bde36c41b71514666bf3a664e6cef05dbb81dd56e83d1fa972cdd7040571fede",
+    "mc_rl/survival_manager.py": "e7235cd26a3752058c688f0f05a620ebe10e8df10380fe0e376d3effd601797a",
+    "protocol.json": "66228dea34203204e4881b6d2dee2a46c76804adc9150b6e92b53ede9cfd7b22",
+    "routes.json": "fd2dce0e71b0f53ec6d8e6549d6013d5fdd486ec9b831b111c65476743cfd5ee",
+    "scripts/phase1_1_manager.py": "a0128e7f551c31798f7610bbc8f4c14f762197fd8f8dc5ce05e43fd5559668a8",
+    "scripts/phase1_skill_bc.py": "a0ced04e573a49f4a13a54858afccdf0f81c3c2c867f0abbf7616a95af2656fa",
+    "survive_day/survive_specs.py": "0367c90e5551314feebbc7df87beeaf1ee698d8f70597e902d60e1a988f9ae60",
+    "survive_day/wrappers.py": "31d97f0b6ce098525c576128cc3a995590b7e0cb89ff8449a7eeee7a43ab9bb3"
+  }
+}

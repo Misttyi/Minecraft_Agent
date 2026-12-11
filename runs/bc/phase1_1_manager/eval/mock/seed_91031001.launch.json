@@ -1,0 +1,12 @@
+{
+  "elapsed_seconds": 0.32531750300040585,
+  "env": "mock",
+  "error": null,
+  "game_ticks": 1100,
+  "lock_sha256": "5e8f320f0281216779b7ddcd860e26cb9cb5439fea9393ff30e0b31262375a11",
+  "macro_decisions": 138,
+  "real_launches": 0,
+  "seed": 91031001,
+  "status": "tick_cap",
+  "wrapper_calls": 1100
+}

@@ -1,5 +1,6 @@
 """Phase 0 V2 boundary rules adapted from ae1911d."""
 
+from collections import deque
 from copy import deepcopy
 from dataclasses import dataclass, field
 import json
@@ -86,6 +87,16 @@ class Memory:
     gather_anchor: tuple = None
     gather_empty_chops: int = 0
     gather_relocate: int = 0
+    history: deque = field(default_factory=lambda: deque(maxlen=8))
+    recovery_goal: str = None
+    recovery_reason: str = None
+    recovery_attempts: dict = field(default_factory=dict)
+    recovery_remaining: int = 0
+    expected_macro: str = None
+    expected_failures: int = 0
+    placement_misses: int = 0
+    controller_misses: int = 0
+    site_waits: int = 0
 
 
 def can(context, macro):
@@ -317,6 +328,8 @@ def settle(context, state, memory):
         elif outcome["progress"] is True:
             memory.retries.pop(last.phase_id, None)
 
+    if context.get("phase1_routes", {}).get("manager"):
+        settle_revised(context, state, memory, moved)
     if outcome["progress"] is True:
         memory.progress_tick = memory.tick
     if state.get("alive") is False:
@@ -391,8 +404,30 @@ def threat_rule(context, state, memory):
 
 
 def shelter_rule(context, state, memory, dusk, day):
-    if sheltered(memory) or not (dusk or cooling(memory, "combat")):
+    revised = context.get("phase1_routes", {}).get("manager")
+    if (sheltered(memory) and (not revised or memory.last.phase_id in ("verify", "hold_night"))) or not (
+            dusk or cooling(memory, "combat")):
         return None
+    if revised:
+        if memory.recovery_goal == "shelter":
+            step = recovery_step(memory)
+            if step:
+                return step
+        if cooling(memory, "shelter"):
+            return Decision("survival", "hold_night", "shelter_retry_cooldown")
+        if memory.last and memory.last.skill_id == "shelter":
+            phase = memory.last.phase_id
+            expired = memory.tick - max(memory.phase_tick, memory.progress_tick) >= revised["shelter_idle_ticks"]
+            if ((phase in ("dig", "seal", "site") and expired)
+                    or memory.retries.get("seal", 0) >= revised["placement_misses"]
+                    or (three_deep(memory, state) and not memory.seal_proxy and not can(context, "seal_above"))):
+                memory.rejected_site = memory.shaft or state.get("pos")
+                memory.shaft = None
+                memory.seal_proxy = False
+                memory.shade_count = memory.site_waits = 0
+                memory.retries.pop("seal", None)
+                return start_recovery(memory, "shelter", "shelter_relocate", revised) or Decision(
+                    "survival", "hold_night", "shelter_retry_cooldown")
     if cooling(memory, "shelter"):
         return None
     if memory.planned_day != day and dusk:
@@ -400,6 +435,8 @@ def shelter_rule(context, state, memory, dusk, day):
         return Decision("survival", "plan_dusk", "dusk_commit")
     if three_deep(memory, state):
         if memory.seal_proxy:
+            if context.get("phase1_routes", {}).get("manager") and not sheltered(memory):
+                return Decision("shelter", "seal", "seal_stabilize")
             return Decision("shelter", "verify", "shade_confirm")
         if can(context, "seal_above") and not cooling(memory, "seal"):
             return Decision("shelter", "seal", "shaft_three_deep")
@@ -419,7 +456,8 @@ def shelter_rule(context, state, memory, dusk, day):
                  or (context.get("phase1_routes") and state.get("air") is not None
                      and state["air"] >= CONFIG["air_exit"] and not memory.low_life))):
         return Decision("shelter", "dig", "shaft_begin")
-    return Decision("shelter", "site", "shelter_site")
+    reason = "shelter_site_rule" if revised and memory.site_waits >= revised["site_waits"] else "shelter_site"
+    return Decision("shelter", "site", reason)
 
 
 def food_rule(context, state, memory, dusk):
@@ -459,6 +497,8 @@ def hunting_rule(context, state, memory):
 
 
 def recipe_rule(context, state, memory):
+    if context.get("phase1_routes", {}).get("manager"):
+        return production_step(context, state, memory)
     need_pick = count(state, "wooden_pickaxe") == 0
     need_sword = count(state, "wooden_sword") == 0
     if not (need_pick or need_sword):
@@ -493,6 +533,165 @@ def recipe_rule(context, state, memory):
     return ("make_table", "craft_table") if can(context, "craft_table") else ("gather", None)
 
 
+def production_step(context, state, memory):
+    """Choose one feasible production step before reserving resources for later work."""
+    table_near = state.get("table_near") is True
+    table_known = table_near or memory.table_anchor is not None or state.get("table_offset") is not None
+    if can(context, "place_table"):
+        return "place_table", "place_table"
+
+    missing = [recipe for recipe in (("pickaxe", 3, 2), ("sword", 2, 1))
+               if not count(state, "wooden_" + recipe[0])]
+    if not missing:
+        return None, None
+    if not table_known:
+        if can(context, "craft_table"):
+            return "make_table", "craft_table"
+        if can(context, "craft_planks"):
+            return "process_materials", "craft_planks"
+        return "gather", None
+
+    if table_near:
+        for tool, _, _ in missing:
+            macro = "craft_" + tool
+            if can(context, macro):
+                return "make_tools", macro
+    else:
+        for _, boards, sticks in missing:
+            if count(state, "planks") >= boards and count(state, "stick") >= sticks:
+                return "return_table", None
+
+    _, boards, sticks = missing[0]
+    short_sticks = count(state, "stick") < sticks
+    boards_required = boards + 2 * short_sticks
+    if count(state, "planks") < boards_required and can(context, "craft_planks"):
+        return "process_materials", "craft_planks"
+    if short_sticks and can(context, "craft_stick"):
+        return "process_materials", "craft_stick"
+    return "gather", None
+
+
+def recovery_step(memory):
+    if not memory.recovery_remaining:
+        memory.recovery_goal = memory.recovery_reason = None
+        return None
+    memory.recovery_remaining -= 1
+    return Decision("recovery", "reorient", memory.recovery_reason)
+
+
+def start_recovery(memory, goal, reason, limits):
+    attempts = memory.recovery_attempts.get(goal, 0)
+    memory.history.clear()
+    memory.stuck_moves = 0
+    if attempts >= limits["recovery_attempts"]:
+        cool(memory, goal, limits["cooldown_ticks"])
+        memory.recovery_attempts.pop(goal, None)
+        memory.expected_failures = memory.placement_misses = memory.controller_misses = memory.site_waits = 0
+        memory.outcome.update(failure=True, failure_reason=reason + "_exhausted")
+        report(memory, reason + "_exhausted")
+        return None
+    memory.recovery_attempts[goal] = attempts + 1
+    memory.recovery_goal, memory.recovery_reason = goal, reason
+    memory.recovery_remaining = limits["recovery_macros"]
+    report(memory, reason)
+    return recovery_step(memory)
+
+
+def settle_revised(context, state, memory, moved):
+    last, before, outcome = memory.last, memory.before, memory.outcome
+    action = context.get("last_macro")
+    if action is None or context.get("macro_interrupted"):
+        memory.history.clear()
+        return
+    if last.skill_id == "shelter":
+        if last.phase_id == "site":
+            if action in ("noop", "sneak") and outcome["progress"] is not True:
+                memory.site_waits += 1
+            elif outcome["progress"] is True:
+                memory.site_waits = 0
+        else:
+            memory.site_waits = 0
+
+    expected = before.get("recipe_opportunity")
+    if last.skill_id == "crafting" and expected:
+        if memory.expected_macro != expected:
+            memory.expected_macro = expected
+            memory.expected_failures = memory.placement_misses = memory.controller_misses = 0
+        if outcome["progress"] is True and action == expected:
+            memory.expected_failures = memory.placement_misses = memory.controller_misses = 0
+            memory.recovery_attempts.pop("crafting", None)
+        else:
+            memory.expected_failures += 1
+            if expected == action == "place_table" and outcome["progress"] is False:
+                memory.placement_misses += 1
+            if expected == action and context.get("macro_source") == "controller":
+                memory.controller_misses += 1
+            outcome.update(failure=True, failure_reason=(
+                "expected_action_not_selected" if action != expected else "expected_action_no_effect"
+                if outcome["progress"] is False else "expected_result_unknown"))
+
+    goal = last.skill_id
+    tracked = goal in ("gathering", "navigation") or last.phase_id == "return_table"
+    if not tracked:
+        memory.history.clear()
+        return
+    if memory.history and memory.history[-1][0] != goal:
+        memory.history.clear()
+    progress = outcome["progress"] is True and goal != "navigation"
+    if goal == "navigation" and action in MOVEMENT and moved is not None and moved >= CONFIG["move_min"]:
+        outcome["progress"] = True
+        if not memory.history or distance(memory.history[0][2], state.get("pos")) is None:
+            memory.recovery_attempts.pop(goal, None)
+        elif distance(memory.history[0][2], state.get("pos")) >= 2 * CONFIG["move_min"]:
+            memory.recovery_attempts.pop(goal, None)
+    if progress:
+        memory.history.clear()
+        memory.recovery_attempts.pop(goal, None)
+    else:
+        memory.history.append((goal, action, before.get("pos"), state.get("pos"),
+                               memory.tick - context.get("macro_start", memory.phase_tick),
+                               before.get("pitch"), state.get("pitch"), before.get("yaw"), state.get("yaw"),
+                               change(state, before, "log")))
+
+
+def stalled_goal(memory, limits):
+    history = list(memory.history)
+    if not history:
+        return None
+    goal = history[-1][0]
+    chop = [entry for entry in history if entry[1] == "chop"]
+    if goal == "gathering" and len(chop) >= limits["chops"]:
+        span = history[history.index(chop[0]):]
+        moved = distance(span[0][2], span[-1][3])
+        if (sum(row[4] for row in chop) >= limits["chop_ticks"]
+                and all(row[9] is not None and row[9] <= 0 for row in span)
+                and moved is not None and moved < limits["chop_displacement"]):
+            return "gather_stalled"
+    actions = [entry[1] for entry in history]
+    for size in range(1, 5):
+        if len(actions) < 2 * size or (size == 1 and len(actions) < limits["single_repeat"]):
+            continue
+        pattern = actions[-size:]
+        if set(pattern) == {"chop"} or actions[-2 * size:-size] != pattern:
+            continue
+        # Repeated movement only counts when movement itself stalled. Turning in place
+        # may never meet a displacement-based test, so compare actions and view history.
+        tail = history[-2 * size:]
+        moved = distance(tail[0][2], tail[-1][3])
+        if any(action in MOVEMENT for action in pattern):
+            if moved is None or moved >= limits["chop_displacement"]:
+                continue
+        camera = {"look_up", "look_down", "look_level"}
+        if len(set(pattern)) > 1 and set(pattern) <= camera:
+            start_pitch, end_pitch = tail[0][5], tail[-1][6]
+            if start_pitch is not None and end_pitch is not None and abs(end_pitch - start_pitch) > 15:
+                continue
+        return "macro_loop"
+    if memory.stuck_moves >= limits["stuck_moves"]:
+        return "movement_stalled"
+    return None
+
+
 def phase1_day_rule(context, state, memory, cycle_tick, routes):
     hunt = routes["hunt"]
     continuing = memory.last is not None and memory.last.skill_id == "hunting"
@@ -506,17 +705,51 @@ def phase1_day_rule(context, state, memory, cycle_tick, routes):
         cool(memory, "hunting", hunt["cooldown"])
         report(memory, reason)
         continuing = False
+    revised = routes.get("manager")
     cutoff = hunt["continue_until"] if continuing else hunt["start_until"]
     food = state.get("food")
     if (hunt["enabled"] and context["goal_hunting_supported"] and not cooling(memory, "hunting")
             and food is not None and food <= CONFIG["food_enter"] and state.get("meat") == 0
             and cycle_tick < cutoff and state.get("sun") is not None
             and state["sun"] >= CONFIG["sun_day"] and not memory.low_life):
+        if revised and can(context, "equip_sword") and not cooling(memory, "crafting"):
+            state["recipe_opportunity"] = "equip_sword"
+            return Decision("crafting", "make_supplies", "recipe_equip_sword")
         return Decision("hunting", "find", "hunt_continue" if continuing else "hunt_start")
 
     phase, recipe = recipe_rule(context, state, memory)
+    if revised:
+        if memory.recovery_goal and memory.recovery_goal != "shelter":
+            # A newly feasible recipe supersedes a wood/navigation recovery.
+            if phase not in (None, "gather") and memory.recovery_goal in ("gathering", "navigation"):
+                memory.recovery_goal = memory.recovery_reason = None
+                memory.recovery_remaining = 0
+            else:
+                step = recovery_step(memory)
+                if step:
+                    return step
+        if (recipe is not None and recipe != "place_table" and memory.expected_macro == recipe
+                and memory.controller_misses >= revised["recipe_attempts"]):
+            cool(memory, "crafting", revised["cooldown_ticks"])
+            memory.controller_misses = 0
+            report(memory, "production_rule_no_effect")
+        if (recipe == "place_table" and memory.placement_misses >= revised["placement_misses"]
+                and not cooling(memory, "crafting")):
+            memory.placement_misses = 0
+            step = start_recovery(memory, "crafting", "table_reposition", revised)
+            if step:
+                return step
+        if (memory.last and memory.last.phase_id == "make_tools"
+                and memory.outcome["success"] and can(context, "equip_pickaxe")):
+            phase, recipe = "make_supplies", "equip_pickaxe"
+        elif phase in (None, "gather") and can(context, "equip_pickaxe") and state.get("hand") != "wooden_sword":
+            phase, recipe = "make_supplies", "equip_pickaxe"
     if phase not in (None, "gather") and not cooling(memory, "crafting"):
         state["recipe_opportunity"] = recipe
+        if revised and phase == "return_table" and memory.last and memory.last.phase_id == "return_table":
+            if stalled_goal(memory, revised) or memory.tick - memory.phase_tick >= revised["table_return_ticks"]:
+                step = start_recovery(memory, "crafting", "table_reposition", revised)
+                return step or Decision("navigation", "avoid", "production_cooldown")
         return Decision("crafting", phase, "recipe_" + recipe if recipe else "table_return")
 
     if phase is None and not cooling(memory, "crafting"):
@@ -538,6 +771,20 @@ def phase1_day_rule(context, state, memory, cycle_tick, routes):
             if can(context, macro):
                 state["recipe_opportunity"] = macro
                 return Decision("crafting", "make_supplies", "recipe_" + macro)
+
+    if revised:
+        goal = "gathering" if phase == "gather" and not cooling(memory, "gathering") else "navigation"
+        if not cooling(memory, goal):
+            trigger = stalled_goal(memory, revised) if memory.history and memory.history[-1][0] == goal else None
+            if trigger:
+                step = start_recovery(memory, goal, trigger, revised)
+                if step:
+                    return step
+        if goal == "gathering" and not cooling(memory, goal):
+            return Decision("gathering", "locate", "wood_needed")
+        if cooling(memory, "navigation"):
+            return Decision("navigation", "avoid", "navigation_cooldown")
+        return Decision("navigation", "search", "day_explore")
 
     if phase == "gather" and not cooling(memory, "gathering"):
         gather = routes["gather"]
@@ -690,7 +937,10 @@ def decide(context, memory):
     settle(context, state, memory)
     update_latches(state, memory)
     # A real terminal boundary is settled for diagnostics and the caller emits no action there.
-    fallback = (None if state.get("alive") is False
+    revised = context.get("phase1_routes", {}).get("manager")
+    managed = revised and memory.last and (memory.last.skill_id in ("navigation", "gathering", "crafting", "shelter")
+                                           or memory.last.phase_id == "reorient")
+    fallback = (None if state.get("alive") is False or managed
                 else check_expiry(state, memory, bool(context.get("phase1_routes"))))
 
     cfg = CONFIG
@@ -736,7 +986,7 @@ def decide(context, memory):
             decision = Decision("survival", "resume_day", "dawn_resumed")
         elif rule == "recovery":
             decision = fallback
-            if fallback is None and not cooling(memory, "recovery"):
+            if fallback is None and not revised and not cooling(memory, "recovery"):
                 if memory.stuck_moves >= cfg["stuck_moves"]:
                     decision = Decision("recovery", "unstick", "movement_stalled")
                 elif memory.last and memory.last.phase_id == "unstick" and memory.outcome["success"] is not True:
@@ -762,6 +1012,9 @@ def decide(context, memory):
                 report(memory, "recipe_opportunity_not_entered")
     if memory.last and memory.last.phase_id == "plan_dusk" and decision.skill_id == "shelter":
         memory.outcome["progress"] = True
+    if revised and memory.recovery_goal is not None and decision.skill_id in ("combat", "food"):
+        memory.recovery_goal = memory.recovery_reason = None
+        memory.recovery_remaining = 0
     if first or (decision.skill_id, decision.phase_id) != (memory.last.skill_id, memory.last.phase_id):
         memory.phase_tick = memory.tick
     if context.get("phase1_routes") and memory.last and memory.last.skill_id == "hunting":

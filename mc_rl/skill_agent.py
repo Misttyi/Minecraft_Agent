@@ -41,13 +41,13 @@ class Dispatch:
     conditions: dict = None
 
     @classmethod
-    def load(cls, path=DEFAULT_DISPATCH):
+    def load(cls, path=DEFAULT_DISPATCH, *, condition_map=None):
         data = json.loads(Path(path).read_text(encoding="utf-8"))
         if data["schema_version"] == "phase1.v2":
             from mc_rl.phase0_v2_data import file_sha
 
             path = Path(path)
-            vocab_path = path.with_name("condition_map.json")
+            vocab_path = Path(condition_map) if condition_map is not None else path.with_name("condition_map.json")
             if file_sha(vocab_path) != data["condition_map_sha256"]:
                 raise ValueError("dispatch condition mapping fingerprint mismatch")
             mapping = json.loads(vocab_path.read_text(encoding="utf-8"))["conditions"]
@@ -293,6 +293,40 @@ class SkillAgent(MacroAgent):
         exhausted = status == "limited" and (
             self._trial_calls[name] >= limits["max_macros_per_condition"] or
             sum(self._trial_calls.values()) >= limits["max_macros_per_episode"])
+        revised = self.routes.get("manager")
+        forced = None
+        if revised:
+            memory = self.rule_memory
+            stalled = (recipe is not None and memory.expected_macro == recipe
+                       and memory.expected_failures >= revised["recipe_attempts"])
+            repeated = False
+            if stalled:
+                forced = intended, "recipe_attempt_limit"
+            elif decision.reason in ("air_critical", "air_escape_retry"):
+                forced = "forward_jump", "emergency"
+            elif decision.reason == "seal_stabilize":
+                forced = "sneak", "seal_stabilize"
+            elif skill == "shelter" and phase in ("dig", "seal"):
+                forced = intended, "shelter_build_rule"
+            elif phase == "return_table" and state.get("table_offset") is not None:
+                dx, _, dz = state["table_offset"]
+                heading = (math.degrees(math.atan2(-dx, dz)) - state["yaw"] + 180) % 360 - 180
+                action = "turn_right" if heading > 15 else "turn_left" if heading < -15 else "forward_jump"
+                forced = action, "table_anchor_navigation"
+            elif decision.reason == "shelter_site_rule":
+                forced = "forward_jump", "site_wait_limit"
+            elif decision.reason == "shelter_retry_cooldown":
+                forced = "sneak", "shelter_retry_cooldown"
+            elif memory.recovery_goal is not None and decision.reason == memory.recovery_reason:
+                step = revised["recovery_macros"] - memory.recovery_remaining - 1
+                attempt = memory.recovery_attempts[memory.recovery_goal]
+                turn = "turn_right_big" if attempt == 1 else "turn_left_big"
+                first = "look_level" if abs(state.get("pitch") or 0) > CONFIG["level_pitch"] else turn
+                action = (first, "forward_jump", turn, "forward")[step]
+                forced = action, decision.reason
+            if forced is not None and effective[MACRO_INDEX[forced[0]]]:
+                log["fallback_reason"] = forced[1]
+                return forced[0], "controller"
         if self.policy is not None and status != "rules" and not (stalled or repeated or exhausted):
             if status == "limited":
                 self._trial_calls[name] += 1
@@ -377,6 +411,11 @@ class SkillAgent(MacroAgent):
             phase1_context = {"phase1_routes": self.routes,
                               "goal_hunting_supported": bool(
                                   self.dispatch.conditions.get("goal:hunting", {}).get("train_rows"))}
+        revised = self.routes is not None and self.routes.get("manager")
+        if revised and self.boundaries:
+            phase1_context["macro_start"] = self.boundaries[-1]["tick"]
+            phase1_context["macro_source"] = self.boundaries[-1].get("source")
+            phase1_context["macro_interrupted"] = self.boundaries[-1].get("interrupted") == "danger_preempted"
         request, self.rule_memory = decide({
             "tick": self.mem.ticks, "clock": self._clock, "episode": self._episode,
             "state": projected, "obs": obs, "task": self.task, "last_macro": self.pending,
@@ -395,6 +434,16 @@ class SkillAgent(MacroAgent):
                                  "three_deep": self.rule_memory.seal_proxy,
                                  "target_range": None, "reported_hit": None},
                        diagnostics=dict(self.rule_memory.diagnostics), emitted_steps=0)
+            if revised:
+                log["state"].update({key: projected.get(key) for key in (
+                    "sun", "light", "alive", "saturation", "table_near", "table_offset", "raw_meat",
+                    "furnace_known", "furnace_near", "torch_placed")})
+                log["evidence"].update(table_pos=self.mem.table_pos,
+                                       shaft_origin=self.rule_memory.shaft,
+                                       shade_count=self.rule_memory.shade_count)
+                log["recipe_opportunity"] = self.rule_memory.before.get("recipe_opportunity")
+                log["food_observation"] = {"raw": projected["food"], "snapshot": basic["food"],
+                                           "manager": projected["food"]}
         self.boundaries.append(log)
         self._placement_before = self._dig_origin = self._placed = None
         if terminal:
@@ -408,7 +457,7 @@ class SkillAgent(MacroAgent):
             executed = Decision("combat", "retreat", "dispatch_assess")
         # Same-boundary transitions stay under controller ownership even if the downstream pair has BC.
         if self.routes is not None:
-            if executed.phase_id in ("retreat", "restore_air") and request.reason == "air_critical":
+            if not revised and executed.phase_id in ("retreat", "restore_air") and request.reason == "air_critical":
                 action, source = fallback(executed, projected, obs, self.rule_memory), "controller"
                 log.update(course_mask=obs["mask"].tolist(), effective_mask=obs["mask"].tolist(),
                            fallback_reason="emergency", bc_called=False)

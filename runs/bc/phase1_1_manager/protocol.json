@@ -1,0 +1,28 @@
+{
+  "action_repeat": 1,
+  "detector": null,
+  "deterministic": true,
+  "minerl": {
+    "instances": 1,
+    "max_macros": 3250,
+    "max_starts": 2,
+    "max_ticks": 26000,
+    "seeds": [
+      91031347,
+      91031409
+    ],
+    "ticks_per_world": 13000,
+    "wall_seconds": 1800
+  },
+  "mock": {
+    "seeds": [
+      91031001
+    ],
+    "ticks_per_world": 1100
+  },
+  "pov_size": 64,
+  "training": {
+    "decisions": 0,
+    "episodes": 0
+  }
+}

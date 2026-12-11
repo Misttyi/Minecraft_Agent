@@ -1,0 +1,934 @@
+{
+  "condition_map_sha256": "695c6c3c13ae19a1ab5d8d975f4036d05a89ec3c2a445c84f0b55ddb5d018dc2",
+  "conditions": {
+    "combat/assess": {
+      "id": 15,
+      "status": "rules",
+      "train_rows": 0,
+      "validation_rows": 0,
+      "worlds": {
+        "train": [],
+        "validation": []
+      }
+    },
+    "combat/engage": {
+      "id": 16,
+      "status": "eligible",
+      "train_rows": 11,
+      "validation_rows": 7,
+      "worlds": {
+        "train": [
+          "minerl:61242",
+          "minerl:61246"
+        ],
+        "validation": [
+          "minerl:61241"
+        ]
+      }
+    },
+    "combat/retreat": {
+      "id": 17,
+      "status": "eligible",
+      "train_rows": 78,
+      "validation_rows": 7,
+      "worlds": {
+        "train": [
+          "minerl:61240",
+          "minerl:61242",
+          "minerl:61246"
+        ],
+        "validation": [
+          "minerl:61247"
+        ]
+      }
+    },
+    "crafting/make_supplies": {
+      "id": 23,
+      "status": "limited",
+      "train_rows": 2,
+      "validation_rows": 2,
+      "worlds": {
+        "train": [
+          "minerl:3160"
+        ],
+        "validation": [
+          "minerl:3122"
+        ]
+      }
+    },
+    "crafting/make_table": {
+      "id": 19,
+      "status": "eligible",
+      "train_rows": 26,
+      "validation_rows": 16,
+      "worlds": {
+        "train": [
+          "minerl:2600",
+          "minerl:2601",
+          "minerl:2603",
+          "minerl:2604",
+          "minerl:3100",
+          "minerl:3101",
+          "minerl:3110",
+          "minerl:3131",
+          "minerl:3140",
+          "minerl:3160",
+          "minerl:3317",
+          "minerl:3665",
+          "minerl:3922",
+          "minerl:3924",
+          "minerl:3931",
+          "minerl:3962",
+          "minerl:3970"
+        ],
+        "validation": [
+          "minerl:2602",
+          "minerl:2605",
+          "minerl:2611",
+          "minerl:3102",
+          "minerl:3122",
+          "minerl:3132",
+          "minerl:3142",
+          "minerl:3412",
+          "minerl:3920",
+          "minerl:3951",
+          "minerl:3953",
+          "minerl:3957"
+        ]
+      }
+    },
+    "crafting/make_tools": {
+      "id": 22,
+      "status": "eligible",
+      "train_rows": 34,
+      "validation_rows": 19,
+      "worlds": {
+        "train": [
+          "minerl:2600",
+          "minerl:2601",
+          "minerl:2603",
+          "minerl:2604",
+          "minerl:3100",
+          "minerl:3101",
+          "minerl:3110",
+          "minerl:3131",
+          "minerl:3140",
+          "minerl:3160",
+          "minerl:3317",
+          "minerl:3665",
+          "minerl:3922",
+          "minerl:3924"
+        ],
+        "validation": [
+          "minerl:2602",
+          "minerl:2605",
+          "minerl:2611",
+          "minerl:3102",
+          "minerl:3122",
+          "minerl:3132",
+          "minerl:3142",
+          "minerl:3412",
+          "minerl:3920"
+        ]
+      }
+    },
+    "crafting/place_table": {
+      "id": 20,
+      "status": "eligible",
+      "train_rows": 65,
+      "validation_rows": 32,
+      "worlds": {
+        "train": [
+          "minerl:2600",
+          "minerl:2601",
+          "minerl:2603",
+          "minerl:2604",
+          "minerl:3100",
+          "minerl:3101",
+          "minerl:3110",
+          "minerl:3131",
+          "minerl:3140",
+          "minerl:3160",
+          "minerl:3317",
+          "minerl:3665",
+          "minerl:3922",
+          "minerl:3924",
+          "minerl:3931",
+          "minerl:3962",
+          "minerl:3970"
+        ],
+        "validation": [
+          "minerl:2602",
+          "minerl:2605",
+          "minerl:2611",
+          "minerl:3102",
+          "minerl:3122",
+          "minerl:3132",
+          "minerl:3142",
+          "minerl:3412",
+          "minerl:3920",
+          "minerl:3951",
+          "minerl:3953",
+          "minerl:3957"
+        ]
+      }
+    },
+    "crafting/process_materials": {
+      "id": 18,
+      "status": "eligible",
+      "train_rows": 101,
+      "validation_rows": 65,
+      "worlds": {
+        "train": [
+          "minerl:2600",
+          "minerl:2601",
+          "minerl:2603",
+          "minerl:2604",
+          "minerl:3100",
+          "minerl:3101",
+          "minerl:3110",
+          "minerl:3131",
+          "minerl:3140",
+          "minerl:3160",
+          "minerl:3317",
+          "minerl:3665",
+          "minerl:3922",
+          "minerl:3924",
+          "minerl:3931",
+          "minerl:3956",
+          "minerl:3962",
+          "minerl:3970"
+        ],
+        "validation": [
+          "minerl:2602",
+          "minerl:2605",
+          "minerl:2611",
+          "minerl:3102",
+          "minerl:3122",
+          "minerl:3132",
+          "minerl:3142",
+          "minerl:3412",
+          "minerl:3920",
+          "minerl:3951",
+          "minerl:3953",
+          "minerl:3957"
+        ]
+      }
+    },
+    "crafting/return_table": {
+      "id": 21,
+      "status": "eligible",
+      "train_rows": 20,
+      "validation_rows": 24,
+      "worlds": {
+        "train": [
+          "minerl:2600",
+          "minerl:2603",
+          "minerl:2604",
+          "minerl:3131"
+        ],
+        "validation": [
+          "minerl:2602",
+          "minerl:2605",
+          "minerl:3132"
+        ]
+      }
+    },
+    "food/consume": {
+      "id": 14,
+      "status": "eligible",
+      "train_rows": 14,
+      "validation_rows": 12,
+      "worlds": {
+        "train": [
+          "minerl:2600",
+          "minerl:2603",
+          "minerl:2604",
+          "minerl:3101",
+          "minerl:3317",
+          "minerl:720104",
+          "minerl:720107",
+          "minerl:720109",
+          "minerl:720121"
+        ],
+        "validation": [
+          "minerl:2611",
+          "minerl:3102",
+          "minerl:3412",
+          "minerl:720102",
+          "minerl:720105",
+          "minerl:720108",
+          "minerl:720117"
+        ]
+      }
+    },
+    "food/equip": {
+      "id": 13,
+      "status": "eligible",
+      "train_rows": 20,
+      "validation_rows": 15,
+      "worlds": {
+        "train": [
+          "minerl:2600",
+          "minerl:2603",
+          "minerl:2604",
+          "minerl:3100",
+          "minerl:3101",
+          "minerl:3316",
+          "minerl:3317",
+          "minerl:3670",
+          "minerl:3673",
+          "minerl:720104",
+          "minerl:720107",
+          "minerl:720109",
+          "minerl:720121"
+        ],
+        "validation": [
+          "minerl:2611",
+          "minerl:3102",
+          "minerl:3342",
+          "minerl:3412",
+          "minerl:720102",
+          "minerl:720105",
+          "minerl:720108",
+          "minerl:720117"
+        ]
+      }
+    },
+    "food/prepare": {
+      "id": 12,
+      "status": "eligible",
+      "train_rows": 1736,
+      "validation_rows": 910,
+      "worlds": {
+        "train": [
+          "minerl:2600",
+          "minerl:2603",
+          "minerl:2604",
+          "minerl:3317",
+          "minerl:3673"
+        ],
+        "validation": [
+          "minerl:2611",
+          "minerl:3102",
+          "minerl:3412"
+        ]
+      }
+    },
+    "gathering/harvest": {
+      "id": 5,
+      "status": "eligible",
+      "train_rows": 430,
+      "validation_rows": 388,
+      "worlds": {
+        "train": [
+          "minerl:2600",
+          "minerl:2601",
+          "minerl:2603",
+          "minerl:2604",
+          "minerl:2703",
+          "minerl:3100",
+          "minerl:3101",
+          "minerl:3110",
+          "minerl:3120",
+          "minerl:3131",
+          "minerl:3140",
+          "minerl:3160",
+          "minerl:3317",
+          "minerl:3665",
+          "minerl:3921",
+          "minerl:3922",
+          "minerl:3924",
+          "minerl:3931",
+          "minerl:3950",
+          "minerl:3956",
+          "minerl:3962",
+          "minerl:3964",
+          "minerl:3970",
+          "minerl:3972"
+        ],
+        "validation": [
+          "minerl:2602",
+          "minerl:2605",
+          "minerl:2611",
+          "minerl:2702",
+          "minerl:3102",
+          "minerl:3112",
+          "minerl:3122",
+          "minerl:3132",
+          "minerl:3142",
+          "minerl:3412",
+          "minerl:3920",
+          "minerl:3923",
+          "minerl:3951",
+          "minerl:3953",
+          "minerl:3957",
+          "minerl:3965"
+        ]
+      }
+    },
+    "gathering/locate": {
+      "id": 4,
+      "status": "rules",
+      "train_rows": 0,
+      "validation_rows": 0,
+      "worlds": {
+        "train": [],
+        "validation": []
+      }
+    },
+    "gathering/pickup": {
+      "id": 6,
+      "status": "eligible",
+      "train_rows": 184,
+      "validation_rows": 155,
+      "worlds": {
+        "train": [
+          "minerl:3950",
+          "minerl:3956",
+          "minerl:3962",
+          "minerl:3964",
+          "minerl:3970",
+          "minerl:3972"
+        ],
+        "validation": [
+          "minerl:3951",
+          "minerl:3953",
+          "minerl:3957",
+          "minerl:3965"
+        ]
+      }
+    },
+    "goal:gathering": {
+      "id": 36,
+      "status": "eligible",
+      "train_rows": 793,
+      "validation_rows": 677,
+      "worlds": {
+        "train": [
+          "minerl:2600",
+          "minerl:2601",
+          "minerl:2603",
+          "minerl:2604",
+          "minerl:2703",
+          "minerl:3100",
+          "minerl:3101",
+          "minerl:3110",
+          "minerl:3120",
+          "minerl:3131",
+          "minerl:3140",
+          "minerl:3160",
+          "minerl:3317",
+          "minerl:3665",
+          "minerl:3921",
+          "minerl:3922",
+          "minerl:3924",
+          "minerl:3931",
+          "minerl:3950",
+          "minerl:3956",
+          "minerl:3962",
+          "minerl:3964",
+          "minerl:3970",
+          "minerl:3972"
+        ],
+        "validation": [
+          "minerl:2602",
+          "minerl:2605",
+          "minerl:2611",
+          "minerl:2702",
+          "minerl:3102",
+          "minerl:3112",
+          "minerl:3122",
+          "minerl:3132",
+          "minerl:3142",
+          "minerl:3412",
+          "minerl:3920",
+          "minerl:3923",
+          "minerl:3951",
+          "minerl:3953",
+          "minerl:3957",
+          "minerl:3965"
+        ]
+      }
+    },
+    "goal:hunting": {
+      "id": 38,
+      "status": "eligible",
+      "train_rows": 333,
+      "validation_rows": 155,
+      "worlds": {
+        "train": [
+          "minerl:2601",
+          "minerl:720104",
+          "minerl:720106",
+          "minerl:720107",
+          "minerl:720109",
+          "minerl:720112",
+          "minerl:720113",
+          "minerl:720115",
+          "minerl:720118",
+          "minerl:720121",
+          "minerl:720122"
+        ],
+        "validation": [
+          "minerl:2605",
+          "minerl:720102",
+          "minerl:720105",
+          "minerl:720108",
+          "minerl:720114",
+          "minerl:720117",
+          "minerl:720120",
+          "minerl:720123"
+        ]
+      }
+    },
+    "goal:navigation": {
+      "id": 35,
+      "status": "eligible",
+      "train_rows": 3721,
+      "validation_rows": 1509,
+      "worlds": {
+        "train": [
+          "minerl:2600",
+          "minerl:2601",
+          "minerl:2603",
+          "minerl:2604",
+          "minerl:3100",
+          "minerl:3101",
+          "minerl:3110",
+          "minerl:3120",
+          "minerl:3131",
+          "minerl:3140",
+          "minerl:3160",
+          "minerl:3317",
+          "minerl:3665",
+          "minerl:3921",
+          "minerl:3922",
+          "minerl:3924",
+          "minerl:3931",
+          "minerl:3950",
+          "minerl:3964",
+          "minerl:3972",
+          "minerl:720104",
+          "minerl:720106",
+          "minerl:720107",
+          "minerl:720109",
+          "minerl:720112",
+          "minerl:720113",
+          "minerl:720115",
+          "minerl:720118",
+          "minerl:720121",
+          "minerl:720122"
+        ],
+        "validation": [
+          "minerl:2602",
+          "minerl:2605",
+          "minerl:2611",
+          "minerl:3102",
+          "minerl:3112",
+          "minerl:3122",
+          "minerl:3132",
+          "minerl:3142",
+          "minerl:3412",
+          "minerl:3920",
+          "minerl:3923",
+          "minerl:3965",
+          "minerl:61245",
+          "minerl:720102",
+          "minerl:720114",
+          "minerl:720120",
+          "minerl:720123"
+        ]
+      }
+    },
+    "goal:shelter": {
+      "id": 37,
+      "status": "eligible",
+      "train_rows": 1281,
+      "validation_rows": 594,
+      "worlds": {
+        "train": [
+          "minerl:3100",
+          "minerl:3101",
+          "minerl:3110",
+          "minerl:3140",
+          "minerl:3924",
+          "minerl:3926"
+        ],
+        "validation": [
+          "minerl:3102",
+          "minerl:3142"
+        ]
+      }
+    },
+    "hunting/approach": {
+      "id": 9,
+      "status": "limited",
+      "train_rows": 2,
+      "validation_rows": 0,
+      "worlds": {
+        "train": [
+          "minerl:720109"
+        ],
+        "validation": []
+      }
+    },
+    "hunting/find": {
+      "id": 7,
+      "status": "eligible",
+      "train_rows": 324,
+      "validation_rows": 150,
+      "worlds": {
+        "train": [
+          "minerl:720104",
+          "minerl:720106",
+          "minerl:720107",
+          "minerl:720109",
+          "minerl:720112",
+          "minerl:720113",
+          "minerl:720115",
+          "minerl:720118",
+          "minerl:720121",
+          "minerl:720122"
+        ],
+        "validation": [
+          "minerl:720102",
+          "minerl:720105",
+          "minerl:720108",
+          "minerl:720114",
+          "minerl:720117",
+          "minerl:720120",
+          "minerl:720123"
+        ]
+      }
+    },
+    "hunting/pickup": {
+      "id": 11,
+      "status": "limited",
+      "train_rows": 1,
+      "validation_rows": 2,
+      "worlds": {
+        "train": [
+          "minerl:720107"
+        ],
+        "validation": [
+          "minerl:720117"
+        ]
+      }
+    },
+    "hunting/strike": {
+      "id": 10,
+      "status": "limited",
+      "train_rows": 4,
+      "validation_rows": 2,
+      "worlds": {
+        "train": [
+          "minerl:2601",
+          "minerl:720107",
+          "minerl:720109"
+        ],
+        "validation": [
+          "minerl:2605",
+          "minerl:720117"
+        ]
+      }
+    },
+    "hunting/track": {
+      "id": 8,
+      "status": "limited",
+      "train_rows": 2,
+      "validation_rows": 1,
+      "worlds": {
+        "train": [
+          "minerl:720109"
+        ],
+        "validation": [
+          "minerl:720117"
+        ]
+      }
+    },
+    "navigation/approach": {
+      "id": 1,
+      "status": "eligible",
+      "train_rows": 2659,
+      "validation_rows": 1506,
+      "worlds": {
+        "train": [
+          "minerl:2600",
+          "minerl:2601",
+          "minerl:2603",
+          "minerl:2604",
+          "minerl:3100",
+          "minerl:3101",
+          "minerl:3110",
+          "minerl:3120",
+          "minerl:3131",
+          "minerl:3140",
+          "minerl:3160",
+          "minerl:3317",
+          "minerl:3665",
+          "minerl:3921",
+          "minerl:3922",
+          "minerl:3924",
+          "minerl:3931",
+          "minerl:3950",
+          "minerl:3964",
+          "minerl:3970",
+          "minerl:3972"
+        ],
+        "validation": [
+          "minerl:2602",
+          "minerl:2605",
+          "minerl:2611",
+          "minerl:3102",
+          "minerl:3112",
+          "minerl:3122",
+          "minerl:3132",
+          "minerl:3142",
+          "minerl:3412",
+          "minerl:3920",
+          "minerl:3923",
+          "minerl:3951",
+          "minerl:3965"
+        ]
+      }
+    },
+    "navigation/avoid": {
+      "id": 2,
+      "status": "rules",
+      "train_rows": 0,
+      "validation_rows": 0,
+      "worlds": {
+        "train": [],
+        "validation": []
+      }
+    },
+    "navigation/reacquire": {
+      "id": 3,
+      "status": "rules",
+      "train_rows": 0,
+      "validation_rows": 0,
+      "worlds": {
+        "train": [],
+        "validation": []
+      }
+    },
+    "navigation/search": {
+      "id": 0,
+      "status": "eligible",
+      "train_rows": 1241,
+      "validation_rows": 137,
+      "worlds": {
+        "train": [
+          "minerl:2601",
+          "minerl:3101",
+          "minerl:3120",
+          "minerl:3131",
+          "minerl:3921",
+          "minerl:3924",
+          "minerl:720104",
+          "minerl:720106",
+          "minerl:720107",
+          "minerl:720109",
+          "minerl:720112",
+          "minerl:720113",
+          "minerl:720115",
+          "minerl:720118",
+          "minerl:720121",
+          "minerl:720122"
+        ],
+        "validation": [
+          "minerl:2611",
+          "minerl:3112",
+          "minerl:61245",
+          "minerl:720102",
+          "minerl:720114",
+          "minerl:720120",
+          "minerl:720123"
+        ]
+      }
+    },
+    "recovery/leave_water": {
+      "id": 28,
+      "status": "eligible",
+      "train_rows": 23,
+      "validation_rows": 31,
+      "worlds": {
+        "train": [
+          "minerl:3120",
+          "minerl:3131",
+          "minerl:3972"
+        ],
+        "validation": [
+          "minerl:2605",
+          "minerl:3122",
+          "minerl:3965"
+        ]
+      }
+    },
+    "recovery/reorient": {
+      "id": 31,
+      "status": "rules",
+      "train_rows": 0,
+      "validation_rows": 0,
+      "worlds": {
+        "train": [],
+        "validation": []
+      }
+    },
+    "recovery/restore_air": {
+      "id": 29,
+      "status": "eligible",
+      "train_rows": 202,
+      "validation_rows": 60,
+      "worlds": {
+        "train": [
+          "minerl:3110",
+          "minerl:3120",
+          "minerl:3671",
+          "minerl:3673",
+          "minerl:3972",
+          "minerl:720100",
+          "minerl:720101"
+        ],
+        "validation": [
+          "minerl:3112",
+          "minerl:3122",
+          "minerl:3142",
+          "minerl:3965",
+          "minerl:61243"
+        ]
+      }
+    },
+    "recovery/unstick": {
+      "id": 30,
+      "status": "eligible",
+      "train_rows": 433,
+      "validation_rows": 6,
+      "worlds": {
+        "train": [
+          "minerl:2601",
+          "minerl:3100",
+          "minerl:3101",
+          "minerl:3160",
+          "minerl:3317",
+          "minerl:720100"
+        ],
+        "validation": [
+          "minerl:3122",
+          "minerl:3142",
+          "minerl:61245"
+        ]
+      }
+    },
+    "shelter/dig": {
+      "id": 25,
+      "status": "eligible",
+      "train_rows": 15,
+      "validation_rows": 7,
+      "worlds": {
+        "train": [
+          "minerl:3100",
+          "minerl:3101",
+          "minerl:3110",
+          "minerl:3140",
+          "minerl:3924",
+          "minerl:3926"
+        ],
+        "validation": [
+          "minerl:3102",
+          "minerl:3142"
+        ]
+      }
+    },
+    "shelter/seal": {
+      "id": 26,
+      "status": "eligible",
+      "train_rows": 6,
+      "validation_rows": 4,
+      "worlds": {
+        "train": [
+          "minerl:3100",
+          "minerl:3101",
+          "minerl:3110",
+          "minerl:3926"
+        ],
+        "validation": [
+          "minerl:3102",
+          "minerl:3142"
+        ]
+      }
+    },
+    "shelter/site": {
+      "id": 24,
+      "status": "eligible",
+      "train_rows": 35,
+      "validation_rows": 27,
+      "worlds": {
+        "train": [
+          "minerl:3110",
+          "minerl:3140",
+          "minerl:3924"
+        ],
+        "validation": [
+          "minerl:3102",
+          "minerl:3142"
+        ]
+      }
+    },
+    "shelter/verify": {
+      "id": 27,
+      "status": "eligible",
+      "train_rows": 1225,
+      "validation_rows": 556,
+      "worlds": {
+        "train": [
+          "minerl:3100",
+          "minerl:3101",
+          "minerl:3110"
+        ],
+        "validation": [
+          "minerl:3102",
+          "minerl:3142"
+        ]
+      }
+    },
+    "survival/hold_night": {
+      "id": 33,
+      "status": "eligible",
+      "train_rows": 3939,
+      "validation_rows": 1313,
+      "worlds": {
+        "train": [
+          "minerl:3100",
+          "minerl:3101",
+          "minerl:3110"
+        ],
+        "validation": [
+          "minerl:3142"
+        ]
+      }
+    },
+    "survival/plan_dusk": {
+      "id": 32,
+      "status": "rules",
+      "train_rows": 0,
+      "validation_rows": 0,
+      "worlds": {
+        "train": [],
+        "validation": []
+      }
+    },
+    "survival/resume_day": {
+      "id": 34,
+      "status": "rules",
+      "train_rows": 0,
+      "validation_rows": 0,
+      "worlds": {
+        "train": [],
+        "validation": []
+      }
+    }
+  },
+  "schema_version": "phase1.v2"
+}

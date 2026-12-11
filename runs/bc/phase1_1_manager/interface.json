@@ -1,0 +1,357 @@
+{
+  "base_commit": "cf2eb4538774914665974c0b0b424fdbc4200cf5",
+  "checkpoint_sha256": "6ab01d8e523fcef935240fd75b760bc86458304d94377e8ac6f88b498c61d883",
+  "codec_sha256": {
+    "mc_rl/features.py": "95aff7a927aa4fd9b540a463d4d5422676595f579627e4bb6de5be6cd0952de3",
+    "mc_rl/macros.py": "4c9e6125fb665353b80bb58da59ebd983d2efbf93e7ffcf51e094b19712d7902",
+    "mc_rl/skill_bc.py": "bde36c41b71514666bf3a664e6cef05dbb81dd56e83d1fa972cdd7040571fede"
+  },
+  "condition_map_sha256": "695c6c3c13ae19a1ab5d8d975f4036d05a89ec3c2a445c84f0b55ddb5d018dc2",
+  "conditions": {
+    "combat/assess": {
+      "id": 15,
+      "status": "rules",
+      "train_rows": 0,
+      "validation_rows": 0
+    },
+    "combat/engage": {
+      "id": 16,
+      "status": "eligible",
+      "train_rows": 11,
+      "validation_rows": 7
+    },
+    "combat/retreat": {
+      "id": 17,
+      "status": "eligible",
+      "train_rows": 78,
+      "validation_rows": 7
+    },
+    "crafting/make_supplies": {
+      "id": 23,
+      "status": "limited",
+      "train_rows": 2,
+      "validation_rows": 2
+    },
+    "crafting/make_table": {
+      "id": 19,
+      "status": "eligible",
+      "train_rows": 26,
+      "validation_rows": 16
+    },
+    "crafting/make_tools": {
+      "id": 22,
+      "status": "eligible",
+      "train_rows": 34,
+      "validation_rows": 19
+    },
+    "crafting/place_table": {
+      "id": 20,
+      "status": "eligible",
+      "train_rows": 65,
+      "validation_rows": 32
+    },
+    "crafting/process_materials": {
+      "id": 18,
+      "status": "eligible",
+      "train_rows": 101,
+      "validation_rows": 65
+    },
+    "crafting/return_table": {
+      "id": 21,
+      "status": "eligible",
+      "train_rows": 20,
+      "validation_rows": 24
+    },
+    "food/consume": {
+      "id": 14,
+      "status": "eligible",
+      "train_rows": 14,
+      "validation_rows": 12
+    },
+    "food/equip": {
+      "id": 13,
+      "status": "eligible",
+      "train_rows": 20,
+      "validation_rows": 15
+    },
+    "food/prepare": {
+      "id": 12,
+      "status": "eligible",
+      "train_rows": 1736,
+      "validation_rows": 910
+    },
+    "gathering/harvest": {
+      "id": 5,
+      "status": "eligible",
+      "train_rows": 430,
+      "validation_rows": 388
+    },
+    "gathering/locate": {
+      "id": 4,
+      "status": "rules",
+      "train_rows": 0,
+      "validation_rows": 0
+    },
+    "gathering/pickup": {
+      "id": 6,
+      "status": "eligible",
+      "train_rows": 184,
+      "validation_rows": 155
+    },
+    "goal:gathering": {
+      "id": 36,
+      "status": "eligible",
+      "train_rows": 793,
+      "validation_rows": 677
+    },
+    "goal:hunting": {
+      "id": 38,
+      "status": "eligible",
+      "train_rows": 333,
+      "validation_rows": 155
+    },
+    "goal:navigation": {
+      "id": 35,
+      "status": "eligible",
+      "train_rows": 3721,
+      "validation_rows": 1509
+    },
+    "goal:shelter": {
+      "id": 37,
+      "status": "eligible",
+      "train_rows": 1281,
+      "validation_rows": 594
+    },
+    "hunting/approach": {
+      "id": 9,
+      "status": "limited",
+      "train_rows": 2,
+      "validation_rows": 0
+    },
+    "hunting/find": {
+      "id": 7,
+      "status": "eligible",
+      "train_rows": 324,
+      "validation_rows": 150
+    },
+    "hunting/pickup": {
+      "id": 11,
+      "status": "limited",
+      "train_rows": 1,
+      "validation_rows": 2
+    },
+    "hunting/strike": {
+      "id": 10,
+      "status": "limited",
+      "train_rows": 4,
+      "validation_rows": 2
+    },
+    "hunting/track": {
+      "id": 8,
+      "status": "limited",
+      "train_rows": 2,
+      "validation_rows": 1
+    },
+    "navigation/approach": {
+      "id": 1,
+      "status": "eligible",
+      "train_rows": 2659,
+      "validation_rows": 1506
+    },
+    "navigation/avoid": {
+      "id": 2,
+      "status": "rules",
+      "train_rows": 0,
+      "validation_rows": 0
+    },
+    "navigation/reacquire": {
+      "id": 3,
+      "status": "rules",
+      "train_rows": 0,
+      "validation_rows": 0
+    },
+    "navigation/search": {
+      "id": 0,
+      "status": "eligible",
+      "train_rows": 1241,
+      "validation_rows": 137
+    },
+    "recovery/leave_water": {
+      "id": 28,
+      "status": "eligible",
+      "train_rows": 23,
+      "validation_rows": 31
+    },
+    "recovery/reorient": {
+      "id": 31,
+      "status": "rules",
+      "train_rows": 0,
+      "validation_rows": 0
+    },
+    "recovery/restore_air": {
+      "id": 29,
+      "status": "eligible",
+      "train_rows": 202,
+      "validation_rows": 60
+    },
+    "recovery/unstick": {
+      "id": 30,
+      "status": "eligible",
+      "train_rows": 433,
+      "validation_rows": 6
+    },
+    "shelter/dig": {
+      "id": 25,
+      "status": "eligible",
+      "train_rows": 15,
+      "validation_rows": 7
+    },
+    "shelter/seal": {
+      "id": 26,
+      "status": "eligible",
+      "train_rows": 6,
+      "validation_rows": 4
+    },
+    "shelter/site": {
+      "id": 24,
+      "status": "eligible",
+      "train_rows": 35,
+      "validation_rows": 27
+    },
+    "shelter/verify": {
+      "id": 27,
+      "status": "eligible",
+      "train_rows": 1225,
+      "validation_rows": 556
+    },
+    "survival/hold_night": {
+      "id": 33,
+      "status": "eligible",
+      "train_rows": 3939,
+      "validation_rows": 1313
+    },
+    "survival/plan_dusk": {
+      "id": 32,
+      "status": "rules",
+      "train_rows": 0,
+      "validation_rows": 0
+    },
+    "survival/resume_day": {
+      "id": 34,
+      "status": "rules",
+      "train_rows": 0,
+      "validation_rows": 0
+    }
+  },
+  "contract_version": "phase1.1.v1",
+  "data_sha256": "5b8d57eeab9fc49fa58196e3f91f755a93f3cdd430d111deda69d1a16df8fe9e",
+  "dispatch": "dispatch_epoch04.json",
+  "dispatch_sha256": "368b2e9b387b62d243bba234b848c9c5c7f5434b8f99e056c83f04675a6fc157",
+  "epoch": 4,
+  "macro_table": [
+    "noop",
+    "forward",
+    "forward_jump",
+    "back",
+    "turn_left",
+    "turn_right",
+    "turn_left_big",
+    "turn_right_big",
+    "look_up",
+    "look_down",
+    "look_level",
+    "attack",
+    "chop",
+    "use",
+    "sneak",
+    "craft_planks",
+    "craft_stick",
+    "craft_table",
+    "craft_torch",
+    "place_table",
+    "craft_pickaxe",
+    "craft_sword",
+    "equip_sword",
+    "equip_pickaxe",
+    "equip_meat",
+    "eat",
+    "dig_down",
+    "seal_above",
+    "place_torch",
+    "craft_furnace",
+    "place_furnace",
+    "smelt_meat",
+    "sprint_jump"
+  ],
+  "macro_table_sha256": "a9db338925a9f563244f32b2ca041c9a16ddf3a5bbd72ac61bfc208d1f3b72a4",
+  "manager_base_config_sha256": "a2c837933567f421e3d721949a3b1361fd8e41792f884ac400ba954bd199a882",
+  "observations": {
+    "mask": "bool[33]",
+    "pov": "uint8[64,64,3]",
+    "vec": "float32[67]"
+  },
+  "policy": "policy(obs, condition: str) -> float[33]",
+  "routes": "routes.json",
+  "routes_sha256": "fd2dce0e71b0f53ec6d8e6549d6013d5fdd486ec9b831b111c65476743cfd5ee",
+  "runtime": {
+    "coarse_conditions": {
+      "goal:gathering": [
+        "gathering/locate"
+      ],
+      "goal:hunting": [
+        "hunting/find"
+      ],
+      "goal:navigation": [
+        "navigation/search",
+        "navigation/approach"
+      ],
+      "goal:shelter": [
+        "shelter/site"
+      ]
+    },
+    "detector": null,
+    "fallback": "bounded repositioning and shaft construction use rules; legal recipe target after two misses",
+    "greedy": true,
+    "limits": "limited conditions retain the condition and episode trial caps; rules conditions skip BC",
+    "night": "survival/hold_night",
+    "routes_mask": "mc_rl.skill_bc.route_mask",
+    "verify": "shelter/verify",
+    "veto": "terminal, air, acute damage and dusk preempt downstream routes; hunt and combat gates are independent"
+  },
+  "task_commit": "5697b4f",
+  "trace_fields": [
+    "seed",
+    "episode_id",
+    "macro_step",
+    "tick_before",
+    "tick_after",
+    "requested",
+    "actual_condition",
+    "action",
+    "action_source",
+    "course_mask",
+    "effective_mask",
+    "fallback_reason",
+    "progress",
+    "success",
+    "failure",
+    "pov",
+    "pov_after"
+  ],
+  "trace_semantics": {
+    "alignment": "[tick_before, tick_after), POV indices address the local NPZ",
+    "food": "same meat decreased and food increased",
+    "outcomes": [
+      "not_triggered",
+      "preempted",
+      "bc_wrong_action",
+      "action_no_effect",
+      "rule_success",
+      "bc_success",
+      "mixed_success",
+      "unknown"
+    ],
+    "seal": "native place and same-item consumption with covered shaft; verify using POV"
+  },
+  "weights": "runs/bc/phase1_skill_bc_v2/conditional/bc.pt"
+}
