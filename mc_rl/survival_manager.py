@@ -592,11 +592,13 @@ def day_rule(context, state, memory, cycle_tick):
     return Decision("navigation", "search", "day_explore")
 
 
-def check_expiry(state, memory):
+def check_expiry(state, memory, phase1=False):
     if memory.last is None:
         return None
     cfg = CONFIG
     skill, phase = memory.last.skill_id, memory.last.phase_id
+    if phase1 and skill == "hunting":
+        return None
     since_progress = memory.tick - max(memory.phase_tick, memory.progress_tick)
     since_entry = memory.tick - memory.skill_tick
     idle_limit = cfg["timeouts"][skill]
@@ -670,7 +672,8 @@ def decide(context, memory):
     settle(context, state, memory)
     update_latches(state, memory)
     # A real terminal boundary is settled for diagnostics and the caller emits no action there.
-    fallback = None if state.get("alive") is False else check_expiry(state, memory)
+    fallback = (None if state.get("alive") is False
+                else check_expiry(state, memory, bool(context.get("phase1_routes"))))
 
     cfg = CONFIG
     day, cycle_tick = divmod(tick, cfg["day_ticks"])

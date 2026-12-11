@@ -1,0 +1,35 @@
+{
+  "action_repeat": 1,
+  "detector": null,
+  "deterministic": true,
+  "development": {
+    "end_tick": 13000,
+    "seeds": [
+      91031311,
+      91031323,
+      91031347
+    ],
+    "start_tick": 0
+  },
+  "holdout": {
+    "end_tick": 23800,
+    "seeds": [
+      91031383,
+      91031397,
+      91031409
+    ],
+    "start_tick": 0
+  },
+  "pov_size": 64,
+  "smoke": {
+    "end_tick": 1100,
+    "seeds": [
+      91031001
+    ],
+    "start_tick": 0
+  },
+  "training": {
+    "decisions": 0,
+    "episodes": 0
+  }
+}
