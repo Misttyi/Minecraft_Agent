@@ -1,43 +1,70 @@
-# Phase 1 V2 · 3 号任务书 · 技能条件化 BC 与 Survival Manager 联调
+# Phase 1 V2 · 3 号任务书 · Conditional BC 训练与 B 方案实机联调
 
-用正式签收的 V2 数据从随机初始化训练技能条件化 BC，并接入课程 v1.2.0 上已验收的 Survival Manager。交付可以在真实环境运行、能分辨任务选择和低层动作失败的冻结学生策略。用同一 V2 数据和 Manager 做无条件 BC 消融，旧 `bc0` 成绩作为历史参考。[Phase 0 适配与接口](../phase-0/agent-3.md) · [任务索引](../README.md)
+交付一个技能条件化 BC、能在正式观察接口运行的 Survival Manager 适配器，以及综合真实游戏评测。保留原生和迁移数据来源、完整训练配置和回放。本阶段只训练 Conditional BC。Unconditioned BC、Manager Only、`bc0` 对照和采样比例搜索均从执行清单移出，消融成果不参与本阶段验收；保留复现材料供最终报告阶段使用。[Phase 0 V2 交接](../phase-0/agent-3.md)
 
-## 1. 开工条件、版本及权限
+## 1. 工作分支、输入与开训前检查
 
-- 在独立 checkout 从 `handoff/phase0_v2_delivery.md` 指定的实际集成提交创建 `agent3/phase1-skill-bc-v2`。该提交须基于 `integration/course-v1.2.0@3add573f62ec1aad576012ef38c02cc73bac0edb`，按修订后的 Phase 0 验收通过 `ready` 或 `ready_with_gaps`。完整狩猎链数量、个别技能或时段缺口仅限制对应部署，BC 按冻结清单训练。提交须绑定 2 号签收、原包与规范化包的 SHA-256、Manager 配置和测试结果。留存 git HEAD、worktree、Python/NumPy/PyTorch 和 MineRL 版本。待签收时可以准备模型结构和测试夹具，正式训练使用已冻结 V2 输入。
-- 读取 `runs/demo/phase0_v2/{schema.json,package_manifest.json,train.txt,validation.txt,trajectories.jsonl,windows.jsonl,annotations.jsonl}`、`runs/bc/phase0_manager_v2/{dispatch.json,support.csv,hunt_coverage.csv,meal_coverage.csv}` 及同版 Manager。数据和运行时条件使用同一词表和特征/动作指纹。以前的 61 维包、词表设计和历史回放仍可追溯。[旧联合交付](https://github.com/Misttyi/Minecraft_Agent/blob/2f82e0ed8ff485ff19081d4973f09d4f7074b762/handoff/phase0_delivery.md)
-- 可写 `mc_rl/skill_bc.py`、`mc_rl/skill_agent.py` 中的模型桥接、`scripts/phase1_skill_bc.py`、`runs/bc/phase1_skill_bc_v2/` 和 `handoff/agent3_phase1_v2.md`。如发现新版 Manager 或数据契约缺陷，回到 Phase 0 V2 适配路径修复并重跑受影响验收，重新锁定版本。课设任务、`survive_day/`、原基础观测/动作表、教师原件、历史权重、正式 `submission.py` 由原规范与负责人管理。现有官方 `bc_step` 是模板 TODO，本任务的新入口实现条件化训练，传统 CLI 和 `ActorCritic` 权重加载保持兼容。[官方模型](https://github.com/SeasonMist/Homework2-MC/blob/3add573f62ec1aad576012ef38c02cc73bac0edb/mc_rl/models.py) · [新版评测入口](https://github.com/SeasonMist/Homework2-MC/blob/3add573f62ec1aad576012ef38c02cc73bac0edb/survive_day/eval.py)
+从 `agent3/phase0-v2-adapt@538c32b6dabef2ea7d7caf9bb61d8d667926e5a8` 建 `agent3/phase1-skill-bc-v2` 的独立 checkout。上游为课程 v1.2.0 `3add573`。复用 [Phase 0 签收与复验记录](https://github.com/Misttyi/Minecraft_Agent/blob/538c32b6dabef2ea7d7caf9bb61d8d667926e5a8/handoff/phase0_v2_delivery.md)，冻结输入为 `runs/demo/phase0_v2/`，包 SHA-256 为 `5b8d57eeab9fc49fa58196e3f91f755a93f3cdd430d111deda69d1a16df8fe9e`。可写 `mc_rl/skill_bc.py`、`mc_rl/skill_agent.py`、`mc_rl/survival_manager.py`、`scripts/phase1_skill_bc.py`、`runs/bc/phase1_skill_bc_v2/` 和 `handoff/agent3_phase1_v2.md`。旧包、既有权重、课程环境和正式评测接口保持原版本。
 
-## 2. 分步实施
+**开训前只做以下必要检查。**
 
-1. **锁数据和部署范围。** 在最终 V2 提交执行 Phase 0 验证器，写入数据/代码/配置散列。按清单读取 `uint8[N,64,64,3]`、`float32[N,67]`、`bool[N,33]` 和 `int64[N]`，用 `(path,row)` 查唯一技能/阶段。两种条件输入均为 `int64[N]`，保证配对合法。学生只接收标准观测、前 mask 和阶段条件，成功/失败、教师特权、世界标识及时间戳只作元数据。核对新版原生和 61→67 迁移子集的来源标记，所有验证行保持原世界拆分。训练从真实入选标签读取 `training_pairs`，不以 `dispatch.json` 的在线 `bc_pairs` 过滤合格离线行。运行时按冻结的 `bc_pairs` 与 `hunt_windows` 约束低饱食搜猎的物种、条件和阶段，缺依据可保持关闭。
-2. **实现并训练匹配对照。** 复用 v1.2.0 `PovEncoder`（保持输入 64×64）和状态 MLP 尺寸。拼接技能和全局技能/阶段 embedding，输出 33 个 logits，在交叉熵和贪心推理前屏蔽非法动作。保存两个模型，`conditional` 用实际条件，`unconditioned` 将同宽条件通道置零，其余网络、初始化种子、训练行、抽样次序、优化器和学习率一致。两组均随机初始化。训练按阶段、世界与窗口分层抽样，限制长时间蹲守/等待权重，保留动作稀有切片。可从 CPU、seed 3303、batch 128、Adam lr=3e-4、10 轮作为首版固定配置，最终按实际 V2 行数登记抽样与优化步数。验证按真实行和世界分布遍历一次。筛选指标和训练轮次在运行前锁定，不根据留出结果改阈值或选权重。
-3. **连到新版 Manager。** 用 Phase 0 V2 的单边界适配和 `make_agent(checkpoint_path, device="cpu")` 提供 `agent(observation, env)`，并声明 POV 64×64。复用官方 `MacroAgent` 展开，保持 `action_repeat=1/8`、跨局重置、合法动作和正式环境视图测试。食物动物攻击和敌对迎击各有独立开关；食物动物仅在 `dispatch.json` 允许且实际 POV/历史满足条件时启用。缺乏支持时用已验收的合法装备/进食、有限搜索、安全撤离或备庇护等回退。七个零样本阶段及任何训练未覆盖的组合禁止调用模型。调度原因、模型请求和实际执行的技能/动作分别落日志，分开量化 Manager、BC 与兜底的贡献。
-4. **离线对照与 mock。** 使用同一 V2 验证行报告 NLL、top-1、按支持阶段的宏平均、稀有动作及按世界/任务/原生或迁移来源的分母。检查低饱食搜猎五阶段及肉类选择、装备、进食、采木、合成、真实离水和封顶片段。用实际验证集确认条件 BC 相对等预算消融的效果。零支持和只靠脚本的结果单列。运行不更新参数的 mock，验证动作边界、掩码、假阳性、失败回退和两个开关。
-5. **新版配对冻结评测。** 开跑前登记开发和留出 `(seed,task,实测截止刻)`、种子排除表、启用路由及额度。建议开发 3 个不同世界覆盖全天开局、黄昏及食物条件；用两策略 `conditional+Manager`、`unconditioned+Manager` 同设定自然出生各跑一次。开发完成锁定权重和配置，在另外 3 个预留全天种子配对冻结。验证、训练、旧开发/冻结、其他保留和正式十种子不得重复用来开发或留出。若任务机会未出现写分母 0，保留出生点、游戏刻和未完成原因。评测用装好的 Linux/WSL2、新版原环境、默认正式 repeat=1、64×64、确定性出手，两个对比只改变模型是否使用技能条件。实际最长 24,000 刻；按课程 `survival_steps >= 23800` 且仍存活记录 `completed_day`。旧 `bc0` 从历史 JSON/回放引用，标明环境、协议、不参与新版头对头比较和晋级阈值，无重测工作项。[历史权重与结果](https://github.com/Misttyi/Minecraft_Agent/blob/1753e849406dee2c1184d347b387875cb6ec98be/handoff/agent3_initialization.md)
-6. **报告下一阶段可修的失败。** 保存标准观察引用、实际前掩码、决策序号/前后刻、请求/实际 `skill_id/phase_id`、动作来源和 ID、理由、进展、终态及回放。配方机会区分未分派、已分派未选、已执行无效果。对低饱食狩猎分别统计有效触发、找回、近距、出击、拾取、未判定。标清是否属于 Manager 决策问题、低层动作失败或证据不足。Phase 2 按交接中的可复核失败另行安排。
+1. **消费冻结数据。** 在实际训练环境用 Phase 1 读取入口读通 **12,832 训练行、5,454 验证行**，校验包标识与原世界拆分及 `(path,row)` 连接。继续使用 `uint8[N,64,64,3]`、`float32[N,67]`、`bool[N,33]`、`int64[N]`。学生只接收标准前态、前掩码和任务条件，老师私有字段、世界 ID、事后结果留旁路。
+2. **冻结条件 ID 和数据映射。** 优先沿用库存或历史能直接判定的细阶段。Manager 在无视觉信号时需要保持目标的任务，可以使用训练有支持的粗条件 `goal:<skill>`。同一技能下池化已有搜索、接近、执行窗；跨技能合并导航段时，须有源任务、连续窗口或前态历史能证明属于该目标。禁止把通用导航全部重标为搜树或搜猎。原始细标签和验证分组保持可追溯，粗条件计数在映射后重新计算。`condition_map.json` 固定 ID、可用源阶段和用于试跑的条件。`sampling.json` 固定细/粗条件的分配方式。一个抽样实例使用一个实际训练条件，双路可用时按固定种子分配（首轮可用各半），重复上限始终按**同一物理源行**合计。训练前确保将用于 B 路由的粗条件在采样预检中确实出现。
+3. **确认采样和模型烟测。** 生成首轮可复放采样索引并检查名额、分侧、可用条件、重复上限与重分配。用一个真实小批次完成条件张量的 67 维前向/反向和 33 位 mask 检查，loss 有限且标签合法。实际训练才执行优化器更新。记录环境、配置、随机种子、数据、词表与动作映射指纹。Manager 的真机可达性与逐项实机结果不参与离线开训闸门。
 
-## 3. 预算与通过标准
+## 2. 唯一首轮训练配置
 
-**预算按最终采用路线端到端计算。** 正式训练总账累积该路线所有现阶段及后续阶段的训练用环境交互，`decision_steps <= 100000` 且 `episodes <= 100`，任一到顶立即停止发训练动作。每次宏动作选择记一次决策，底层 `ticks` 单列。后续选入路线的 DAgger/PPO/DAPG 在线训练、训练型冒烟、失败与重试中实际消耗的决策及局数均计账。沿用同一总账，复用在线学生数据时带回其来源待计成本，避免重复计或漏计。旧 `bc0` 和其他历史路线仅作参考，从新路线总账剔除。
+技能顺序固定如下。每轮采样 8,000 条。下列是目标数，允许按容量重分配。
 
-本 Phase 1 为离线 BC，学生训练交互记 0/0；optimizer updates、数据行、耗时和 GPU/CPU 用量独立登记。课程总账没有 optimizer updates 上限，原 2,128 次的实验限制撤销。2 号纯老师示范、无更新 mock、冻结评测和消融评测单列实际规模。设置真实冻结评测前的运行队列和墙钟/启动上限以保护环境资源，按当前获分配的机器额度执行。无额外付费、下载、依赖安装与历史权重改写。正式课程口径见[新版作业第七节](https://github.com/SeasonMist/Homework2-MC/blob/3add573f62ec1aad576012ef38c02cc73bac0edb/Homework2-Minecraft.md)。
+| 技能 | 目标 | 每轮目标行 |
+| --- | ---: | ---: |
+| navigation | 30% | 2,400 |
+| gathering | 20% | 1,600 |
+| crafting | 12% | 960 |
+| recovery | 12% | 960 |
+| shelter | 8% | 640 |
+| food | 8% | 640 |
+| survival | 6% | 480 |
+| hunting | 3% | 240 |
+| combat | 1% | 80 |
 
-- **硬性门槛。** 全量数据及掩码校验通过、无非法宏动作、无教师字段输入、67 维模型训练/保存/加载可复现、零样本无模型调用、repeat=1/8 及跨局重置测试通过。训练与冻结评测分账，冻结前后权重与配置哈希一致。
-- **有效条件收益。** 条件 BC 的部署支持阶段宏平均 top-1 不低于无条件消融，并在至少一个有训练/验证支持的核心动作切片出现净新增命中。支持很少的切片列实际分母，无法证明收益可完成诊断并记 `no_promotion`。
-- **真实晋级。** 条件 BC+Manager 在至少 2 个独立真实世界合计确认 2 条不同核心技能链，其中至少一条为实际制台并放台或实际封顶。与新版无条件消融的相同留出协议相比，全天达标世界数和 6,000 刻内首木世界数不下降，存活中位数至少达到对照的 90%。各链报告机会数、世界数、动作来源和成功数。有效进食与拾肉凭实际事件，确认封顶或离水需要可核验画面/证据；只有代理或缺机会时保留未知。仪表指标未通过或无相应真实环境时提交冻结候选及 `no_promotion/blocked` 结论。
+- **技能 → 阶段 → 独立世界 → 轨迹窗口 → 动作样本。** 技能按目标分配，技能内阶段概率为 `sqrt(n_i) / Σ_j sqrt(n_j)`，`n_i` 是原冻结训练行数。排除已耗尽的分支后归一化剩余概率，在还有容量的世界、窗口及行逐层均匀抽样。每行每 epoch 最多 4 次，原阶段训练行数 ≤5 时最多 2 次。用尽某阶段先在技能内重分配，技能也用尽时按其他可用技能的剩余权重分配。若所有可用行都用尽，记录短缺，保留已满足硬限制的批次。以 seed 和有序索引保证结果可重放。每轮记录目标及实际技能、阶段、动作、世界、来源与实际模型条件、唯一行数以及重分配。
+- **训练。** Conditional BC 从随机初始化开始，`epoch=10`、`batch_size=128`、`lr=3e-4`、Adam、`seed=3303`。使用 Masked Cross Entropy，动作类别权重恒为 1。保留最后不足 128 的批次，配额全部抽满时每轮 63 次更新、十轮 630 次。沿用新版 `PovEncoder` 与标准向量处理，将学习条件编码后拼接，输出 33 logits。旧模型格式不直接复用进训练。
+- **验证与选点。** 逐行遍历冻结验证清单原分布，无重采样。细粒度原标签与计划部署的粗条件切片分别报告，列训练/验证世界与计数、V1/V2 原生分组、NLL、top-1 和关键动作命中。训练前冻结核心选点集（导航到采木、基础合成与制具、恢复及有真实支持的食物/庇护），按“支持阶段的按世界宏平均准确率、验证 NLL、较早轮次”依次选点。显著进步需报告实际分母，稀有狩猎或煤炭火把效果不进入硬性选点和晋级门槛。
 
-## 4. 执行入口与交付路径
+## 3. Manager B 方案接线与真机前检查
 
-以下为本任务应提供的 CLI，`--run` 缺省 `runs/bc/phase1_skill_bc_v2`。训练、测试和冻结实机命令均从 repo 根执行。
+**一次生成运行条件开放集合。** 由同一数据和条件映射生成 `runs/bc/phase1_skill_bc_v2/dispatch.json`。所有训练和验证都支持的条件直接获得调用资格，经同一组通用联调测试后一次开放。仅训练侧支持或验证极少的条件可进有界试跑，有独立标记、尝试上限、退出和回退。零训练条件走规则。当前细粒度基准有 27 个双侧配对、一个仅训练侧配对 `hunting/approach`。派生粗条件按自身计数决定。调用资格与本局目标和安全条件同时满足才执行。更新旧 `Dispatch.load` 对双侧支持与已验证前 POV 的强制判断，使候选区分正常资格、受限试跑和规则回退；Phase 0 的空白名单仍可读。
+
+**目标由 Manager 保持，具体动作由 BC 看图选择。** `detector=None` 是首轮实际运行配置。常规路由用标准状态、所需库存/工具、food、游戏刻、自身位移和上一动作的进展来选目标与切换，目标保持到成功、抢占或有界失败。在不能判断距离、发现/追丢之类细阶段时请求已有训练的粗目标条件，由 BC 在该条件下完成搜索、接近与执行。原零样本细阶段用规则回退，或显式转入有支持的粗目标；禁止把无数据的细阶段直接送入模型。记录 `requested`、实际条件、动作来源和为什么转移。在线保留未知，进展以库存变化、饱食恢复、位移、配方或实际放置为验证信号。
+
+**每项任务均有入口、成功退出、限时和失败回退。** 将下列内容落到 `routes.json` 或同等配置。时限和资源阈值先固定在配置，用现有回放或小夹具覆盖边界。
+
+| 路由 | 可观测信号、退出与恢复 |
+| --- | --- |
+| 导航、采木及其他采集 | 按材料需求选择导航/采集粗目标。库存增长确认拾取。反复挥空或位移不足时切换视角、位置或目标，次数到顶回导航或切低风险目标。 |
+| 合成、工具与扩展用品 | 合法配方优先，检查产物进包、放台和主手变化；处理缺料回采、近台需求与失败重试。煤炭、火把、工具装备、熔炉与烹饪逐项有调度、回退或明确缺少学习支持的记录。现有合法宏可用于规则动作，按来源计账。 |
+| 食物与狩猎 | 持肉时按饱食、主手和掩码安排装备/进食，真实食用要求对应肉减少且饱食增加。低饱食无肉、白天且安全时可试跑受限狩猎目标，区分开始窗口和继续窗口，设置宏次数/超时，遇黄昏或危险立即交还更高优先级。攻击只在合法且启用的受限任务中由 POV 条件 BC 选择，狩猎与敌对主动迎击使用独立开关。目标距离和命中无独立证据时保持未知，入包用肉库存确认，未获资源时退出并冷却。 |
+| 战斗、恢复、庇护与夜间 | 掉血、缺氧、遮蔽、深度、日落和自放置历史参与调度。危险优先撤离/恢复，敌对迎击缺可靠条件时保留规则回退。进展或终止后释放旧目标，超时改路线或进入安全等待。 |
+
+**通用联调闸门。** 用少量现有标准回放或 mock 在真实运行配置（`detector=None`）证明：BC 可在多个宏边界实际被调用；细阶段和粗条件的训练/运行映射一致；课程动作 mask 与路由限制分别记录，同条件训练和运行采用同一套路由限制。V1 迁移的保守 mask 保留来源，在线重算课程 `action_mask`；非法动作、超时、缺氧/掉血抢占、黄昏狩猎退出、跨局 reset 与 `action_repeat=1/8` 的边界通过。回退有界且始终合法，隐藏字段扰动不会影响输出。保持课程 `AgentEnvView` 和显式 POV 64×64。通过后直接开展综合真机试跑，逐项技能成功由实际游戏结果统计。
+
+## 4. 综合真机试跑和阶段结论
+
+- **仅评测冻结的 Conditional BC+Manager。** 开跑前登记新种子、起点/截止刻、路由、上限、模型和配置 SHA-256。以现有可用 v1.2.0 Linux/WSL2 环境运行，标准输入、64×64、repeat=1、确定性选动作。建议用 3 个短局开发世界和 3 个独立的全天留出世界。预先避开训练/验证、历史冻结及正式十种子。短局发现问题可定位，留出开启后固定候选。按课程“活着且达到 23,800 刻”报告 `completed_day`。
+- **报告全部九个技能和扩展链。** 每个实际机会记录是否分派、是否获准、实际条件、BC 是否出手、控制回退、后态证据、首次进展/成功及失败。每项汇总机会数、独立世界数、BC 选择和实际出手数、成功数、缺机会和不可确认数；单列**采木→加工→制台/放台→制具**、恢复、实际进食、庇护，以及狩猎、煤炭/火把、烹饪。保存真实回放和动作来源。 成功以实测事件为准。首木看原木增加、制台看产物、实际放置需证据；空气恢复、遮天和挥击只能各证明自己的观察，真正离水、封顶与命中需另有证据。
+- **以绝对游戏表现验收。** 离线结果可复验、通用联调通过、综合真实局内至少 **两个独立世界合计完成两类不同的核心技能链**，至少一类为实际制台并放台或实际封顶，且有可定位的 BC 出手推进证据，方可认定新版候选具备多项能力。早期首木、存活天数和实际技能结果均报告。个别狩猎、火把或烹饪失败保留为缺口；若 BC 调用为零或缺实际多技能证据，交冻结候选与失败定位，暂不宣布 Phase 1 实机验收通过。后续是否增加视觉模块或定向 DAgger 依真实失败决定，不按计划预设成必做。
+
+训练在离线完成，学生训练环境交互记 0 决策/0 局，实际更新数、耗时和样本从日志复核。最终采用路线的在线训练总账仍按课程 **100,000 次决策或 100 局**先到即停。本轮纯冻结评测单列真实启动、决策、游戏刻及费用。 [课程规则](https://github.com/SeasonMist/Homework2-MC/blob/3add573/Homework2-Minecraft.md)
+
+## 5. 执行入口和交付
+
+在 repo 根提供并运行下列入口，`--run` 默认 `runs/bc/phase1_skill_bc_v2`。留出环境按现有启动方式，课程底层文件不改。
 
 ```bash
-python -B scripts/phase0_v2.py verify --data runs/demo/phase0_v2
 python -B scripts/phase1_skill_bc.py preflight --data runs/demo/phase0_v2
 python -B -m unittest discover -s runs/bc/phase1_skill_bc_v2/tests -p 'test_*.py' -v
 python -B scripts/phase1_skill_bc.py train --variant conditional
-python -B scripts/phase1_skill_bc.py train --variant unconditioned
-python -B scripts/phase1_skill_bc.py compare-offline
 python -B scripts/phase1_skill_bc.py eval --env mock --split smoke
 xvfb-run -a python -B scripts/phase1_skill_bc.py eval --env minerl --split development
 python -B scripts/phase1_skill_bc.py lock
@@ -46,7 +73,7 @@ xvfb-run -a python -B scripts/phase1_skill_bc.py eval --env minerl --split holdo
 
 | 路径 | 必交 |
 | --- | --- |
-| `runs/bc/phase1_skill_bc_v2/` | `config.json`、`protocol.json`、`lock.json`、冻结的数据/Manager/支持表版本、`preflight.log`、`tests/`、`tests.log`、`compare_offline.json`。 |
-| `runs/bc/phase1_skill_bc_v2/{conditional,unconditioned}/` | `bc.pt`、`train.jsonl`、`offline_metrics.json`。检查点写 67 维接口、POV、词表和动作映射指纹、数据/config 哈希、训练采样与实际更新数。 |
-| `runs/bc/phase1_skill_bc_v2/eval/` | `smoke/`、`development/`、`holdout/` 的逐局结果、trace 与回放索引，`budget.jsonl` 分类记录训练/离线/评测。大回放提供已有共享存储定位、复现路径和 SHA-256。 |
-| `handoff/agent3_phase1_v2.md` | 给项目负责人、1 号、4 号的自包含执行报告：V2 签收、命令与退出码、两个新版学生的指标、历史 `bc0` 参考、实际预算、晋级结论以及可复核的下一阶段失败窗口。既有 DAPG 只接受 `ActorCritic` 权重，新条件化模型的加载衔接另行安排。 |
+| `runs/bc/phase1_skill_bc_v2/` | `config.json`、`condition_map.json`、`sampling.json`、序列文件与每轮采样表、`dispatch.json`、路由配置、`protocol.json`、`lock.json`、`preflight.log`、`tests/` 与测试日志。 |
+| `runs/bc/phase1_skill_bc_v2/conditional/` | 每轮 checkpoint 或可复现选点记录、选中 `bc.pt`、`train.jsonl`、`offline_metrics.json`。检查点含数据、词表、动作表、配置/采样、初始化种子与实际更新数。 |
+| `runs/bc/phase1_skill_bc_v2/eval/` | mock、开发与留出结果、分技能/阶段的调用和成果统计、回放/trace、真实冻结资源账。 |
+| `handoff/agent3_phase1_v2.md` | 复现命令和退出码、冻结权重与配置散列、覆盖分母和验收结论。留可定位的低层失败及 DAgger/PPO 所需的条件、有效 mask、动作和结果；后续训练适配另行完成。 |
