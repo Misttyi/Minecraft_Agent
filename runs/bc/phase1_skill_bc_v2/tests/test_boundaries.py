@@ -1,5 +1,4 @@
 import copy
-from pathlib import Path
 import unittest
 
 import numpy as np
@@ -106,6 +105,34 @@ class BoundaryTests(unittest.TestCase):
         self.assertEqual(a.boundaries[-1]["source"], "controller")
         self.assertTrue(a.boundaries[-1]["course_mask"][MACRO_INDEX[a.pending]])
         self.assertEqual(Dispatch.load().supported, frozenset())
+
+    def test_empty_chops_switch_to_navigation_before_retrying_wood(self):
+        a, _, obs, view, calls = self.setup_pair()
+        original = a.policy
+
+        def fixed(obs, mode):
+            logits = original(obs, mode)
+            if mode == "goal:gathering":
+                logits[MACRO_INDEX["chop"]] = 200
+            return logits
+
+        a.policy = fixed
+        for step in range(55):
+            a(obs, view, tick=step * 8)
+        stalled = [row for row in a.boundaries if row["requested"].reason == "gather_stalled"]
+        self.assertTrue(stalled)
+        self.assertEqual(stalled[0]["action"], "turn_right_big")
+        self.assertIn("goal:navigation", [mode for mode, _ in calls])
+        self.assertIn("goal:gathering", [mode for mode, _ in calls])
+
+    def test_shelter_can_enter_dry_shaft_under_canopy(self):
+        a, _, obs, view, _ = self.setup_pair()
+        obs["location_stats"]["can_see_sky"] = 0
+        obs["life_stats"]["air"] = 300
+        a(obs, view, tick=10800)
+        self.assertEqual(a.boundaries[-1]["executed"].phase_id, "site")
+        a(obs, view, tick=10808)
+        self.assertEqual(a.boundaries[-1]["requested"].phase_id, "dig")
 
     def test_trained_checkpoint_on_real_dispatch(self):
         a = load_agent(DEFAULT_RUN)
