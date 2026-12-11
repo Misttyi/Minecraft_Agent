@@ -1,6 +1,6 @@
 # Minecraft Agent 任务安排
 
-当前沿用课程路线 3，执行基线为官方 v1.2.0。2 号已封存补采，3 号已发布 V2 数据包 `ready_with_gaps`。Phase 1 已完成 Conditional BC、B 方案联调和计划内真实评测。Phase 1.1 分两条工作线修正 Manager 并微调 Conditional BC。Phase 2 和 DAPG 待本轮冻结结果。
+当前沿用课程路线 3，执行基线为官方 v1.2.0。2 号已封存补采，3 号已发布 V2 数据包 `ready_with_gaps`。Phase 1 已完成 Conditional BC、B 方案联调和计划内真实评测。Phase 1.1 已交付 CBC1.1，Phase 1.2 已冻结 M1.2 并完成联合真机评测。Phase 2 由 3 号在联合交付上开展一轮定向 DAgger。
 
 | 阶段与负责人 | 当前任务书 | 交付入口 |
 | --- | --- | --- |
@@ -9,6 +9,7 @@
 | Phase 1 V2 · 3 号 lqr | [技能条件化 BC 与 Survival Manager 联调](phase-1/agent-3.md) | `handoff/agent3_phase1_v2.md` 与 `runs/bc/phase1_skill_bc_v2/` |
 | Phase 1.1 A · 原 Phase 0 Agent | [Manager 修复与固定权重验证](phase-1.1/manager.md) | `handoff/phase1_1_manager.md` 与 `runs/bc/phase1_1_manager/` |
 | Phase 1.1 B · 原 Phase 1 Agent | [Conditional BC 针对性微调与综合验收](phase-1.1/conditional-bc.md) | `handoff/phase1_1_bc.md` 与 `runs/bc/phase1_1_bc/` |
+| Phase 2 · 3 号 lqr | [定向 DAgger 与独立世界验收](phase-2/agent-3.md) | `handoff/phase2_dagger.md` 与 `runs/bc/phase2_dagger/` |
 
 ## 已确认的分支
 
@@ -17,9 +18,11 @@
 | [`integration/course-v1.2.0`](https://github.com/Misttyi/Minecraft_Agent/tree/integration/course-v1.2.0) | 远端新版集成起点为官方 `3add573f62ec1aad576012ef38c02cc73bac0edb`。补采、适配执行分支从这版创建。 |
 | [`integration/phase0`](https://github.com/Misttyi/Minecraft_Agent/tree/integration/phase0) | 远端旧联合交付 `2f82e0e`。查历史 61 维示范、真实链和 Manager。 |
 | [`agent2/phase0-demos`](https://github.com/Misttyi/Minecraft_Agent/tree/agent2/phase0-demos) | 远端旧示范交付 `fc153ed`。V1 包仍用对应代码复验。 |
+| [`phase1-2/manager-fix`](https://github.com/Misttyi/Minecraft_Agent/tree/phase1-2/manager-fix) | M1.2 冻结交付 `aa73eab`。 |
+| [`phase1-2/joint-eval`](https://github.com/Misttyi/Minecraft_Agent/tree/phase1-2/joint-eval) | CBC1.1 + M1.2 联合交付 `c90ae94`，Phase 2 的起始提交。[联合评测与逐局证据](https://github.com/Misttyi/Minecraft_Agent/blob/c90ae947f3d24f8e6b641338e8f6456f1fa072a2/handoff/phase1_2_joint_eval.md) |
 | [`docs/agent-task-plans`](https://github.com/Misttyi/Minecraft_Agent/tree/docs/agent-task-plans) | 远端任务安排与版本登记。组内默认分支为 `main@4a097a2`。 |
 
-新版补采分支 `agent2/phase0-v2-supplement` 的远端交付为 `1f39de9`。3 号已发布 `agent3/phase0-v2-adapt@538c32b`。已验收的 Phase 1 交付本地分支为 `agent3/phase1-skill-bc-v2@cf2eb45`，远端尚无该分支。Phase 1.1 的 A、B 从完整交付提交各建独立分支。两者可并行准备，B 正式微调前合入 A 的冻结 Manager，并校验运行合同。执行前在独立 checkout 检查 `git rev-parse HEAD`、`git status --short --branch` 和 `git worktree list`。本地原工作树 `agent3-route3-fresh@6c6ac3c` 有现存改动，保留作为历史开发工作树。
+新版补采分支 `agent2/phase0-v2-supplement` 的远端交付为 `1f39de9`。3 号已发布 `agent3/phase0-v2-adapt@538c32b`。已验收的 Phase 1 交付本地分支为 `agent3/phase1-skill-bc-v2@cf2eb45`，远端尚无该分支。Phase 1.1 的 A、B 已在独立分支交付，CBC1.1 与 M1.2 的冻结输入随联合评测保存。3 号执行 Phase 2 时，从 `c90ae94` 新建 `agent3/phase2-dagger`。执行前在独立 checkout 检查 `git rev-parse HEAD`、`git status --short --branch` 和 `git worktree list`。本地原工作树 `agent3-route3-fresh@6c6ac3c` 有现存改动，保留作为历史开发工作树。
 
 ## 合同与阶段门槛
 
