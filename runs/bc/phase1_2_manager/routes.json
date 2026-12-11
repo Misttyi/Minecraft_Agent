@@ -1,0 +1,43 @@
+{
+  "combat": {
+    "attack": true
+  },
+  "gather": {
+    "max_macros": 40,
+    "min_displacement": 0.8,
+    "move_window": 8
+  },
+  "hunt": {
+    "attack": true,
+    "continue_until": 11500,
+    "cooldown": 900,
+    "enabled": true,
+    "max_macros": 24,
+    "max_ticks": 600,
+    "start_until": 10500
+  },
+  "manager": {
+    "chop_displacement": 0.6,
+    "chop_ticks": 144,
+    "chops": 3,
+    "cooldown_ticks": 240,
+    "placement_misses": 2,
+    "recipe_attempts": 2,
+    "recovery_attempts": 2,
+    "recovery_macros": 4,
+    "shelter_idle_ticks": 240,
+    "single_repeat": 5,
+    "site_waits": 2,
+    "stuck_moves": 3,
+    "table_return_ticks": 320
+  },
+  "resources": {
+    "coal_torch": true,
+    "furnace": true
+  },
+  "trial": {
+    "max_macros_per_condition": 4,
+    "max_macros_per_episode": 16,
+    "min_validation": 3
+  }
+}
