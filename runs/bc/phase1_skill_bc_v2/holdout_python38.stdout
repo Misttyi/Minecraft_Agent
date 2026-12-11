@@ -1,0 +1,24 @@
+/venv/lib/python3.8/site-packages/gym/logger.py:30: UserWarning: [33mWARN: Box bound precision lowered by casting to float32[0m
+  warnings.warn(colorize('%s: %s'%('WARN', msg % args), 'yellow'))
+/venv/lib/python3.8/site-packages/gym/logger.py:30: UserWarning: [33mWARN: Box bound precision lowered by casting to float32[0m
+  warnings.warn(colorize('%s: %s'%('WARN', msg % args), 'yellow'))
+/usr/local/lib/python3.8/runpy.py:127: RuntimeWarning: 'minerl.utils.process_watcher' found in sys.modules after import of package 'minerl.utils', but prior to execution of 'minerl.utils.process_watcher'; this may result in unpredictable behaviour
+  warn(RuntimeWarning(msg))
+Traceback (most recent call last):
+  File "scripts/phase1_skill_bc.py", line 594, in <module>
+    main()
+  File "scripts/phase1_skill_bc.py", line 588, in main
+    evaluate(args.run, args.data, args.env, args.split)
+  File "scripts/phase1_skill_bc.py", line 536, in evaluate
+    results = [run_episode(run, kind, split, seed, phase["end_tick"], agent, binding,
+  File "scripts/phase1_skill_bc.py", line 536, in <listcomp>
+    results = [run_episode(run, kind, split, seed, phase["end_tick"], agent, binding,
+  File "scripts/phase1_skill_bc.py", line 479, in run_episode
+    action = agent(raw, view, tick=tick)
+  File "/phase1/mc_rl/skill_agent.py", line 380, in __call__
+    request, self.rule_memory = decide({
+  File "/phase1/mc_rl/survival_manager.py", line 690, in decide
+    settle(context, state, memory)
+  File "/phase1/mc_rl/survival_manager.py", line 256, in settle
+    equipped = state.get("hand") == "wooden_" + action.removeprefix("equip_")
+AttributeError: 'str' object has no attribute 'removeprefix'

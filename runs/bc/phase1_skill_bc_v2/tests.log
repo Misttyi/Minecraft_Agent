@@ -8,9 +8,10 @@ test_invalid_policy_and_old_dispatch (test_boundaries.BoundaryTests) ... ok
 test_low_air_and_damage_preempt_queued_macro (test_boundaries.BoundaryTests) ... ok
 test_multiple_macro_boundaries_and_reset_both_repeats (test_boundaries.BoundaryTests) ... ok
 test_shelter_can_enter_dry_shaft_under_canopy (test_boundaries.BoundaryTests) ... ok
+test_tool_equip_previous_action_settles_in_python38 (test_boundaries.BoundaryTests) ... ok
 test_trained_checkpoint_on_real_dispatch (test_boundaries.BoundaryTests) ... ok
 
 ----------------------------------------------------------------------
-Ran 9 tests in 0.258s
+Ran 10 tests in 0.301s
 
 OK

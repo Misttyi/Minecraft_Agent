@@ -253,7 +253,7 @@ def settle(context, state, memory):
     if context.get("phase1_routes") and action == "smelt_meat" and rose(state, before, "cooked"):
         outcome.update(progress=True, success=True)
     if context.get("phase1_routes") and action in ("equip_pickaxe", "equip_sword"):
-        equipped = state.get("hand") == "wooden_" + action.removeprefix("equip_")
+        equipped = state.get("hand") == "wooden_" + action[len("equip_"):]
         outcome.update(progress=equipped, success=equipped)
     expected_meat = ANIMAL_MEAT.get(memory.seen_prey)
     if last.skill_id == "hunting" and expected_meat and rose(state, before, expected_meat):

@@ -134,6 +134,23 @@ class BoundaryTests(unittest.TestCase):
         a(obs, view, tick=10808)
         self.assertEqual(a.boundaries[-1]["requested"].phase_id, "dig")
 
+    def test_tool_equip_previous_action_settles_in_python38(self):
+        a, _, obs, view, _ = self.setup_pair()
+
+        def policy(state, mode):
+            scores = np.zeros(33)
+            scores[MACRO_INDEX["equip_pickaxe"]] = 10
+            return scores
+
+        a.policy = policy
+        obs["inventory"]["wooden_pickaxe"] = obs["inventory"]["wooden_sword"] = 1
+        a(obs, view, tick=0)
+        self.assertEqual(a.pending, "equip_pickaxe")
+        obs["equipped_items"]["mainhand"]["type"] = "wooden_pickaxe"
+        for step in range(1, 8):
+            a(obs, view, tick=step * 8)
+        self.assertTrue(a.boundaries[1]["previous_result"]["success"])
+
     def test_trained_checkpoint_on_real_dispatch(self):
         a = load_agent(DEFAULT_RUN)
         env = MockSurviveEnv(seed=502, action_repeat=8)

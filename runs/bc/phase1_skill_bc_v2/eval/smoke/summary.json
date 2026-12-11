@@ -6,15 +6,15 @@
     "dispatch.json": "368b2e9b387b62d243bba234b848c9c5c7f5434b8f99e056c83f04675a6fc157",
     "mc_rl/skill_agent.py": "68953c13e0c68a976f5e8a815f5cb29d64ff24f117044852fb6cf221deb36694",
     "mc_rl/skill_bc.py": "bde36c41b71514666bf3a664e6cef05dbb81dd56e83d1fa972cdd7040571fede",
-    "mc_rl/survival_manager.py": "f525c186a63bd75b8b775d13a359a70978f08545634a72e84a52e289983e05a6",
+    "mc_rl/survival_manager.py": "fd7dcb581faf2b6df6e72b35e752d05d49246922f06a48cc538237183a29f4a1",
     "protocol.json": "111a5f624f2c033ba107c6883261375161378546b12790b26fcbe1c52c753e83",
     "routes.json": "ab552b86ee9a1e02c4193904282048161a8859377115f0f7a2563dc6b3302e7c",
     "sampling.json": "a0dab72d362a561d8559dc168e3b733f27f3682b4b29fd48429c7f5af04037ea",
-    "scripts/phase1_skill_bc.py": "0bf1634c6cb9a719ae0095fb75c2248bd60ad04893c24b9c2c9b806de50b073d"
+    "scripts/phase1_skill_bc.py": "a0ced04e573a49f4a13a54858afccdf0f81c3c2c867f0abbf7616a95af2656fa"
   },
   "completed_days": 0,
   "costs": {
-    "elapsed_seconds": 0.45657923799990385,
+    "elapsed_seconds": 0.33961911500000497,
     "game_ticks": 1100,
     "macro_decisions": 138,
     "real_launches": 0,
@@ -33,6 +33,8 @@
       "seed": 91031001
     }
   ],
+  "exact_macro_decisions": true,
+  "failed_launches": [],
   "skills": {
     "combat": {
       "bc_calls": 0,

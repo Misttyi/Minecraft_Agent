@@ -533,8 +533,18 @@ def evaluate(run, source, kind, split):
         raise ValueError("holdout candidate differs from the locked version")
     agent = load_agent(run)
     phase = protocol[split]
-    results = [run_episode(run, kind, split, seed, phase["end_tick"], agent, binding,
-                           protocol["action_repeat"]) for seed in phase["seeds"]]
+    results, failed = [], []
+    for seed in phase["seeds"]:
+        base = run / "eval" / split / ("seed_%s" % seed)
+        ledger = base.with_suffix(".launch.json")
+        if kind == "minerl" and ledger.exists():
+            receipt = read_json(ledger)
+            if receipt["status"] == "failed":
+                # This launch consumed evaluation budget even with a partial trace.
+                failed.append(receipt)
+                continue
+        results.append(run_episode(run, kind, split, seed, phase["end_tick"],
+                                   agent, binding, protocol["action_repeat"]))
     skills = {}
     for name in SKILL_EVENTS:
         rows = [r["skills"][name] for r in results]
@@ -552,14 +562,16 @@ def evaluate(run, source, kind, split):
                    completed_days=sum(r["completed_day"] for r in results),
                    episodes=[{key: r[key] for key in ("seed", "alive", "life", "food",
                               "first_wood_tick", "completed_day", "bc_macros", "game_ticks")} for r in results],
-                   costs={key: sum(r[key] for r in results) for key in
-                          ("real_launches", "wrapper_calls", "macro_decisions", "game_ticks", "elapsed_seconds")})
+                   failed_launches=failed,
+                   costs={key: sum(r.get(key, 0) for r in results + failed) for key in
+                          ("real_launches", "wrapper_calls", "macro_decisions", "game_ticks", "elapsed_seconds")},
+                   exact_macro_decisions=not failed)
     write_json(run / "eval" / split / "summary.json", summary)
     if split == "smoke" and sum(r["bc_macros"] for r in results) < 2:
         raise ValueError("smoke did not execute BC on multiple macro boundaries")
 
 
-def lock_candidate(run, source):
+def lock_candidate(run, source, repair_runtime=False):
     evaluation_protocol(run, source)
     binding = eval_binding(run)
     summary = read_json(run / "eval" / "development" / "summary.json")
@@ -570,9 +582,25 @@ def lock_candidate(run, source):
     checked = read_json(smoke)
     if checked["binding"] != binding or sum(ep["bc_macros"] for ep in checked["episodes"]) < 2:
         raise ValueError("current candidate code has not passed multi-boundary smoke")
-    write_json(run / "lock.json", {"binding": binding, "development_binding": summary["binding"],
-               "development_summary_sha256": file_sha(run / "eval" / "development" / "summary.json"),
-               "smoke_summary_sha256": file_sha(smoke)}, freeze=True)
+    path = run / "lock.json"
+    record = {"binding": binding, "development_binding": summary["binding"],
+              "development_summary_sha256": file_sha(run / "eval" / "development" / "summary.json"),
+              "smoke_summary_sha256": file_sha(smoke)}
+    if repair_runtime:
+        previous = read_json(path)
+        failures = [read_json(item) for item in (run / "eval" / "holdout").glob("*.launch.json")]
+        if (previous.get("runtime_repair") or not failures
+                or any(r["status"] != "failed" or "removeprefix" not in r.get("error", "")
+                       for r in failures)
+                or any(previous["binding"][key] != binding[key] for key in frozen_inputs)):
+            raise ValueError("runtime compatibility repair requires the recorded Python 3.8 failure")
+        record["runtime_repair"] = {"previous_lock_sha256": file_sha(path),
+                                   "previous_binding": previous["binding"],
+                                   "failed_seeds": [r["seed"] for r in failures],
+                                   "reason": "Python 3.8 equip-prefix removal compatibility"}
+    elif path.exists() and read_json(path).get("runtime_repair"):
+        record["runtime_repair"] = read_json(path)["runtime_repair"]
+    write_json(path, record, freeze=not repair_runtime)
 
 
 def main():
@@ -583,11 +611,14 @@ def main():
     parser.add_argument("--variant", choices=("conditional",), default="conditional")
     parser.add_argument("--env", choices=("mock", "minerl"), default="mock")
     parser.add_argument("--split", choices=("smoke", "development", "holdout"), default="smoke")
+    parser.add_argument("--repair-runtime", action="store_true")
     args = parser.parse_args()
-    if args.command == "eval":
+    if args.command == "lock":
+        lock_candidate(args.run, args.data, args.repair_runtime)
+    elif args.command == "eval":
         evaluate(args.run, args.data, args.env, args.split)
     else:
-        {"preflight": preflight, "train": train, "lock": lock_candidate}[args.command](args.run, args.data)
+        {"preflight": preflight, "train": train}[args.command](args.run, args.data)
 
 
 if __name__ == "__main__":
