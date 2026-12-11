@@ -1,0 +1,41 @@
+{
+  "coarse_probability": 0.5,
+  "level_order": [
+    "skill",
+    "phase",
+    "world",
+    "window",
+    "row"
+  ],
+  "method": "seeded choice per eligible draw",
+  "rare_stage_max_rows": 5,
+  "rare_stage_repeat_max": 2,
+  "repeat_max": 4,
+  "sequence_columns": [
+    "train_source_index",
+    "condition_id"
+  ],
+  "skill_order": [
+    "navigation",
+    "gathering",
+    "crafting",
+    "recovery",
+    "shelter",
+    "food",
+    "survival",
+    "hunting",
+    "combat"
+  ],
+  "skill_targets": {
+    "combat": 80,
+    "crafting": 960,
+    "food": 640,
+    "gathering": 1600,
+    "hunting": 240,
+    "navigation": 2400,
+    "recovery": 960,
+    "shelter": 640,
+    "survival": 480
+  },
+  "stage_weight": "sqrt(original_train_rows)"
+}

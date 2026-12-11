@@ -1,0 +1,38 @@
+{
+  "actions": 33,
+  "batch_size": 128,
+  "class_weight": 1,
+  "condition_dim": 32,
+  "core_selection": [
+    "crafting/make_table",
+    "crafting/make_tools",
+    "crafting/place_table",
+    "crafting/process_materials",
+    "crafting/return_table",
+    "food/consume",
+    "food/equip",
+    "gathering/harvest",
+    "gathering/pickup",
+    "goal:gathering",
+    "recovery/leave_water",
+    "recovery/restore_air",
+    "recovery/unstick",
+    "shelter/dig",
+    "shelter/seal",
+    "shelter/site"
+  ],
+  "epochs": 10,
+  "loss": "masked_cross_entropy",
+  "lr": 0.0003,
+  "optimizer": "Adam",
+  "order": [
+    "world_macro_top1",
+    "core_nll",
+    "earlier_epoch"
+  ],
+  "pov_size": 64,
+  "seed": 3303,
+  "training_game_decisions": 0,
+  "training_game_episodes": 0,
+  "vec_dim": 67
+}

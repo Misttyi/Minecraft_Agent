@@ -1,0 +1,1 @@
+preflight passed {'train': 12832, 'validation': 5454} rows sampled 8000 loss 2.9092345237731934 coarse {'goal:gathering': 965, 'goal:hunting': 122, 'goal:navigation': 1011, 'goal:shelter': 299}

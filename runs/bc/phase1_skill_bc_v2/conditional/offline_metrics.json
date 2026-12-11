@@ -1,0 +1,1928 @@
+{
+  "checkpoint_sha256": "6ab01d8e523fcef935240fd75b760bc86458304d94377e8ac6f88b498c61d883",
+  "completed_epochs": 10,
+  "elapsed_seconds": 23.126161658,
+  "fingerprints": {
+    "columns": "12e0664b11f8184b155f400a6011636fe32a2f99ba068239b638c352cd4d6145",
+    "condition_map": "695c6c3c13ae19a1ab5d8d975f4036d05a89ec3c2a445c84f0b55ddb5d018dc2",
+    "config": "d8d57c32207429a1143fc6bc48e2807a052c72a2f01d25b30cce1a787efca700",
+    "data": "5b8d57eeab9fc49fa58196e3f91f755a93f3cdd430d111deda69d1a16df8fe9e",
+    "dispatch": "368b2e9b387b62d243bba234b848c9c5c7f5434b8f99e056c83f04675a6fc157",
+    "macros": "a9db338925a9f563244f32b2ca041c9a16ddf3a5bbd72ac61bfc208d1f3b72a4",
+    "routes": "ab552b86ee9a1e02c4193904282048161a8859377115f0f7a2563dc6b3302e7c",
+    "sampling": "a0dab72d362a561d8559dc168e3b733f27f3682b4b29fd48429c7f5af04037ea"
+  },
+  "selected": 4,
+  "updates": 630,
+  "validation": {
+    "core_nll": 1.5247366783269984,
+    "core_rows": 995,
+    "core_world_macro_top1": 0.6539198435379645,
+    "core_worlds": {
+      "minerl:2602": {
+        "hits": 14,
+        "nll": 1.1817680532112718,
+        "rows": 20,
+        "top1": 0.7
+      },
+      "minerl:2605": {
+        "hits": 43,
+        "nll": 1.392504939011165,
+        "rows": 77,
+        "top1": 0.5584415584415584
+      },
+      "minerl:2611": {
+        "hits": 20,
+        "nll": 1.098816558186497,
+        "rows": 28,
+        "top1": 0.7142857142857143
+      },
+      "minerl:2702": {
+        "hits": 14,
+        "nll": 0.644947846020971,
+        "rows": 14,
+        "top1": 1.0
+      },
+      "minerl:3102": {
+        "hits": 101,
+        "nll": 1.5215743079502633,
+        "rows": 187,
+        "top1": 0.5401069518716578
+      },
+      "minerl:3112": {
+        "hits": 7,
+        "nll": 1.215933624993671,
+        "rows": 11,
+        "top1": 0.6363636363636364
+      },
+      "minerl:3122": {
+        "hits": 44,
+        "nll": 1.2513330137329315,
+        "rows": 67,
+        "top1": 0.6567164179104478
+      },
+      "minerl:3132": {
+        "hits": 16,
+        "nll": 1.5652739950005086,
+        "rows": 31,
+        "top1": 0.5161290322580645
+      },
+      "minerl:3142": {
+        "hits": 104,
+        "nll": 1.5696034625254043,
+        "rows": 183,
+        "top1": 0.5683060109289617
+      },
+      "minerl:3342": {
+        "hits": 1,
+        "nll": 0.4261033833026886,
+        "rows": 1,
+        "top1": 1.0
+      },
+      "minerl:3412": {
+        "hits": 17,
+        "nll": 1.2160527837964206,
+        "rows": 26,
+        "top1": 0.6538461538461539
+      },
+      "minerl:3920": {
+        "hits": 38,
+        "nll": 0.9156763407847156,
+        "rows": 46,
+        "top1": 0.8260869565217391
+      },
+      "minerl:3923": {
+        "hits": 9,
+        "nll": 0.25983746018674636,
+        "rows": 9,
+        "top1": 1.0
+      },
+      "minerl:3951": {
+        "hits": 23,
+        "nll": 1.8282821008137293,
+        "rows": 49,
+        "top1": 0.46938775510204084
+      },
+      "minerl:3953": {
+        "hits": 23,
+        "nll": 1.8403405429057356,
+        "rows": 53,
+        "top1": 0.4339622641509434
+      },
+      "minerl:3957": {
+        "hits": 45,
+        "nll": 1.455283084229843,
+        "rows": 74,
+        "top1": 0.6081081081081081
+      },
+      "minerl:3965": {
+        "hits": 16,
+        "nll": 2.402740930566693,
+        "rows": 101,
+        "top1": 0.15841584158415842
+      },
+      "minerl:61243": {
+        "hits": 1,
+        "nll": 1.8821101188659668,
+        "rows": 2,
+        "top1": 0.5
+      },
+      "minerl:61245": {
+        "hits": 0,
+        "nll": 2.774179220199585,
+        "rows": 1,
+        "top1": 0.0
+      },
+      "minerl:720102": {
+        "hits": 7,
+        "nll": 0.3060171220983778,
+        "rows": 7,
+        "top1": 1.0
+      },
+      "minerl:720105": {
+        "hits": 3,
+        "nll": 0.3776605079571406,
+        "rows": 3,
+        "top1": 1.0
+      },
+      "minerl:720108": {
+        "hits": 3,
+        "nll": 0.22405306498209634,
+        "rows": 3,
+        "top1": 1.0
+      },
+      "minerl:720117": {
+        "hits": 1,
+        "nll": 2.2341383397579193,
+        "rows": 2,
+        "top1": 0.5
+      }
+    },
+    "groups": {
+      "coarse_deployment/action/attack": {
+        "hits": 0,
+        "nll": 2.3147619366645813,
+        "rows": 2,
+        "top1": 0.0
+      },
+      "coarse_deployment/action/chop": {
+        "hits": 372,
+        "nll": 0.5843881524369582,
+        "rows": 388,
+        "top1": 0.9587628865979382
+      },
+      "coarse_deployment/action/dig_down": {
+        "hits": 3,
+        "nll": 2.1147966384887695,
+        "rows": 7,
+        "top1": 0.42857142857142855
+      },
+      "coarse_deployment/action/seal_above": {
+        "hits": 0,
+        "nll": 2.3662267923355103,
+        "rows": 4,
+        "top1": 0.0
+      },
+      "coarse_deployment/all": {
+        "hits": 1310,
+        "nll": 1.754343475315726,
+        "rows": 2935,
+        "top1": 0.4463373083475298
+      },
+      "coarse_deployment/goal:gathering": {
+        "hits": 378,
+        "nll": 1.6446269757968637,
+        "rows": 677,
+        "top1": 0.5583456425406204
+      },
+      "coarse_deployment/goal:gathering/action/chop": {
+        "hits": 372,
+        "nll": 0.5843881524369582,
+        "rows": 388,
+        "top1": 0.9587628865979382
+      },
+      "coarse_deployment/goal:gathering/minerl:2602": {
+        "hits": 7,
+        "nll": 0.7661372593470982,
+        "rows": 7,
+        "top1": 1.0
+      },
+      "coarse_deployment/goal:gathering/minerl:2605": {
+        "hits": 26,
+        "nll": 0.9468024363440852,
+        "rows": 31,
+        "top1": 0.8387096774193549
+      },
+      "coarse_deployment/goal:gathering/minerl:2611": {
+        "hits": 12,
+        "nll": 1.5557191625237465,
+        "rows": 20,
+        "top1": 0.6
+      },
+      "coarse_deployment/goal:gathering/minerl:2702": {
+        "hits": 10,
+        "nll": 1.1309480432953154,
+        "rows": 14,
+        "top1": 0.7142857142857143
+      },
+      "coarse_deployment/goal:gathering/minerl:3102": {
+        "hits": 59,
+        "nll": 1.887418944729876,
+        "rows": 131,
+        "top1": 0.45038167938931295
+      },
+      "coarse_deployment/goal:gathering/minerl:3112": {
+        "hits": 5,
+        "nll": 0.9585199231902758,
+        "rows": 6,
+        "top1": 0.8333333333333334
+      },
+      "coarse_deployment/goal:gathering/minerl:3122": {
+        "hits": 27,
+        "nll": 0.9655564408271741,
+        "rows": 39,
+        "top1": 0.6923076923076923
+      },
+      "coarse_deployment/goal:gathering/minerl:3132": {
+        "hits": 9,
+        "nll": 1.8360372020138636,
+        "rows": 18,
+        "top1": 0.5
+      },
+      "coarse_deployment/goal:gathering/minerl:3142": {
+        "hits": 86,
+        "nll": 0.9838103279826187,
+        "rows": 105,
+        "top1": 0.819047619047619
+      },
+      "coarse_deployment/goal:gathering/minerl:3412": {
+        "hits": 8,
+        "nll": 1.6918497959772745,
+        "rows": 15,
+        "top1": 0.5333333333333333
+      },
+      "coarse_deployment/goal:gathering/minerl:3920": {
+        "hits": 33,
+        "nll": 1.1325083963180844,
+        "rows": 38,
+        "top1": 0.868421052631579
+      },
+      "coarse_deployment/goal:gathering/minerl:3923": {
+        "hits": 9,
+        "nll": 0.2966582990354962,
+        "rows": 9,
+        "top1": 1.0
+      },
+      "coarse_deployment/goal:gathering/minerl:3951": {
+        "hits": 18,
+        "nll": 2.1191753228736476,
+        "rows": 43,
+        "top1": 0.4186046511627907
+      },
+      "coarse_deployment/goal:gathering/minerl:3953": {
+        "hits": 18,
+        "nll": 2.147382676284364,
+        "rows": 47,
+        "top1": 0.3829787234042553
+      },
+      "coarse_deployment/goal:gathering/minerl:3957": {
+        "hits": 41,
+        "nll": 1.6873207464814186,
+        "rows": 68,
+        "top1": 0.6029411764705882
+      },
+      "coarse_deployment/goal:gathering/minerl:3965": {
+        "hits": 10,
+        "nll": 2.6380254387162454,
+        "rows": 86,
+        "top1": 0.11627906976744186
+      },
+      "coarse_deployment/goal:gathering/v1_migrated": {
+        "hits": 378,
+        "nll": 1.6446269757968637,
+        "rows": 677,
+        "top1": 0.5583456425406204
+      },
+      "coarse_deployment/goal:hunting": {
+        "hits": 71,
+        "nll": 1.41773289922745,
+        "rows": 155,
+        "top1": 0.45806451612903226
+      },
+      "coarse_deployment/goal:hunting/action/attack": {
+        "hits": 0,
+        "nll": 2.3147619366645813,
+        "rows": 2,
+        "top1": 0.0
+      },
+      "coarse_deployment/goal:hunting/minerl:2605": {
+        "hits": 0,
+        "nll": 2.664882183074951,
+        "rows": 1,
+        "top1": 0.0
+      },
+      "coarse_deployment/goal:hunting/minerl:720102": {
+        "hits": 14,
+        "nll": 1.376239718071052,
+        "rows": 28,
+        "top1": 0.5
+      },
+      "coarse_deployment/goal:hunting/minerl:720105": {
+        "hits": 2,
+        "nll": 1.3064604997634888,
+        "rows": 4,
+        "top1": 0.5
+      },
+      "coarse_deployment/goal:hunting/minerl:720108": {
+        "hits": 2,
+        "nll": 1.3917230516672134,
+        "rows": 4,
+        "top1": 0.5
+      },
+      "coarse_deployment/goal:hunting/minerl:720114": {
+        "hits": 27,
+        "nll": 1.359084699835096,
+        "rows": 56,
+        "top1": 0.48214285714285715
+      },
+      "coarse_deployment/goal:hunting/minerl:720117": {
+        "hits": 2,
+        "nll": 2.059422083199024,
+        "rows": 8,
+        "top1": 0.25
+      },
+      "coarse_deployment/goal:hunting/minerl:720120": {
+        "hits": 21,
+        "nll": 1.3066829655851637,
+        "rows": 42,
+        "top1": 0.5
+      },
+      "coarse_deployment/goal:hunting/minerl:720123": {
+        "hits": 3,
+        "nll": 1.6909555395444233,
+        "rows": 12,
+        "top1": 0.25
+      },
+      "coarse_deployment/goal:hunting/v1_migrated": {
+        "hits": 0,
+        "nll": 2.664882183074951,
+        "rows": 1,
+        "top1": 0.0
+      },
+      "coarse_deployment/goal:hunting/v2_native": {
+        "hits": 71,
+        "nll": 1.4096345272544142,
+        "rows": 154,
+        "top1": 0.461038961038961
+      },
+      "coarse_deployment/goal:navigation": {
+        "hits": 299,
+        "nll": 2.45618816123963,
+        "rows": 1509,
+        "top1": 0.19814446653412857
+      },
+      "coarse_deployment/goal:navigation/minerl:2602": {
+        "hits": 6,
+        "nll": 2.394524682970608,
+        "rows": 34,
+        "top1": 0.17647058823529413
+      },
+      "coarse_deployment/goal:navigation/minerl:2605": {
+        "hits": 26,
+        "nll": 2.1535027162815497,
+        "rows": 123,
+        "top1": 0.21138211382113822
+      },
+      "coarse_deployment/goal:navigation/minerl:2611": {
+        "hits": 16,
+        "nll": 2.3846458642463375,
+        "rows": 123,
+        "top1": 0.13008130081300814
+      },
+      "coarse_deployment/goal:navigation/minerl:3102": {
+        "hits": 20,
+        "nll": 2.4745389883776747,
+        "rows": 83,
+        "top1": 0.24096385542168675
+      },
+      "coarse_deployment/goal:navigation/minerl:3112": {
+        "hits": 2,
+        "nll": 3.326449373127085,
+        "rows": 113,
+        "top1": 0.017699115044247787
+      },
+      "coarse_deployment/goal:navigation/minerl:3122": {
+        "hits": 32,
+        "nll": 2.516394542935102,
+        "rows": 184,
+        "top1": 0.17391304347826086
+      },
+      "coarse_deployment/goal:navigation/minerl:3132": {
+        "hits": 4,
+        "nll": 2.2292056580384574,
+        "rows": 24,
+        "top1": 0.16666666666666666
+      },
+      "coarse_deployment/goal:navigation/minerl:3142": {
+        "hits": 166,
+        "nll": 2.4150574099360487,
+        "rows": 762,
+        "top1": 0.2178477690288714
+      },
+      "coarse_deployment/goal:navigation/minerl:3412": {
+        "hits": 1,
+        "nll": 1.4351524710655212,
+        "rows": 2,
+        "top1": 0.5
+      },
+      "coarse_deployment/goal:navigation/minerl:3920": {
+        "hits": 4,
+        "nll": 2.4056238919496535,
+        "rows": 20,
+        "top1": 0.2
+      },
+      "coarse_deployment/goal:navigation/minerl:3923": {
+        "hits": 1,
+        "nll": 2.884994796344212,
+        "rows": 7,
+        "top1": 0.14285714285714285
+      },
+      "coarse_deployment/goal:navigation/minerl:3965": {
+        "hits": 1,
+        "nll": 1.701386198401451,
+        "rows": 4,
+        "top1": 0.25
+      },
+      "coarse_deployment/goal:navigation/minerl:61245": {
+        "hits": 3,
+        "nll": 3.0949825470646224,
+        "rows": 12,
+        "top1": 0.25
+      },
+      "coarse_deployment/goal:navigation/minerl:720102": {
+        "hits": 3,
+        "nll": 1.0474755764007568,
+        "rows": 3,
+        "top1": 1.0
+      },
+      "coarse_deployment/goal:navigation/minerl:720114": {
+        "hits": 7,
+        "nll": 0.5572131318705422,
+        "rows": 7,
+        "top1": 1.0
+      },
+      "coarse_deployment/goal:navigation/minerl:720120": {
+        "hits": 5,
+        "nll": 0.7539186726013819,
+        "rows": 6,
+        "top1": 0.8333333333333334
+      },
+      "coarse_deployment/goal:navigation/minerl:720123": {
+        "hits": 2,
+        "nll": 1.0127575099468231,
+        "rows": 2,
+        "top1": 1.0
+      },
+      "coarse_deployment/goal:navigation/v1_migrated": {
+        "hits": 282,
+        "nll": 2.4767243391031553,
+        "rows": 1491,
+        "top1": 0.1891348088531187
+      },
+      "coarse_deployment/goal:navigation/v2_native": {
+        "hits": 17,
+        "nll": 0.755108094877667,
+        "rows": 18,
+        "top1": 0.9444444444444444
+      },
+      "coarse_deployment/goal:shelter": {
+        "hits": 562,
+        "nll": 0.18425774873118309,
+        "rows": 594,
+        "top1": 0.9461279461279462
+      },
+      "coarse_deployment/goal:shelter/action/dig_down": {
+        "hits": 3,
+        "nll": 2.1147966384887695,
+        "rows": 7,
+        "top1": 0.42857142857142855
+      },
+      "coarse_deployment/goal:shelter/action/seal_above": {
+        "hits": 0,
+        "nll": 2.3662267923355103,
+        "rows": 4,
+        "top1": 0.0
+      },
+      "coarse_deployment/goal:shelter/minerl:3102": {
+        "hits": 282,
+        "nll": 0.09623799775324272,
+        "rows": 289,
+        "top1": 0.9757785467128027
+      },
+      "coarse_deployment/goal:shelter/minerl:3142": {
+        "hits": 280,
+        "nll": 0.26766007014962495,
+        "rows": 305,
+        "top1": 0.9180327868852459
+      },
+      "coarse_deployment/goal:shelter/v1_migrated": {
+        "hits": 562,
+        "nll": 0.18425774873118309,
+        "rows": 594,
+        "top1": 0.9461279461279462
+      },
+      "coarse_deployment/v1_migrated": {
+        "hits": 1222,
+        "nll": 1.7800660286451968,
+        "rows": 2763,
+        "top1": 0.4422728917842924
+      },
+      "coarse_deployment/v2_native": {
+        "hits": 88,
+        "nll": 1.3411375750289407,
+        "rows": 172,
+        "top1": 0.5116279069767442
+      },
+      "fine_original/action/attack": {
+        "hits": 2,
+        "nll": 1.1959440410137177,
+        "rows": 4,
+        "top1": 0.5
+      },
+      "fine_original/action/chop": {
+        "hits": 382,
+        "nll": 0.34476057575420316,
+        "rows": 388,
+        "top1": 0.9845360824742269
+      },
+      "fine_original/action/craft_pickaxe": {
+        "hits": 0,
+        "nll": 1.2591851438794817,
+        "rows": 7,
+        "top1": 0.0
+      },
+      "fine_original/action/craft_planks": {
+        "hits": 48,
+        "nll": 0.49438599580708814,
+        "rows": 49,
+        "top1": 0.9795918367346939
+      },
+      "fine_original/action/craft_stick": {
+        "hits": 6,
+        "nll": 1.3218468762934208,
+        "rows": 16,
+        "top1": 0.375
+      },
+      "fine_original/action/craft_sword": {
+        "hits": 12,
+        "nll": 0.6769553845127424,
+        "rows": 12,
+        "top1": 1.0
+      },
+      "fine_original/action/craft_table": {
+        "hits": 7,
+        "nll": 1.342382587492466,
+        "rows": 16,
+        "top1": 0.4375
+      },
+      "fine_original/action/craft_torch": {
+        "hits": 1,
+        "nll": 0.19441193342208862,
+        "rows": 1,
+        "top1": 1.0
+      },
+      "fine_original/action/dig_down": {
+        "hits": 0,
+        "nll": 3.1104932171957835,
+        "rows": 7,
+        "top1": 0.0
+      },
+      "fine_original/action/eat": {
+        "hits": 12,
+        "nll": 0.3653704983492692,
+        "rows": 12,
+        "top1": 1.0
+      },
+      "fine_original/action/equip_meat": {
+        "hits": 14,
+        "nll": 0.586635481317838,
+        "rows": 15,
+        "top1": 0.9333333333333333
+      },
+      "fine_original/action/place_table": {
+        "hits": 32,
+        "nll": 0.22300093120429665,
+        "rows": 32,
+        "top1": 1.0
+      },
+      "fine_original/action/place_torch": {
+        "hits": 1,
+        "nll": 0.1979314684867859,
+        "rows": 1,
+        "top1": 1.0
+      },
+      "fine_original/action/seal_above": {
+        "hits": 0,
+        "nll": 3.372596800327301,
+        "rows": 4,
+        "top1": 0.0
+      },
+      "fine_original/all": {
+        "hits": 3024,
+        "nll": 1.3954094595852644,
+        "rows": 5454,
+        "top1": 0.5544554455445545
+      },
+      "fine_original/combat/engage": {
+        "hits": 1,
+        "nll": 3.2573071888514926,
+        "rows": 7,
+        "top1": 0.14285714285714285
+      },
+      "fine_original/combat/engage/action/attack": {
+        "hits": 1,
+        "nll": 1.1535894870758057,
+        "rows": 2,
+        "top1": 0.5
+      },
+      "fine_original/combat/engage/minerl:61241": {
+        "hits": 1,
+        "nll": 3.2573071888514926,
+        "rows": 7,
+        "top1": 0.14285714285714285
+      },
+      "fine_original/combat/engage/v1_migrated": {
+        "hits": 1,
+        "nll": 3.2573071888514926,
+        "rows": 7,
+        "top1": 0.14285714285714285
+      },
+      "fine_original/combat/retreat": {
+        "hits": 1,
+        "nll": 2.1399617195129395,
+        "rows": 7,
+        "top1": 0.14285714285714285
+      },
+      "fine_original/combat/retreat/minerl:61247": {
+        "hits": 1,
+        "nll": 2.1399617195129395,
+        "rows": 7,
+        "top1": 0.14285714285714285
+      },
+      "fine_original/combat/retreat/v1_migrated": {
+        "hits": 1,
+        "nll": 2.1399617195129395,
+        "rows": 7,
+        "top1": 0.14285714285714285
+      },
+      "fine_original/crafting/make_supplies": {
+        "hits": 2,
+        "nll": 0.19617170095443726,
+        "rows": 2,
+        "top1": 1.0
+      },
+      "fine_original/crafting/make_supplies/action/craft_torch": {
+        "hits": 1,
+        "nll": 0.19441193342208862,
+        "rows": 1,
+        "top1": 1.0
+      },
+      "fine_original/crafting/make_supplies/action/place_torch": {
+        "hits": 1,
+        "nll": 0.1979314684867859,
+        "rows": 1,
+        "top1": 1.0
+      },
+      "fine_original/crafting/make_supplies/minerl:3122": {
+        "hits": 2,
+        "nll": 0.19617170095443726,
+        "rows": 2,
+        "top1": 1.0
+      },
+      "fine_original/crafting/make_supplies/v1_migrated": {
+        "hits": 2,
+        "nll": 0.19617170095443726,
+        "rows": 2,
+        "top1": 1.0
+      },
+      "fine_original/crafting/make_table": {
+        "hits": 7,
+        "nll": 1.342382587492466,
+        "rows": 16,
+        "top1": 0.4375
+      },
+      "fine_original/crafting/make_table/action/craft_table": {
+        "hits": 7,
+        "nll": 1.342382587492466,
+        "rows": 16,
+        "top1": 0.4375
+      },
+      "fine_original/crafting/make_table/minerl:2602": {
+        "hits": 1,
+        "nll": 0.9331154823303223,
+        "rows": 1,
+        "top1": 1.0
+      },
+      "fine_original/crafting/make_table/minerl:2605": {
+        "hits": 1,
+        "nll": 1.248810589313507,
+        "rows": 2,
+        "top1": 0.5
+      },
+      "fine_original/crafting/make_table/minerl:2611": {
+        "hits": 1,
+        "nll": 0.6809794306755066,
+        "rows": 1,
+        "top1": 1.0
+      },
+      "fine_original/crafting/make_table/minerl:3102": {
+        "hits": 1,
+        "nll": 1.2767775654792786,
+        "rows": 4,
+        "top1": 0.25
+      },
+      "fine_original/crafting/make_table/minerl:3122": {
+        "hits": 0,
+        "nll": 2.2795677185058594,
+        "rows": 1,
+        "top1": 0.0
+      },
+      "fine_original/crafting/make_table/minerl:3132": {
+        "hits": 1,
+        "nll": 0.7828104496002197,
+        "rows": 1,
+        "top1": 1.0
+      },
+      "fine_original/crafting/make_table/minerl:3142": {
+        "hits": 0,
+        "nll": 1.170965313911438,
+        "rows": 1,
+        "top1": 0.0
+      },
+      "fine_original/crafting/make_table/minerl:3412": {
+        "hits": 0,
+        "nll": 1.976590871810913,
+        "rows": 1,
+        "top1": 0.0
+      },
+      "fine_original/crafting/make_table/minerl:3920": {
+        "hits": 0,
+        "nll": 2.891036033630371,
+        "rows": 1,
+        "top1": 0.0
+      },
+      "fine_original/crafting/make_table/minerl:3951": {
+        "hits": 1,
+        "nll": 1.1013925075531006,
+        "rows": 1,
+        "top1": 1.0
+      },
+      "fine_original/crafting/make_table/minerl:3953": {
+        "hits": 1,
+        "nll": 0.648328959941864,
+        "rows": 1,
+        "top1": 1.0
+      },
+      "fine_original/crafting/make_table/minerl:3957": {
+        "hits": 0,
+        "nll": 1.4086031913757324,
+        "rows": 1,
+        "top1": 0.0
+      },
+      "fine_original/crafting/make_table/v1_migrated": {
+        "hits": 7,
+        "nll": 1.342382587492466,
+        "rows": 16,
+        "top1": 0.4375
+      },
+      "fine_original/crafting/make_tools": {
+        "hits": 12,
+        "nll": 0.8914610853320674,
+        "rows": 19,
+        "top1": 0.631578947368421
+      },
+      "fine_original/crafting/make_tools/action/craft_pickaxe": {
+        "hits": 0,
+        "nll": 1.2591851438794817,
+        "rows": 7,
+        "top1": 0.0
+      },
+      "fine_original/crafting/make_tools/action/craft_sword": {
+        "hits": 12,
+        "nll": 0.6769553845127424,
+        "rows": 12,
+        "top1": 1.0
+      },
+      "fine_original/crafting/make_tools/minerl:2602": {
+        "hits": 1,
+        "nll": 1.135783165693283,
+        "rows": 2,
+        "top1": 0.5
+      },
+      "fine_original/crafting/make_tools/minerl:2605": {
+        "hits": 2,
+        "nll": 0.9031257828076681,
+        "rows": 3,
+        "top1": 0.6666666666666666
+      },
+      "fine_original/crafting/make_tools/minerl:2611": {
+        "hits": 1,
+        "nll": 0.2635872960090637,
+        "rows": 1,
+        "top1": 1.0
+      },
+      "fine_original/crafting/make_tools/minerl:3102": {
+        "hits": 3,
+        "nll": 0.8120777159929276,
+        "rows": 4,
+        "top1": 0.75
+      },
+      "fine_original/crafting/make_tools/minerl:3122": {
+        "hits": 1,
+        "nll": 0.9237266480922699,
+        "rows": 2,
+        "top1": 0.5
+      },
+      "fine_original/crafting/make_tools/minerl:3132": {
+        "hits": 1,
+        "nll": 1.1322596967220306,
+        "rows": 2,
+        "top1": 0.5
+      },
+      "fine_original/crafting/make_tools/minerl:3142": {
+        "hits": 1,
+        "nll": 0.9486900866031647,
+        "rows": 2,
+        "top1": 0.5
+      },
+      "fine_original/crafting/make_tools/minerl:3412": {
+        "hits": 1,
+        "nll": 0.5073233842849731,
+        "rows": 1,
+        "top1": 1.0
+      },
+      "fine_original/crafting/make_tools/minerl:3920": {
+        "hits": 1,
+        "nll": 0.9641212671995163,
+        "rows": 2,
+        "top1": 0.5
+      },
+      "fine_original/crafting/make_tools/v1_migrated": {
+        "hits": 12,
+        "nll": 0.8914610853320674,
+        "rows": 19,
+        "top1": 0.631578947368421
+      },
+      "fine_original/crafting/place_table": {
+        "hits": 32,
+        "nll": 0.22300093120429665,
+        "rows": 32,
+        "top1": 1.0
+      },
+      "fine_original/crafting/place_table/action/place_table": {
+        "hits": 32,
+        "nll": 0.22300093120429665,
+        "rows": 32,
+        "top1": 1.0
+      },
+      "fine_original/crafting/place_table/minerl:2602": {
+        "hits": 1,
+        "nll": 0.17048124969005585,
+        "rows": 1,
+        "top1": 1.0
+      },
+      "fine_original/crafting/place_table/minerl:2605": {
+        "hits": 4,
+        "nll": 0.34003637358546257,
+        "rows": 4,
+        "top1": 1.0
+      },
+      "fine_original/crafting/place_table/minerl:2611": {
+        "hits": 1,
+        "nll": 0.13139940798282623,
+        "rows": 1,
+        "top1": 1.0
+      },
+      "fine_original/crafting/place_table/minerl:3102": {
+        "hits": 18,
+        "nll": 0.15000769537356165,
+        "rows": 18,
+        "top1": 1.0
+      },
+      "fine_original/crafting/place_table/minerl:3122": {
+        "hits": 1,
+        "nll": 0.40462902188301086,
+        "rows": 1,
+        "top1": 1.0
+      },
+      "fine_original/crafting/place_table/minerl:3132": {
+        "hits": 1,
+        "nll": 0.047049056738615036,
+        "rows": 1,
+        "top1": 1.0
+      },
+      "fine_original/crafting/place_table/minerl:3142": {
+        "hits": 1,
+        "nll": 0.29921332001686096,
+        "rows": 1,
+        "top1": 1.0
+      },
+      "fine_original/crafting/place_table/minerl:3412": {
+        "hits": 1,
+        "nll": 0.26309481263160706,
+        "rows": 1,
+        "top1": 1.0
+      },
+      "fine_original/crafting/place_table/minerl:3920": {
+        "hits": 1,
+        "nll": 0.6383243799209595,
+        "rows": 1,
+        "top1": 1.0
+      },
+      "fine_original/crafting/place_table/minerl:3951": {
+        "hits": 1,
+        "nll": 0.3125433623790741,
+        "rows": 1,
+        "top1": 1.0
+      },
+      "fine_original/crafting/place_table/minerl:3953": {
+        "hits": 1,
+        "nll": 0.09186084568500519,
+        "rows": 1,
+        "top1": 1.0
+      },
+      "fine_original/crafting/place_table/minerl:3957": {
+        "hits": 1,
+        "nll": 0.7171503305435181,
+        "rows": 1,
+        "top1": 1.0
+      },
+      "fine_original/crafting/place_table/v1_migrated": {
+        "hits": 32,
+        "nll": 0.22300093120429665,
+        "rows": 32,
+        "top1": 1.0
+      },
+      "fine_original/crafting/process_materials": {
+        "hits": 54,
+        "nll": 0.698068674080647,
+        "rows": 65,
+        "top1": 0.8307692307692308
+      },
+      "fine_original/crafting/process_materials/action/craft_planks": {
+        "hits": 48,
+        "nll": 0.49438599580708814,
+        "rows": 49,
+        "top1": 0.9795918367346939
+      },
+      "fine_original/crafting/process_materials/action/craft_stick": {
+        "hits": 6,
+        "nll": 1.3218468762934208,
+        "rows": 16,
+        "top1": 0.375
+      },
+      "fine_original/crafting/process_materials/minerl:2602": {
+        "hits": 4,
+        "nll": 0.30403591971844435,
+        "rows": 4,
+        "top1": 1.0
+      },
+      "fine_original/crafting/process_materials/minerl:2605": {
+        "hits": 7,
+        "nll": 0.5093786641955376,
+        "rows": 8,
+        "top1": 0.875
+      },
+      "fine_original/crafting/process_materials/minerl:2611": {
+        "hits": 3,
+        "nll": 0.3193103422721227,
+        "rows": 3,
+        "top1": 1.0
+      },
+      "fine_original/crafting/process_materials/minerl:3102": {
+        "hits": 14,
+        "nll": 0.5833088513463736,
+        "rows": 16,
+        "top1": 0.875
+      },
+      "fine_original/crafting/process_materials/minerl:3122": {
+        "hits": 4,
+        "nll": 1.0615784525871277,
+        "rows": 5,
+        "top1": 0.8
+      },
+      "fine_original/crafting/process_materials/minerl:3132": {
+        "hits": 4,
+        "nll": 0.22243129275739193,
+        "rows": 4,
+        "top1": 1.0
+      },
+      "fine_original/crafting/process_materials/minerl:3142": {
+        "hits": 3,
+        "nll": 1.1975114047527313,
+        "rows": 5,
+        "top1": 0.6
+      },
+      "fine_original/crafting/process_materials/minerl:3412": {
+        "hits": 3,
+        "nll": 0.6873067021369934,
+        "rows": 4,
+        "top1": 0.75
+      },
+      "fine_original/crafting/process_materials/minerl:3920": {
+        "hits": 3,
+        "nll": 1.1676837652921677,
+        "rows": 4,
+        "top1": 0.75
+      },
+      "fine_original/crafting/process_materials/minerl:3951": {
+        "hits": 3,
+        "nll": 0.7270935960114002,
+        "rows": 4,
+        "top1": 0.75
+      },
+      "fine_original/crafting/process_materials/minerl:3953": {
+        "hits": 3,
+        "nll": 0.6317585073411465,
+        "rows": 4,
+        "top1": 0.75
+      },
+      "fine_original/crafting/process_materials/minerl:3957": {
+        "hits": 3,
+        "nll": 1.1879683583974838,
+        "rows": 4,
+        "top1": 0.75
+      },
+      "fine_original/crafting/process_materials/v1_migrated": {
+        "hits": 54,
+        "nll": 0.698068674080647,
+        "rows": 65,
+        "top1": 0.8307692307692308
+      },
+      "fine_original/crafting/return_table": {
+        "hits": 4,
+        "nll": 2.588627651333809,
+        "rows": 24,
+        "top1": 0.16666666666666666
+      },
+      "fine_original/crafting/return_table/minerl:2602": {
+        "hits": 0,
+        "nll": 3.2821133613586424,
+        "rows": 5,
+        "top1": 0.0
+      },
+      "fine_original/crafting/return_table/minerl:2605": {
+        "hits": 4,
+        "nll": 2.1055433324405124,
+        "rows": 14,
+        "top1": 0.2857142857142857
+      },
+      "fine_original/crafting/return_table/minerl:3132": {
+        "hits": 0,
+        "nll": 3.247778034210205,
+        "rows": 5,
+        "top1": 0.0
+      },
+      "fine_original/crafting/return_table/v1_migrated": {
+        "hits": 4,
+        "nll": 2.588627651333809,
+        "rows": 24,
+        "top1": 0.16666666666666666
+      },
+      "fine_original/food/consume": {
+        "hits": 12,
+        "nll": 0.3653704983492692,
+        "rows": 12,
+        "top1": 1.0
+      },
+      "fine_original/food/consume/action/eat": {
+        "hits": 12,
+        "nll": 0.3653704983492692,
+        "rows": 12,
+        "top1": 1.0
+      },
+      "fine_original/food/consume/minerl:2611": {
+        "hits": 1,
+        "nll": 0.5706719756126404,
+        "rows": 1,
+        "top1": 1.0
+      },
+      "fine_original/food/consume/minerl:3102": {
+        "hits": 1,
+        "nll": 0.7479132413864136,
+        "rows": 1,
+        "top1": 1.0
+      },
+      "fine_original/food/consume/minerl:3412": {
+        "hits": 1,
+        "nll": 0.7929820418357849,
+        "rows": 1,
+        "top1": 1.0
+      },
+      "fine_original/food/consume/minerl:720102": {
+        "hits": 4,
+        "nll": 0.26612915098667145,
+        "rows": 4,
+        "top1": 1.0
+      },
+      "fine_original/food/consume/minerl:720105": {
+        "hits": 2,
+        "nll": 0.16288452595472336,
+        "rows": 2,
+        "top1": 1.0
+      },
+      "fine_original/food/consume/minerl:720108": {
+        "hits": 2,
+        "nll": 0.12766550481319427,
+        "rows": 2,
+        "top1": 1.0
+      },
+      "fine_original/food/consume/minerl:720117": {
+        "hits": 1,
+        "nll": 0.6272620558738708,
+        "rows": 1,
+        "top1": 1.0
+      },
+      "fine_original/food/consume/v1_migrated": {
+        "hits": 3,
+        "nll": 0.7038557529449463,
+        "rows": 3,
+        "top1": 1.0
+      },
+      "fine_original/food/consume/v2_native": {
+        "hits": 9,
+        "nll": 0.2525420801507102,
+        "rows": 9,
+        "top1": 1.0
+      },
+      "fine_original/food/equip": {
+        "hits": 14,
+        "nll": 0.586635481317838,
+        "rows": 15,
+        "top1": 0.9333333333333333
+      },
+      "fine_original/food/equip/action/equip_meat": {
+        "hits": 14,
+        "nll": 0.586635481317838,
+        "rows": 15,
+        "top1": 0.9333333333333333
+      },
+      "fine_original/food/equip/minerl:2611": {
+        "hits": 1,
+        "nll": 0.30852681398391724,
+        "rows": 1,
+        "top1": 1.0
+      },
+      "fine_original/food/equip/minerl:3102": {
+        "hits": 4,
+        "nll": 0.24811283871531487,
+        "rows": 4,
+        "top1": 1.0
+      },
+      "fine_original/food/equip/minerl:3342": {
+        "hits": 1,
+        "nll": 0.4261033833026886,
+        "rows": 1,
+        "top1": 1.0
+      },
+      "fine_original/food/equip/minerl:3412": {
+        "hits": 3,
+        "nll": 0.3099307119846344,
+        "rows": 3,
+        "top1": 1.0
+      },
+      "fine_original/food/equip/minerl:720102": {
+        "hits": 3,
+        "nll": 0.3592010835806529,
+        "rows": 3,
+        "top1": 1.0
+      },
+      "fine_original/food/equip/minerl:720105": {
+        "hits": 1,
+        "nll": 0.8072124719619751,
+        "rows": 1,
+        "top1": 1.0
+      },
+      "fine_original/food/equip/minerl:720108": {
+        "hits": 1,
+        "nll": 0.4168281853199005,
+        "rows": 1,
+        "top1": 1.0
+      },
+      "fine_original/food/equip/minerl:720117": {
+        "hits": 0,
+        "nll": 3.8410146236419678,
+        "rows": 1,
+        "top1": 0.0
+      },
+      "fine_original/food/equip/v1_migrated": {
+        "hits": 9,
+        "nll": 0.2952081875668632,
+        "rows": 9,
+        "top1": 1.0
+      },
+      "fine_original/food/equip/v2_native": {
+        "hits": 5,
+        "nll": 1.0237764219443004,
+        "rows": 6,
+        "top1": 0.8333333333333334
+      },
+      "fine_original/food/prepare": {
+        "hits": 317,
+        "nll": 2.001651249875079,
+        "rows": 910,
+        "top1": 0.34835164835164834
+      },
+      "fine_original/food/prepare/minerl:2611": {
+        "hits": 112,
+        "nll": 1.9250302956938374,
+        "rows": 323,
+        "top1": 0.34674922600619196
+      },
+      "fine_original/food/prepare/minerl:3102": {
+        "hits": 108,
+        "nll": 2.1559178643226624,
+        "rows": 375,
+        "top1": 0.288
+      },
+      "fine_original/food/prepare/minerl:3412": {
+        "hits": 97,
+        "nll": 1.8455125130010102,
+        "rows": 212,
+        "top1": 0.45754716981132076
+      },
+      "fine_original/food/prepare/v1_migrated": {
+        "hits": 317,
+        "nll": 2.001651249875079,
+        "rows": 910,
+        "top1": 0.34835164835164834
+      },
+      "fine_original/gathering/harvest": {
+        "hits": 382,
+        "nll": 0.34476057575420316,
+        "rows": 388,
+        "top1": 0.9845360824742269
+      },
+      "fine_original/gathering/harvest/action/chop": {
+        "hits": 382,
+        "nll": 0.34476057575420316,
+        "rows": 388,
+        "top1": 0.9845360824742269
+      },
+      "fine_original/gathering/harvest/minerl:2602": {
+        "hits": 7,
+        "nll": 0.3762125021645001,
+        "rows": 7,
+        "top1": 1.0
+      },
+      "fine_original/gathering/harvest/minerl:2605": {
+        "hits": 25,
+        "nll": 0.40696399179952486,
+        "rows": 28,
+        "top1": 0.8928571428571429
+      },
+      "fine_original/gathering/harvest/minerl:2611": {
+        "hits": 12,
+        "nll": 0.28650959705313045,
+        "rows": 12,
+        "top1": 1.0
+      },
+      "fine_original/gathering/harvest/minerl:2702": {
+        "hits": 14,
+        "nll": 0.644947846020971,
+        "rows": 14,
+        "top1": 1.0
+      },
+      "fine_original/gathering/harvest/minerl:3102": {
+        "hits": 57,
+        "nll": 0.27219098684345855,
+        "rows": 58,
+        "top1": 0.9827586206896551
+      },
+      "fine_original/gathering/harvest/minerl:3112": {
+        "hits": 6,
+        "nll": 0.5647421851754189,
+        "rows": 6,
+        "top1": 1.0
+      },
+      "fine_original/gathering/harvest/minerl:3122": {
+        "hits": 32,
+        "nll": 0.2618193083908409,
+        "rows": 32,
+        "top1": 1.0
+      },
+      "fine_original/gathering/harvest/minerl:3132": {
+        "hits": 9,
+        "nll": 0.34181035061677295,
+        "rows": 9,
+        "top1": 1.0
+      },
+      "fine_original/gathering/harvest/minerl:3142": {
+        "hits": 85,
+        "nll": 0.3068524914425473,
+        "rows": 86,
+        "top1": 0.9883720930232558
+      },
+      "fine_original/gathering/harvest/minerl:3412": {
+        "hits": 8,
+        "nll": 0.4333236124366522,
+        "rows": 8,
+        "top1": 1.0
+      },
+      "fine_original/gathering/harvest/minerl:3920": {
+        "hits": 32,
+        "nll": 0.5106827360577881,
+        "rows": 32,
+        "top1": 1.0
+      },
+      "fine_original/gathering/harvest/minerl:3923": {
+        "hits": 9,
+        "nll": 0.25983746018674636,
+        "rows": 9,
+        "top1": 1.0
+      },
+      "fine_original/gathering/harvest/minerl:3951": {
+        "hits": 18,
+        "nll": 0.22734056992663276,
+        "rows": 18,
+        "top1": 1.0
+      },
+      "fine_original/gathering/harvest/minerl:3953": {
+        "hits": 18,
+        "nll": 0.26264597475528717,
+        "rows": 18,
+        "top1": 1.0
+      },
+      "fine_original/gathering/harvest/minerl:3957": {
+        "hits": 41,
+        "nll": 0.32553941847347634,
+        "rows": 41,
+        "top1": 1.0
+      },
+      "fine_original/gathering/harvest/minerl:3965": {
+        "hits": 9,
+        "nll": 0.5938035905361175,
+        "rows": 10,
+        "top1": 0.9
+      },
+      "fine_original/gathering/harvest/v1_migrated": {
+        "hits": 382,
+        "nll": 0.34476057575420316,
+        "rows": 388,
+        "top1": 0.9845360824742269
+      },
+      "fine_original/gathering/pickup": {
+        "hits": 0,
+        "nll": 2.9738329848935527,
+        "rows": 155,
+        "top1": 0.0
+      },
+      "fine_original/gathering/pickup/minerl:3951": {
+        "hits": 0,
+        "nll": 3.3613845472750454,
+        "rows": 23,
+        "top1": 0.0
+      },
+      "fine_original/gathering/pickup/minerl:3953": {
+        "hits": 0,
+        "nll": 3.0876964618419778,
+        "rows": 29,
+        "top1": 0.0
+      },
+      "fine_original/gathering/pickup/minerl:3957": {
+        "hits": 0,
+        "nll": 3.2394890785217285,
+        "rows": 27,
+        "top1": 0.0
+      },
+      "fine_original/gathering/pickup/minerl:3965": {
+        "hits": 0,
+        "nll": 2.718721915232508,
+        "rows": 76,
+        "top1": 0.0
+      },
+      "fine_original/gathering/pickup/v1_migrated": {
+        "hits": 0,
+        "nll": 2.9738329848935527,
+        "rows": 155,
+        "top1": 0.0
+      },
+      "fine_original/hunting/find": {
+        "hits": 70,
+        "nll": 1.2002602434158325,
+        "rows": 150,
+        "top1": 0.4666666666666667
+      },
+      "fine_original/hunting/find/minerl:720102": {
+        "hits": 14,
+        "nll": 1.1731628445642335,
+        "rows": 28,
+        "top1": 0.5
+      },
+      "fine_original/hunting/find/minerl:720105": {
+        "hits": 2,
+        "nll": 1.128760151565075,
+        "rows": 4,
+        "top1": 0.5
+      },
+      "fine_original/hunting/find/minerl:720108": {
+        "hits": 2,
+        "nll": 1.1853209137916565,
+        "rows": 4,
+        "top1": 0.5
+      },
+      "fine_original/hunting/find/minerl:720114": {
+        "hits": 28,
+        "nll": 1.1628883981278963,
+        "rows": 56,
+        "top1": 0.5
+      },
+      "fine_original/hunting/find/minerl:720117": {
+        "hits": 2,
+        "nll": 1.0708862245082855,
+        "rows": 4,
+        "top1": 0.5
+      },
+      "fine_original/hunting/find/minerl:720120": {
+        "hits": 19,
+        "nll": 1.1950458642982302,
+        "rows": 42,
+        "top1": 0.4523809523809524
+      },
+      "fine_original/hunting/find/minerl:720123": {
+        "hits": 3,
+        "nll": 1.528077592452367,
+        "rows": 12,
+        "top1": 0.25
+      },
+      "fine_original/hunting/find/v2_native": {
+        "hits": 70,
+        "nll": 1.2002602434158325,
+        "rows": 150,
+        "top1": 0.4666666666666667
+      },
+      "fine_original/hunting/pickup": {
+        "hits": 0,
+        "nll": 3.061464786529541,
+        "rows": 2,
+        "top1": 0.0
+      },
+      "fine_original/hunting/pickup/minerl:720117": {
+        "hits": 0,
+        "nll": 3.061464786529541,
+        "rows": 2,
+        "top1": 0.0
+      },
+      "fine_original/hunting/pickup/v2_native": {
+        "hits": 0,
+        "nll": 3.061464786529541,
+        "rows": 2,
+        "top1": 0.0
+      },
+      "fine_original/hunting/strike": {
+        "hits": 1,
+        "nll": 1.2382985949516296,
+        "rows": 2,
+        "top1": 0.5
+      },
+      "fine_original/hunting/strike/action/attack": {
+        "hits": 1,
+        "nll": 1.2382985949516296,
+        "rows": 2,
+        "top1": 0.5
+      },
+      "fine_original/hunting/strike/minerl:2605": {
+        "hits": 0,
+        "nll": 1.4254969358444214,
+        "rows": 1,
+        "top1": 0.0
+      },
+      "fine_original/hunting/strike/minerl:720117": {
+        "hits": 1,
+        "nll": 1.051100254058838,
+        "rows": 1,
+        "top1": 1.0
+      },
+      "fine_original/hunting/strike/v1_migrated": {
+        "hits": 0,
+        "nll": 1.4254969358444214,
+        "rows": 1,
+        "top1": 0.0
+      },
+      "fine_original/hunting/strike/v2_native": {
+        "hits": 1,
+        "nll": 1.051100254058838,
+        "rows": 1,
+        "top1": 1.0
+      },
+      "fine_original/hunting/track": {
+        "hits": 0,
+        "nll": 2.5742359161376953,
+        "rows": 1,
+        "top1": 0.0
+      },
+      "fine_original/hunting/track/minerl:720117": {
+        "hits": 0,
+        "nll": 2.5742359161376953,
+        "rows": 1,
+        "top1": 0.0
+      },
+      "fine_original/hunting/track/v2_native": {
+        "hits": 0,
+        "nll": 2.5742359161376953,
+        "rows": 1,
+        "top1": 0.0
+      },
+      "fine_original/navigation/approach": {
+        "hits": 197,
+        "nll": 2.619910722897743,
+        "rows": 1506,
+        "top1": 0.13081009296148738
+      },
+      "fine_original/navigation/approach/minerl:2602": {
+        "hits": 2,
+        "nll": 2.443774707177106,
+        "rows": 34,
+        "top1": 0.058823529411764705
+      },
+      "fine_original/navigation/approach/minerl:2605": {
+        "hits": 24,
+        "nll": 2.4287494333490494,
+        "rows": 126,
+        "top1": 0.19047619047619047
+      },
+      "fine_original/navigation/approach/minerl:2611": {
+        "hits": 17,
+        "nll": 2.371447039227332,
+        "rows": 124,
+        "top1": 0.13709677419354838
+      },
+      "fine_original/navigation/approach/minerl:3102": {
+        "hits": 22,
+        "nll": 2.490065242999639,
+        "rows": 156,
+        "top1": 0.14102564102564102
+      },
+      "fine_original/navigation/approach/minerl:3112": {
+        "hits": 1,
+        "nll": 2.627848826921903,
+        "rows": 13,
+        "top1": 0.07692307692307693
+      },
+      "fine_original/navigation/approach/minerl:3122": {
+        "hits": 5,
+        "nll": 2.809237835294913,
+        "rows": 191,
+        "top1": 0.02617801047120419
+      },
+      "fine_original/navigation/approach/minerl:3132": {
+        "hits": 5,
+        "nll": 2.4066548347473145,
+        "rows": 33,
+        "top1": 0.15151515151515152
+      },
+      "fine_original/navigation/approach/minerl:3142": {
+        "hits": 112,
+        "nll": 2.7012959138112245,
+        "rows": 781,
+        "top1": 0.14340588988476313
+      },
+      "fine_original/navigation/approach/minerl:3412": {
+        "hits": 2,
+        "nll": 2.3465550210740833,
+        "rows": 9,
+        "top1": 0.2222222222222222
+      },
+      "fine_original/navigation/approach/minerl:3920": {
+        "hits": 3,
+        "nll": 2.401479345101577,
+        "rows": 26,
+        "top1": 0.11538461538461539
+      },
+      "fine_original/navigation/approach/minerl:3923": {
+        "hits": 0,
+        "nll": 2.8658488477979387,
+        "rows": 7,
+        "top1": 0.0
+      },
+      "fine_original/navigation/approach/minerl:3951": {
+        "hits": 1,
+        "nll": 1.560088038444519,
+        "rows": 2,
+        "top1": 0.5
+      },
+      "fine_original/navigation/approach/minerl:3965": {
+        "hits": 3,
+        "nll": 1.8421033918857574,
+        "rows": 4,
+        "top1": 0.75
+      },
+      "fine_original/navigation/approach/v1_migrated": {
+        "hits": 197,
+        "nll": 2.619910722897743,
+        "rows": 1506,
+        "top1": 0.13081009296148738
+      },
+      "fine_original/navigation/search": {
+        "hits": 22,
+        "nll": 3.3449301695736655,
+        "rows": 137,
+        "top1": 0.16058394160583941
+      },
+      "fine_original/navigation/search/minerl:2611": {
+        "hits": 0,
+        "nll": 2.618297985621861,
+        "rows": 7,
+        "top1": 0.0
+      },
+      "fine_original/navigation/search/minerl:3112": {
+        "hits": 2,
+        "nll": 3.8729864153265954,
+        "rows": 100,
+        "top1": 0.02
+      },
+      "fine_original/navigation/search/minerl:61245": {
+        "hits": 2,
+        "nll": 3.4216970801353455,
+        "rows": 12,
+        "top1": 0.16666666666666666
+      },
+      "fine_original/navigation/search/minerl:720102": {
+        "hits": 3,
+        "nll": 0.8739197254180908,
+        "rows": 3,
+        "top1": 1.0
+      },
+      "fine_original/navigation/search/minerl:720114": {
+        "hits": 7,
+        "nll": 0.44864135129111155,
+        "rows": 7,
+        "top1": 1.0
+      },
+      "fine_original/navigation/search/minerl:720120": {
+        "hits": 6,
+        "nll": 0.6702721118927002,
+        "rows": 6,
+        "top1": 1.0
+      },
+      "fine_original/navigation/search/minerl:720123": {
+        "hits": 2,
+        "nll": 0.8922297656536102,
+        "rows": 2,
+        "top1": 1.0
+      },
+      "fine_original/navigation/search/v1_migrated": {
+        "hits": 4,
+        "nll": 3.7536730453246783,
+        "rows": 119,
+        "top1": 0.03361344537815126
+      },
+      "fine_original/navigation/search/v2_native": {
+        "hits": 18,
+        "nll": 0.6426856021086375,
+        "rows": 18,
+        "top1": 1.0
+      },
+      "fine_original/recovery/leave_water": {
+        "hits": 8,
+        "nll": 2.385482866917887,
+        "rows": 31,
+        "top1": 0.25806451612903225
+      },
+      "fine_original/recovery/leave_water/minerl:2605": {
+        "hits": 0,
+        "nll": 3.013262565930684,
+        "rows": 15,
+        "top1": 0.0
+      },
+      "fine_original/recovery/leave_water/minerl:3122": {
+        "hits": 3,
+        "nll": 1.7847078953470503,
+        "rows": 7,
+        "top1": 0.42857142857142855
+      },
+      "fine_original/recovery/leave_water/minerl:3965": {
+        "hits": 5,
+        "nll": 1.806452790896098,
+        "rows": 9,
+        "top1": 0.5555555555555556
+      },
+      "fine_original/recovery/leave_water/v1_migrated": {
+        "hits": 8,
+        "nll": 2.385482866917887,
+        "rows": 31,
+        "top1": 0.25806451612903225
+      },
+      "fine_original/recovery/restore_air": {
+        "hits": 19,
+        "nll": 2.359486175576846,
+        "rows": 60,
+        "top1": 0.31666666666666665
+      },
+      "fine_original/recovery/restore_air/minerl:3112": {
+        "hits": 1,
+        "nll": 1.9973633527755736,
+        "rows": 5,
+        "top1": 0.2
+      },
+      "fine_original/recovery/restore_air/minerl:3122": {
+        "hits": 3,
+        "nll": 1.8183469399809837,
+        "rows": 8,
+        "top1": 0.375
+      },
+      "fine_original/recovery/restore_air/minerl:3142": {
+        "hits": 12,
+        "nll": 2.5490641181285563,
+        "rows": 39,
+        "top1": 0.3076923076923077
+      },
+      "fine_original/recovery/restore_air/minerl:3965": {
+        "hits": 2,
+        "nll": 2.309642901023229,
+        "rows": 6,
+        "top1": 0.3333333333333333
+      },
+      "fine_original/recovery/restore_air/minerl:61243": {
+        "hits": 1,
+        "nll": 1.8821101188659668,
+        "rows": 2,
+        "top1": 0.5
+      },
+      "fine_original/recovery/restore_air/v1_migrated": {
+        "hits": 19,
+        "nll": 2.359486175576846,
+        "rows": 60,
+        "top1": 0.31666666666666665
+      },
+      "fine_original/recovery/unstick": {
+        "hits": 0,
+        "nll": 3.8458401759465537,
+        "rows": 6,
+        "top1": 0.0
+      },
+      "fine_original/recovery/unstick/minerl:3122": {
+        "hits": 0,
+        "nll": 4.031284689903259,
+        "rows": 4,
+        "top1": 0.0
+      },
+      "fine_original/recovery/unstick/minerl:3142": {
+        "hits": 0,
+        "nll": 4.175723075866699,
+        "rows": 1,
+        "top1": 0.0
+      },
+      "fine_original/recovery/unstick/minerl:61245": {
+        "hits": 0,
+        "nll": 2.774179220199585,
+        "rows": 1,
+        "top1": 0.0
+      },
+      "fine_original/recovery/unstick/v1_migrated": {
+        "hits": 0,
+        "nll": 3.8458401759465537,
+        "rows": 6,
+        "top1": 0.0
+      },
+      "fine_original/shelter/dig": {
+        "hits": 0,
+        "nll": 3.1104932171957835,
+        "rows": 7,
+        "top1": 0.0
+      },
+      "fine_original/shelter/dig/action/dig_down": {
+        "hits": 0,
+        "nll": 3.1104932171957835,
+        "rows": 7,
+        "top1": 0.0
+      },
+      "fine_original/shelter/dig/minerl:3102": {
+        "hits": 0,
+        "nll": 1.878621220588684,
+        "rows": 2,
+        "top1": 0.0
+      },
+      "fine_original/shelter/dig/minerl:3142": {
+        "hits": 0,
+        "nll": 3.603242015838623,
+        "rows": 5,
+        "top1": 0.0
+      },
+      "fine_original/shelter/dig/v1_migrated": {
+        "hits": 0,
+        "nll": 3.1104932171957835,
+        "rows": 7,
+        "top1": 0.0
+      },
+      "fine_original/shelter/seal": {
+        "hits": 0,
+        "nll": 3.372596800327301,
+        "rows": 4,
+        "top1": 0.0
+      },
+      "fine_original/shelter/seal/action/seal_above": {
+        "hits": 0,
+        "nll": 3.372596800327301,
+        "rows": 4,
+        "top1": 0.0
+      },
+      "fine_original/shelter/seal/minerl:3102": {
+        "hits": 0,
+        "nll": 2.4050419330596924,
+        "rows": 1,
+        "top1": 0.0
+      },
+      "fine_original/shelter/seal/minerl:3142": {
+        "hits": 0,
+        "nll": 3.695115089416504,
+        "rows": 3,
+        "top1": 0.0
+      },
+      "fine_original/shelter/seal/v1_migrated": {
+        "hits": 0,
+        "nll": 3.372596800327301,
+        "rows": 4,
+        "top1": 0.0
+      },
+      "fine_original/shelter/site": {
+        "hits": 0,
+        "nll": 2.908429163473624,
+        "rows": 27,
+        "top1": 0.0
+      },
+      "fine_original/shelter/site/minerl:3102": {
+        "hits": 0,
+        "nll": 2.8339870373408,
+        "rows": 6,
+        "top1": 0.0
+      },
+      "fine_original/shelter/site/minerl:3142": {
+        "hits": 0,
+        "nll": 2.929698342368716,
+        "rows": 21,
+        "top1": 0.0
+      },
+      "fine_original/shelter/site/v1_migrated": {
+        "hits": 0,
+        "nll": 2.908429163473624,
+        "rows": 27,
+        "top1": 0.0
+      },
+      "fine_original/shelter/verify": {
+        "hits": 556,
+        "nll": 0.03205072517312473,
+        "rows": 556,
+        "top1": 1.0
+      },
+      "fine_original/shelter/verify/minerl:3102": {
+        "hits": 280,
+        "nll": 0.02825021320687873,
+        "rows": 280,
+        "top1": 1.0
+      },
+      "fine_original/shelter/verify/minerl:3142": {
+        "hits": 276,
+        "nll": 0.035906317022939525,
+        "rows": 276,
+        "top1": 1.0
+      },
+      "fine_original/shelter/verify/v1_migrated": {
+        "hits": 556,
+        "nll": 0.03205072517312473,
+        "rows": 556,
+        "top1": 1.0
+      },
+      "fine_original/survival/hold_night": {
+        "hits": 1313,
+        "nll": 0.018795966496300987,
+        "rows": 1313,
+        "top1": 1.0
+      },
+      "fine_original/survival/hold_night/minerl:3142": {
+        "hits": 1313,
+        "nll": 0.018795966496300987,
+        "rows": 1313,
+        "top1": 1.0
+      },
+      "fine_original/survival/hold_night/v1_migrated": {
+        "hits": 1313,
+        "nll": 0.018795966496300987,
+        "rows": 1313,
+        "top1": 1.0
+      },
+      "fine_original/v1_migrated": {
+        "hits": 2921,
+        "nll": 1.4051247412628487,
+        "rows": 5267,
+        "top1": 0.5545851528384279
+      },
+      "fine_original/v2_native": {
+        "hits": 103,
+        "nll": 1.1217710178963003,
+        "rows": 187,
+        "top1": 0.5508021390374331
+      }
+    }
+  }
+}

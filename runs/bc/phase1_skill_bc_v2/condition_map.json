@@ -1,0 +1,1153 @@
+{
+  "conditions": {
+    "combat/assess": {
+      "id": 15,
+      "source_phases": [],
+      "train": {},
+      "validation": {},
+      "worlds": {
+        "train": [],
+        "validation": []
+      }
+    },
+    "combat/engage": {
+      "id": 16,
+      "source_phases": [
+        "combat/engage"
+      ],
+      "train": {
+        "v1_migrated": 11
+      },
+      "validation": {
+        "v1_migrated": 7
+      },
+      "worlds": {
+        "train": [
+          "minerl:61242",
+          "minerl:61246"
+        ],
+        "validation": [
+          "minerl:61241"
+        ]
+      }
+    },
+    "combat/retreat": {
+      "id": 17,
+      "source_phases": [
+        "combat/retreat"
+      ],
+      "train": {
+        "v1_migrated": 78
+      },
+      "validation": {
+        "v1_migrated": 7
+      },
+      "worlds": {
+        "train": [
+          "minerl:61240",
+          "minerl:61242",
+          "minerl:61246"
+        ],
+        "validation": [
+          "minerl:61247"
+        ]
+      }
+    },
+    "crafting/make_supplies": {
+      "id": 23,
+      "source_phases": [
+        "crafting/make_supplies"
+      ],
+      "train": {
+        "v1_migrated": 2
+      },
+      "validation": {
+        "v1_migrated": 2
+      },
+      "worlds": {
+        "train": [
+          "minerl:3160"
+        ],
+        "validation": [
+          "minerl:3122"
+        ]
+      }
+    },
+    "crafting/make_table": {
+      "id": 19,
+      "source_phases": [
+        "crafting/make_table"
+      ],
+      "train": {
+        "v1_migrated": 26
+      },
+      "validation": {
+        "v1_migrated": 16
+      },
+      "worlds": {
+        "train": [
+          "minerl:2600",
+          "minerl:2601",
+          "minerl:2603",
+          "minerl:2604",
+          "minerl:3100",
+          "minerl:3101",
+          "minerl:3110",
+          "minerl:3131",
+          "minerl:3140",
+          "minerl:3160",
+          "minerl:3317",
+          "minerl:3665",
+          "minerl:3922",
+          "minerl:3924",
+          "minerl:3931",
+          "minerl:3962",
+          "minerl:3970"
+        ],
+        "validation": [
+          "minerl:2602",
+          "minerl:2605",
+          "minerl:2611",
+          "minerl:3102",
+          "minerl:3122",
+          "minerl:3132",
+          "minerl:3142",
+          "minerl:3412",
+          "minerl:3920",
+          "minerl:3951",
+          "minerl:3953",
+          "minerl:3957"
+        ]
+      }
+    },
+    "crafting/make_tools": {
+      "id": 22,
+      "source_phases": [
+        "crafting/make_tools"
+      ],
+      "train": {
+        "v1_migrated": 34
+      },
+      "validation": {
+        "v1_migrated": 19
+      },
+      "worlds": {
+        "train": [
+          "minerl:2600",
+          "minerl:2601",
+          "minerl:2603",
+          "minerl:2604",
+          "minerl:3100",
+          "minerl:3101",
+          "minerl:3110",
+          "minerl:3131",
+          "minerl:3140",
+          "minerl:3160",
+          "minerl:3317",
+          "minerl:3665",
+          "minerl:3922",
+          "minerl:3924"
+        ],
+        "validation": [
+          "minerl:2602",
+          "minerl:2605",
+          "minerl:2611",
+          "minerl:3102",
+          "minerl:3122",
+          "minerl:3132",
+          "minerl:3142",
+          "minerl:3412",
+          "minerl:3920"
+        ]
+      }
+    },
+    "crafting/place_table": {
+      "id": 20,
+      "source_phases": [
+        "crafting/place_table"
+      ],
+      "train": {
+        "v1_migrated": 65
+      },
+      "validation": {
+        "v1_migrated": 32
+      },
+      "worlds": {
+        "train": [
+          "minerl:2600",
+          "minerl:2601",
+          "minerl:2603",
+          "minerl:2604",
+          "minerl:3100",
+          "minerl:3101",
+          "minerl:3110",
+          "minerl:3131",
+          "minerl:3140",
+          "minerl:3160",
+          "minerl:3317",
+          "minerl:3665",
+          "minerl:3922",
+          "minerl:3924",
+          "minerl:3931",
+          "minerl:3962",
+          "minerl:3970"
+        ],
+        "validation": [
+          "minerl:2602",
+          "minerl:2605",
+          "minerl:2611",
+          "minerl:3102",
+          "minerl:3122",
+          "minerl:3132",
+          "minerl:3142",
+          "minerl:3412",
+          "minerl:3920",
+          "minerl:3951",
+          "minerl:3953",
+          "minerl:3957"
+        ]
+      }
+    },
+    "crafting/process_materials": {
+      "id": 18,
+      "source_phases": [
+        "crafting/process_materials"
+      ],
+      "train": {
+        "v1_migrated": 101
+      },
+      "validation": {
+        "v1_migrated": 65
+      },
+      "worlds": {
+        "train": [
+          "minerl:2600",
+          "minerl:2601",
+          "minerl:2603",
+          "minerl:2604",
+          "minerl:3100",
+          "minerl:3101",
+          "minerl:3110",
+          "minerl:3131",
+          "minerl:3140",
+          "minerl:3160",
+          "minerl:3317",
+          "minerl:3665",
+          "minerl:3922",
+          "minerl:3924",
+          "minerl:3931",
+          "minerl:3956",
+          "minerl:3962",
+          "minerl:3970"
+        ],
+        "validation": [
+          "minerl:2602",
+          "minerl:2605",
+          "minerl:2611",
+          "minerl:3102",
+          "minerl:3122",
+          "minerl:3132",
+          "minerl:3142",
+          "minerl:3412",
+          "minerl:3920",
+          "minerl:3951",
+          "minerl:3953",
+          "minerl:3957"
+        ]
+      }
+    },
+    "crafting/return_table": {
+      "id": 21,
+      "source_phases": [
+        "crafting/return_table"
+      ],
+      "train": {
+        "v1_migrated": 20
+      },
+      "validation": {
+        "v1_migrated": 24
+      },
+      "worlds": {
+        "train": [
+          "minerl:2600",
+          "minerl:2603",
+          "minerl:2604",
+          "minerl:3131"
+        ],
+        "validation": [
+          "minerl:2602",
+          "minerl:2605",
+          "minerl:3132"
+        ]
+      }
+    },
+    "food/consume": {
+      "id": 14,
+      "source_phases": [
+        "food/consume"
+      ],
+      "train": {
+        "v1_migrated": 7,
+        "v2_native": 7
+      },
+      "validation": {
+        "v1_migrated": 3,
+        "v2_native": 9
+      },
+      "worlds": {
+        "train": [
+          "minerl:2600",
+          "minerl:2603",
+          "minerl:2604",
+          "minerl:3101",
+          "minerl:3317",
+          "minerl:720104",
+          "minerl:720107",
+          "minerl:720109",
+          "minerl:720121"
+        ],
+        "validation": [
+          "minerl:2611",
+          "minerl:3102",
+          "minerl:3412",
+          "minerl:720102",
+          "minerl:720105",
+          "minerl:720108",
+          "minerl:720117"
+        ]
+      }
+    },
+    "food/equip": {
+      "id": 13,
+      "source_phases": [
+        "food/equip"
+      ],
+      "train": {
+        "v1_migrated": 15,
+        "v2_native": 5
+      },
+      "validation": {
+        "v1_migrated": 9,
+        "v2_native": 6
+      },
+      "worlds": {
+        "train": [
+          "minerl:2600",
+          "minerl:2603",
+          "minerl:2604",
+          "minerl:3100",
+          "minerl:3101",
+          "minerl:3316",
+          "minerl:3317",
+          "minerl:3670",
+          "minerl:3673",
+          "minerl:720104",
+          "minerl:720107",
+          "minerl:720109",
+          "minerl:720121"
+        ],
+        "validation": [
+          "minerl:2611",
+          "minerl:3102",
+          "minerl:3342",
+          "minerl:3412",
+          "minerl:720102",
+          "minerl:720105",
+          "minerl:720108",
+          "minerl:720117"
+        ]
+      }
+    },
+    "food/prepare": {
+      "id": 12,
+      "source_phases": [
+        "food/prepare"
+      ],
+      "train": {
+        "v1_migrated": 1736
+      },
+      "validation": {
+        "v1_migrated": 910
+      },
+      "worlds": {
+        "train": [
+          "minerl:2600",
+          "minerl:2603",
+          "minerl:2604",
+          "minerl:3317",
+          "minerl:3673"
+        ],
+        "validation": [
+          "minerl:2611",
+          "minerl:3102",
+          "minerl:3412"
+        ]
+      }
+    },
+    "gathering/harvest": {
+      "id": 5,
+      "source_phases": [
+        "gathering/harvest"
+      ],
+      "train": {
+        "v1_migrated": 430
+      },
+      "validation": {
+        "v1_migrated": 388
+      },
+      "worlds": {
+        "train": [
+          "minerl:2600",
+          "minerl:2601",
+          "minerl:2603",
+          "minerl:2604",
+          "minerl:2703",
+          "minerl:3100",
+          "minerl:3101",
+          "minerl:3110",
+          "minerl:3120",
+          "minerl:3131",
+          "minerl:3140",
+          "minerl:3160",
+          "minerl:3317",
+          "minerl:3665",
+          "minerl:3921",
+          "minerl:3922",
+          "minerl:3924",
+          "minerl:3931",
+          "minerl:3950",
+          "minerl:3956",
+          "minerl:3962",
+          "minerl:3964",
+          "minerl:3970",
+          "minerl:3972"
+        ],
+        "validation": [
+          "minerl:2602",
+          "minerl:2605",
+          "minerl:2611",
+          "minerl:2702",
+          "minerl:3102",
+          "minerl:3112",
+          "minerl:3122",
+          "minerl:3132",
+          "minerl:3142",
+          "minerl:3412",
+          "minerl:3920",
+          "minerl:3923",
+          "minerl:3951",
+          "minerl:3953",
+          "minerl:3957",
+          "minerl:3965"
+        ]
+      }
+    },
+    "gathering/locate": {
+      "id": 4,
+      "source_phases": [],
+      "train": {},
+      "validation": {},
+      "worlds": {
+        "train": [],
+        "validation": []
+      }
+    },
+    "gathering/pickup": {
+      "id": 6,
+      "source_phases": [
+        "gathering/pickup"
+      ],
+      "train": {
+        "v1_migrated": 184
+      },
+      "validation": {
+        "v1_migrated": 155
+      },
+      "worlds": {
+        "train": [
+          "minerl:3950",
+          "minerl:3956",
+          "minerl:3962",
+          "minerl:3964",
+          "minerl:3970",
+          "minerl:3972"
+        ],
+        "validation": [
+          "minerl:3951",
+          "minerl:3953",
+          "minerl:3957",
+          "minerl:3965"
+        ]
+      }
+    },
+    "goal:gathering": {
+      "id": 36,
+      "source_phases": [
+        "gathering/harvest",
+        "gathering/pickup",
+        "navigation/approach"
+      ],
+      "train": {
+        "v1_migrated": 793
+      },
+      "validation": {
+        "v1_migrated": 677
+      },
+      "worlds": {
+        "train": [
+          "minerl:2600",
+          "minerl:2601",
+          "minerl:2603",
+          "minerl:2604",
+          "minerl:2703",
+          "minerl:3100",
+          "minerl:3101",
+          "minerl:3110",
+          "minerl:3120",
+          "minerl:3131",
+          "minerl:3140",
+          "minerl:3160",
+          "minerl:3317",
+          "minerl:3665",
+          "minerl:3921",
+          "minerl:3922",
+          "minerl:3924",
+          "minerl:3931",
+          "minerl:3950",
+          "minerl:3956",
+          "minerl:3962",
+          "minerl:3964",
+          "minerl:3970",
+          "minerl:3972"
+        ],
+        "validation": [
+          "minerl:2602",
+          "minerl:2605",
+          "minerl:2611",
+          "minerl:2702",
+          "minerl:3102",
+          "minerl:3112",
+          "minerl:3122",
+          "minerl:3132",
+          "minerl:3142",
+          "minerl:3412",
+          "minerl:3920",
+          "minerl:3923",
+          "minerl:3951",
+          "minerl:3953",
+          "minerl:3957",
+          "minerl:3965"
+        ]
+      }
+    },
+    "goal:hunting": {
+      "id": 38,
+      "source_phases": [
+        "hunting/approach",
+        "hunting/find",
+        "hunting/pickup",
+        "hunting/strike",
+        "hunting/track"
+      ],
+      "train": {
+        "v1_migrated": 1,
+        "v2_native": 332
+      },
+      "validation": {
+        "v1_migrated": 1,
+        "v2_native": 154
+      },
+      "worlds": {
+        "train": [
+          "minerl:2601",
+          "minerl:720104",
+          "minerl:720106",
+          "minerl:720107",
+          "minerl:720109",
+          "minerl:720112",
+          "minerl:720113",
+          "minerl:720115",
+          "minerl:720118",
+          "minerl:720121",
+          "minerl:720122"
+        ],
+        "validation": [
+          "minerl:2605",
+          "minerl:720102",
+          "minerl:720105",
+          "minerl:720108",
+          "minerl:720114",
+          "minerl:720117",
+          "minerl:720120",
+          "minerl:720123"
+        ]
+      }
+    },
+    "goal:navigation": {
+      "id": 35,
+      "source_phases": [
+        "navigation/approach",
+        "navigation/search"
+      ],
+      "train": {
+        "v1_migrated": 3670,
+        "v2_native": 51
+      },
+      "validation": {
+        "v1_migrated": 1491,
+        "v2_native": 18
+      },
+      "worlds": {
+        "train": [
+          "minerl:2600",
+          "minerl:2601",
+          "minerl:2603",
+          "minerl:2604",
+          "minerl:3100",
+          "minerl:3101",
+          "minerl:3110",
+          "minerl:3120",
+          "minerl:3131",
+          "minerl:3140",
+          "minerl:3160",
+          "minerl:3317",
+          "minerl:3665",
+          "minerl:3921",
+          "minerl:3922",
+          "minerl:3924",
+          "minerl:3931",
+          "minerl:3950",
+          "minerl:3964",
+          "minerl:3972",
+          "minerl:720104",
+          "minerl:720106",
+          "minerl:720107",
+          "minerl:720109",
+          "minerl:720112",
+          "minerl:720113",
+          "minerl:720115",
+          "minerl:720118",
+          "minerl:720121",
+          "minerl:720122"
+        ],
+        "validation": [
+          "minerl:2602",
+          "minerl:2605",
+          "minerl:2611",
+          "minerl:3102",
+          "minerl:3112",
+          "minerl:3122",
+          "minerl:3132",
+          "minerl:3142",
+          "minerl:3412",
+          "minerl:3920",
+          "minerl:3923",
+          "minerl:3965",
+          "minerl:61245",
+          "minerl:720102",
+          "minerl:720114",
+          "minerl:720120",
+          "minerl:720123"
+        ]
+      }
+    },
+    "goal:shelter": {
+      "id": 37,
+      "source_phases": [
+        "shelter/dig",
+        "shelter/seal",
+        "shelter/site",
+        "shelter/verify"
+      ],
+      "train": {
+        "v1_migrated": 1281
+      },
+      "validation": {
+        "v1_migrated": 594
+      },
+      "worlds": {
+        "train": [
+          "minerl:3100",
+          "minerl:3101",
+          "minerl:3110",
+          "minerl:3140",
+          "minerl:3924",
+          "minerl:3926"
+        ],
+        "validation": [
+          "minerl:3102",
+          "minerl:3142"
+        ]
+      }
+    },
+    "hunting/approach": {
+      "id": 9,
+      "source_phases": [
+        "hunting/approach"
+      ],
+      "train": {
+        "v2_native": 2
+      },
+      "validation": {},
+      "worlds": {
+        "train": [
+          "minerl:720109"
+        ],
+        "validation": []
+      }
+    },
+    "hunting/find": {
+      "id": 7,
+      "source_phases": [
+        "hunting/find"
+      ],
+      "train": {
+        "v2_native": 324
+      },
+      "validation": {
+        "v2_native": 150
+      },
+      "worlds": {
+        "train": [
+          "minerl:720104",
+          "minerl:720106",
+          "minerl:720107",
+          "minerl:720109",
+          "minerl:720112",
+          "minerl:720113",
+          "minerl:720115",
+          "minerl:720118",
+          "minerl:720121",
+          "minerl:720122"
+        ],
+        "validation": [
+          "minerl:720102",
+          "minerl:720105",
+          "minerl:720108",
+          "minerl:720114",
+          "minerl:720117",
+          "minerl:720120",
+          "minerl:720123"
+        ]
+      }
+    },
+    "hunting/pickup": {
+      "id": 11,
+      "source_phases": [
+        "hunting/pickup"
+      ],
+      "train": {
+        "v2_native": 1
+      },
+      "validation": {
+        "v2_native": 2
+      },
+      "worlds": {
+        "train": [
+          "minerl:720107"
+        ],
+        "validation": [
+          "minerl:720117"
+        ]
+      }
+    },
+    "hunting/strike": {
+      "id": 10,
+      "source_phases": [
+        "hunting/strike"
+      ],
+      "train": {
+        "v1_migrated": 1,
+        "v2_native": 3
+      },
+      "validation": {
+        "v1_migrated": 1,
+        "v2_native": 1
+      },
+      "worlds": {
+        "train": [
+          "minerl:2601",
+          "minerl:720107",
+          "minerl:720109"
+        ],
+        "validation": [
+          "minerl:2605",
+          "minerl:720117"
+        ]
+      }
+    },
+    "hunting/track": {
+      "id": 8,
+      "source_phases": [
+        "hunting/track"
+      ],
+      "train": {
+        "v2_native": 2
+      },
+      "validation": {
+        "v2_native": 1
+      },
+      "worlds": {
+        "train": [
+          "minerl:720109"
+        ],
+        "validation": [
+          "minerl:720117"
+        ]
+      }
+    },
+    "navigation/approach": {
+      "id": 1,
+      "source_phases": [
+        "navigation/approach"
+      ],
+      "train": {
+        "v1_migrated": 2659
+      },
+      "validation": {
+        "v1_migrated": 1506
+      },
+      "worlds": {
+        "train": [
+          "minerl:2600",
+          "minerl:2601",
+          "minerl:2603",
+          "minerl:2604",
+          "minerl:3100",
+          "minerl:3101",
+          "minerl:3110",
+          "minerl:3120",
+          "minerl:3131",
+          "minerl:3140",
+          "minerl:3160",
+          "minerl:3317",
+          "minerl:3665",
+          "minerl:3921",
+          "minerl:3922",
+          "minerl:3924",
+          "minerl:3931",
+          "minerl:3950",
+          "minerl:3964",
+          "minerl:3970",
+          "minerl:3972"
+        ],
+        "validation": [
+          "minerl:2602",
+          "minerl:2605",
+          "minerl:2611",
+          "minerl:3102",
+          "minerl:3112",
+          "minerl:3122",
+          "minerl:3132",
+          "minerl:3142",
+          "minerl:3412",
+          "minerl:3920",
+          "minerl:3923",
+          "minerl:3951",
+          "minerl:3965"
+        ]
+      }
+    },
+    "navigation/avoid": {
+      "id": 2,
+      "source_phases": [],
+      "train": {},
+      "validation": {},
+      "worlds": {
+        "train": [],
+        "validation": []
+      }
+    },
+    "navigation/reacquire": {
+      "id": 3,
+      "source_phases": [],
+      "train": {},
+      "validation": {},
+      "worlds": {
+        "train": [],
+        "validation": []
+      }
+    },
+    "navigation/search": {
+      "id": 0,
+      "source_phases": [
+        "navigation/search"
+      ],
+      "train": {
+        "v1_migrated": 1190,
+        "v2_native": 51
+      },
+      "validation": {
+        "v1_migrated": 119,
+        "v2_native": 18
+      },
+      "worlds": {
+        "train": [
+          "minerl:2601",
+          "minerl:3101",
+          "minerl:3120",
+          "minerl:3131",
+          "minerl:3921",
+          "minerl:3924",
+          "minerl:720104",
+          "minerl:720106",
+          "minerl:720107",
+          "minerl:720109",
+          "minerl:720112",
+          "minerl:720113",
+          "minerl:720115",
+          "minerl:720118",
+          "minerl:720121",
+          "minerl:720122"
+        ],
+        "validation": [
+          "minerl:2611",
+          "minerl:3112",
+          "minerl:61245",
+          "minerl:720102",
+          "minerl:720114",
+          "minerl:720120",
+          "minerl:720123"
+        ]
+      }
+    },
+    "recovery/leave_water": {
+      "id": 28,
+      "source_phases": [
+        "recovery/leave_water"
+      ],
+      "train": {
+        "v1_migrated": 23
+      },
+      "validation": {
+        "v1_migrated": 31
+      },
+      "worlds": {
+        "train": [
+          "minerl:3120",
+          "minerl:3131",
+          "minerl:3972"
+        ],
+        "validation": [
+          "minerl:2605",
+          "minerl:3122",
+          "minerl:3965"
+        ]
+      }
+    },
+    "recovery/reorient": {
+      "id": 31,
+      "source_phases": [],
+      "train": {},
+      "validation": {},
+      "worlds": {
+        "train": [],
+        "validation": []
+      }
+    },
+    "recovery/restore_air": {
+      "id": 29,
+      "source_phases": [
+        "recovery/restore_air"
+      ],
+      "train": {
+        "v1_migrated": 43,
+        "v2_native": 159
+      },
+      "validation": {
+        "v1_migrated": 60
+      },
+      "worlds": {
+        "train": [
+          "minerl:3110",
+          "minerl:3120",
+          "minerl:3671",
+          "minerl:3673",
+          "minerl:3972",
+          "minerl:720100",
+          "minerl:720101"
+        ],
+        "validation": [
+          "minerl:3112",
+          "minerl:3122",
+          "minerl:3142",
+          "minerl:3965",
+          "minerl:61243"
+        ]
+      }
+    },
+    "recovery/unstick": {
+      "id": 30,
+      "source_phases": [
+        "recovery/unstick"
+      ],
+      "train": {
+        "v1_migrated": 12,
+        "v2_native": 421
+      },
+      "validation": {
+        "v1_migrated": 6
+      },
+      "worlds": {
+        "train": [
+          "minerl:2601",
+          "minerl:3100",
+          "minerl:3101",
+          "minerl:3160",
+          "minerl:3317",
+          "minerl:720100"
+        ],
+        "validation": [
+          "minerl:3122",
+          "minerl:3142",
+          "minerl:61245"
+        ]
+      }
+    },
+    "shelter/dig": {
+      "id": 25,
+      "source_phases": [
+        "shelter/dig"
+      ],
+      "train": {
+        "v1_migrated": 15
+      },
+      "validation": {
+        "v1_migrated": 7
+      },
+      "worlds": {
+        "train": [
+          "minerl:3100",
+          "minerl:3101",
+          "minerl:3110",
+          "minerl:3140",
+          "minerl:3924",
+          "minerl:3926"
+        ],
+        "validation": [
+          "minerl:3102",
+          "minerl:3142"
+        ]
+      }
+    },
+    "shelter/seal": {
+      "id": 26,
+      "source_phases": [
+        "shelter/seal"
+      ],
+      "train": {
+        "v1_migrated": 6
+      },
+      "validation": {
+        "v1_migrated": 4
+      },
+      "worlds": {
+        "train": [
+          "minerl:3100",
+          "minerl:3101",
+          "minerl:3110",
+          "minerl:3926"
+        ],
+        "validation": [
+          "minerl:3102",
+          "minerl:3142"
+        ]
+      }
+    },
+    "shelter/site": {
+      "id": 24,
+      "source_phases": [
+        "shelter/site"
+      ],
+      "train": {
+        "v1_migrated": 35
+      },
+      "validation": {
+        "v1_migrated": 27
+      },
+      "worlds": {
+        "train": [
+          "minerl:3110",
+          "minerl:3140",
+          "minerl:3924"
+        ],
+        "validation": [
+          "minerl:3102",
+          "minerl:3142"
+        ]
+      }
+    },
+    "shelter/verify": {
+      "id": 27,
+      "source_phases": [
+        "shelter/verify"
+      ],
+      "train": {
+        "v1_migrated": 1225
+      },
+      "validation": {
+        "v1_migrated": 556
+      },
+      "worlds": {
+        "train": [
+          "minerl:3100",
+          "minerl:3101",
+          "minerl:3110"
+        ],
+        "validation": [
+          "minerl:3102",
+          "minerl:3142"
+        ]
+      }
+    },
+    "survival/hold_night": {
+      "id": 33,
+      "source_phases": [
+        "survival/hold_night"
+      ],
+      "train": {
+        "v1_migrated": 3939
+      },
+      "validation": {
+        "v1_migrated": 1313
+      },
+      "worlds": {
+        "train": [
+          "minerl:3100",
+          "minerl:3101",
+          "minerl:3110"
+        ],
+        "validation": [
+          "minerl:3142"
+        ]
+      }
+    },
+    "survival/plan_dusk": {
+      "id": 32,
+      "source_phases": [],
+      "train": {},
+      "validation": {},
+      "worlds": {
+        "train": [],
+        "validation": []
+      }
+    },
+    "survival/resume_day": {
+      "id": 34,
+      "source_phases": [],
+      "train": {},
+      "validation": {},
+      "worlds": {
+        "train": [],
+        "validation": []
+      }
+    }
+  },
+  "cross_skill_gathering": "explicit wood task or consecutive navigation into a wood harvest",
+  "runtime_coarse": [
+    "goal:gathering",
+    "goal:hunting",
+    "goal:navigation",
+    "goal:shelter"
+  ]
+}
