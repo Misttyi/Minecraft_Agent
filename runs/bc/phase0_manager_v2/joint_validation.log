@@ -57,3 +57,5 @@ exit=0
 python -B scripts/phase0_v2.py verify --data runs/demo/phase0_v2
 blocked: V2 training package has not been admitted
 exit=1 (expected; training data not admitted)
+
+Unmodified supplier entry point was attempted on Windows and interrupted during repeated per-file reads in verify_live.py:87. The independent whole-archive SHA and per-episode array/windows passes above completed successfully. Supplier release receipt reports original full verifier exit=0 in its publishing environment.

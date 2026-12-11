@@ -37,3 +37,5 @@
 python -B scripts/phase0_v2.py audit --legacy LEGACY_CHECKOUT --supplement SUPPLEMENT_CHECKOUT/runs/demo/phase0_v2_supplement
 python -B -m unittest discover -s runs/bc/phase0_manager_v2/tests -p 'test_*.py' -v
 ```
+
+原发布端的完整入口已报告退出 0。Windows 侧整体复跑在重复逐文件读取期间中止。此次独立全量结论来自归档流逐文件散列、发布验证器的原始数组与窗口校验函数，以及独立世界和候选审计。
