@@ -268,6 +268,8 @@ class SkillAgent(MacroAgent):
                   ("gathering", "locate"): "goal:gathering",
                   ("hunting", "find"): "goal:hunting",
                   ("shelter", "site"): "goal:shelter"}.get((skill, phase))
+        if decision.reason == "gather_relocate":
+            coarse = "goal:navigation"
         entries = self.dispatch.conditions
         name = coarse if coarse and entries.get(coarse, {}).get("train_rows") else fine
         status = entries.get(name, {}).get("status", "rules")
@@ -308,6 +310,11 @@ class SkillAgent(MacroAgent):
         else:
             log["fallback_reason"] = ("trial_limit" if exhausted else "no_recipe_progress" if stalled
                                       else "reposition" if repeated else "no_eligible_policy")
+        if decision.reason == "gather_stalled":
+            action = ("look_level" if abs(state.get("pitch") or 0) > CONFIG["level_pitch"]
+                      else "turn_right_big")
+            if effective[MACRO_INDEX[action]]:
+                return action, "controller"
         if phase == "return_table" and state.get("table_offset") is not None:
             dx, _, dz = state["table_offset"]
             heading = (math.degrees(math.atan2(-dx, dz)) - state["yaw"] + 180) % 360 - 180
@@ -380,7 +387,7 @@ class SkillAgent(MacroAgent):
         log = {"tick": self.mem.ticks, "clock": self._clock, "previous_macro": self.pending,
                "previous_result": deepcopy(self.rule_memory.outcome), "requested": request}
         if self.routes is not None:
-            keys = ("life", "food", "air", "sky", "pos", "hand", "log", "planks", "stick",
+            keys = ("life", "food", "air", "sky", "pos", "pitch", "yaw", "hand", "log", "planks", "stick",
                     "crafting_table", "wooden_pickaxe", "wooden_sword", "coal", "torch",
                     "cobblestone", "furnace", "cooked", "meat", "dirt", *MEAT_ITEMS)
             log.update(state={key: projected.get(key) for key in keys},

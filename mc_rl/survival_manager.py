@@ -84,6 +84,8 @@ class Memory:
     night_seen: bool = False
     skill_started_decision: int = 0
     gather_anchor: tuple = None
+    gather_empty_chops: int = 0
+    gather_relocate: int = 0
 
 
 def can(context, macro):
@@ -235,6 +237,12 @@ def settle(context, state, memory):
 
     if last.skill_id == "gathering" and rose(state, before, "log"):
         outcome.update(progress=True, success=True)
+    if context.get("phase1_routes"):
+        if last.skill_id != "gathering" or outcome["success"]:
+            memory.gather_empty_chops = 0
+            memory.gather_relocate = 0
+        elif action == "chop":
+            memory.gather_empty_chops += 1
     if context.get("phase1_routes") and last.skill_id == "hunting":
         if any(rose(state, before, item) for item in MEAT_ITEMS):
             outcome.update(progress=True, success=True)
@@ -407,7 +415,9 @@ def shelter_rule(context, state, memory, dusk, day):
     if (memory.last and memory.last.phase_id == "site" and can(context, "dig_down")
             and not memory.water_alert and state.get("pos") is not None
             and (drift is None or drift > CONFIG["shaft_radius"])
-            and (state.get("sky") is True or state.get("safe_site") is True)):
+            and (state.get("sky") is True or state.get("safe_site") is True
+                 or (context.get("phase1_routes") and state.get("air") is not None
+                     and state["air"] >= CONFIG["air_exit"] and not memory.low_life))):
         return Decision("shelter", "dig", "shaft_begin")
     return Decision("shelter", "site", "shelter_site")
 
@@ -542,11 +552,19 @@ def phase1_day_rule(context, state, memory, cycle_tick, routes):
             memory.outcome["failure"] = True
             report(memory, "gather_timeout")
             return Decision("navigation", "avoid", "gather_reposition")
+        if memory.gather_relocate:
+            memory.gather_relocate -= 1
+            return Decision("gathering", "locate", "gather_relocate")
+        stalled = False
         if attempts and attempts % gather["move_window"] == 0:
             moved = distance(memory.gather_anchor, state.get("pos"))
             memory.gather_anchor = state.get("pos")
-            if moved is not None and moved < gather["min_displacement"]:
-                return Decision("gathering", "locate", "gather_stalled")
+            stalled = moved is not None and moved < gather["min_displacement"]
+        if stalled or memory.gather_empty_chops >= CONFIG["retry_limit"]:
+            memory.gather_empty_chops = 0
+            memory.gather_relocate = CONFIG["retry_limit"]
+            report(memory, "gather_stalled")
+            return Decision("gathering", "locate", "gather_stalled")
         return Decision("gathering", "locate", "wood_needed")
     return Decision("navigation", "search", "day_explore")
 

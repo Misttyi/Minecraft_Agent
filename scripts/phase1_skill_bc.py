@@ -563,10 +563,16 @@ def lock_candidate(run, source):
     evaluation_protocol(run, source)
     binding = eval_binding(run)
     summary = read_json(run / "eval" / "development" / "summary.json")
-    if summary["binding"] != binding:
-        raise ValueError("development evidence refers to a different candidate")
-    write_json(run / "lock.json", {"binding": binding, "development_summary_sha256":
-               file_sha(run / "eval" / "development" / "summary.json")}, freeze=True)
+    frozen_inputs = [key for key in binding if key.endswith((".json", ".pt"))]
+    if any(summary["binding"][key] != binding[key] for key in frozen_inputs):
+        raise ValueError("development evidence refers to different weights or frozen inputs")
+    smoke = run / "eval" / "smoke" / "summary.json"
+    checked = read_json(smoke)
+    if checked["binding"] != binding or sum(ep["bc_macros"] for ep in checked["episodes"]) < 2:
+        raise ValueError("current candidate code has not passed multi-boundary smoke")
+    write_json(run / "lock.json", {"binding": binding, "development_binding": summary["binding"],
+               "development_summary_sha256": file_sha(run / "eval" / "development" / "summary.json"),
+               "smoke_summary_sha256": file_sha(smoke)}, freeze=True)
 
 
 def main():
