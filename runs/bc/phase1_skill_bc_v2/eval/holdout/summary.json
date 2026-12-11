@@ -1,0 +1,262 @@
+{
+  "binding": {
+    "condition_map.json": "695c6c3c13ae19a1ab5d8d975f4036d05a89ec3c2a445c84f0b55ddb5d018dc2",
+    "conditional/bc.pt": "6ab01d8e523fcef935240fd75b760bc86458304d94377e8ac6f88b498c61d883",
+    "config.json": "d8d57c32207429a1143fc6bc48e2807a052c72a2f01d25b30cce1a787efca700",
+    "dispatch.json": "368b2e9b387b62d243bba234b848c9c5c7f5434b8f99e056c83f04675a6fc157",
+    "mc_rl/skill_agent.py": "68953c13e0c68a976f5e8a815f5cb29d64ff24f117044852fb6cf221deb36694",
+    "mc_rl/skill_bc.py": "bde36c41b71514666bf3a664e6cef05dbb81dd56e83d1fa972cdd7040571fede",
+    "mc_rl/survival_manager.py": "fd7dcb581faf2b6df6e72b35e752d05d49246922f06a48cc538237183a29f4a1",
+    "protocol.json": "111a5f624f2c033ba107c6883261375161378546b12790b26fcbe1c52c753e83",
+    "routes.json": "ab552b86ee9a1e02c4193904282048161a8859377115f0f7a2563dc6b3302e7c",
+    "sampling.json": "a0dab72d362a561d8559dc168e3b733f27f3682b4b29fd48429c7f5af04037ea",
+    "scripts/phase1_skill_bc.py": "a0ced04e573a49f4a13a54858afccdf0f81c3c2c867f0abbf7616a95af2656fa"
+  },
+  "completed_days": 2,
+  "costs": {
+    "elapsed_seconds": 903.5000709880003,
+    "game_ticks": 56736,
+    "macro_decisions": 4590,
+    "real_launches": 3,
+    "wrapper_calls": 56736
+  },
+  "env": "minerl",
+  "episodes": [
+    {
+      "alive": true,
+      "bc_macros": 1506,
+      "completed_day": true,
+      "first_wood_tick": 3048,
+      "food": 20.0,
+      "game_ticks": 23800,
+      "life": 20.0,
+      "seed": 91031397
+    },
+    {
+      "alive": true,
+      "bc_macros": 540,
+      "completed_day": true,
+      "first_wood_tick": 4398,
+      "food": 20.0,
+      "game_ticks": 23800,
+      "life": 20.0,
+      "seed": 91031409
+    }
+  ],
+  "exact_macro_decisions": false,
+  "failed_launches": [
+    {
+      "bc_macros": 0,
+      "binding": {
+        "condition_map.json": "695c6c3c13ae19a1ab5d8d975f4036d05a89ec3c2a445c84f0b55ddb5d018dc2",
+        "conditional/bc.pt": "6ab01d8e523fcef935240fd75b760bc86458304d94377e8ac6f88b498c61d883",
+        "config.json": "d8d57c32207429a1143fc6bc48e2807a052c72a2f01d25b30cce1a787efca700",
+        "dispatch.json": "368b2e9b387b62d243bba234b848c9c5c7f5434b8f99e056c83f04675a6fc157",
+        "mc_rl/skill_agent.py": "68953c13e0c68a976f5e8a815f5cb29d64ff24f117044852fb6cf221deb36694",
+        "mc_rl/skill_bc.py": "bde36c41b71514666bf3a664e6cef05dbb81dd56e83d1fa972cdd7040571fede",
+        "mc_rl/survival_manager.py": "f525c186a63bd75b8b775d13a359a70978f08545634a72e84a52e289983e05a6",
+        "protocol.json": "111a5f624f2c033ba107c6883261375161378546b12790b26fcbe1c52c753e83",
+        "routes.json": "ab552b86ee9a1e02c4193904282048161a8859377115f0f7a2563dc6b3302e7c",
+        "sampling.json": "a0dab72d362a561d8559dc168e3b733f27f3682b4b29fd48429c7f5af04037ea",
+        "scripts/phase1_skill_bc.py": "0bf1634c6cb9a719ae0095fb75c2248bd60ad04893c24b9c2c9b806de50b073d"
+      },
+      "elapsed_seconds": 208.2328482370001,
+      "end_tick": 23800,
+      "env": "minerl",
+      "error": "'str' object has no attribute 'removeprefix'",
+      "game_ticks": 9136,
+      "real_launches": 1,
+      "seed": 91031383,
+      "split": "holdout",
+      "start_tick": 0,
+      "status": "failed",
+      "wrapper_calls": 9136
+    }
+  ],
+  "skills": {
+    "combat": {
+      "bc_calls": 9,
+      "bc_executed": 9,
+      "bc_selected": 9,
+      "boundaries": 10,
+      "conditions": {
+        "combat/retreat": 10
+      },
+      "controller_executed": 1,
+      "failures": {},
+      "opportunities": 1,
+      "phases": {
+        "retreat": 10
+      },
+      "success_opportunities": 0,
+      "uncertain_opportunities": 1,
+      "worlds_with_opportunity": 1,
+      "worlds_without_opportunity": 1
+    },
+    "crafting": {
+      "bc_calls": 0,
+      "bc_executed": 0,
+      "bc_selected": 0,
+      "boundaries": 0,
+      "conditions": {},
+      "controller_executed": 0,
+      "failures": {},
+      "opportunities": 0,
+      "phases": {},
+      "success_opportunities": 0,
+      "uncertain_opportunities": 0,
+      "worlds_with_opportunity": 0,
+      "worlds_without_opportunity": 2
+    },
+    "food": {
+      "bc_calls": 0,
+      "bc_executed": 0,
+      "bc_selected": 0,
+      "boundaries": 0,
+      "conditions": {},
+      "controller_executed": 0,
+      "failures": {},
+      "opportunities": 0,
+      "phases": {},
+      "success_opportunities": 0,
+      "uncertain_opportunities": 0,
+      "worlds_with_opportunity": 0,
+      "worlds_without_opportunity": 2
+    },
+    "gathering": {
+      "bc_calls": 551,
+      "bc_executed": 551,
+      "bc_selected": 551,
+      "boundaries": 653,
+      "conditions": {
+        "goal:gathering": 402,
+        "goal:navigation": 251
+      },
+      "controller_executed": 102,
+      "failures": {
+        "bounded_fallback": 27,
+        "episode_ended": 1
+      },
+      "opportunities": 32,
+      "phases": {
+        "locate": 653
+      },
+      "success_opportunities": 4,
+      "uncertain_opportunities": 4,
+      "worlds_with_opportunity": 2,
+      "worlds_without_opportunity": 0
+    },
+    "hunting": {
+      "bc_calls": 0,
+      "bc_executed": 0,
+      "bc_selected": 0,
+      "boundaries": 0,
+      "conditions": {},
+      "controller_executed": 0,
+      "failures": {},
+      "opportunities": 0,
+      "phases": {},
+      "success_opportunities": 0,
+      "uncertain_opportunities": 0,
+      "worlds_with_opportunity": 0,
+      "worlds_without_opportunity": 2
+    },
+    "navigation": {
+      "bc_calls": 396,
+      "bc_executed": 396,
+      "bc_selected": 396,
+      "boundaries": 453,
+      "conditions": {
+        "goal:navigation": 453
+      },
+      "controller_executed": 57,
+      "failures": {
+        "danger_preempted": 1
+      },
+      "opportunities": 28,
+      "phases": {
+        "search": 453
+      },
+      "success_opportunities": 23,
+      "uncertain_opportunities": 5,
+      "worlds_with_opportunity": 2,
+      "worlds_without_opportunity": 0
+    },
+    "recovery": {
+      "bc_calls": 123,
+      "bc_executed": 123,
+      "bc_selected": 123,
+      "boundaries": 406,
+      "conditions": {
+        "recovery/reorient": 280,
+        "recovery/unstick": 126
+      },
+      "controller_executed": 283,
+      "failures": {
+        "wood_needed": 7
+      },
+      "opportunities": 35,
+      "phases": {
+        "reorient": 280,
+        "unstick": 126
+      },
+      "success_opportunities": 29,
+      "uncertain_opportunities": 0,
+      "worlds_with_opportunity": 2,
+      "worlds_without_opportunity": 0
+    },
+    "shelter": {
+      "bc_calls": 888,
+      "bc_executed": 888,
+      "bc_selected": 888,
+      "boundaries": 1074,
+      "conditions": {
+        "goal:shelter": 1062,
+        "shelter/dig": 9,
+        "shelter/seal": 2,
+        "shelter/verify": 1
+      },
+      "controller_executed": 186,
+      "failures": {
+        "low_exposure_wait": 15
+      },
+      "opportunities": 17,
+      "phases": {
+        "dig": 9,
+        "seal": 2,
+        "site": 1062,
+        "verify": 1
+      },
+      "success_opportunities": 1,
+      "uncertain_opportunities": 1,
+      "worlds_with_opportunity": 2,
+      "worlds_without_opportunity": 0
+    },
+    "survival": {
+      "bc_calls": 79,
+      "bc_executed": 79,
+      "bc_selected": 79,
+      "boundaries": 1994,
+      "conditions": {
+        "goal:navigation": 2,
+        "goal:shelter": 2,
+        "survival/hold_night": 1990
+      },
+      "controller_executed": 1915,
+      "failures": {
+        "bounded_fallback": 1
+      },
+      "opportunities": 19,
+      "phases": {
+        "hold_night": 1990,
+        "plan_dusk": 2,
+        "resume_day": 2
+      },
+      "success_opportunities": 2,
+      "uncertain_opportunities": 18,
+      "worlds_with_opportunity": 2,
+      "worlds_without_opportunity": 0
+    }
+  },
+  "split": "holdout"
+}
