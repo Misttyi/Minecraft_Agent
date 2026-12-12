@@ -49,7 +49,8 @@ COLLECTION_BUDGET = dict(
 TRAIN_BUDGET = dict(max_epochs=3, max_updates=96, wall_seconds=1800, batch_size=128,
                     rows_per_epoch=4096, lr=3e-5, seed=3303, optimizer="Adam",
                     dagger_share=0.20, min_primary_rows=16, min_worlds=2,
-                    optional_min_rows=6, optional_max_share=0.25)
+                    optional_min_rows=6, optional_max_share=0.25,
+                    dagger_per_row_cap=2, dagger_per_world_share=0.5)
 EVAL_BUDGET = dict(max_worlds=4, max_starts=8, ticks_per_world=23800, max_ticks=190400,
                    max_macros_per_world=3000, max_macros=24000, wall_seconds=7200,
                    min_complete_pairs=3)

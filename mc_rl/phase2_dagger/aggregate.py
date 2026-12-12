@@ -5,11 +5,13 @@ from __future__ import annotations
 import gzip
 import json
 from collections import Counter, defaultdict
+from datetime import datetime, timezone
 from pathlib import Path
 
 import numpy as np
 
 from mc_rl.macros import MACROS
+from mc_rl.phase2_dagger.conditions import EXECUTED_NO_PROGRESS, verify_progress
 from mc_rl.phase2_dagger.constants import PRIMARY_CONDITION, PRIMARY_CONDITIONS
 
 
@@ -58,48 +60,65 @@ def load_queries(collection_dir):
     return records
 
 
-def _delta(after, before):
-    if after is None or before is None:
-        return None
-    return float(after) - float(before)
+def reclassify_unverified(records, now=None):
+    """Re-apply the improved progress verifier to legacy executed rows.
 
-
-def reclassify_unverified(records):
-    """Re-classify executed turn/look corrections whose public yaw/pitch moved in
-    the validated direction.  A validated turn always reduces the angular error
-    to its target, so the strict final-alignment check can safely be relaxed to
-    'the macro executed in the direction the teacher validated at intercept'."""
+    The original judgment, the reason it was re-checked and a timestamp are all
+    kept on the record so no sample's eligibility silently changes.
+    """
+    now = now or datetime.now(timezone.utc).isoformat()
     for row in records:
-        if row.get("eligibility") == "eligible" or row.get("executed_source") != "expert":
+        if row.get("executed_source") != "expert":
             continue
-        if row.get("failure_reason") != "outcome_unverified":
+        if row.get("failure_reason") not in (EXECUTED_NO_PROGRESS, "outcome_unverified"):
             continue
-        name = MACROS[row.get("executed_action")]
-        before = row.get("state_before") or {}
-        after = row.get("state_after") or {}
-        dyaw = _delta(after.get("yaw"), before.get("yaw"))
-        dpitch = _delta(after.get("pitch"), before.get("pitch"))
-        ok = False
-        if name == "turn_right" and dyaw is not None and dyaw > 5:
-            ok = True
-        elif name == "turn_right_big" and dyaw is not None and dyaw > 20:
-            ok = True
-        elif name == "turn_left" and dyaw is not None and dyaw < -5:
-            ok = True
-        elif name == "turn_left_big" and dyaw is not None and dyaw < -20:
-            ok = True
-        elif name == "look_up" and dpitch is not None and dpitch < -5:
-            ok = True
-        elif name == "look_down" and dpitch is not None and dpitch > 5:
-            ok = True
-        elif name == "look_level" and dpitch is not None:
-            ok = True
-        if ok:
+        if "state_after" not in row:
+            continue
+        if row.get("nearest_log_before") is not None and row.get("priv_after"):
+            success, _ = verify_progress(row.get("actual_condition"), row,
+                                         row["state_after"], row["priv_after"])
+        else:
+            # Legacy worlds collected before nearest_log_before was persisted:
+            # only turn/look corrections with a yaw/pitch move in the validated
+            # direction are re-checked; movement stays unverified.
+            success = _legacy_direction_ok(row)
+        if success:
+            row["first_pass_eligibility"] = row.get(
+                "first_pass_eligibility", row.get("eligibility"))
+            row["reclassified_from"] = row.get("eligibility")
+            row["reclassify_reason"] = row.get("failure_reason")
+            row["reclassified_at"] = now
             row["eligibility"] = "eligible"
             row["success"] = True
             row["failure_reason"] = None
-            row["reverified"] = True
     return records
+
+
+def _legacy_direction_ok(row):
+    name = row.get("executed_action_name") or MACROS[int(row["executed_action"])]
+    before = row.get("state_before") or {}
+    after = row.get("state_after") or {}
+    dyaw = (after.get("yaw") - before.get("yaw")
+            if after.get("yaw") is not None and before.get("yaw") is not None
+            else None)
+    dpitch = (after.get("pitch") - before.get("pitch")
+              if after.get("pitch") is not None and before.get("pitch") is not None
+              else None)
+    if name == "turn_right" and dyaw is not None and dyaw > 5:
+        return True
+    if name == "turn_right_big" and dyaw is not None and dyaw > 20:
+        return True
+    if name == "turn_left" and dyaw is not None and dyaw < -5:
+        return True
+    if name == "turn_left_big" and dyaw is not None and dyaw < -20:
+        return True
+    if name == "look_up" and dpitch is not None and dpitch < -5:
+        return True
+    if name == "look_down" and dpitch is not None and dpitch > 5:
+        return True
+    if name == "look_level" and dpitch is not None:
+        return True
+    return False
 
 
 def eligible_records(records):
@@ -117,7 +136,7 @@ def eligible_records(records):
             reasons["not_primary_condition"] += 1
             continue
         if not row.get("success"):
-            reasons["outcome_unverified"] += 1
+            reasons[EXECUTED_NO_PROGRESS] += 1
             continue
         for key in ("pov", "vec", "course_mask", "effective_mask"):
             if key not in row:
@@ -192,6 +211,11 @@ def build_aggregate(rows, condition_ids, output_dir):
             actual_condition=row.get("actual_condition"),
             executed_action=MACROS[row["executed_action"]],
             rollin=row.get("rollin"),
+            first_pass_eligibility=row.get("first_pass_eligibility",
+                                          row.get("eligibility")),
+            reclassified_from=row.get("reclassified_from"),
+            reclassify_reason=row.get("reclassify_reason"),
+            reclassified_at=row.get("reclassified_at"),
             tick_before=row.get("tick_before"),
             tick_after=row.get("tick_after"),
         ))

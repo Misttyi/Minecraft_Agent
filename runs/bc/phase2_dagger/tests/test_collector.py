@@ -10,7 +10,14 @@ sys.path.insert(0, str(ROOT))
 import numpy as np
 
 from mc_rl.phase2_dagger.constants import CHECKPOINT_SHA256, PRIMARY_CONDITION, WEIGHTS
-from mc_rl.phase2_dagger.collector import DaggerCollector, _nearest_log, _target_angles
+from mc_rl.phase2_dagger.collector import DaggerCollector
+from mc_rl.phase2_dagger.conditions import (
+    CONDITION_MISMATCH,
+    EXPERT_UNSUPPORTED,
+    MASK_ILLEGAL,
+    nearest_log,
+    _target_angles,
+)
 from mc_rl.phase0_v2_data import file_sha
 
 
@@ -28,7 +35,7 @@ class GeometryTests(unittest.TestCase):
     def test_nearest_log_reachable_filter(self):
         state = _state()
         priv = {"logs": [(0.5, 0.5, 3.0), (0.5, 6.0, 3.0)], "ray": {}}
-        nearest = _nearest_log(state, priv)
+        nearest = nearest_log(state, priv)
         self.assertEqual(nearest, (0.5, 0.5, 3.0))
 
     def test_target_angles_point_forward(self):
@@ -65,14 +72,14 @@ class ValidationTests(unittest.TestCase):
         priv = {"logs": [(0.0, 0.5, 4.0)], "ray": {"hit": "none"}}
         ok, reason = self._validate("forward", state, priv)
         self.assertFalse(ok)
-        self.assertEqual(reason, "condition")
+        self.assertEqual(reason, CONDITION_MISMATCH)
 
     def test_no_reachable_log_unsupported(self):
         state = _state()
         priv = {"logs": [], "ray": {"hit": "none"}}
         ok, reason = self._validate("turn_right", state, priv)
         self.assertFalse(ok)
-        self.assertEqual(reason, "expert_unsupported")
+        self.assertEqual(reason, EXPERT_UNSUPPORTED)
 
     def test_mask_rejection(self):
         state = _state(yaw=-40.0)
@@ -83,7 +90,7 @@ class ValidationTests(unittest.TestCase):
         ok, reason = self.collector._validate(PRIMARY_CONDITION, priv, state,
                                               "turn_right", {}, 0, row)
         self.assertFalse(ok)
-        self.assertEqual(reason, "mask")
+        self.assertEqual(reason, MASK_ILLEGAL)
 
 
 class IsolationTests(unittest.TestCase):

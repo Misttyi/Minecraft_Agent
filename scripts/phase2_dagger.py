@@ -229,12 +229,14 @@ def collect(run, round_id, env_kind):
         remaining_worlds.append(seed)
     for seed in remaining_worlds[:COLLECTION_BUDGET["first_batch_worlds"]]:
         launch_id = ledger.precharge("collect", seed, "collector") if env_kind == "minerl" else None
-        tick_cap = min(COLLECTION_BUDGET["ticks_per_world"],
-                       COLLECTION_BUDGET["max_ticks"] - spent["ticks"])
-        macro_cap = min(COLLECTION_BUDGET["max_macros_per_world"],
-                        COLLECTION_BUDGET["max_macros"] - spent["macros"])
         if env_kind == "mock":
-            tick_cap = min(tick_cap, 1100)
+            # Mock smoke is offline and never charged against the real budget.
+            tick_cap, macro_cap = 1100, 3250
+        else:
+            tick_cap = min(COLLECTION_BUDGET["ticks_per_world"],
+                           COLLECTION_BUDGET["max_ticks"] - spent["ticks"])
+            macro_cap = min(COLLECTION_BUDGET["max_macros_per_world"],
+                            COLLECTION_BUDGET["max_macros"] - spent["macros"])
         collector.decision_limit = macro_cap
         receipt = collect_episode(output, seed, tick_cap, macro_cap, collector,
                                   env_kind=env_kind, ledger=ledger, launch_id=launch_id,

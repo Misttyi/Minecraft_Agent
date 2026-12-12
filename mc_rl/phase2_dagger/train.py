@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import time
+from collections import defaultdict
 from dataclasses import replace
 from pathlib import Path
 
@@ -25,6 +26,7 @@ from mc_rl.phase2_dagger.constants import (
     TRAIN_BUDGET,
     WEIGHTS,
 )
+from mc_rl.phase2_dagger.conditions import old_row_slice, training_slice_for
 
 RETENTION_GROUPS = (
     "gathering/harvest", "goal:gathering/harvest", "crafting/place_table",
@@ -86,46 +88,86 @@ def sample_old(data, vocab, epoch, n_old):
     return seq[:n_old], report
 
 
-def sample_dagger(dagger, dagger_worlds, epoch, n_dagger, seed):
-    worlds = np.unique(dagger_worlds)
+def sample_dagger(dagger_meta, epoch, n_dagger, seed):
+    """Sample DAgger rows with per-row and per-world caps.
+
+    Returns a list of DAgger array indices.  Each physical source row is limited
+    to dagger_per_row_cap uses per epoch and no single world may contribute more
+    than dagger_per_world_share of the sampled DAgger rows.
+    """
+    worlds = sorted({int(m["world_id"]) for m in dagger_meta})
     rng = np.random.default_rng(np.random.SeedSequence([seed, epoch]))
-    cap = 2
-    per_world_cap = max(1, -(-n_dagger // max(1, len(worlds))))  # ceil
-    world_of = {w: i for i, w in enumerate(worlds)}
-    counts = np.zeros(len(dagger["labels"]), dtype=np.int64)
+    cap = int(TRAIN_BUDGET["dagger_per_row_cap"])
+    per_world_cap = max(1, int(np.ceil(n_dagger * TRAIN_BUDGET["dagger_per_world_share"])))
+    counts = np.zeros(len(dagger_meta), dtype=np.int64)
     chosen = []
-    order = rng.permutation(len(dagger["labels"]))
+    order = rng.permutation(len(dagger_meta))
     for idx in order:
-        w = dagger_worlds[idx]
+        w = int(dagger_meta[idx]["world_id"])
         if counts[idx] >= cap:
             continue
-        if sum(1 for c in chosen if dagger_worlds[c] == w) >= per_world_cap:
+        if sum(1 for c in chosen if int(dagger_meta[c]["world_id"]) == w) >= per_world_cap:
             continue
         counts[idx] += 1
         chosen.append(int(idx))
         if len(chosen) >= n_dagger:
             break
-    return np.asarray(chosen, dtype=np.int64)
+    return chosen
 
 
-def build_epoch(data, routes, vocab, names, ids, dagger, dagger_worlds, epoch):
+def build_epoch(data, routes, vocab, names, ids, dagger, dagger_meta, epoch):
+    """Build one epoch with condition-slice-aware mixing.
+
+    DAgger corrections only replace *old rows of the same training slice*, so a
+    ``goal:gathering`` locate/approach correction can never displace a harvest
+    ``chop`` row.  The frozen CBC1.1 condition IDs are reused unchanged.
+    """
     budget = TRAIN_BUDGET
-    n_dagger = min(int(budget["rows_per_epoch"] * budget["dagger_share"]),
-                   _dagger_support(dagger, ids))
-    n_old = budget["rows_per_epoch"] - n_dagger
-    old_seq, old_report = sample_old(data, vocab, epoch, n_old)
-    dagger_idx = sample_dagger(dagger, dagger_worlds, epoch, n_dagger, budget["seed"])
-    combined = [("old", int(i), int(cid)) for i, cid in old_seq]
-    combined += [("dagger", int(i), int(dagger["conditions"][i]))
-                 for i in dagger_idx]
+    rows_per_epoch = int(budget["rows_per_epoch"])
+    n_dagger = min(int(rows_per_epoch * budget["dagger_share"]), len(dagger_meta))
+    old_seq, old_report = sample_old(data, vocab, epoch, rows_per_epoch)
+    dagger_idx = sample_dagger(dagger_meta, epoch, n_dagger, budget["seed"])
+
+    # Classify every frozen old row into a training slice.
+    old_by_slice = defaultdict(list)
+    for pos, (row_idx, cid) in enumerate(old_seq):
+        name = names[int(cid)]
+        slice_ = (old_row_slice(data.rows["train"][int(row_idx)])
+                  if name == "goal:gathering" else name)
+        old_by_slice[slice_].append(pos)
+
+    # DAgger rows replace old rows of the same slice only.
+    removed = [False] * len(old_seq)
+    dagger_slices = [training_slice_for(m["actual_condition"], m["executed_action"])
+                     for m in dagger_meta]
+    for d in dagger_idx:
+        sl = dagger_slices[d]
+        if old_by_slice.get(sl):
+            removed[old_by_slice[sl].pop()] = True
+
+    combined = [("dagger", int(d), int(dagger["conditions"][d])) for d in dagger_idx]
+    combined += [("old", int(r), int(c)) for (r, c), gone in zip(old_seq, removed)
+                 if not gone]
     rng = np.random.default_rng(np.random.SeedSequence([budget["seed"], epoch, 1]))
     order = rng.permutation(len(combined))
     combined = [combined[i] for i in order]
-    report = dict(epoch=epoch, old_rows=n_old, dagger_rows=n_dagger,
-                  dagger_sampled=int(len(dagger_idx)), total=len(combined),
-                  old_sampling=old_report,
-                  dagger_worlds={int(w): int((dagger_worlds == w).sum())
-                                 for w in np.unique(dagger_worlds)})
+
+    from collections import Counter
+    source_counts = Counter(kind for kind, _, _ in combined)
+    condition_counts = Counter(
+        names[int(cid)] for _, _, cid in combined)
+    report = dict(
+        epoch=epoch, old_rows=int(source_counts["old"]),
+        dagger_rows=int(len(dagger_idx)),
+        dagger_sampled=int(len(dagger_idx)),
+        total=len(combined),
+        old_sampling=old_report,
+        source_counts=dict(source_counts),
+        condition_counts=dict(condition_counts),
+        dagger_worlds={int(w): sum(1 for d in dagger_idx
+                                   if int(dagger_meta[d]["world_id"]) == w)
+                       for w in sorted({int(m["world_id"]) for m in dagger_meta})},
+    )
     return combined, report
 
 
@@ -198,6 +240,19 @@ def primary_score(validation):
     return (approach + pickup) / 2.0
 
 
+def choose_candidate(history, baseline_primary):
+    """Pick the retained epoch that beats CBC1.1 on the primary target.
+
+    Returns the chosen history row or None (keep_cbc1_1).  This is deliberately a
+    pure function so the DAgger1.0 failure mode -- selecting an epoch with a
+    primary score below CBC1.1 just because it passed retention -- is testable.
+    """
+    qualified = [r for r in history
+                 if r["retained"] and r["primary_score"] > baseline_primary]
+    return min(qualified, key=lambda r: (-r["primary_score"], r["epoch"])) \
+        if qualified else None
+
+
 def train(run_dir, round_dir):
     run_dir = Path(run_dir)
     round_dir = Path(round_dir)
@@ -209,8 +264,10 @@ def train(run_dir, round_dir):
     points = validation_points(data, vocab)
     dagger = load_dagger(round_dir / "data/dagger.npz")
     manifest = read_json(round_dir / "data/manifest.json")
-    dagger_worlds = np.asarray([int(r["world_id"]) for r in manifest["rows"]],
-                               dtype=np.int64)
+    dagger_meta = [dict(world_id=int(r["world_id"]),
+                        actual_condition=r["actual_condition"],
+                        executed_action=r["executed_action"])
+                   for r in manifest["rows"]]
     model, cp_names, cp_ids, checkpoint = load_frozen_model()
     if cp_names != names:
         raise ValueError("frozen checkpoint conditions differ from dispatch vocabulary")
@@ -227,7 +284,7 @@ def train(run_dir, round_dir):
             break
         epoch_start = time.monotonic()
         combined, sampling = build_epoch(data, routes, vocab, names, ids, dagger,
-                                         dagger_worlds, epoch)
+                                         dagger_meta, epoch)
         model.train()
         total_loss = 0.0
         seen = 0
@@ -274,9 +331,8 @@ def train(run_dir, round_dir):
 def select(output, history, baseline):
     from mc_rl.phase2_dagger.aggregate import write_json
 
-    qualified = [r for r in history if r["retained"]]
-    chosen = min(qualified, key=lambda r: (-r["primary_score"], r["epoch"])) \
-        if qualified else None
+    baseline_primary = primary_score(baseline)
+    chosen = choose_candidate(history, baseline_primary)
     if chosen is not None:
         cp = torch.load(output / ("epoch_%02d.pt" % chosen["epoch"]),
                         map_location="cpu", weights_only=True)
@@ -287,10 +343,11 @@ def select(output, history, baseline):
         selected_updates=(chosen["updates"] if chosen else None),
         completed_epochs=len(history),
         updates=(history[-1]["updates"] if history else 0),
-        retained=bool(qualified),
-        baseline_primary=primary_score(baseline),
+        retained=bool(chosen),
+        baseline_primary=baseline_primary,
         selected_primary=(chosen["primary_score"] if chosen else None),
-        selection="qualified" if qualified else "no_qualified_candidate",
+        improved=(chosen["primary_score"] > baseline_primary if chosen else False),
+        selection=("qualified" if chosen else "keep_cbc1_1"),
     )
     write_json(output / "offline_metrics.json", result)
     return result

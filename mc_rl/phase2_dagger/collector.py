@@ -12,7 +12,6 @@ from __future__ import annotations
 import gzip
 import hashlib
 import json
-import math
 from collections import Counter
 from copy import deepcopy
 from time import monotonic
@@ -21,7 +20,7 @@ import numpy as np
 
 from mc_rl.agents import TRAIN_REPEAT
 from mc_rl.features import pov_array, snapshot, vectorize
-from mc_rl.macros import MACROS, MACRO_INDEX, action_mask, expand
+from mc_rl.macros import MACRO_INDEX, action_mask, expand
 from mc_rl.skill_agent import Decision, plain_state, pov_signals
 from mc_rl.survival_manager import CONFIG, decide
 from mc_rl.phase2_dagger.constants import (
@@ -29,40 +28,16 @@ from mc_rl.phase2_dagger.constants import (
     OPTIONAL_CONDITIONS,
     PRIMARY_CONDITIONS,
 )
+from mc_rl.phase2_dagger.conditions import (
+    CONDITION_OUT_OF_SCOPE,
+    EXECUTED_NO_PROGRESS,
+    nearest_log,
+    validate_expert,
+    verify_progress,
+)
 from mc_rl.phase2_dagger.teacher import TeacherSidecar
 
 STANDARD_FIELDS = ("life_stats", "location_stats", "inventory", "equipped_items")
-EYE = 1.62
-GATHERING_ACTIONS = frozenset({
-    "forward", "forward_jump", "turn_left", "turn_right", "turn_left_big",
-    "turn_right_big", "look_up", "look_down", "look_level", "chop",
-})
-
-
-def _wrap(angle):
-    return (angle + 180.0) % 360.0 - 180.0
-
-
-def _target_angles(state, point):
-    # point is already relative to the player (as produced by privileged.extract).
-    dx, dy, dz = point
-    yaw = math.degrees(math.atan2(-dx, dz))
-    horiz = math.hypot(dx, dz)
-    pitch = math.degrees(math.atan2(EYE - dy, max(horiz, 1e-3)))
-    return yaw, pitch, horiz
-
-
-def _nearest_log(state, priv):
-    if not priv:
-        return None
-    points = priv.get("logs") or []
-    # extract() returns log positions relative to the player's feet; the teacher's
-    # chop_toward uses the same -0.5..3.6 relative-height filter.
-    reachable = [p for p in points if -0.5 <= p[1] <= 3.6]
-    if not reachable:
-        return None
-    return min(reachable, key=lambda p: math.hypot(p[0], p[2])
-               + 0.6 * abs(p[1] - 1.0))
 
 
 class DaggerCollector:
@@ -325,9 +300,10 @@ class DaggerCollector:
         row.update(expert_action=expert_idx, executed_action=expert_idx,
                    executed_source="expert", label_basis=(intent or {}).get("basis"),
                    eligibility="pending", rejection_reason=None)
-        nearest_before = _nearest_log(state, priv)
+        nearest_before = nearest_log(state, priv)
         row["nearest_log_before"] = (list(nearest_before)
                                      if nearest_before is not None else None)
+        row["executed_action_name"] = expert_name
         self._expert_episode += 1
         self._expert_total += 1
         self._cooldown = COLLECTION_BUDGET["intervention_gap_bc_boundaries"]
@@ -338,49 +314,11 @@ class DaggerCollector:
         return expert_name, "expert"
 
     def _validate(self, condition, priv, state, expert_name, intent, student_idx, row):
-        if expert_name not in MACRO_INDEX:
-            return False, "expert_unsupported"
-        expert_idx = MACRO_INDEX[expert_name]
         course = np.asarray(row["course_mask"], dtype=bool)
         effective = np.asarray(row["effective_mask"], dtype=bool)
-        if not course[expert_idx] or not effective[expert_idx]:
-            return False, "mask"
-        if student_idx == expert_idx:
-            return False, "no_disagreement"
-        if priv is None:
-            return False, "public_evidence_missing"
-        if condition in PRIMARY_CONDITIONS:
-            return self._validate_gathering(state, priv, expert_name)
-        return False, "expert_unsupported"
-
-    def _validate_gathering(self, state, priv, expert_name):
-        if expert_name not in GATHERING_ACTIONS:
-            return False, "condition"
-        nearest = _nearest_log(state, priv)
-        if nearest is None:
-            return False, "expert_unsupported"
-        yaw, pitch, horiz = _target_angles(state, nearest)
-        dyaw = _wrap(yaw - state["yaw"])
-        dpitch = pitch - state["pitch"]
-        ray = priv.get("ray") or {}
-        on_target = (ray.get("hit") == "block"
-                     and ray.get("type") in ("log", "leaves")
-                     and ray.get("distance", 1e9) <= 4.0)
-        if expert_name == "chop":
-            return on_target or horiz <= 2.4, "condition"
-        if expert_name in ("turn_left", "turn_left_big"):
-            return dyaw < -5, "condition"
-        if expert_name in ("turn_right", "turn_right_big"):
-            return dyaw > 5, "condition"
-        if expert_name == "look_up":
-            return dpitch > 5, "condition"
-        if expert_name == "look_down":
-            return dpitch < -5, "condition"
-        if expert_name == "look_level":
-            return abs(state["pitch"]) > 25, "condition"
-        if expert_name in ("forward", "forward_jump"):
-            return horiz > 2.4 and abs(dyaw) < 45, "condition"
-        return False, "condition"
+        return validate_expert(
+            condition, state, priv, expert_name, intent,
+            row.get("requested_phase"), student_idx, course, effective)
 
     # ------------------------------------------------------------- records
     def _new_record(self, observation, log, student_idx, tick):
@@ -434,48 +372,17 @@ class DaggerCollector:
             row["terminated"] = bool(terminal)
             priv = self._priv(observation)
             row["priv_after"] = _priv_summary(priv)
-            success, failure = self._verify(row, state, priv)
+            success, failure = verify_progress(row["actual_condition"], row,
+                                               state, priv)
             row["success"] = success
             row["failure_reason"] = failure
+            row["first_pass_eligibility"] = "eligible" if success else "diagnostic"
             row["eligibility"] = "eligible" if success else "diagnostic"
             if not success:
-                self._rejected[failure or "outcome_unverified"] += 1
+                self._rejected[failure or EXECUTED_NO_PROGRESS] += 1
             self.interventions.append(row)
         self._t_prev_macro = self.agent.pending
         self._t_prev_tick = int(self.agent.mem.ticks)
-
-    def _verify(self, row, state_after, priv_after):
-        if row["actual_condition"] not in PRIMARY_CONDITIONS:
-            return False, "optional_skill_not_verifiable"
-        name = MACROS[row["executed_action"]]
-        before = row["state_before"]
-        nearest_before = row.get("nearest_log_before")
-        if name == "chop":
-            gain = state_after["log"] - before["log"]
-            return bool(gain > 0), None if gain > 0 else "outcome_unverified"
-        nearest = _nearest_log(state_after, priv_after)
-        if nearest is None or nearest_before is None:
-            return False, "outcome_unverified"
-        yaw_before, pitch_before, _ = _target_angles(state_after, nearest_before)
-        yaw_after, pitch_after, _ = _target_angles(state_after, nearest)
-        if name in ("turn_left", "turn_left_big", "turn_right", "turn_right_big"):
-            dyaw_before = _wrap(yaw_before - before["yaw"])
-            dyaw_after = _wrap(yaw_after - state_after["yaw"])
-            improved = abs(dyaw_after) < abs(dyaw_before) - 1
-            aligned = abs(dyaw_after) < 8
-            return improved or aligned, None if (improved or aligned) else "outcome_unverified"
-        if name in ("look_up", "look_down", "look_level"):
-            dpitch_before = abs(pitch_before - before["pitch"])
-            dpitch_after = abs(pitch_after - state_after["pitch"])
-            improved = dpitch_after < dpitch_before - 1
-            aligned = dpitch_after < 10
-            return improved or aligned, None if (improved or aligned) else "outcome_unverified"
-        if name in ("forward", "forward_jump"):
-            dist_before = math.hypot(nearest_before[0], nearest_before[2])
-            dist_after = math.hypot(nearest[0], nearest[2])
-            approached = dist_after < dist_before - 0.1
-            return approached, None if approached else "outcome_unverified"
-        return False, "outcome_unverified"
 
     def _priv(self, observation):
         from mc_rl.privileged import extract
@@ -486,9 +393,17 @@ class DaggerCollector:
 def _priv_summary(priv):
     if not priv:
         return None
+    entities = []
+    for e in (priv.get("entities") or [])[:32]:
+        entities.append({"name": e.get("name"),
+                         "dx": float(e.get("dx", 0.0)),
+                         "dy": float(e.get("dy", 0.0)),
+                         "dz": float(e.get("dz", 0.0))})
     return dict(logs=[[float(v) for v in p] for p in priv.get("logs", [])],
-                ray=priv.get("ray"), n_entities=len(priv.get("entities", []) or []),
-                nearest_log=priv.get("nearest_log"))
+                ray=priv.get("ray"), entities=entities,
+                nearest_log=priv.get("nearest_log"),
+                nearest_hostile=priv.get("nearest_hostile"),
+                nearest_drop=priv.get("nearest_drop"))
 
 
 def _serial(value):
