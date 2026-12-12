@@ -1,0 +1,12 @@
+{
+  "elapsed_seconds": 314.6942441610008,
+  "env": "minerl",
+  "error": null,
+  "game_ticks": 23800,
+  "lock_sha256": "e6c171624b1eaba1adc47f6195e1e23afa91853a30bc9e97d99de0020fabfbce",
+  "macro_decisions": 2190,
+  "real_launches": 1,
+  "seed": 91032303,
+  "status": "tick_cap",
+  "wrapper_calls": 23800
+}

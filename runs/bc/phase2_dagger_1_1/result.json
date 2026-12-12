@@ -1,5 +1,9 @@
 {
   "accepted_baseline": "CBC1.1 + M1.2",
+  "active_training_used": {
+    "decisions": 10031,
+    "episodes": 4
+  },
   "agent2_admission": [
     {
       "accepted": true,
@@ -36,6 +40,206 @@
   ],
   "baseline_evaluation": "runs/bc/phase1_2_joint_eval/eval/minerl/summary.json",
   "budget": {
+    "authorization": "User's corrected active-lineage accounting and DAgger1.1 live-run instruction.",
+    "evaluation_accounting": "Independent clean policy evaluation is reported separately from policy training interaction.",
+    "historical_ledger": "locks/shared_training_budget.json",
+    "inherited_training": {
+      "decisions": 0,
+      "episodes": 0
+    },
+    "remaining_before_dagger": {
+      "decisions": 100000,
+      "episodes": 100
+    },
+    "scope": "effective_policy_training_lineage",
+    "sources": [
+      {
+        "basis": "Offline Conditional BC from frozen demonstrations. Prior real development evaluations are recorded separately.",
+        "component": "CBC1.1",
+        "path": "handoff/phase1_1_bc.md",
+        "policy_training_decisions": 0,
+        "policy_training_episodes": 0
+      },
+      {
+        "basis": "Offline unit tests and historical replay, no new live MineRL launches before DAgger1.1.",
+        "component": "M1.3",
+        "path": "handoff/phase1_3_manager.md",
+        "policy_training_decisions": 0,
+        "policy_training_episodes": 0
+      }
+    ],
+    "status": "available"
+  },
+  "collection": {
+    "decisions": 10031,
+    "episodes": 4,
+    "expert_macros": 38,
+    "game_ticks": 95200,
+    "launches": [
+      {
+        "error": null,
+        "id": 1,
+        "macros": 2438,
+        "seed": 91032201,
+        "status": "completed",
+        "ticks": 23800,
+        "wall_seconds": 399.42130584599727
+      },
+      {
+        "error": null,
+        "id": 2,
+        "macros": 2311,
+        "seed": 91032202,
+        "status": "completed",
+        "ticks": 23800,
+        "wall_seconds": 461.74777007800003
+      },
+      {
+        "error": null,
+        "id": 3,
+        "macros": 2755,
+        "seed": 91032203,
+        "status": "completed",
+        "ticks": 23800,
+        "wall_seconds": 447.6494688189996
+      },
+      {
+        "error": null,
+        "id": 4,
+        "macros": 2527,
+        "seed": 91032204,
+        "status": "completed",
+        "ticks": 23800,
+        "wall_seconds": 396.9984112439997
+      }
+    ],
+    "queries": 1940,
+    "receipts": [
+      {
+        "bc_boundaries": 761,
+        "error": null,
+        "expert_macros": 16,
+        "in_scope_boundaries": 611,
+        "macros": 2438,
+        "queries": 270,
+        "rejected": {
+          "no_disagreement": 3,
+          "no_pixel_supported_visible_log": 251
+        },
+        "seed": 91032201,
+        "status": "completed",
+        "ticks": 23800,
+        "wall_seconds": 399.42130584599727
+      },
+      {
+        "bc_boundaries": 376,
+        "error": null,
+        "expert_macros": 14,
+        "in_scope_boundaries": 337,
+        "macros": 2311,
+        "queries": 225,
+        "rejected": {
+          "no_disagreement": 2,
+          "no_pixel_supported_visible_log": 183,
+          "no_reviewable_visible_threat": 26
+        },
+        "seed": 91032202,
+        "status": "completed",
+        "ticks": 23800,
+        "wall_seconds": 461.74777007800003
+      },
+      {
+        "approach_cap": 8,
+        "approach_macros": 7,
+        "bc_boundaries": 943,
+        "error": null,
+        "expert_macros": 8,
+        "in_scope_boundaries": 850,
+        "macros": 2755,
+        "queries": 786,
+        "rejected": {
+          "executed_no_progress": 1,
+          "no_disagreement": 25,
+          "no_pixel_supported_visible_log": 739,
+          "public_evidence_missing": 8,
+          "unsafe_to_intervene": 6
+        },
+        "seed": 91032203,
+        "status": "completed",
+        "ticks": 23800,
+        "wall_seconds": 447.6494688189996
+      },
+      {
+        "approach_cap": 8,
+        "approach_macros": 0,
+        "bc_boundaries": 2162,
+        "error": null,
+        "expert_macros": 0,
+        "in_scope_boundaries": 659,
+        "macros": 2527,
+        "queries": 659,
+        "rejected": {
+          "no_pixel_supported_visible_log": 639,
+          "no_reviewable_visible_threat": 20
+        },
+        "seed": 91032204,
+        "status": "completed",
+        "ticks": 23800,
+        "wall_seconds": 396.9984112439997
+      }
+    ],
+    "statuses": {
+      "completed": 4
+    }
+  },
+  "decision": "keep_cbc1_1",
+  "evaluation": {
+    "decisions": 5167,
+    "episodes": 3,
+    "launches": [
+      {
+        "arm": "baseline",
+        "elapsed_seconds": 426.6464200400005,
+        "env": "minerl",
+        "error": null,
+        "game_ticks": 23800,
+        "lock_sha256": "e6c171624b1eaba1adc47f6195e1e23afa91853a30bc9e97d99de0020fabfbce",
+        "macro_decisions": 2529,
+        "real_launches": 1,
+        "seed": 91032301,
+        "status": "tick_cap",
+        "wrapper_calls": 23800
+      },
+      {
+        "arm": "baseline",
+        "elapsed_seconds": 149.66567760500038,
+        "env": "minerl",
+        "error": null,
+        "game_ticks": 7149,
+        "lock_sha256": "e6c171624b1eaba1adc47f6195e1e23afa91853a30bc9e97d99de0020fabfbce",
+        "macro_decisions": 448,
+        "real_launches": 1,
+        "seed": 91032302,
+        "status": "terminal",
+        "wrapper_calls": 7149
+      },
+      {
+        "arm": "baseline",
+        "elapsed_seconds": 314.6942441610008,
+        "env": "minerl",
+        "error": null,
+        "game_ticks": 23800,
+        "lock_sha256": "e6c171624b1eaba1adc47f6195e1e23afa91853a30bc9e97d99de0020fabfbce",
+        "macro_decisions": 2190,
+        "real_launches": 1,
+        "seed": 91032303,
+        "status": "tick_cap",
+        "wrapper_calls": 23800
+      }
+    ]
+  },
+  "handoff": "handoff/phase2_dagger_1_1.md",
+  "historical_accounting": {
     "accounting": "Counts 99 settled episodes plus four later completed training worlds. Excludes the two failed starts from the lower-bound episode count. No Agent 2 exemption is assumed.",
     "available_episodes": 0,
     "evidence": [
@@ -57,40 +261,425 @@
       "decisions": 88517,
       "episodes": 103
     },
-    "remaining_upper_bound": {
-      "decisions": 11483,
-      "episodes": 0
-    },
     "status": "exhausted"
   },
-  "decision": "keep_cbc1_1",
-  "handoff": "handoff/phase2_dagger_1_1.md",
+  "m13_regression": {
+    "checks": {
+      "bounded_exit": false,
+      "craft": false,
+      "shelter": true,
+      "sufficient_worlds": true,
+      "survival": true,
+      "wood": false
+    },
+    "paired": false,
+    "passed": false,
+    "scope": "CBC1.1 + M1.3 baseline arm only",
+    "worlds": [
+      {
+        "budget_limit": null,
+        "complete_craft_chain": false,
+        "completed_day": true,
+        "error": null,
+        "first_cooldown_tick": null,
+        "first_wood_tick": 10976,
+        "game_ticks": 23800,
+        "life": 20.0,
+        "macro_decisions": 2529,
+        "recovery_evidence": [
+          {
+            "kind": "air",
+            "macro": 219,
+            "source": "bc",
+            "tick": 2360
+          },
+          {
+            "kind": "air",
+            "macro": 432,
+            "source": "bc",
+            "tick": 4464
+          },
+          {
+            "kind": "air",
+            "macro": 648,
+            "source": "bc",
+            "tick": 6992
+          },
+          {
+            "kind": "air",
+            "macro": 785,
+            "source": "bc",
+            "tick": 8568
+          },
+          {
+            "kind": "air",
+            "macro": 982,
+            "source": "bc",
+            "tick": 10880
+          }
+        ],
+        "relocate_macros": 0,
+        "sealed": true,
+        "seed": 91032301,
+        "stop": "tick_cap"
+      },
+      {
+        "budget_limit": null,
+        "complete_craft_chain": false,
+        "completed_day": false,
+        "error": null,
+        "first_cooldown_tick": null,
+        "first_wood_tick": null,
+        "game_ticks": 7149,
+        "life": 0.0,
+        "macro_decisions": 448,
+        "recovery_evidence": [],
+        "relocate_macros": 0,
+        "sealed": false,
+        "seed": 91032302,
+        "stop": "terminal"
+      },
+      {
+        "budget_limit": null,
+        "complete_craft_chain": false,
+        "completed_day": true,
+        "error": null,
+        "first_cooldown_tick": null,
+        "first_wood_tick": null,
+        "game_ticks": 23800,
+        "life": 20.0,
+        "macro_decisions": 2190,
+        "recovery_evidence": [
+          {
+            "kind": "air",
+            "macro": 233,
+            "source": "bc",
+            "tick": 2552
+          },
+          {
+            "kind": "air",
+            "macro": 309,
+            "source": "bc",
+            "tick": 3160
+          },
+          {
+            "kind": "air",
+            "macro": 466,
+            "source": "bc",
+            "tick": 4656
+          },
+          {
+            "kind": "air",
+            "macro": 540,
+            "source": "bc",
+            "tick": 5648
+          },
+          {
+            "kind": "air",
+            "macro": 753,
+            "source": "bc",
+            "tick": 8712
+          },
+          {
+            "kind": "air",
+            "macro": 874,
+            "source": "bc",
+            "tick": 11104
+          },
+          {
+            "kind": "air",
+            "macro": 916,
+            "source": "bc",
+            "tick": 11520
+          },
+          {
+            "kind": "air",
+            "macro": 959,
+            "source": "bc",
+            "tick": 11944
+          },
+          {
+            "kind": "air",
+            "macro": 1002,
+            "source": "bc",
+            "tick": 12368
+          },
+          {
+            "kind": "air",
+            "macro": 1045,
+            "source": "bc",
+            "tick": 12792
+          },
+          {
+            "kind": "air",
+            "macro": 1105,
+            "source": "controller",
+            "tick": 13352
+          },
+          {
+            "kind": "air",
+            "macro": 1147,
+            "source": "controller",
+            "tick": 13768
+          },
+          {
+            "kind": "air",
+            "macro": 1189,
+            "source": "controller",
+            "tick": 14184
+          },
+          {
+            "kind": "air",
+            "macro": 1231,
+            "source": "controller",
+            "tick": 14600
+          },
+          {
+            "kind": "air",
+            "macro": 1273,
+            "source": "controller",
+            "tick": 15016
+          },
+          {
+            "kind": "air",
+            "macro": 1319,
+            "source": "controller",
+            "tick": 15464
+          },
+          {
+            "kind": "air",
+            "macro": 1361,
+            "source": "controller",
+            "tick": 15880
+          },
+          {
+            "kind": "air",
+            "macro": 1391,
+            "source": "controller",
+            "tick": 16200
+          },
+          {
+            "kind": "air",
+            "macro": 1426,
+            "source": "controller",
+            "tick": 16514
+          },
+          {
+            "kind": "air",
+            "macro": 1452,
+            "source": "controller",
+            "tick": 16763
+          },
+          {
+            "kind": "air",
+            "macro": 1478,
+            "source": "controller",
+            "tick": 17012
+          },
+          {
+            "kind": "air",
+            "macro": 1504,
+            "source": "controller",
+            "tick": 17261
+          },
+          {
+            "kind": "air",
+            "macro": 1530,
+            "source": "controller",
+            "tick": 17510
+          },
+          {
+            "kind": "air",
+            "macro": 1556,
+            "source": "controller",
+            "tick": 17759
+          },
+          {
+            "kind": "air",
+            "macro": 1582,
+            "source": "controller",
+            "tick": 18008
+          },
+          {
+            "kind": "air",
+            "macro": 1608,
+            "source": "controller",
+            "tick": 18257
+          },
+          {
+            "kind": "air",
+            "macro": 1634,
+            "source": "controller",
+            "tick": 18506
+          },
+          {
+            "kind": "air",
+            "macro": 1660,
+            "source": "controller",
+            "tick": 18755
+          },
+          {
+            "kind": "air",
+            "macro": 1686,
+            "source": "controller",
+            "tick": 19004
+          },
+          {
+            "kind": "air",
+            "macro": 1712,
+            "source": "controller",
+            "tick": 19253
+          },
+          {
+            "kind": "air",
+            "macro": 1738,
+            "source": "controller",
+            "tick": 19502
+          },
+          {
+            "kind": "air",
+            "macro": 1764,
+            "source": "controller",
+            "tick": 19751
+          },
+          {
+            "kind": "air",
+            "macro": 1790,
+            "source": "controller",
+            "tick": 20000
+          },
+          {
+            "kind": "air",
+            "macro": 1816,
+            "source": "controller",
+            "tick": 20249
+          },
+          {
+            "kind": "air",
+            "macro": 1842,
+            "source": "controller",
+            "tick": 20498
+          },
+          {
+            "kind": "air",
+            "macro": 1868,
+            "source": "controller",
+            "tick": 20747
+          },
+          {
+            "kind": "air",
+            "macro": 1894,
+            "source": "controller",
+            "tick": 20996
+          },
+          {
+            "kind": "air",
+            "macro": 1920,
+            "source": "controller",
+            "tick": 21245
+          },
+          {
+            "kind": "air",
+            "macro": 1946,
+            "source": "controller",
+            "tick": 21494
+          },
+          {
+            "kind": "air",
+            "macro": 1972,
+            "source": "controller",
+            "tick": 21743
+          },
+          {
+            "kind": "air",
+            "macro": 1998,
+            "source": "controller",
+            "tick": 21992
+          },
+          {
+            "kind": "air",
+            "macro": 2024,
+            "source": "controller",
+            "tick": 22241
+          },
+          {
+            "kind": "air",
+            "macro": 2050,
+            "source": "controller",
+            "tick": 22490
+          },
+          {
+            "kind": "air",
+            "macro": 2076,
+            "source": "controller",
+            "tick": 22739
+          },
+          {
+            "kind": "air",
+            "macro": 2102,
+            "source": "controller",
+            "tick": 22988
+          },
+          {
+            "kind": "air",
+            "macro": 2106,
+            "source": "bc",
+            "tick": 23060
+          },
+          {
+            "kind": "air",
+            "macro": 2150,
+            "source": "bc",
+            "tick": 23492
+          }
+        ],
+        "relocate_macros": 0,
+        "sealed": false,
+        "seed": 91032303,
+        "stop": "tick_cap"
+      }
+    ]
+  },
   "offline": {
     "decision": "no_train_evidence",
     "gate": {
-      "eligible": 1,
-      "harvest_or_pickup": 0,
+      "eligible": 21,
+      "harvest_or_pickup": 1,
       "min_rows": 16,
       "min_worlds": 2,
-      "new_primary_rows": 0,
+      "new_primary_rows": 13,
       "passed": false,
-      "student_only_worlds": [],
+      "student_only_worlds": [
+        "91032203"
+      ],
       "worlds": [
-        "91032003"
+        "91032003",
+        "91032201",
+        "91032202",
+        "91032203"
       ]
     }
   },
   "paired": null,
+  "remaining_for_dapg": {
+    "decisions": 89969,
+    "episodes": 96
+  },
   "train_gate": {
-    "eligible": 1,
-    "harvest_or_pickup": 0,
+    "eligible": 21,
+    "harvest_or_pickup": 1,
     "min_rows": 16,
     "min_worlds": 2,
-    "new_primary_rows": 0,
+    "new_primary_rows": 13,
     "passed": false,
-    "student_only_worlds": [],
+    "student_only_worlds": [
+      "91032203"
+    ],
     "worlds": [
-      "91032003"
+      "91032003",
+      "91032201",
+      "91032202",
+      "91032203"
     ]
   }
 }

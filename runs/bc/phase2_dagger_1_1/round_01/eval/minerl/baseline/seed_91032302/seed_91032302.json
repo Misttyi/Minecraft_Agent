@@ -1,0 +1,3741 @@
+{
+  "alive": false,
+  "bc_conditions": {
+    "combat/retreat": 95,
+    "goal:gathering": 129,
+    "goal:navigation": 120,
+    "recovery/leave_water": 11,
+    "recovery/restore_air": 20
+  },
+  "bc_macros": 375,
+  "complete_after_states": 448,
+  "complete_craft_chain": false,
+  "completed_day": false,
+  "elapsed_seconds": 149.66567760500038,
+  "env": "minerl",
+  "environmental_evidence": [
+    "air_recovered",
+    "displacement"
+  ],
+  "error": null,
+  "events": [
+    {
+      "action": "forward_jump",
+      "condition": null,
+      "event": "displacement",
+      "route": {
+        "phase_id": "reorient",
+        "reason": "gather_stalled",
+        "skill_id": "recovery"
+      },
+      "source": "controller",
+      "tick": 160
+    },
+    {
+      "action": "turn_right_big",
+      "condition": null,
+      "event": "displacement",
+      "route": {
+        "phase_id": "reorient",
+        "reason": "gather_stalled",
+        "skill_id": "recovery"
+      },
+      "source": "controller",
+      "tick": 168
+    },
+    {
+      "action": "forward",
+      "condition": null,
+      "event": "displacement",
+      "route": {
+        "phase_id": "reorient",
+        "reason": "gather_stalled",
+        "skill_id": "recovery"
+      },
+      "source": "controller",
+      "tick": 176
+    },
+    {
+      "action": "forward_jump",
+      "condition": null,
+      "event": "displacement",
+      "route": {
+        "phase_id": "reorient",
+        "reason": "gather_stalled",
+        "skill_id": "recovery"
+      },
+      "source": "controller",
+      "tick": 336
+    },
+    {
+      "action": "turn_left_big",
+      "condition": null,
+      "event": "displacement",
+      "route": {
+        "phase_id": "reorient",
+        "reason": "gather_stalled",
+        "skill_id": "recovery"
+      },
+      "source": "controller",
+      "tick": 344
+    },
+    {
+      "action": "forward",
+      "condition": null,
+      "event": "displacement",
+      "route": {
+        "phase_id": "reorient",
+        "reason": "gather_stalled",
+        "skill_id": "recovery"
+      },
+      "source": "controller",
+      "tick": 352
+    },
+    {
+      "action": "turn_right",
+      "condition": "goal:gathering",
+      "event": "displacement",
+      "route": {
+        "phase_id": "locate",
+        "reason": "wood_needed",
+        "skill_id": "gathering"
+      },
+      "source": "bc",
+      "tick": 360
+    },
+    {
+      "action": "forward",
+      "condition": "goal:navigation",
+      "event": "displacement",
+      "route": {
+        "phase_id": "search",
+        "reason": "day_explore",
+        "skill_id": "navigation"
+      },
+      "source": "bc",
+      "tick": 536
+    },
+    {
+      "action": "forward",
+      "condition": "goal:navigation",
+      "event": "displacement",
+      "route": {
+        "phase_id": "search",
+        "reason": "day_explore",
+        "skill_id": "navigation"
+      },
+      "source": "bc",
+      "tick": 544
+    },
+    {
+      "action": "forward",
+      "condition": "goal:navigation",
+      "event": "displacement",
+      "route": {
+        "phase_id": "search",
+        "reason": "day_explore",
+        "skill_id": "navigation"
+      },
+      "source": "bc",
+      "tick": 552
+    },
+    {
+      "action": "forward",
+      "condition": "goal:navigation",
+      "event": "displacement",
+      "route": {
+        "phase_id": "search",
+        "reason": "day_explore",
+        "skill_id": "navigation"
+      },
+      "source": "bc",
+      "tick": 560
+    },
+    {
+      "action": "forward",
+      "condition": "goal:navigation",
+      "event": "displacement",
+      "route": {
+        "phase_id": "search",
+        "reason": "day_explore",
+        "skill_id": "navigation"
+      },
+      "source": "bc",
+      "tick": 568
+    },
+    {
+      "action": "look_up",
+      "condition": "goal:navigation",
+      "event": "displacement",
+      "route": {
+        "phase_id": "search",
+        "reason": "day_explore",
+        "skill_id": "navigation"
+      },
+      "source": "bc",
+      "tick": 576
+    },
+    {
+      "action": "forward",
+      "condition": "goal:navigation",
+      "event": "displacement",
+      "route": {
+        "phase_id": "search",
+        "reason": "day_explore",
+        "skill_id": "navigation"
+      },
+      "source": "bc",
+      "tick": 584
+    },
+    {
+      "action": "look_up",
+      "condition": "goal:navigation",
+      "event": "displacement",
+      "route": {
+        "phase_id": "search",
+        "reason": "day_explore",
+        "skill_id": "navigation"
+      },
+      "source": "bc",
+      "tick": 592
+    },
+    {
+      "action": "forward_jump",
+      "condition": null,
+      "event": "displacement",
+      "route": {
+        "phase_id": "reorient",
+        "reason": "macro_loop",
+        "skill_id": "recovery"
+      },
+      "source": "controller",
+      "tick": 632
+    },
+    {
+      "action": "forward",
+      "condition": null,
+      "event": "displacement",
+      "route": {
+        "phase_id": "reorient",
+        "reason": "macro_loop",
+        "skill_id": "recovery"
+      },
+      "source": "controller",
+      "tick": 648
+    },
+    {
+      "action": "turn_right_big",
+      "condition": "goal:navigation",
+      "event": "displacement",
+      "route": {
+        "phase_id": "search",
+        "reason": "day_explore",
+        "skill_id": "navigation"
+      },
+      "source": "bc",
+      "tick": 656
+    },
+    {
+      "action": "forward_jump",
+      "condition": null,
+      "event": "displacement",
+      "route": {
+        "phase_id": "reorient",
+        "reason": "macro_loop",
+        "skill_id": "recovery"
+      },
+      "source": "controller",
+      "tick": 696
+    },
+    {
+      "action": "turn_left_big",
+      "condition": null,
+      "event": "displacement",
+      "route": {
+        "phase_id": "reorient",
+        "reason": "macro_loop",
+        "skill_id": "recovery"
+      },
+      "source": "controller",
+      "tick": 704
+    },
+    {
+      "action": "forward",
+      "condition": null,
+      "event": "displacement",
+      "route": {
+        "phase_id": "reorient",
+        "reason": "macro_loop",
+        "skill_id": "recovery"
+      },
+      "source": "controller",
+      "tick": 712
+    },
+    {
+      "action": "forward",
+      "condition": "goal:navigation",
+      "event": "displacement",
+      "route": {
+        "phase_id": "search",
+        "reason": "day_explore",
+        "skill_id": "navigation"
+      },
+      "source": "bc",
+      "tick": 728
+    },
+    {
+      "action": "look_up",
+      "condition": "goal:navigation",
+      "event": "displacement",
+      "route": {
+        "phase_id": "search",
+        "reason": "day_explore",
+        "skill_id": "navigation"
+      },
+      "source": "bc",
+      "tick": 736
+    },
+    {
+      "action": "forward",
+      "condition": "goal:gathering",
+      "event": "displacement",
+      "route": {
+        "phase_id": "locate",
+        "reason": "wood_needed",
+        "skill_id": "gathering"
+      },
+      "source": "bc",
+      "tick": 752
+    },
+    {
+      "action": "forward",
+      "condition": "goal:gathering",
+      "event": "displacement",
+      "route": {
+        "phase_id": "locate",
+        "reason": "wood_needed",
+        "skill_id": "gathering"
+      },
+      "source": "bc",
+      "tick": 760
+    },
+    {
+      "action": "forward_jump",
+      "condition": null,
+      "event": "displacement",
+      "route": {
+        "phase_id": "reorient",
+        "reason": "gather_stalled",
+        "skill_id": "recovery"
+      },
+      "source": "controller",
+      "tick": 920
+    },
+    {
+      "action": "forward",
+      "condition": null,
+      "event": "displacement",
+      "route": {
+        "phase_id": "reorient",
+        "reason": "gather_stalled",
+        "skill_id": "recovery"
+      },
+      "source": "controller",
+      "tick": 936
+    },
+    {
+      "action": "chop",
+      "condition": "goal:gathering",
+      "event": "displacement",
+      "route": {
+        "phase_id": "locate",
+        "reason": "wood_needed",
+        "skill_id": "gathering"
+      },
+      "source": "bc",
+      "tick": 984
+    },
+    {
+      "action": "forward_jump",
+      "condition": null,
+      "event": "displacement",
+      "route": {
+        "phase_id": "reorient",
+        "reason": "gather_stalled",
+        "skill_id": "recovery"
+      },
+      "source": "controller",
+      "tick": 1096
+    },
+    {
+      "action": "turn_left_big",
+      "condition": null,
+      "event": "displacement",
+      "route": {
+        "phase_id": "reorient",
+        "reason": "gather_stalled",
+        "skill_id": "recovery"
+      },
+      "source": "controller",
+      "tick": 1104
+    },
+    {
+      "action": "forward",
+      "condition": null,
+      "event": "displacement",
+      "route": {
+        "phase_id": "reorient",
+        "reason": "gather_stalled",
+        "skill_id": "recovery"
+      },
+      "source": "controller",
+      "tick": 1112
+    },
+    {
+      "action": "forward",
+      "condition": "goal:gathering",
+      "event": "displacement",
+      "route": {
+        "phase_id": "locate",
+        "reason": "wood_needed",
+        "skill_id": "gathering"
+      },
+      "source": "bc",
+      "tick": 1128
+    },
+    {
+      "action": "forward",
+      "condition": "goal:gathering",
+      "event": "displacement",
+      "route": {
+        "phase_id": "locate",
+        "reason": "wood_needed",
+        "skill_id": "gathering"
+      },
+      "source": "bc",
+      "tick": 1136
+    },
+    {
+      "action": "forward",
+      "condition": "goal:navigation",
+      "event": "displacement",
+      "route": {
+        "phase_id": "search",
+        "reason": "day_explore",
+        "skill_id": "navigation"
+      },
+      "source": "bc",
+      "tick": 1288
+    },
+    {
+      "action": "forward",
+      "condition": "goal:navigation",
+      "event": "displacement",
+      "route": {
+        "phase_id": "search",
+        "reason": "day_explore",
+        "skill_id": "navigation"
+      },
+      "source": "bc",
+      "tick": 1296
+    },
+    {
+      "action": "forward_jump",
+      "condition": null,
+      "event": "displacement",
+      "route": {
+        "phase_id": "reorient",
+        "reason": "macro_loop",
+        "skill_id": "recovery"
+      },
+      "source": "controller",
+      "tick": 1336
+    },
+    {
+      "action": "turn_right_big",
+      "condition": null,
+      "event": "displacement",
+      "route": {
+        "phase_id": "reorient",
+        "reason": "macro_loop",
+        "skill_id": "recovery"
+      },
+      "source": "controller",
+      "tick": 1344
+    },
+    {
+      "action": "forward",
+      "condition": null,
+      "event": "displacement",
+      "route": {
+        "phase_id": "reorient",
+        "reason": "macro_loop",
+        "skill_id": "recovery"
+      },
+      "source": "controller",
+      "tick": 1352
+    },
+    {
+      "action": "forward",
+      "condition": "goal:navigation",
+      "event": "displacement",
+      "route": {
+        "phase_id": "search",
+        "reason": "day_explore",
+        "skill_id": "navigation"
+      },
+      "source": "bc",
+      "tick": 1368
+    },
+    {
+      "action": "forward",
+      "condition": "goal:navigation",
+      "event": "displacement",
+      "route": {
+        "phase_id": "search",
+        "reason": "day_explore",
+        "skill_id": "navigation"
+      },
+      "source": "bc",
+      "tick": 1376
+    },
+    {
+      "action": "forward",
+      "condition": "goal:navigation",
+      "event": "displacement",
+      "route": {
+        "phase_id": "search",
+        "reason": "day_explore",
+        "skill_id": "navigation"
+      },
+      "source": "bc",
+      "tick": 1384
+    },
+    {
+      "action": "forward",
+      "condition": "goal:navigation",
+      "event": "displacement",
+      "route": {
+        "phase_id": "search",
+        "reason": "day_explore",
+        "skill_id": "navigation"
+      },
+      "source": "bc",
+      "tick": 1392
+    },
+    {
+      "action": "forward_jump",
+      "condition": null,
+      "event": "displacement",
+      "route": {
+        "phase_id": "reorient",
+        "reason": "macro_loop",
+        "skill_id": "recovery"
+      },
+      "source": "controller",
+      "tick": 1424
+    },
+    {
+      "action": "turn_right_big",
+      "condition": null,
+      "event": "displacement",
+      "route": {
+        "phase_id": "reorient",
+        "reason": "macro_loop",
+        "skill_id": "recovery"
+      },
+      "source": "controller",
+      "tick": 1432
+    },
+    {
+      "action": "forward",
+      "condition": null,
+      "event": "displacement",
+      "route": {
+        "phase_id": "reorient",
+        "reason": "macro_loop",
+        "skill_id": "recovery"
+      },
+      "source": "controller",
+      "tick": 1440
+    },
+    {
+      "action": "forward",
+      "condition": "goal:navigation",
+      "event": "displacement",
+      "route": {
+        "phase_id": "search",
+        "reason": "day_explore",
+        "skill_id": "navigation"
+      },
+      "source": "bc",
+      "tick": 1448
+    },
+    {
+      "action": "turn_right_big",
+      "condition": "goal:navigation",
+      "event": "displacement",
+      "route": {
+        "phase_id": "search",
+        "reason": "day_explore",
+        "skill_id": "navigation"
+      },
+      "source": "bc",
+      "tick": 1456
+    },
+    {
+      "action": "forward_jump",
+      "condition": "goal:navigation",
+      "event": "displacement",
+      "route": {
+        "phase_id": "search",
+        "reason": "day_explore",
+        "skill_id": "navigation"
+      },
+      "source": "bc",
+      "tick": 1472
+    },
+    {
+      "action": "forward",
+      "condition": "goal:navigation",
+      "event": "displacement",
+      "route": {
+        "phase_id": "search",
+        "reason": "day_explore",
+        "skill_id": "navigation"
+      },
+      "source": "bc",
+      "tick": 1480
+    },
+    {
+      "action": "forward",
+      "condition": "goal:navigation",
+      "event": "displacement",
+      "route": {
+        "phase_id": "search",
+        "reason": "day_explore",
+        "skill_id": "navigation"
+      },
+      "source": "bc",
+      "tick": 1488
+    },
+    {
+      "action": "forward",
+      "condition": "goal:navigation",
+      "event": "displacement",
+      "route": {
+        "phase_id": "search",
+        "reason": "day_explore",
+        "skill_id": "navigation"
+      },
+      "source": "bc",
+      "tick": 1496
+    },
+    {
+      "action": "forward",
+      "condition": "goal:navigation",
+      "event": "displacement",
+      "route": {
+        "phase_id": "search",
+        "reason": "day_explore",
+        "skill_id": "navigation"
+      },
+      "source": "bc",
+      "tick": 1504
+    },
+    {
+      "action": "forward",
+      "condition": "goal:navigation",
+      "event": "displacement",
+      "route": {
+        "phase_id": "search",
+        "reason": "day_explore",
+        "skill_id": "navigation"
+      },
+      "source": "bc",
+      "tick": 1512
+    },
+    {
+      "action": "forward",
+      "condition": "goal:navigation",
+      "event": "displacement",
+      "route": {
+        "phase_id": "search",
+        "reason": "day_explore",
+        "skill_id": "navigation"
+      },
+      "source": "bc",
+      "tick": 1520
+    },
+    {
+      "action": "forward_jump",
+      "condition": null,
+      "event": "displacement",
+      "route": {
+        "phase_id": "reorient",
+        "reason": "macro_loop",
+        "skill_id": "recovery"
+      },
+      "source": "controller",
+      "tick": 1568
+    },
+    {
+      "action": "turn_right_big",
+      "condition": null,
+      "event": "displacement",
+      "route": {
+        "phase_id": "reorient",
+        "reason": "macro_loop",
+        "skill_id": "recovery"
+      },
+      "source": "controller",
+      "tick": 1576
+    },
+    {
+      "action": "forward_jump",
+      "condition": "goal:gathering",
+      "event": "displacement",
+      "route": {
+        "phase_id": "locate",
+        "reason": "wood_needed",
+        "skill_id": "gathering"
+      },
+      "source": "bc",
+      "tick": 1640
+    },
+    {
+      "action": "forward_jump",
+      "condition": null,
+      "event": "displacement",
+      "route": {
+        "phase_id": "reorient",
+        "reason": "gather_stalled",
+        "skill_id": "recovery"
+      },
+      "source": "controller",
+      "tick": 1992
+    },
+    {
+      "action": "turn_left_big",
+      "condition": null,
+      "event": "displacement",
+      "route": {
+        "phase_id": "reorient",
+        "reason": "gather_stalled",
+        "skill_id": "recovery"
+      },
+      "source": "controller",
+      "tick": 2000
+    },
+    {
+      "action": "forward",
+      "condition": null,
+      "event": "displacement",
+      "route": {
+        "phase_id": "reorient",
+        "reason": "gather_stalled",
+        "skill_id": "recovery"
+      },
+      "source": "controller",
+      "tick": 2008
+    },
+    {
+      "action": "look_down",
+      "condition": "goal:gathering",
+      "event": "displacement",
+      "route": {
+        "phase_id": "locate",
+        "reason": "wood_needed",
+        "skill_id": "gathering"
+      },
+      "source": "bc",
+      "tick": 2016
+    },
+    {
+      "action": "turn_right_big",
+      "condition": "goal:gathering",
+      "event": "displacement",
+      "route": {
+        "phase_id": "locate",
+        "reason": "wood_needed",
+        "skill_id": "gathering"
+      },
+      "source": "bc",
+      "tick": 2022
+    },
+    {
+      "action": "forward_jump",
+      "condition": "combat/retreat",
+      "event": "displacement",
+      "route": {
+        "phase_id": "retreat",
+        "reason": "recent_damage",
+        "skill_id": "combat"
+      },
+      "source": "bc",
+      "tick": 2038
+    },
+    {
+      "action": "turn_right_big",
+      "condition": "combat/retreat",
+      "event": "displacement",
+      "route": {
+        "phase_id": "retreat",
+        "reason": "recent_damage",
+        "skill_id": "combat"
+      },
+      "source": "bc",
+      "tick": 2046
+    },
+    {
+      "action": "forward_jump",
+      "condition": "combat/retreat",
+      "event": "displacement",
+      "route": {
+        "phase_id": "retreat",
+        "reason": "recent_damage",
+        "skill_id": "combat"
+      },
+      "source": "bc",
+      "tick": 2062
+    },
+    {
+      "action": "turn_left_big",
+      "condition": "combat/retreat",
+      "event": "displacement",
+      "route": {
+        "phase_id": "retreat",
+        "reason": "recent_damage",
+        "skill_id": "combat"
+      },
+      "source": "bc",
+      "tick": 2070
+    },
+    {
+      "action": "forward_jump",
+      "condition": "combat/retreat",
+      "event": "displacement",
+      "route": {
+        "phase_id": "retreat",
+        "reason": "recent_damage",
+        "skill_id": "combat"
+      },
+      "source": "bc",
+      "tick": 2078
+    },
+    {
+      "action": "turn_left",
+      "condition": "combat/retreat",
+      "event": "displacement",
+      "route": {
+        "phase_id": "retreat",
+        "reason": "recent_damage",
+        "skill_id": "combat"
+      },
+      "source": "bc",
+      "tick": 2086
+    },
+    {
+      "action": "forward_jump",
+      "condition": "combat/retreat",
+      "event": "displacement",
+      "route": {
+        "phase_id": "retreat",
+        "reason": "recent_damage",
+        "skill_id": "combat"
+      },
+      "source": "bc",
+      "tick": 2102
+    },
+    {
+      "action": "forward_jump",
+      "condition": "goal:gathering",
+      "event": "displacement",
+      "route": {
+        "phase_id": "locate",
+        "reason": "wood_needed",
+        "skill_id": "gathering"
+      },
+      "source": "bc",
+      "tick": 2110
+    },
+    {
+      "action": "turn_right_big",
+      "condition": "goal:gathering",
+      "event": "displacement",
+      "route": {
+        "phase_id": "locate",
+        "reason": "wood_needed",
+        "skill_id": "gathering"
+      },
+      "source": "bc",
+      "tick": 2118
+    },
+    {
+      "action": "forward",
+      "condition": "goal:navigation",
+      "event": "displacement",
+      "route": {
+        "phase_id": "search",
+        "reason": "day_explore",
+        "skill_id": "navigation"
+      },
+      "source": "bc",
+      "tick": 2278
+    },
+    {
+      "action": "turn_left",
+      "condition": "goal:navigation",
+      "event": "displacement",
+      "route": {
+        "phase_id": "search",
+        "reason": "day_explore",
+        "skill_id": "navigation"
+      },
+      "source": "bc",
+      "tick": 2286
+    },
+    {
+      "action": "forward",
+      "condition": "goal:navigation",
+      "event": "displacement",
+      "route": {
+        "phase_id": "search",
+        "reason": "day_explore",
+        "skill_id": "navigation"
+      },
+      "source": "bc",
+      "tick": 2294
+    },
+    {
+      "action": "forward_jump",
+      "condition": "goal:navigation",
+      "event": "displacement",
+      "route": {
+        "phase_id": "search",
+        "reason": "day_explore",
+        "skill_id": "navigation"
+      },
+      "source": "bc",
+      "tick": 2302
+    },
+    {
+      "action": "turn_right_big",
+      "condition": "goal:navigation",
+      "event": "displacement",
+      "route": {
+        "phase_id": "search",
+        "reason": "day_explore",
+        "skill_id": "navigation"
+      },
+      "source": "bc",
+      "tick": 2310
+    },
+    {
+      "action": "forward_jump",
+      "condition": null,
+      "event": "displacement",
+      "route": {
+        "phase_id": "reorient",
+        "reason": "macro_loop",
+        "skill_id": "recovery"
+      },
+      "source": "controller",
+      "tick": 2334
+    },
+    {
+      "action": "turn_right_big",
+      "condition": null,
+      "event": "displacement",
+      "route": {
+        "phase_id": "reorient",
+        "reason": "macro_loop",
+        "skill_id": "recovery"
+      },
+      "source": "controller",
+      "tick": 2342
+    },
+    {
+      "action": "forward",
+      "condition": null,
+      "event": "displacement",
+      "route": {
+        "phase_id": "reorient",
+        "reason": "macro_loop",
+        "skill_id": "recovery"
+      },
+      "source": "controller",
+      "tick": 2350
+    },
+    {
+      "action": "forward_jump",
+      "condition": "goal:navigation",
+      "event": "displacement",
+      "route": {
+        "phase_id": "search",
+        "reason": "day_explore",
+        "skill_id": "navigation"
+      },
+      "source": "bc",
+      "tick": 2358
+    },
+    {
+      "action": "turn_right_big",
+      "condition": "goal:navigation",
+      "event": "displacement",
+      "route": {
+        "phase_id": "search",
+        "reason": "day_explore",
+        "skill_id": "navigation"
+      },
+      "source": "bc",
+      "tick": 2366
+    },
+    {
+      "action": "forward_jump",
+      "condition": "goal:navigation",
+      "event": "displacement",
+      "route": {
+        "phase_id": "search",
+        "reason": "day_explore",
+        "skill_id": "navigation"
+      },
+      "source": "bc",
+      "tick": 2374
+    },
+    {
+      "action": "forward_jump",
+      "condition": "goal:navigation",
+      "event": "displacement",
+      "route": {
+        "phase_id": "search",
+        "reason": "day_explore",
+        "skill_id": "navigation"
+      },
+      "source": "bc",
+      "tick": 2382
+    },
+    {
+      "action": "forward_jump",
+      "condition": "goal:navigation",
+      "event": "displacement",
+      "route": {
+        "phase_id": "search",
+        "reason": "day_explore",
+        "skill_id": "navigation"
+      },
+      "source": "bc",
+      "tick": 2390
+    },
+    {
+      "action": "forward_jump",
+      "condition": "goal:navigation",
+      "event": "displacement",
+      "route": {
+        "phase_id": "search",
+        "reason": "day_explore",
+        "skill_id": "navigation"
+      },
+      "source": "bc",
+      "tick": 2398
+    },
+    {
+      "action": "forward_jump",
+      "condition": "goal:navigation",
+      "event": "displacement",
+      "route": {
+        "phase_id": "search",
+        "reason": "day_explore",
+        "skill_id": "navigation"
+      },
+      "source": "bc",
+      "tick": 2406
+    },
+    {
+      "action": "forward_jump",
+      "condition": "goal:navigation",
+      "event": "displacement",
+      "route": {
+        "phase_id": "search",
+        "reason": "day_explore",
+        "skill_id": "navigation"
+      },
+      "source": "bc",
+      "tick": 2414
+    },
+    {
+      "action": "forward_jump",
+      "condition": "goal:navigation",
+      "event": "displacement",
+      "route": {
+        "phase_id": "search",
+        "reason": "day_explore",
+        "skill_id": "navigation"
+      },
+      "source": "bc",
+      "tick": 2422
+    },
+    {
+      "action": "turn_right_big",
+      "condition": "goal:navigation",
+      "event": "displacement",
+      "route": {
+        "phase_id": "search",
+        "reason": "day_explore",
+        "skill_id": "navigation"
+      },
+      "source": "bc",
+      "tick": 2430
+    },
+    {
+      "action": "forward",
+      "condition": "goal:navigation",
+      "event": "displacement",
+      "route": {
+        "phase_id": "search",
+        "reason": "day_explore",
+        "skill_id": "navigation"
+      },
+      "source": "bc",
+      "tick": 2438
+    },
+    {
+      "action": "turn_right_big",
+      "condition": "goal:navigation",
+      "event": "displacement",
+      "route": {
+        "phase_id": "search",
+        "reason": "day_explore",
+        "skill_id": "navigation"
+      },
+      "source": "bc",
+      "tick": 2446
+    },
+    {
+      "action": "forward_jump",
+      "condition": "goal:navigation",
+      "event": "displacement",
+      "route": {
+        "phase_id": "search",
+        "reason": "day_explore",
+        "skill_id": "navigation"
+      },
+      "source": "bc",
+      "tick": 2454
+    },
+    {
+      "action": "turn_right_big",
+      "condition": "goal:navigation",
+      "event": "displacement",
+      "route": {
+        "phase_id": "search",
+        "reason": "day_explore",
+        "skill_id": "navigation"
+      },
+      "source": "bc",
+      "tick": 2462
+    },
+    {
+      "action": "forward_jump",
+      "condition": "goal:navigation",
+      "event": "displacement",
+      "route": {
+        "phase_id": "search",
+        "reason": "day_explore",
+        "skill_id": "navigation"
+      },
+      "source": "bc",
+      "tick": 2470
+    },
+    {
+      "action": "forward_jump",
+      "condition": "goal:navigation",
+      "event": "displacement",
+      "route": {
+        "phase_id": "search",
+        "reason": "day_explore",
+        "skill_id": "navigation"
+      },
+      "source": "bc",
+      "tick": 2478
+    },
+    {
+      "action": "turn_right_big",
+      "condition": "goal:navigation",
+      "event": "displacement",
+      "route": {
+        "phase_id": "search",
+        "reason": "day_explore",
+        "skill_id": "navigation"
+      },
+      "source": "bc",
+      "tick": 2486
+    },
+    {
+      "action": "forward_jump",
+      "condition": "goal:navigation",
+      "event": "displacement",
+      "route": {
+        "phase_id": "search",
+        "reason": "day_explore",
+        "skill_id": "navigation"
+      },
+      "source": "bc",
+      "tick": 2494
+    },
+    {
+      "action": "forward_jump",
+      "condition": "goal:navigation",
+      "event": "displacement",
+      "route": {
+        "phase_id": "search",
+        "reason": "day_explore",
+        "skill_id": "navigation"
+      },
+      "source": "bc",
+      "tick": 2502
+    },
+    {
+      "action": "forward_jump",
+      "condition": "goal:navigation",
+      "event": "displacement",
+      "route": {
+        "phase_id": "search",
+        "reason": "day_explore",
+        "skill_id": "navigation"
+      },
+      "source": "bc",
+      "tick": 2510
+    },
+    {
+      "action": "chop",
+      "condition": "goal:gathering",
+      "event": "displacement",
+      "route": {
+        "phase_id": "locate",
+        "reason": "wood_needed",
+        "skill_id": "gathering"
+      },
+      "source": "bc",
+      "tick": 2558
+    },
+    {
+      "action": "forward_jump",
+      "condition": "goal:gathering",
+      "event": "displacement",
+      "route": {
+        "phase_id": "locate",
+        "reason": "wood_needed",
+        "skill_id": "gathering"
+      },
+      "source": "bc",
+      "tick": 2902
+    },
+    {
+      "action": "chop",
+      "condition": "goal:gathering",
+      "event": "displacement",
+      "route": {
+        "phase_id": "locate",
+        "reason": "wood_needed",
+        "skill_id": "gathering"
+      },
+      "source": "bc",
+      "tick": 2950
+    },
+    {
+      "action": "forward_jump",
+      "condition": "goal:gathering",
+      "event": "displacement",
+      "route": {
+        "phase_id": "locate",
+        "reason": "wood_needed",
+        "skill_id": "gathering"
+      },
+      "source": "bc",
+      "tick": 3102
+    },
+    {
+      "action": "chop",
+      "condition": "goal:gathering",
+      "event": "displacement",
+      "route": {
+        "phase_id": "locate",
+        "reason": "wood_needed",
+        "skill_id": "gathering"
+      },
+      "source": "bc",
+      "tick": 3150
+    },
+    {
+      "action": "forward_jump",
+      "condition": null,
+      "event": "displacement",
+      "route": {
+        "phase_id": "reorient",
+        "reason": "gather_stalled",
+        "skill_id": "recovery"
+      },
+      "source": "controller",
+      "tick": 3550
+    },
+    {
+      "action": "turn_right_big",
+      "condition": null,
+      "event": "displacement",
+      "route": {
+        "phase_id": "reorient",
+        "reason": "gather_stalled",
+        "skill_id": "recovery"
+      },
+      "source": "controller",
+      "tick": 3558
+    },
+    {
+      "action": "forward",
+      "condition": null,
+      "event": "displacement",
+      "route": {
+        "phase_id": "reorient",
+        "reason": "gather_stalled",
+        "skill_id": "recovery"
+      },
+      "source": "controller",
+      "tick": 3566
+    },
+    {
+      "action": "forward_jump",
+      "condition": "goal:gathering",
+      "event": "displacement",
+      "route": {
+        "phase_id": "locate",
+        "reason": "wood_needed",
+        "skill_id": "gathering"
+      },
+      "source": "bc",
+      "tick": 3574
+    },
+    {
+      "action": "forward_jump",
+      "condition": "goal:gathering",
+      "event": "displacement",
+      "route": {
+        "phase_id": "locate",
+        "reason": "wood_needed",
+        "skill_id": "gathering"
+      },
+      "source": "bc",
+      "tick": 3582
+    },
+    {
+      "action": "forward_jump",
+      "condition": "goal:gathering",
+      "event": "displacement",
+      "route": {
+        "phase_id": "locate",
+        "reason": "wood_needed",
+        "skill_id": "gathering"
+      },
+      "source": "bc",
+      "tick": 3590
+    },
+    {
+      "action": "forward_jump",
+      "condition": "goal:gathering",
+      "event": "displacement",
+      "route": {
+        "phase_id": "locate",
+        "reason": "wood_needed",
+        "skill_id": "gathering"
+      },
+      "source": "bc",
+      "tick": 3598
+    },
+    {
+      "action": "chop",
+      "condition": "goal:gathering",
+      "event": "displacement",
+      "route": {
+        "phase_id": "locate",
+        "reason": "wood_needed",
+        "skill_id": "gathering"
+      },
+      "source": "bc",
+      "tick": 3646
+    },
+    {
+      "action": "forward_jump",
+      "condition": "goal:gathering",
+      "event": "displacement",
+      "route": {
+        "phase_id": "locate",
+        "reason": "wood_needed",
+        "skill_id": "gathering"
+      },
+      "source": "bc",
+      "tick": 3798
+    },
+    {
+      "action": "chop",
+      "condition": "goal:gathering",
+      "event": "displacement",
+      "route": {
+        "phase_id": "locate",
+        "reason": "wood_needed",
+        "skill_id": "gathering"
+      },
+      "source": "bc",
+      "tick": 3846
+    },
+    {
+      "action": "forward_jump",
+      "condition": null,
+      "event": "displacement",
+      "route": {
+        "phase_id": "reorient",
+        "reason": "gather_stalled",
+        "skill_id": "recovery"
+      },
+      "source": "controller",
+      "tick": 4246
+    },
+    {
+      "action": "turn_left_big",
+      "condition": null,
+      "event": "displacement",
+      "route": {
+        "phase_id": "reorient",
+        "reason": "gather_stalled",
+        "skill_id": "recovery"
+      },
+      "source": "controller",
+      "tick": 4254
+    },
+    {
+      "action": "forward",
+      "condition": null,
+      "event": "displacement",
+      "route": {
+        "phase_id": "reorient",
+        "reason": "gather_stalled",
+        "skill_id": "recovery"
+      },
+      "source": "controller",
+      "tick": 4262
+    },
+    {
+      "action": "forward_jump",
+      "condition": "goal:gathering",
+      "event": "displacement",
+      "route": {
+        "phase_id": "locate",
+        "reason": "wood_needed",
+        "skill_id": "gathering"
+      },
+      "source": "bc",
+      "tick": 4270
+    },
+    {
+      "action": "forward_jump",
+      "condition": "goal:gathering",
+      "event": "displacement",
+      "route": {
+        "phase_id": "locate",
+        "reason": "wood_needed",
+        "skill_id": "gathering"
+      },
+      "source": "bc",
+      "tick": 4278
+    },
+    {
+      "action": "forward_jump",
+      "condition": "goal:gathering",
+      "event": "displacement",
+      "route": {
+        "phase_id": "locate",
+        "reason": "wood_needed",
+        "skill_id": "gathering"
+      },
+      "source": "bc",
+      "tick": 4286
+    },
+    {
+      "action": "forward_jump",
+      "condition": "goal:gathering",
+      "event": "displacement",
+      "route": {
+        "phase_id": "locate",
+        "reason": "wood_needed",
+        "skill_id": "gathering"
+      },
+      "source": "bc",
+      "tick": 4294
+    },
+    {
+      "action": "forward_jump",
+      "condition": "goal:gathering",
+      "event": "displacement",
+      "route": {
+        "phase_id": "locate",
+        "reason": "wood_needed",
+        "skill_id": "gathering"
+      },
+      "source": "bc",
+      "tick": 4302
+    },
+    {
+      "action": "forward_jump",
+      "condition": "goal:gathering",
+      "event": "displacement",
+      "route": {
+        "phase_id": "locate",
+        "reason": "wood_needed",
+        "skill_id": "gathering"
+      },
+      "source": "bc",
+      "tick": 4310
+    },
+    {
+      "action": "forward_jump",
+      "condition": "goal:gathering",
+      "event": "displacement",
+      "route": {
+        "phase_id": "locate",
+        "reason": "wood_needed",
+        "skill_id": "gathering"
+      },
+      "source": "bc",
+      "tick": 4318
+    },
+    {
+      "action": "forward_jump",
+      "condition": "goal:gathering",
+      "event": "displacement",
+      "route": {
+        "phase_id": "locate",
+        "reason": "wood_needed",
+        "skill_id": "gathering"
+      },
+      "source": "bc",
+      "tick": 4326
+    },
+    {
+      "action": "forward_jump",
+      "condition": "goal:gathering",
+      "event": "displacement",
+      "route": {
+        "phase_id": "locate",
+        "reason": "wood_needed",
+        "skill_id": "gathering"
+      },
+      "source": "bc",
+      "tick": 4334
+    },
+    {
+      "action": "forward_jump",
+      "condition": "goal:gathering",
+      "event": "displacement",
+      "route": {
+        "phase_id": "locate",
+        "reason": "wood_needed",
+        "skill_id": "gathering"
+      },
+      "source": "bc",
+      "tick": 4342
+    },
+    {
+      "action": "forward_jump",
+      "condition": "goal:gathering",
+      "event": "displacement",
+      "route": {
+        "phase_id": "locate",
+        "reason": "wood_needed",
+        "skill_id": "gathering"
+      },
+      "source": "bc",
+      "tick": 4350
+    },
+    {
+      "action": "chop",
+      "condition": "goal:gathering",
+      "event": "displacement",
+      "route": {
+        "phase_id": "locate",
+        "reason": "wood_needed",
+        "skill_id": "gathering"
+      },
+      "source": "bc",
+      "tick": 4398
+    },
+    {
+      "action": "forward_jump",
+      "condition": "goal:navigation",
+      "event": "displacement",
+      "route": {
+        "phase_id": "search",
+        "reason": "day_explore",
+        "skill_id": "navigation"
+      },
+      "source": "bc",
+      "tick": 4502
+    },
+    {
+      "action": "turn_right_big",
+      "condition": "goal:navigation",
+      "event": "displacement",
+      "route": {
+        "phase_id": "search",
+        "reason": "day_explore",
+        "skill_id": "navigation"
+      },
+      "source": "bc",
+      "tick": 4510
+    },
+    {
+      "action": "forward_jump",
+      "condition": "goal:navigation",
+      "event": "displacement",
+      "route": {
+        "phase_id": "search",
+        "reason": "day_explore",
+        "skill_id": "navigation"
+      },
+      "source": "bc",
+      "tick": 4518
+    },
+    {
+      "action": "forward_jump",
+      "condition": "goal:navigation",
+      "event": "displacement",
+      "route": {
+        "phase_id": "search",
+        "reason": "day_explore",
+        "skill_id": "navigation"
+      },
+      "source": "bc",
+      "tick": 4526
+    },
+    {
+      "action": "forward_jump",
+      "condition": "goal:navigation",
+      "event": "displacement",
+      "route": {
+        "phase_id": "search",
+        "reason": "day_explore",
+        "skill_id": "navigation"
+      },
+      "source": "bc",
+      "tick": 4534
+    },
+    {
+      "action": "forward_jump",
+      "condition": "goal:navigation",
+      "event": "displacement",
+      "route": {
+        "phase_id": "search",
+        "reason": "day_explore",
+        "skill_id": "navigation"
+      },
+      "source": "bc",
+      "tick": 4542
+    },
+    {
+      "action": "forward_jump",
+      "condition": "goal:navigation",
+      "event": "displacement",
+      "route": {
+        "phase_id": "search",
+        "reason": "day_explore",
+        "skill_id": "navigation"
+      },
+      "source": "bc",
+      "tick": 4550
+    },
+    {
+      "action": "forward_jump",
+      "condition": "goal:navigation",
+      "event": "displacement",
+      "route": {
+        "phase_id": "search",
+        "reason": "day_explore",
+        "skill_id": "navigation"
+      },
+      "source": "bc",
+      "tick": 4558
+    },
+    {
+      "action": "forward_jump",
+      "condition": "goal:navigation",
+      "event": "displacement",
+      "route": {
+        "phase_id": "search",
+        "reason": "day_explore",
+        "skill_id": "navigation"
+      },
+      "source": "bc",
+      "tick": 4566
+    },
+    {
+      "action": "forward_jump",
+      "condition": "goal:navigation",
+      "event": "displacement",
+      "route": {
+        "phase_id": "search",
+        "reason": "day_explore",
+        "skill_id": "navigation"
+      },
+      "source": "bc",
+      "tick": 4574
+    },
+    {
+      "action": "forward_jump",
+      "condition": "goal:navigation",
+      "event": "displacement",
+      "route": {
+        "phase_id": "search",
+        "reason": "day_explore",
+        "skill_id": "navigation"
+      },
+      "source": "bc",
+      "tick": 4582
+    },
+    {
+      "action": "forward_jump",
+      "condition": "goal:navigation",
+      "event": "displacement",
+      "route": {
+        "phase_id": "search",
+        "reason": "day_explore",
+        "skill_id": "navigation"
+      },
+      "source": "bc",
+      "tick": 4590
+    },
+    {
+      "action": "forward_jump",
+      "condition": "goal:navigation",
+      "event": "displacement",
+      "route": {
+        "phase_id": "search",
+        "reason": "day_explore",
+        "skill_id": "navigation"
+      },
+      "source": "bc",
+      "tick": 4598
+    },
+    {
+      "action": "forward_jump",
+      "condition": "goal:navigation",
+      "event": "displacement",
+      "route": {
+        "phase_id": "search",
+        "reason": "day_explore",
+        "skill_id": "navigation"
+      },
+      "source": "bc",
+      "tick": 4606
+    },
+    {
+      "action": "turn_right_big",
+      "condition": null,
+      "event": "displacement",
+      "route": {
+        "phase_id": "reorient",
+        "reason": "macro_loop",
+        "skill_id": "recovery"
+      },
+      "source": "controller",
+      "tick": 4614
+    },
+    {
+      "action": "forward_jump",
+      "condition": null,
+      "event": "displacement",
+      "route": {
+        "phase_id": "reorient",
+        "reason": "macro_loop",
+        "skill_id": "recovery"
+      },
+      "source": "controller",
+      "tick": 4622
+    },
+    {
+      "action": "turn_right_big",
+      "condition": null,
+      "event": "displacement",
+      "route": {
+        "phase_id": "reorient",
+        "reason": "macro_loop",
+        "skill_id": "recovery"
+      },
+      "source": "controller",
+      "tick": 4630
+    },
+    {
+      "action": "forward",
+      "condition": null,
+      "event": "displacement",
+      "route": {
+        "phase_id": "reorient",
+        "reason": "macro_loop",
+        "skill_id": "recovery"
+      },
+      "source": "controller",
+      "tick": 4638
+    },
+    {
+      "action": "forward_jump",
+      "condition": "goal:navigation",
+      "event": "displacement",
+      "route": {
+        "phase_id": "search",
+        "reason": "day_explore",
+        "skill_id": "navigation"
+      },
+      "source": "bc",
+      "tick": 4646
+    },
+    {
+      "action": "forward_jump",
+      "condition": "goal:navigation",
+      "event": "displacement",
+      "route": {
+        "phase_id": "search",
+        "reason": "day_explore",
+        "skill_id": "navigation"
+      },
+      "source": "bc",
+      "tick": 4654
+    },
+    {
+      "action": "forward_jump",
+      "condition": "goal:navigation",
+      "event": "displacement",
+      "route": {
+        "phase_id": "search",
+        "reason": "day_explore",
+        "skill_id": "navigation"
+      },
+      "source": "bc",
+      "tick": 4662
+    },
+    {
+      "action": "forward_jump",
+      "condition": "goal:navigation",
+      "event": "displacement",
+      "route": {
+        "phase_id": "search",
+        "reason": "day_explore",
+        "skill_id": "navigation"
+      },
+      "source": "bc",
+      "tick": 4670
+    },
+    {
+      "action": "forward_jump",
+      "condition": "goal:navigation",
+      "event": "displacement",
+      "route": {
+        "phase_id": "search",
+        "reason": "day_explore",
+        "skill_id": "navigation"
+      },
+      "source": "bc",
+      "tick": 4678
+    },
+    {
+      "action": "forward_jump",
+      "condition": "goal:navigation",
+      "event": "displacement",
+      "route": {
+        "phase_id": "search",
+        "reason": "day_explore",
+        "skill_id": "navigation"
+      },
+      "source": "bc",
+      "tick": 4686
+    },
+    {
+      "action": "turn_right_big",
+      "condition": "goal:navigation",
+      "event": "displacement",
+      "route": {
+        "phase_id": "search",
+        "reason": "day_explore",
+        "skill_id": "navigation"
+      },
+      "source": "bc",
+      "tick": 4694
+    },
+    {
+      "action": "turn_left",
+      "condition": "goal:navigation",
+      "event": "displacement",
+      "route": {
+        "phase_id": "search",
+        "reason": "day_explore",
+        "skill_id": "navigation"
+      },
+      "source": "bc",
+      "tick": 4702
+    },
+    {
+      "action": "forward_jump",
+      "condition": null,
+      "event": "displacement",
+      "route": {
+        "phase_id": "reorient",
+        "reason": "macro_loop",
+        "skill_id": "recovery"
+      },
+      "source": "controller",
+      "tick": 4734
+    },
+    {
+      "action": "turn_right_big",
+      "condition": null,
+      "event": "displacement",
+      "route": {
+        "phase_id": "reorient",
+        "reason": "macro_loop",
+        "skill_id": "recovery"
+      },
+      "source": "controller",
+      "tick": 4742
+    },
+    {
+      "action": "forward",
+      "condition": null,
+      "event": "displacement",
+      "route": {
+        "phase_id": "reorient",
+        "reason": "macro_loop",
+        "skill_id": "recovery"
+      },
+      "source": "controller",
+      "tick": 4750
+    },
+    {
+      "action": "chop",
+      "condition": "goal:gathering",
+      "event": "displacement",
+      "route": {
+        "phase_id": "locate",
+        "reason": "wood_needed",
+        "skill_id": "gathering"
+      },
+      "source": "bc",
+      "tick": 4798
+    },
+    {
+      "action": "forward_jump",
+      "condition": null,
+      "event": "displacement",
+      "route": {
+        "phase_id": "reorient",
+        "reason": "gather_stalled",
+        "skill_id": "recovery"
+      },
+      "source": "controller",
+      "tick": 5198
+    },
+    {
+      "action": "turn_right_big",
+      "condition": null,
+      "event": "displacement",
+      "route": {
+        "phase_id": "reorient",
+        "reason": "gather_stalled",
+        "skill_id": "recovery"
+      },
+      "source": "controller",
+      "tick": 5206
+    },
+    {
+      "action": "forward",
+      "condition": null,
+      "event": "displacement",
+      "route": {
+        "phase_id": "reorient",
+        "reason": "gather_stalled",
+        "skill_id": "recovery"
+      },
+      "source": "controller",
+      "tick": 5214
+    },
+    {
+      "action": "forward_jump",
+      "condition": null,
+      "event": "displacement",
+      "route": {
+        "phase_id": "reorient",
+        "reason": "gather_stalled",
+        "skill_id": "recovery"
+      },
+      "source": "controller",
+      "tick": 5374
+    },
+    {
+      "action": "turn_left_big",
+      "condition": null,
+      "event": "displacement",
+      "route": {
+        "phase_id": "reorient",
+        "reason": "gather_stalled",
+        "skill_id": "recovery"
+      },
+      "source": "controller",
+      "tick": 5382
+    },
+    {
+      "action": "forward",
+      "condition": null,
+      "event": "displacement",
+      "route": {
+        "phase_id": "reorient",
+        "reason": "gather_stalled",
+        "skill_id": "recovery"
+      },
+      "source": "controller",
+      "tick": 5390
+    },
+    {
+      "action": "forward_jump",
+      "condition": "goal:navigation",
+      "event": "displacement",
+      "route": {
+        "phase_id": "search",
+        "reason": "day_explore",
+        "skill_id": "navigation"
+      },
+      "source": "bc",
+      "tick": 5542
+    },
+    {
+      "action": "forward_jump",
+      "condition": "goal:navigation",
+      "event": "displacement",
+      "route": {
+        "phase_id": "search",
+        "reason": "day_explore",
+        "skill_id": "navigation"
+      },
+      "source": "bc",
+      "tick": 5550
+    },
+    {
+      "action": "forward_jump",
+      "condition": "goal:navigation",
+      "event": "displacement",
+      "route": {
+        "phase_id": "search",
+        "reason": "day_explore",
+        "skill_id": "navigation"
+      },
+      "source": "bc",
+      "tick": 5558
+    },
+    {
+      "action": "forward_jump",
+      "condition": "goal:navigation",
+      "event": "displacement",
+      "route": {
+        "phase_id": "search",
+        "reason": "day_explore",
+        "skill_id": "navigation"
+      },
+      "source": "bc",
+      "tick": 5566
+    },
+    {
+      "action": "forward_jump",
+      "condition": "goal:navigation",
+      "event": "displacement",
+      "route": {
+        "phase_id": "search",
+        "reason": "day_explore",
+        "skill_id": "navigation"
+      },
+      "source": "bc",
+      "tick": 5574
+    },
+    {
+      "action": "forward_jump",
+      "condition": "goal:navigation",
+      "event": "displacement",
+      "route": {
+        "phase_id": "search",
+        "reason": "day_explore",
+        "skill_id": "navigation"
+      },
+      "source": "bc",
+      "tick": 5582
+    },
+    {
+      "action": "forward_jump",
+      "condition": "goal:navigation",
+      "event": "displacement",
+      "route": {
+        "phase_id": "search",
+        "reason": "day_explore",
+        "skill_id": "navigation"
+      },
+      "source": "bc",
+      "tick": 5590
+    },
+    {
+      "action": "forward_jump",
+      "condition": "goal:navigation",
+      "event": "displacement",
+      "route": {
+        "phase_id": "search",
+        "reason": "day_explore",
+        "skill_id": "navigation"
+      },
+      "source": "bc",
+      "tick": 5598
+    },
+    {
+      "action": "forward_jump",
+      "condition": "goal:navigation",
+      "event": "displacement",
+      "route": {
+        "phase_id": "search",
+        "reason": "day_explore",
+        "skill_id": "navigation"
+      },
+      "source": "bc",
+      "tick": 5606
+    },
+    {
+      "action": "forward_jump",
+      "condition": "goal:navigation",
+      "event": "displacement",
+      "route": {
+        "phase_id": "search",
+        "reason": "day_explore",
+        "skill_id": "navigation"
+      },
+      "source": "bc",
+      "tick": 5614
+    },
+    {
+      "action": "forward_jump",
+      "condition": "goal:navigation",
+      "event": "displacement",
+      "route": {
+        "phase_id": "search",
+        "reason": "day_explore",
+        "skill_id": "navigation"
+      },
+      "source": "bc",
+      "tick": 5622
+    },
+    {
+      "action": "forward_jump",
+      "condition": "goal:navigation",
+      "event": "displacement",
+      "route": {
+        "phase_id": "search",
+        "reason": "day_explore",
+        "skill_id": "navigation"
+      },
+      "source": "bc",
+      "tick": 5630
+    },
+    {
+      "action": "forward_jump",
+      "condition": "goal:navigation",
+      "event": "displacement",
+      "route": {
+        "phase_id": "search",
+        "reason": "day_explore",
+        "skill_id": "navigation"
+      },
+      "source": "bc",
+      "tick": 5638
+    },
+    {
+      "action": "forward_jump",
+      "condition": "goal:navigation",
+      "event": "displacement",
+      "route": {
+        "phase_id": "search",
+        "reason": "day_explore",
+        "skill_id": "navigation"
+      },
+      "source": "bc",
+      "tick": 5646
+    },
+    {
+      "action": "forward_jump",
+      "condition": "goal:navigation",
+      "event": "displacement",
+      "route": {
+        "phase_id": "search",
+        "reason": "day_explore",
+        "skill_id": "navigation"
+      },
+      "source": "bc",
+      "tick": 5654
+    },
+    {
+      "action": "forward_jump",
+      "condition": "goal:navigation",
+      "event": "displacement",
+      "route": {
+        "phase_id": "search",
+        "reason": "day_explore",
+        "skill_id": "navigation"
+      },
+      "source": "bc",
+      "tick": 5662
+    },
+    {
+      "action": "forward_jump",
+      "condition": "goal:navigation",
+      "event": "displacement",
+      "route": {
+        "phase_id": "search",
+        "reason": "day_explore",
+        "skill_id": "navigation"
+      },
+      "source": "bc",
+      "tick": 5670
+    },
+    {
+      "action": "forward_jump",
+      "condition": "goal:navigation",
+      "event": "displacement",
+      "route": {
+        "phase_id": "search",
+        "reason": "day_explore",
+        "skill_id": "navigation"
+      },
+      "source": "bc",
+      "tick": 5678
+    },
+    {
+      "action": "forward_jump",
+      "condition": null,
+      "event": "displacement",
+      "route": {
+        "phase_id": "reorient",
+        "reason": "macro_loop",
+        "skill_id": "recovery"
+      },
+      "source": "controller",
+      "tick": 5694
+    },
+    {
+      "action": "turn_right_big",
+      "condition": null,
+      "event": "displacement",
+      "route": {
+        "phase_id": "reorient",
+        "reason": "macro_loop",
+        "skill_id": "recovery"
+      },
+      "source": "controller",
+      "tick": 5702
+    },
+    {
+      "action": "forward",
+      "condition": null,
+      "event": "displacement",
+      "route": {
+        "phase_id": "reorient",
+        "reason": "macro_loop",
+        "skill_id": "recovery"
+      },
+      "source": "controller",
+      "tick": 5710
+    },
+    {
+      "action": "forward_jump",
+      "condition": "goal:navigation",
+      "event": "displacement",
+      "route": {
+        "phase_id": "search",
+        "reason": "day_explore",
+        "skill_id": "navigation"
+      },
+      "source": "bc",
+      "tick": 5718
+    },
+    {
+      "action": "turn_right_big",
+      "condition": "goal:navigation",
+      "event": "displacement",
+      "route": {
+        "phase_id": "search",
+        "reason": "day_explore",
+        "skill_id": "navigation"
+      },
+      "source": "bc",
+      "tick": 5726
+    },
+    {
+      "action": "forward_jump",
+      "condition": "goal:navigation",
+      "event": "displacement",
+      "route": {
+        "phase_id": "search",
+        "reason": "day_explore",
+        "skill_id": "navigation"
+      },
+      "source": "bc",
+      "tick": 5734
+    },
+    {
+      "action": "forward_jump",
+      "condition": "goal:navigation",
+      "event": "displacement",
+      "route": {
+        "phase_id": "search",
+        "reason": "day_explore",
+        "skill_id": "navigation"
+      },
+      "source": "bc",
+      "tick": 5742
+    },
+    {
+      "action": "forward_jump",
+      "condition": "goal:navigation",
+      "event": "displacement",
+      "route": {
+        "phase_id": "search",
+        "reason": "day_explore",
+        "skill_id": "navigation"
+      },
+      "source": "bc",
+      "tick": 5750
+    },
+    {
+      "action": "turn_right_big",
+      "condition": "goal:navigation",
+      "event": "displacement",
+      "route": {
+        "phase_id": "search",
+        "reason": "day_explore",
+        "skill_id": "navigation"
+      },
+      "source": "bc",
+      "tick": 5758
+    },
+    {
+      "action": "forward_jump",
+      "condition": "goal:navigation",
+      "event": "displacement",
+      "route": {
+        "phase_id": "search",
+        "reason": "day_explore",
+        "skill_id": "navigation"
+      },
+      "source": "bc",
+      "tick": 5766
+    },
+    {
+      "action": "forward_jump",
+      "condition": "goal:navigation",
+      "event": "displacement",
+      "route": {
+        "phase_id": "search",
+        "reason": "day_explore",
+        "skill_id": "navigation"
+      },
+      "source": "bc",
+      "tick": 5774
+    },
+    {
+      "action": "forward_jump",
+      "condition": "goal:gathering",
+      "event": "displacement",
+      "route": {
+        "phase_id": "locate",
+        "reason": "wood_needed",
+        "skill_id": "gathering"
+      },
+      "source": "bc",
+      "tick": 5782
+    },
+    {
+      "action": "forward_jump",
+      "condition": "goal:gathering",
+      "event": "displacement",
+      "route": {
+        "phase_id": "locate",
+        "reason": "wood_needed",
+        "skill_id": "gathering"
+      },
+      "source": "bc",
+      "tick": 5790
+    },
+    {
+      "action": "chop",
+      "condition": "goal:gathering",
+      "event": "displacement",
+      "route": {
+        "phase_id": "locate",
+        "reason": "wood_needed",
+        "skill_id": "gathering"
+      },
+      "source": "bc",
+      "tick": 5838
+    },
+    {
+      "action": "forward_jump",
+      "condition": "goal:gathering",
+      "event": "displacement",
+      "route": {
+        "phase_id": "locate",
+        "reason": "wood_needed",
+        "skill_id": "gathering"
+      },
+      "source": "bc",
+      "tick": 5846
+    },
+    {
+      "action": "chop",
+      "condition": "goal:gathering",
+      "event": "displacement",
+      "route": {
+        "phase_id": "locate",
+        "reason": "wood_needed",
+        "skill_id": "gathering"
+      },
+      "source": "bc",
+      "tick": 5894
+    },
+    {
+      "action": "forward_jump",
+      "condition": "goal:gathering",
+      "event": "displacement",
+      "route": {
+        "phase_id": "locate",
+        "reason": "wood_needed",
+        "skill_id": "gathering"
+      },
+      "source": "bc",
+      "tick": 5950
+    },
+    {
+      "action": "chop",
+      "condition": "goal:gathering",
+      "event": "displacement",
+      "route": {
+        "phase_id": "locate",
+        "reason": "wood_needed",
+        "skill_id": "gathering"
+      },
+      "source": "bc",
+      "tick": 5998
+    },
+    {
+      "action": "chop",
+      "condition": "goal:gathering",
+      "event": "displacement",
+      "route": {
+        "phase_id": "locate",
+        "reason": "wood_needed",
+        "skill_id": "gathering"
+      },
+      "source": "bc",
+      "tick": 6160
+    },
+    {
+      "action": "forward_jump",
+      "condition": "combat/retreat",
+      "event": "displacement",
+      "route": {
+        "phase_id": "retreat",
+        "reason": "recent_damage",
+        "skill_id": "combat"
+      },
+      "source": "bc",
+      "tick": 6168
+    },
+    {
+      "action": "turn_left_big",
+      "condition": "combat/retreat",
+      "event": "displacement",
+      "route": {
+        "phase_id": "retreat",
+        "reason": "recent_damage",
+        "skill_id": "combat"
+      },
+      "source": "bc",
+      "tick": 6176
+    },
+    {
+      "action": "forward_jump",
+      "condition": "combat/retreat",
+      "event": "displacement",
+      "route": {
+        "phase_id": "retreat",
+        "reason": "recent_damage",
+        "skill_id": "combat"
+      },
+      "source": "bc",
+      "tick": 6184
+    },
+    {
+      "action": "forward_jump",
+      "condition": "combat/retreat",
+      "event": "displacement",
+      "route": {
+        "phase_id": "retreat",
+        "reason": "recent_damage",
+        "skill_id": "combat"
+      },
+      "source": "bc",
+      "tick": 6192
+    },
+    {
+      "action": "forward_jump",
+      "condition": "combat/retreat",
+      "event": "displacement",
+      "route": {
+        "phase_id": "retreat",
+        "reason": "recent_damage",
+        "skill_id": "combat"
+      },
+      "source": "bc",
+      "tick": 6200
+    },
+    {
+      "action": "forward_jump",
+      "condition": "combat/retreat",
+      "event": "displacement",
+      "route": {
+        "phase_id": "retreat",
+        "reason": "recent_damage",
+        "skill_id": "combat"
+      },
+      "source": "bc",
+      "tick": 6208
+    },
+    {
+      "action": "turn_left_big",
+      "condition": "combat/retreat",
+      "event": "displacement",
+      "route": {
+        "phase_id": "retreat",
+        "reason": "recent_damage",
+        "skill_id": "combat"
+      },
+      "source": "bc",
+      "tick": 6216
+    },
+    {
+      "action": "forward_jump",
+      "condition": "combat/retreat",
+      "event": "displacement",
+      "route": {
+        "phase_id": "retreat",
+        "reason": "recent_damage",
+        "skill_id": "combat"
+      },
+      "source": "bc",
+      "tick": 6224
+    },
+    {
+      "action": "forward_jump",
+      "condition": "combat/retreat",
+      "event": "displacement",
+      "route": {
+        "phase_id": "retreat",
+        "reason": "recent_damage",
+        "skill_id": "combat"
+      },
+      "source": "bc",
+      "tick": 6232
+    },
+    {
+      "action": "turn_left_big",
+      "condition": "combat/retreat",
+      "event": "displacement",
+      "route": {
+        "phase_id": "retreat",
+        "reason": "recent_damage",
+        "skill_id": "combat"
+      },
+      "source": "bc",
+      "tick": 6240
+    },
+    {
+      "action": "forward_jump",
+      "condition": "combat/retreat",
+      "event": "displacement",
+      "route": {
+        "phase_id": "retreat",
+        "reason": "recent_damage",
+        "skill_id": "combat"
+      },
+      "source": "bc",
+      "tick": 6256
+    },
+    {
+      "action": "forward_jump",
+      "condition": "combat/retreat",
+      "event": "displacement",
+      "route": {
+        "phase_id": "retreat",
+        "reason": "recent_damage",
+        "skill_id": "combat"
+      },
+      "source": "bc",
+      "tick": 6264
+    },
+    {
+      "action": "forward_jump",
+      "condition": "combat/retreat",
+      "event": "displacement",
+      "route": {
+        "phase_id": "retreat",
+        "reason": "recent_damage",
+        "skill_id": "combat"
+      },
+      "source": "bc",
+      "tick": 6272
+    },
+    {
+      "action": "forward_jump",
+      "condition": "combat/retreat",
+      "event": "displacement",
+      "route": {
+        "phase_id": "retreat",
+        "reason": "recent_damage",
+        "skill_id": "combat"
+      },
+      "source": "bc",
+      "tick": 6280
+    },
+    {
+      "action": "forward_jump",
+      "condition": "combat/retreat",
+      "event": "displacement",
+      "route": {
+        "phase_id": "retreat",
+        "reason": "recent_damage",
+        "skill_id": "combat"
+      },
+      "source": "bc",
+      "tick": 6288
+    },
+    {
+      "action": "forward_jump",
+      "condition": "combat/retreat",
+      "event": "displacement",
+      "route": {
+        "phase_id": "retreat",
+        "reason": "recent_damage",
+        "skill_id": "combat"
+      },
+      "source": "bc",
+      "tick": 6296
+    },
+    {
+      "action": "forward_jump",
+      "condition": "combat/retreat",
+      "event": "displacement",
+      "route": {
+        "phase_id": "retreat",
+        "reason": "recent_damage",
+        "skill_id": "combat"
+      },
+      "source": "bc",
+      "tick": 6304
+    },
+    {
+      "action": "forward_jump",
+      "condition": "combat/retreat",
+      "event": "displacement",
+      "route": {
+        "phase_id": "retreat",
+        "reason": "recent_damage",
+        "skill_id": "combat"
+      },
+      "source": "bc",
+      "tick": 6312
+    },
+    {
+      "action": "forward_jump",
+      "condition": "combat/retreat",
+      "event": "displacement",
+      "route": {
+        "phase_id": "retreat",
+        "reason": "recent_damage",
+        "skill_id": "combat"
+      },
+      "source": "bc",
+      "tick": 6320
+    },
+    {
+      "action": "forward_jump",
+      "condition": "combat/retreat",
+      "event": "displacement",
+      "route": {
+        "phase_id": "retreat",
+        "reason": "recent_damage",
+        "skill_id": "combat"
+      },
+      "source": "bc",
+      "tick": 6328
+    },
+    {
+      "action": "forward_jump",
+      "condition": "combat/retreat",
+      "event": "displacement",
+      "route": {
+        "phase_id": "retreat",
+        "reason": "recent_damage",
+        "skill_id": "combat"
+      },
+      "source": "bc",
+      "tick": 6336
+    },
+    {
+      "action": "forward_jump",
+      "condition": "combat/retreat",
+      "event": "displacement",
+      "route": {
+        "phase_id": "retreat",
+        "reason": "recent_damage",
+        "skill_id": "combat"
+      },
+      "source": "bc",
+      "tick": 6344
+    },
+    {
+      "action": "forward_jump",
+      "condition": "combat/retreat",
+      "event": "displacement",
+      "route": {
+        "phase_id": "retreat",
+        "reason": "recent_damage",
+        "skill_id": "combat"
+      },
+      "source": "bc",
+      "tick": 6352
+    },
+    {
+      "action": "forward_jump",
+      "condition": "combat/retreat",
+      "event": "displacement",
+      "route": {
+        "phase_id": "retreat",
+        "reason": "recent_damage",
+        "skill_id": "combat"
+      },
+      "source": "bc",
+      "tick": 6360
+    },
+    {
+      "action": "forward_jump",
+      "condition": "combat/retreat",
+      "event": "displacement",
+      "route": {
+        "phase_id": "retreat",
+        "reason": "recent_damage",
+        "skill_id": "combat"
+      },
+      "source": "bc",
+      "tick": 6368
+    },
+    {
+      "action": "forward_jump",
+      "condition": "combat/retreat",
+      "event": "displacement",
+      "route": {
+        "phase_id": "retreat",
+        "reason": "recent_damage",
+        "skill_id": "combat"
+      },
+      "source": "bc",
+      "tick": 6376
+    },
+    {
+      "action": "forward_jump",
+      "condition": "combat/retreat",
+      "event": "displacement",
+      "route": {
+        "phase_id": "retreat",
+        "reason": "recent_damage",
+        "skill_id": "combat"
+      },
+      "source": "bc",
+      "tick": 6384
+    },
+    {
+      "action": "chop",
+      "condition": "goal:gathering",
+      "event": "displacement",
+      "route": {
+        "phase_id": "locate",
+        "reason": "wood_needed",
+        "skill_id": "gathering"
+      },
+      "source": "bc",
+      "tick": 6432
+    },
+    {
+      "action": "chop",
+      "condition": "goal:gathering",
+      "event": "displacement",
+      "route": {
+        "phase_id": "locate",
+        "reason": "wood_needed",
+        "skill_id": "gathering"
+      },
+      "source": "bc",
+      "tick": 6437
+    },
+    {
+      "action": "look_down",
+      "condition": "combat/retreat",
+      "event": "displacement",
+      "route": {
+        "phase_id": "retreat",
+        "reason": "recent_damage",
+        "skill_id": "combat"
+      },
+      "source": "bc",
+      "tick": 6445
+    },
+    {
+      "action": "turn_right_big",
+      "condition": "combat/retreat",
+      "event": "displacement",
+      "route": {
+        "phase_id": "retreat",
+        "reason": "recent_damage",
+        "skill_id": "combat"
+      },
+      "source": "bc",
+      "tick": 6453
+    },
+    {
+      "action": "turn_right_big",
+      "condition": "combat/retreat",
+      "event": "displacement",
+      "route": {
+        "phase_id": "retreat",
+        "reason": "recent_damage",
+        "skill_id": "combat"
+      },
+      "source": "bc",
+      "tick": 6461
+    },
+    {
+      "action": "turn_left",
+      "condition": "combat/retreat",
+      "event": "displacement",
+      "route": {
+        "phase_id": "retreat",
+        "reason": "recent_damage",
+        "skill_id": "combat"
+      },
+      "source": "bc",
+      "tick": 6469
+    },
+    {
+      "action": "forward_jump",
+      "condition": "combat/retreat",
+      "event": "displacement",
+      "route": {
+        "phase_id": "retreat",
+        "reason": "recent_damage",
+        "skill_id": "combat"
+      },
+      "source": "bc",
+      "tick": 6477
+    },
+    {
+      "action": "forward_jump",
+      "condition": "combat/retreat",
+      "event": "displacement",
+      "route": {
+        "phase_id": "retreat",
+        "reason": "recent_damage",
+        "skill_id": "combat"
+      },
+      "source": "bc",
+      "tick": 6485
+    },
+    {
+      "action": "forward_jump",
+      "condition": "combat/retreat",
+      "event": "displacement",
+      "route": {
+        "phase_id": "retreat",
+        "reason": "recent_damage",
+        "skill_id": "combat"
+      },
+      "source": "bc",
+      "tick": 6493
+    },
+    {
+      "action": "turn_right_big",
+      "condition": "combat/retreat",
+      "event": "displacement",
+      "route": {
+        "phase_id": "retreat",
+        "reason": "recent_damage",
+        "skill_id": "combat"
+      },
+      "source": "bc",
+      "tick": 6501
+    },
+    {
+      "action": "forward_jump",
+      "condition": "combat/retreat",
+      "event": "displacement",
+      "route": {
+        "phase_id": "retreat",
+        "reason": "recent_damage",
+        "skill_id": "combat"
+      },
+      "source": "bc",
+      "tick": 6509
+    },
+    {
+      "action": "turn_left_big",
+      "condition": "combat/retreat",
+      "event": "displacement",
+      "route": {
+        "phase_id": "retreat",
+        "reason": "recent_damage",
+        "skill_id": "combat"
+      },
+      "source": "bc",
+      "tick": 6517
+    },
+    {
+      "action": "turn_right_big",
+      "condition": "combat/retreat",
+      "event": "displacement",
+      "route": {
+        "phase_id": "retreat",
+        "reason": "recent_damage",
+        "skill_id": "combat"
+      },
+      "source": "bc",
+      "tick": 6525
+    },
+    {
+      "action": "turn_right",
+      "condition": "combat/retreat",
+      "event": "displacement",
+      "route": {
+        "phase_id": "retreat",
+        "reason": "recent_damage",
+        "skill_id": "combat"
+      },
+      "source": "bc",
+      "tick": 6533
+    },
+    {
+      "action": "forward_jump",
+      "condition": "combat/retreat",
+      "event": "displacement",
+      "route": {
+        "phase_id": "retreat",
+        "reason": "recent_damage",
+        "skill_id": "combat"
+      },
+      "source": "bc",
+      "tick": 6541
+    },
+    {
+      "action": "forward_jump",
+      "condition": "combat/retreat",
+      "event": "displacement",
+      "route": {
+        "phase_id": "retreat",
+        "reason": "recent_damage",
+        "skill_id": "combat"
+      },
+      "source": "bc",
+      "tick": 6549
+    },
+    {
+      "action": "turn_right",
+      "condition": "combat/retreat",
+      "event": "displacement",
+      "route": {
+        "phase_id": "retreat",
+        "reason": "recent_damage",
+        "skill_id": "combat"
+      },
+      "source": "bc",
+      "tick": 6557
+    },
+    {
+      "action": "turn_right_big",
+      "condition": "combat/retreat",
+      "event": "displacement",
+      "route": {
+        "phase_id": "retreat",
+        "reason": "recent_damage",
+        "skill_id": "combat"
+      },
+      "source": "bc",
+      "tick": 6565
+    },
+    {
+      "action": "turn_right_big",
+      "condition": "combat/retreat",
+      "event": "displacement",
+      "route": {
+        "phase_id": "retreat",
+        "reason": "recent_damage",
+        "skill_id": "combat"
+      },
+      "source": "bc",
+      "tick": 6589
+    },
+    {
+      "action": "forward_jump",
+      "condition": "combat/retreat",
+      "event": "displacement",
+      "route": {
+        "phase_id": "retreat",
+        "reason": "recent_damage",
+        "skill_id": "combat"
+      },
+      "source": "bc",
+      "tick": 6597
+    },
+    {
+      "action": "forward_jump",
+      "condition": "combat/retreat",
+      "event": "displacement",
+      "route": {
+        "phase_id": "retreat",
+        "reason": "recent_damage",
+        "skill_id": "combat"
+      },
+      "source": "bc",
+      "tick": 6605
+    },
+    {
+      "action": "forward_jump",
+      "condition": "combat/retreat",
+      "event": "displacement",
+      "route": {
+        "phase_id": "retreat",
+        "reason": "recent_damage",
+        "skill_id": "combat"
+      },
+      "source": "bc",
+      "tick": 6613
+    },
+    {
+      "action": "forward_jump",
+      "condition": "combat/retreat",
+      "event": "displacement",
+      "route": {
+        "phase_id": "retreat",
+        "reason": "recent_damage",
+        "skill_id": "combat"
+      },
+      "source": "bc",
+      "tick": 6621
+    },
+    {
+      "action": "forward_jump",
+      "condition": "combat/retreat",
+      "event": "displacement",
+      "route": {
+        "phase_id": "retreat",
+        "reason": "recent_damage",
+        "skill_id": "combat"
+      },
+      "source": "bc",
+      "tick": 6629
+    },
+    {
+      "action": "forward_jump",
+      "condition": "combat/retreat",
+      "event": "displacement",
+      "route": {
+        "phase_id": "retreat",
+        "reason": "recent_damage",
+        "skill_id": "combat"
+      },
+      "source": "bc",
+      "tick": 6637
+    },
+    {
+      "action": "forward_jump",
+      "condition": "combat/retreat",
+      "event": "displacement",
+      "route": {
+        "phase_id": "retreat",
+        "reason": "recent_damage",
+        "skill_id": "combat"
+      },
+      "source": "bc",
+      "tick": 6645
+    },
+    {
+      "action": "forward_jump",
+      "condition": "combat/retreat",
+      "event": "displacement",
+      "route": {
+        "phase_id": "retreat",
+        "reason": "recent_damage",
+        "skill_id": "combat"
+      },
+      "source": "bc",
+      "tick": 6653
+    },
+    {
+      "action": "forward_jump",
+      "condition": "combat/retreat",
+      "event": "displacement",
+      "route": {
+        "phase_id": "retreat",
+        "reason": "recent_damage",
+        "skill_id": "combat"
+      },
+      "source": "bc",
+      "tick": 6661
+    },
+    {
+      "action": "forward_jump",
+      "condition": "combat/retreat",
+      "event": "displacement",
+      "route": {
+        "phase_id": "retreat",
+        "reason": "low_life",
+        "skill_id": "combat"
+      },
+      "source": "bc",
+      "tick": 6677
+    },
+    {
+      "action": "forward_jump",
+      "condition": "combat/retreat",
+      "event": "displacement",
+      "route": {
+        "phase_id": "retreat",
+        "reason": "low_life",
+        "skill_id": "combat"
+      },
+      "source": "bc",
+      "tick": 6685
+    },
+    {
+      "action": "forward_jump",
+      "condition": "combat/retreat",
+      "event": "displacement",
+      "route": {
+        "phase_id": "retreat",
+        "reason": "low_life",
+        "skill_id": "combat"
+      },
+      "source": "bc",
+      "tick": 6693
+    },
+    {
+      "action": "forward_jump",
+      "condition": "combat/retreat",
+      "event": "displacement",
+      "route": {
+        "phase_id": "retreat",
+        "reason": "low_life",
+        "skill_id": "combat"
+      },
+      "source": "bc",
+      "tick": 6701
+    },
+    {
+      "action": "forward_jump",
+      "condition": "combat/retreat",
+      "event": "displacement",
+      "route": {
+        "phase_id": "retreat",
+        "reason": "low_life",
+        "skill_id": "combat"
+      },
+      "source": "bc",
+      "tick": 6709
+    },
+    {
+      "action": "forward_jump",
+      "condition": "combat/retreat",
+      "event": "displacement",
+      "route": {
+        "phase_id": "retreat",
+        "reason": "low_life",
+        "skill_id": "combat"
+      },
+      "source": "bc",
+      "tick": 6717
+    },
+    {
+      "action": "forward_jump",
+      "condition": "combat/retreat",
+      "event": "displacement",
+      "route": {
+        "phase_id": "retreat",
+        "reason": "low_life",
+        "skill_id": "combat"
+      },
+      "source": "bc",
+      "tick": 6725
+    },
+    {
+      "action": "forward_jump",
+      "condition": "combat/retreat",
+      "event": "displacement",
+      "route": {
+        "phase_id": "retreat",
+        "reason": "low_life",
+        "skill_id": "combat"
+      },
+      "source": "bc",
+      "tick": 6733
+    },
+    {
+      "action": "forward_jump",
+      "condition": "combat/retreat",
+      "event": "displacement",
+      "route": {
+        "phase_id": "retreat",
+        "reason": "low_life",
+        "skill_id": "combat"
+      },
+      "source": "bc",
+      "tick": 6741
+    },
+    {
+      "action": "forward_jump",
+      "condition": "combat/retreat",
+      "event": "displacement",
+      "route": {
+        "phase_id": "retreat",
+        "reason": "low_life",
+        "skill_id": "combat"
+      },
+      "source": "bc",
+      "tick": 6749
+    },
+    {
+      "action": "forward_jump",
+      "condition": "combat/retreat",
+      "event": "air_recovered",
+      "route": {
+        "phase_id": "retreat",
+        "reason": "low_life",
+        "skill_id": "combat"
+      },
+      "source": "bc",
+      "tick": 6757
+    },
+    {
+      "action": "forward_jump",
+      "condition": "combat/retreat",
+      "event": "displacement",
+      "route": {
+        "phase_id": "retreat",
+        "reason": "low_life",
+        "skill_id": "combat"
+      },
+      "source": "bc",
+      "tick": 6757
+    },
+    {
+      "action": "forward_jump",
+      "condition": "combat/retreat",
+      "event": "displacement",
+      "route": {
+        "phase_id": "retreat",
+        "reason": "low_life",
+        "skill_id": "combat"
+      },
+      "source": "bc",
+      "tick": 6765
+    },
+    {
+      "action": "forward_jump",
+      "condition": "combat/retreat",
+      "event": "displacement",
+      "route": {
+        "phase_id": "retreat",
+        "reason": "low_life",
+        "skill_id": "combat"
+      },
+      "source": "bc",
+      "tick": 6813
+    },
+    {
+      "action": "forward_jump",
+      "condition": "combat/retreat",
+      "event": "displacement",
+      "route": {
+        "phase_id": "retreat",
+        "reason": "low_life",
+        "skill_id": "combat"
+      },
+      "source": "bc",
+      "tick": 6821
+    },
+    {
+      "action": "turn_right_big",
+      "condition": null,
+      "event": "displacement",
+      "route": {
+        "phase_id": "reorient",
+        "reason": "water_timeout_unknown",
+        "skill_id": "recovery"
+      },
+      "source": "controller",
+      "tick": 6989
+    },
+    {
+      "action": "forward_jump",
+      "condition": "combat/retreat",
+      "event": "displacement",
+      "route": {
+        "phase_id": "retreat",
+        "reason": "low_life",
+        "skill_id": "combat"
+      },
+      "source": "bc",
+      "tick": 6997
+    },
+    {
+      "action": "forward_jump",
+      "condition": "combat/retreat",
+      "event": "air_recovered",
+      "route": {
+        "phase_id": "retreat",
+        "reason": "low_life",
+        "skill_id": "combat"
+      },
+      "source": "bc",
+      "tick": 7005
+    },
+    {
+      "action": "forward_jump",
+      "condition": "combat/retreat",
+      "event": "displacement",
+      "route": {
+        "phase_id": "retreat",
+        "reason": "low_life",
+        "skill_id": "combat"
+      },
+      "source": "bc",
+      "tick": 7005
+    },
+    {
+      "action": "forward_jump",
+      "condition": "combat/retreat",
+      "event": "displacement",
+      "route": {
+        "phase_id": "retreat",
+        "reason": "low_life",
+        "skill_id": "combat"
+      },
+      "source": "bc",
+      "tick": 7013
+    },
+    {
+      "action": "turn_right_big",
+      "condition": "combat/retreat",
+      "event": "displacement",
+      "route": {
+        "phase_id": "retreat",
+        "reason": "low_life",
+        "skill_id": "combat"
+      },
+      "source": "bc",
+      "tick": 7021
+    },
+    {
+      "action": "forward_jump",
+      "condition": "combat/retreat",
+      "event": "displacement",
+      "route": {
+        "phase_id": "retreat",
+        "reason": "low_life",
+        "skill_id": "combat"
+      },
+      "source": "bc",
+      "tick": 7029
+    },
+    {
+      "action": "forward_jump",
+      "condition": "combat/retreat",
+      "event": "displacement",
+      "route": {
+        "phase_id": "retreat",
+        "reason": "low_life",
+        "skill_id": "combat"
+      },
+      "source": "bc",
+      "tick": 7037
+    },
+    {
+      "action": "forward_jump",
+      "condition": "combat/retreat",
+      "event": "displacement",
+      "route": {
+        "phase_id": "retreat",
+        "reason": "low_life",
+        "skill_id": "combat"
+      },
+      "source": "bc",
+      "tick": 7045
+    },
+    {
+      "action": "forward_jump",
+      "condition": "combat/retreat",
+      "event": "displacement",
+      "route": {
+        "phase_id": "retreat",
+        "reason": "low_life",
+        "skill_id": "combat"
+      },
+      "source": "bc",
+      "tick": 7053
+    },
+    {
+      "action": "forward_jump",
+      "condition": "combat/retreat",
+      "event": "displacement",
+      "route": {
+        "phase_id": "retreat",
+        "reason": "low_life",
+        "skill_id": "combat"
+      },
+      "source": "bc",
+      "tick": 7061
+    },
+    {
+      "action": "forward",
+      "condition": "recovery/leave_water",
+      "event": "displacement",
+      "route": {
+        "phase_id": "leave_water",
+        "reason": "water_evidence_pending",
+        "skill_id": "recovery"
+      },
+      "source": "bc",
+      "tick": 7069
+    },
+    {
+      "action": "turn_left",
+      "condition": "recovery/leave_water",
+      "event": "displacement",
+      "route": {
+        "phase_id": "leave_water",
+        "reason": "water_evidence_pending",
+        "skill_id": "recovery"
+      },
+      "source": "bc",
+      "tick": 7117
+    },
+    {
+      "action": "turn_left_big",
+      "condition": "recovery/leave_water",
+      "event": "displacement",
+      "route": {
+        "phase_id": "leave_water",
+        "reason": "water_evidence_pending",
+        "skill_id": "recovery"
+      },
+      "source": "bc",
+      "tick": 7125
+    },
+    {
+      "action": "forward_jump",
+      "condition": "recovery/leave_water",
+      "event": "displacement",
+      "route": {
+        "phase_id": "leave_water",
+        "reason": "water_evidence_pending",
+        "skill_id": "recovery"
+      },
+      "source": "bc",
+      "tick": 7141
+    },
+    {
+      "action": "look_down",
+      "condition": "recovery/leave_water",
+      "event": "displacement",
+      "route": {
+        "phase_id": "leave_water",
+        "reason": "water_evidence_pending",
+        "skill_id": "recovery"
+      },
+      "source": "bc",
+      "tick": 7149
+    }
+  ],
+  "first_planks_legal_tick": null,
+  "first_planks_tick": null,
+  "first_wood_tick": null,
+  "food_observations": {
+    "17.0": 621,
+    "18.0": 1,
+    "19.0": 80,
+    "20.0": 6447
+  },
+  "game_ticks": 7149,
+  "illegal_macros": 0,
+  "life": 0.0,
+  "lock_sha256": "e6c171624b1eaba1adc47f6195e1e23afa91853a30bc9e97d99de0020fabfbce",
+  "macro_decisions": 448,
+  "outcomes": {
+    "not_triggered": 443,
+    "preempted": 3,
+    "rule_success": 2
+  },
+  "per_skill": {
+    "combat": {
+      "bc_called": 95,
+      "bc_executed": 95,
+      "emitted": 95,
+      "intervals": 4,
+      "not_triggered": 95,
+      "proven_intervals": 0,
+      "requested": 95
+    },
+    "crafting": {
+      "intervals": 0,
+      "proven_intervals": 0
+    },
+    "food": {
+      "intervals": 0,
+      "proven_intervals": 0
+    },
+    "gathering": {
+      "bc_called": 129,
+      "bc_executed": 129,
+      "emitted": 129,
+      "intervals": 18,
+      "not_triggered": 126,
+      "preempted": 3,
+      "proven_intervals": 0,
+      "requested": 129
+    },
+    "hunting": {
+      "intervals": 0,
+      "proven_intervals": 0
+    },
+    "navigation": {
+      "bc_called": 120,
+      "bc_executed": 120,
+      "emitted": 120,
+      "intervals": 12,
+      "not_triggered": 120,
+      "proven_intervals": 12,
+      "requested": 120
+    },
+    "recovery": {
+      "bc_called": 31,
+      "bc_executed": 31,
+      "emitted": 104,
+      "intervals": 20,
+      "not_triggered": 102,
+      "proven_intervals": 20,
+      "requested": 104,
+      "rule_success": 2,
+      "rules_executed": 73
+    },
+    "shelter": {
+      "intervals": 0,
+      "proven_intervals": 0
+    },
+    "survival": {
+      "intervals": 0,
+      "proven_intervals": 0
+    }
+  },
+  "planks_latency": null,
+  "planks_opportunities": {},
+  "reactions": {
+    "air_recover": 20,
+    "day_explore": 120,
+    "gather_stalled": 36,
+    "low_life": 28,
+    "macro_loop": 36,
+    "recent_damage": 67,
+    "water_evidence_pending": 11,
+    "water_timeout_unknown": 1,
+    "wood_needed": 129
+  },
+  "real_launches": 1,
+  "recovery_evidence": [],
+  "seed": 91032302,
+  "short_cycle_ticks": [],
+  "skills": {
+    "combat": {
+      "bc_calls": 95,
+      "bc_executed": 95,
+      "bc_selected": 95,
+      "boundaries": 95,
+      "conditions": {
+        "combat/retreat": 95
+      },
+      "controller_executed": 0,
+      "failures": {},
+      "opportunities": 4,
+      "phases": {
+        "retreat": 95
+      },
+      "success_opportunities": 0,
+      "uncertain_opportunities": 4
+    },
+    "crafting": {
+      "bc_calls": 0,
+      "bc_executed": 0,
+      "bc_selected": 0,
+      "boundaries": 0,
+      "conditions": {},
+      "controller_executed": 0,
+      "failures": {},
+      "opportunities": 0,
+      "phases": {},
+      "success_opportunities": 0,
+      "uncertain_opportunities": 0
+    },
+    "food": {
+      "bc_calls": 0,
+      "bc_executed": 0,
+      "bc_selected": 0,
+      "boundaries": 0,
+      "conditions": {},
+      "controller_executed": 0,
+      "failures": {},
+      "opportunities": 0,
+      "phases": {},
+      "success_opportunities": 0,
+      "uncertain_opportunities": 0
+    },
+    "gathering": {
+      "bc_calls": 129,
+      "bc_executed": 129,
+      "bc_selected": 129,
+      "boundaries": 129,
+      "conditions": {
+        "goal:gathering": 129
+      },
+      "controller_executed": 0,
+      "failures": {
+        "danger_preempted": 3,
+        "day_explore": 5
+      },
+      "opportunities": 18,
+      "phases": {
+        "locate": 129
+      },
+      "success_opportunities": 0,
+      "uncertain_opportunities": 10
+    },
+    "hunting": {
+      "bc_calls": 0,
+      "bc_executed": 0,
+      "bc_selected": 0,
+      "boundaries": 0,
+      "conditions": {},
+      "controller_executed": 0,
+      "failures": {},
+      "opportunities": 0,
+      "phases": {},
+      "success_opportunities": 0,
+      "uncertain_opportunities": 0
+    },
+    "navigation": {
+      "bc_calls": 120,
+      "bc_executed": 120,
+      "bc_selected": 120,
+      "boundaries": 120,
+      "conditions": {
+        "goal:navigation": 120
+      },
+      "controller_executed": 0,
+      "failures": {},
+      "opportunities": 12,
+      "phases": {
+        "search": 120
+      },
+      "success_opportunities": 12,
+      "uncertain_opportunities": 0
+    },
+    "recovery": {
+      "bc_calls": 31,
+      "bc_executed": 31,
+      "bc_selected": 31,
+      "boundaries": 104,
+      "conditions": {
+        "recovery/leave_water": 11,
+        "recovery/reorient": 73,
+        "recovery/restore_air": 20
+      },
+      "controller_executed": 73,
+      "failures": {
+        "episode_terminal": 1,
+        "water_timeout_unknown": 1
+      },
+      "opportunities": 20,
+      "phases": {
+        "leave_water": 11,
+        "reorient": 73,
+        "restore_air": 20
+      },
+      "success_opportunities": 20,
+      "uncertain_opportunities": 0
+    },
+    "shelter": {
+      "bc_calls": 0,
+      "bc_executed": 0,
+      "bc_selected": 0,
+      "boundaries": 0,
+      "conditions": {},
+      "controller_executed": 0,
+      "failures": {},
+      "opportunities": 0,
+      "phases": {},
+      "success_opportunities": 0,
+      "uncertain_opportunities": 0
+    },
+    "survival": {
+      "bc_calls": 0,
+      "bc_executed": 0,
+      "bc_selected": 0,
+      "boundaries": 0,
+      "conditions": {},
+      "controller_executed": 0,
+      "failures": {},
+      "opportunities": 0,
+      "phases": {},
+      "success_opportunities": 0,
+      "uncertain_opportunities": 0
+    }
+  },
+  "status": "terminal",
+  "stop": "terminal",
+  "table_chops": [],
+  "windows": {
+    "opportunities": {
+      "combat/retreat": 95,
+      "daytime_legal_planks": 0,
+      "food_eligible_state": 0,
+      "gathering/locate": 129,
+      "legal_planks_preempted_by_dusk": 0,
+      "meal_eligible_state": 0,
+      "navigation/search": 120,
+      "no_meat": 448,
+      "recovery/leave_water": 11,
+      "recovery/reorient": 73,
+      "recovery/restore_air": 20
+    },
+    "recipes": {}
+  },
+  "wrapper_calls": 7149
+}
