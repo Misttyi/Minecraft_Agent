@@ -1,0 +1,35 @@
+{
+  "active": {
+    "decisions": 11972,
+    "episodes": 9
+  },
+  "added": {
+    "decisions": 1941,
+    "episodes": 5,
+    "interventions": 85,
+    "optimizer_updates": 504,
+    "queries": 1012
+  },
+  "evaluation": {
+    "new": {
+      "decisions": 32418,
+      "episodes": 13
+    },
+    "prior": {
+      "decisions": 17476,
+      "episodes": 8
+    }
+  },
+  "inherited": {
+    "decisions": 10031,
+    "episodes": 4
+  },
+  "remaining": {
+    "decisions": 88028,
+    "episodes": 91
+  },
+  "separate_interrupted_hybrid_eval": {
+    "decisions": 2686,
+    "episodes": 2
+  }
+}

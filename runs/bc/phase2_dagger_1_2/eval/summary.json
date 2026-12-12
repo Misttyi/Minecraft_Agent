@@ -1,0 +1,78 @@
+{
+  "dev": {
+    "cbc": {
+      "craft": 0,
+      "day": 3,
+      "early": 0,
+      "illegal": 0,
+      "placed": 0,
+      "recovery_events": 52,
+      "sealed": 2,
+      "ticks": 78549,
+      "valid": 4,
+      "wood": 1
+    },
+    "dagger11": {
+      "craft": 2,
+      "day": 4,
+      "early": 1,
+      "illegal": 0,
+      "placed": 3,
+      "recovery_events": 7,
+      "sealed": 0,
+      "ticks": 95200,
+      "valid": 4,
+      "wood": 3
+    },
+    "dagger12": {
+      "craft": 1,
+      "day": 3,
+      "early": 0,
+      "illegal": 0,
+      "placed": 2,
+      "recovery_events": 10,
+      "sealed": 1,
+      "ticks": 94839,
+      "valid": 4,
+      "wood": 2
+    }
+  },
+  "held_out": {
+    "cbc": {
+      "craft": 1,
+      "day": 3,
+      "early": 0,
+      "illegal": 0,
+      "placed": 2,
+      "recovery_events": 0,
+      "sealed": 1,
+      "ticks": 71400,
+      "valid": 3,
+      "wood": 2
+    },
+    "dagger11": {
+      "craft": 1,
+      "day": 3,
+      "early": 2,
+      "illegal": 0,
+      "placed": 2,
+      "recovery_events": 4,
+      "sealed": 2,
+      "ticks": 71400,
+      "valid": 3,
+      "wood": 2
+    },
+    "dagger12": {
+      "craft": 1,
+      "day": 3,
+      "early": 1,
+      "illegal": 0,
+      "placed": 3,
+      "recovery_events": 3,
+      "sealed": 3,
+      "ticks": 71400,
+      "valid": 3,
+      "wood": 3
+    }
+  }
+}
