@@ -1,0 +1,1 @@
+evidence/agent2/phase3_skill_demos/data/96241723_mineral.npz

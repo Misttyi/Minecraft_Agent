@@ -1,0 +1,11 @@
+{
+  "agent2": "3de667ad82a6cc0ff158092442a0adc529d5158b",
+  "auxiliary": 1.5,
+  "batch_size": 32,
+  "batches": 480,
+  "criterion": "mean(wood center within 8px,hunt peak within 8px,hunt action top1)",
+  "frozen": "89d889c815db914f914541b9573e929eac1557c9e80264c35dfb9d127dee0dd8",
+  "interval": 40,
+  "lr": 0.002,
+  "seed": 31037
+}

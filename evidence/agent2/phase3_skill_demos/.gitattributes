@@ -1,0 +1,10 @@
+*.py text eol=lf
+*.sh text eol=lf
+*.json text eol=lf
+*.jsonl text eol=lf
+*.txt text eol=lf
+*.npz binary
+*.gz binary
+*.png binary
+*.log -text
+SHA256SUMS text eol=lf

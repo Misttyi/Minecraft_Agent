@@ -1,0 +1,40 @@
+{
+  "classes": {
+    "current": 222,
+    "invalid": 15,
+    "privileged_only": 5247,
+    "public_history": 985
+  },
+  "controlled": 0,
+  "decisions": 6174,
+  "launch_failure": 1,
+  "mock": 0,
+  "no_action_screen": 5,
+  "optimizer_updates": 0,
+  "real_evaluations": 0,
+  "resets_reserved": 20,
+  "spawn_observed": 19,
+  "starts": 14,
+  "student_interactions": 0,
+  "tasks": {
+    "eat": {
+      "attempts": 4,
+      "light": 0,
+      "pickup": 1,
+      "success": 0
+    },
+    "hunt": {
+      "attempts": 2,
+      "light": 0,
+      "pickup": 1,
+      "success": 1
+    },
+    "torch": {
+      "attempts": 8,
+      "light": 5,
+      "pickup": 0,
+      "success": 5
+    }
+  },
+  "ticks": 73249
+}
