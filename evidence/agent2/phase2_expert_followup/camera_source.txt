@@ -1,0 +1,25 @@
+fov:1.5
+bobView:false
+     201: aload         5
+     203: invokespecial #987                // Method parseFloat:(Ljava/lang/String;)F
+     206: putfield      #147                // Field mouseSensitivity:F
+     209: ldc_w         #989                // String fov
+     212: aload         4
+     214: invokevirtual #983                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     217: ifeq          238
+     220: aload_0
+     221: aload_0
+     222: aload         5
+     224: invokespecial #987                // Method parseFloat:(Ljava/lang/String;)F
+     227: ldc_w         #990                // float 40.0f
+     230: fmul
+     231: ldc_w         #393                // float 70.0f
+     234: fadd
+     235: putfield      #395                // Field fovSetting:F
+     238: ldc_w         #992                // String gamma
+     241: aload         4
+     243: invokevirtual #983                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     246: ifeq          259
+--
+      93: new           #784                // class java/lang/StringBuilder
+      96: dup
