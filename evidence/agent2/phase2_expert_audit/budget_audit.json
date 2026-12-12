@@ -1,0 +1,276 @@
+{
+  "project_cumulative_remaining_verified": false,
+  "new_real_authorization": false,
+  "authorized_new_starts": 0,
+  "actual_new_starts": 0,
+  "actual_new_macros": 0,
+  "student_updates": 0,
+  "phase0_previous_starts": 24,
+  "phase0_previous_cap": 24,
+  "phase0_previous_charged_macros": 25825,
+  "phase0_previous_elapsed_seconds": 26021.7322537899,
+  "dagger_sqlite_launches": [
+    {
+      "id": 1,
+      "kind": "collect",
+      "seed": 91032001,
+      "role": "collector",
+      "status": "completed",
+      "ticks": 1088,
+      "macros": 56,
+      "wall_seconds": 59.28284635500313,
+      "error": null,
+      "created": "2026-12-11T17:16:57.209075+00:00",
+      "updated": "2026-12-11T17:17:59.567635+00:00"
+    },
+    {
+      "id": 2,
+      "kind": "collect",
+      "seed": 91032002,
+      "role": "collector",
+      "status": "completed",
+      "ticks": 23800,
+      "macros": 2303,
+      "wall_seconds": 464.32851567099715,
+      "error": null,
+      "created": "2026-12-11T17:17:59.574154+00:00",
+      "updated": "2026-12-11T17:25:47.426884+00:00"
+    },
+    {
+      "id": 3,
+      "kind": "collect",
+      "seed": 91032001,
+      "role": "collector",
+      "status": "completed",
+      "ticks": 23800,
+      "macros": 2471,
+      "wall_seconds": 552.9626275020055,
+      "error": null,
+      "created": "2026-12-11T17:33:47.649770+00:00",
+      "updated": "2026-12-11T17:43:04.326353+00:00"
+    },
+    {
+      "id": 4,
+      "kind": "collect",
+      "seed": 91032002,
+      "role": "collector",
+      "status": "completed",
+      "ticks": 23800,
+      "macros": 2171,
+      "wall_seconds": 459.7125214340049,
+      "error": null,
+      "created": "2026-12-11T17:43:04.334039+00:00",
+      "updated": "2026-12-11T17:50:47.430626+00:00"
+    },
+    {
+      "id": 5,
+      "kind": "collect",
+      "seed": 91032003,
+      "role": "collector",
+      "status": "completed",
+      "ticks": 22244,
+      "macros": 2159,
+      "wall_seconds": 410.1273792619977,
+      "error": null,
+      "created": "2026-12-11T17:55:49.878297+00:00",
+      "updated": "2026-12-11T18:02:43.687344+00:00"
+    },
+    {
+      "id": 6,
+      "kind": "collect",
+      "seed": 91032004,
+      "role": "collector",
+      "status": "completed",
+      "ticks": 22712,
+      "macros": 2096,
+      "wall_seconds": 437.6365000349979,
+      "error": null,
+      "created": "2026-12-11T18:02:43.692887+00:00",
+      "updated": "2026-12-11T18:10:04.706463+00:00"
+    }
+  ],
+  "dagger_sqlite_decision_rows": 0,
+  "dagger_summary": {
+    "collection": {
+      "decisions": 0,
+      "expert_decisions": 0,
+      "launches": 6,
+      "macros": 11256,
+      "queries": 0,
+      "ticks": 117444,
+      "wall_seconds": 2384.0503902590062
+    },
+    "collection_cap": {
+      "first_batch_worlds": 2,
+      "intervention_gap_bc_boundaries": 8,
+      "max_expert_macros": 64,
+      "max_expert_macros_per_world": 16,
+      "max_macros": 12000,
+      "max_macros_per_world": 3000,
+      "max_starts": 4,
+      "max_ticks": 95200,
+      "max_worlds": 4,
+      "ticks_per_world": 23800,
+      "wall_seconds": 4800
+    },
+    "evaluation": {
+      "decisions": 0,
+      "expert_decisions": 0,
+      "launches": 0,
+      "macros": 0,
+      "queries": 0,
+      "ticks": 0,
+      "wall_seconds": 0
+    },
+    "evaluation_cap": {
+      "max_macros": 24000,
+      "max_macros_per_world": 3000,
+      "max_starts": 8,
+      "max_ticks": 190400,
+      "max_worlds": 4,
+      "min_complete_pairs": 3,
+      "ticks_per_world": 23800,
+      "wall_seconds": 7200
+    },
+    "global_training_cap": {
+      "decisions": 100000,
+      "episodes": 100
+    }
+  },
+  "archived_evaluation_pairs": [
+    {
+      "arms": {
+        "baseline": {
+          "bc_macros": 2131,
+          "error": null,
+          "first_wood_evidence": null,
+          "first_wood_tick": null,
+          "game_ticks": 23800,
+          "illegal_macros": 0,
+          "life": 20.0,
+          "opportunity_tick": 0,
+          "stop": "tick_cap"
+        },
+        "candidate": {
+          "bc_macros": 2038,
+          "error": null,
+          "first_wood_evidence": null,
+          "first_wood_tick": null,
+          "game_ticks": 23800,
+          "illegal_macros": 0,
+          "life": 20.0,
+          "opportunity_tick": 0,
+          "stop": "tick_cap"
+        }
+      },
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "outcome": "both_failed",
+      "seed": 91032101
+    },
+    {
+      "arms": {
+        "baseline": {
+          "bc_macros": 2034,
+          "error": null,
+          "first_wood_evidence": 7032,
+          "first_wood_tick": 7032,
+          "game_ticks": 23800,
+          "illegal_macros": 0,
+          "life": 20.0,
+          "opportunity_tick": 0,
+          "stop": "tick_cap"
+        },
+        "candidate": {
+          "bc_macros": 2112,
+          "error": null,
+          "first_wood_evidence": null,
+          "first_wood_tick": null,
+          "game_ticks": 23800,
+          "illegal_macros": 0,
+          "life": 20.0,
+          "opportunity_tick": 0,
+          "stop": "tick_cap"
+        }
+      },
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "outcome": "both_failed",
+      "seed": 91032102
+    },
+    {
+      "arms": {
+        "baseline": {
+          "bc_macros": 1722,
+          "error": null,
+          "first_wood_evidence": 1392,
+          "first_wood_tick": 1392,
+          "game_ticks": 23800,
+          "illegal_macros": 0,
+          "life": 20.0,
+          "opportunity_tick": 0,
+          "stop": "tick_cap"
+        },
+        "candidate": {
+          "bc_macros": 757,
+          "error": null,
+          "first_wood_evidence": 312,
+          "first_wood_tick": 312,
+          "game_ticks": 12589,
+          "illegal_macros": 0,
+          "life": 0.0,
+          "opportunity_tick": 0,
+          "stop": "terminal"
+        }
+      },
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "outcome": "candidate",
+      "seed": 91032103
+    },
+    {
+      "arms": {
+        "baseline": {
+          "bc_macros": 1729,
+          "error": null,
+          "first_wood_evidence": 3512,
+          "first_wood_tick": 3512,
+          "game_ticks": 23800,
+          "illegal_macros": 0,
+          "life": 20.0,
+          "opportunity_tick": 0,
+          "stop": "tick_cap"
+        },
+        "candidate": {
+          "bc_macros": 1097,
+          "error": null,
+          "first_wood_evidence": null,
+          "first_wood_tick": null,
+          "game_ticks": 16336,
+          "illegal_macros": 0,
+          "life": 0.0,
+          "opportunity_tick": 0,
+          "stop": "terminal"
+        }
+      },
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "outcome": "both_failed",
+      "seed": 91032104
+    }
+  ],
+  "discrepancies": [
+    "DAgger collection launch count6 vs lock max_starts4; two failed/void starts are charged.",
+    "Four paired evaluations are archived but DAgger budget summary/SQLite has no evaluation launches.",
+    "Historical DAgger global_remaining is not a verified project-wide balance including Phase0 and evaluations."
+  ],
+  "conclusion": "No new MineRL launch or reset authorized/executed; no inference of available budget."
+}

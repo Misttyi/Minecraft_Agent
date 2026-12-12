@@ -1,0 +1,118 @@
+{
+  "collection": {
+    "decisions": 0,
+    "expert_decisions": 0,
+    "launches": 0,
+    "macros": 0,
+    "queries": 0,
+    "ticks": 0,
+    "wall_seconds": 0
+  },
+  "collection_cap": {
+    "first_batch_worlds": 2,
+    "intervention_gap_bc_boundaries": 8,
+    "max_expert_macros": 64,
+    "max_expert_macros_per_world": 16,
+    "max_macros": 12000,
+    "max_macros_per_world": 3000,
+    "max_starts": 4,
+    "max_ticks": 95200,
+    "max_worlds": 4,
+    "ticks_per_world": 23800,
+    "wall_seconds": 4800
+  },
+  "evaluation": {
+    "decisions": 0,
+    "expert_decisions": 0,
+    "launches": 0,
+    "macros": 0,
+    "queries": 0,
+    "ticks": 0,
+    "wall_seconds": 0
+  },
+  "evaluation_cap": {
+    "max_macros": 24000,
+    "max_macros_per_world": 3000,
+    "max_starts": 8,
+    "max_ticks": 190400,
+    "max_worlds": 4,
+    "min_complete_pairs": 3,
+    "ticks_per_world": 23800,
+    "wall_seconds": 7200
+  },
+  "global_remaining": {
+    "decisions": 93601,
+    "episodes": 80
+  },
+  "global_training_cap": {
+    "decisions": 100000,
+    "episodes": 100
+  },
+  "historical": [
+    {
+      "actions": 4298,
+      "duplicate": false,
+      "episodes": 11,
+      "fingerprint": "053cd980e69c9f702cc97113e013ae315b1c168619476c206ef19e1547df6727",
+      "path": "/phase2-dagger/runs/dagger/history/route3_dagger0_1.sqlite",
+      "seeds": [
+        3880,
+        3881,
+        3882,
+        3883
+      ],
+      "smoke": false
+    },
+    {
+      "actions": 2101,
+      "duplicate": false,
+      "episodes": 9,
+      "fingerprint": "730a71a0d40d24abad50ea79375a256b3a224f7c7e0922a0e223f587d304a762",
+      "path": "/phase2-dagger/runs/dagger/history/route3_fresh.sqlite",
+      "seeds": [
+        3840,
+        3841
+      ],
+      "smoke": false
+    },
+    {
+      "actions": 2101,
+      "duplicate": true,
+      "episodes": 9,
+      "fingerprint": "730a71a0d40d24abad50ea79375a256b3a224f7c7e0922a0e223f587d304a762",
+      "path": "/phase2-dagger/runs/dagger/history/route3_fresh_dagger01.sqlite",
+      "seeds": [
+        3840,
+        3841
+      ],
+      "smoke": false
+    },
+    {
+      "actions": 8,
+      "duplicate": false,
+      "episodes": 2,
+      "fingerprint": "5193a0264008b844526043c2a9f573c07502430eb6181a4eb132b9bb0c56dd9c",
+      "path": "/phase2-dagger/runs/dagger/history/route3_fresh_dagger01_smoke.sqlite",
+      "seeds": [
+        3900
+      ],
+      "smoke": true
+    },
+    {
+      "actions": 8,
+      "duplicate": true,
+      "episodes": 2,
+      "fingerprint": "5193a0264008b844526043c2a9f573c07502430eb6181a4eb132b9bb0c56dd9c",
+      "path": "/phase2-dagger/runs/dagger/history/route3_fresh_smoke.sqlite",
+      "seeds": [
+        3900
+      ],
+      "smoke": true
+    }
+  ],
+  "historical_used": {
+    "decisions": 6399,
+    "episodes": 20,
+    "smoke_actions": 8
+  }
+}

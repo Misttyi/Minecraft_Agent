@@ -1,0 +1,18 @@
+{
+  "status": "audit_artifact_checks_passed",
+  "input_files": 92,
+  "input_bytes": 11457660,
+  "byte_exact_git_blob_validation": true,
+  "controller_identical_to_dagger_copy": true,
+  "frozen_weights_sha256": "0f19ffd6f94b7934ae78c51531cacb10844158184dc48b57d221051af6ee53b6",
+  "teacher_sha256": "a545816430ecab8b65dcd9aa25b35e76b83d4488d04d0665a8de395c76265d24",
+  "baseline_source_unchanged": true,
+  "dagger27_alignment_passed": true,
+  "review_counts": {
+    "hold_for_target_visibility_and_progress_evidence": 8,
+    "exclude_current_gathering_positive": 19
+  },
+  "real_capability_acceptance": false,
+  "new_real_starts": 0,
+  "scope_changes_allowed": true
+}

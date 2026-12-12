@@ -1,0 +1,14 @@
+{
+  "eligible": 27,
+  "min_rows": 16,
+  "min_worlds": 2,
+  "passed": true,
+  "student_only_worlds": [
+    "91032001",
+    "91032003"
+  ],
+  "worlds": [
+    "91032001",
+    "91032003"
+  ]
+}

@@ -1,0 +1,1427 @@
+[
+  {
+    "episode": "001_720100",
+    "seed": 720100,
+    "split": "train",
+    "actions": 1364,
+    "trace_sha256": "1f3707dad4555daea7098dea5b7eb1d404a0a7b2ae88d6dc5060bd52760455cb",
+    "skills": {
+      "recovery/restore_air": 4,
+      "gathering/locate": 842,
+      "gathering/harvest": 66,
+      "combat/retreat": 21,
+      "crafting/process_materials": 5,
+      "crafting/make_table": 1,
+      "crafting/place_table": 1,
+      "crafting/make_tools": 1,
+      "recovery/unstick": 421,
+      "shelter/site": 1,
+      "shelter/dig": 1
+    },
+    "eligibility": {
+      "candidate": 425,
+      "teacher_only": 939
+    },
+    "log_gains": [
+      {
+        "step": 452,
+        "action": "look_down",
+        "delta": 1.0,
+        "ray": {}
+      },
+      {
+        "step": 461,
+        "action": "chop",
+        "delta": 1.0,
+        "ray": {
+          "distance": 1.468557596206665,
+          "hit": "block",
+          "type": "log"
+        }
+      },
+      {
+        "step": 465,
+        "action": "chop",
+        "delta": 1.0,
+        "ray": {
+          "distance": 1.9516147375106812,
+          "hit": "block",
+          "type": "log"
+        }
+      }
+    ],
+    "ray_log_chop_gain_steps": [
+      461,
+      465
+    ],
+    "combat_retreat_rows": 21
+  },
+  {
+    "episode": "002_720101",
+    "seed": 720101,
+    "split": "train",
+    "actions": 345,
+    "trace_sha256": "a0385017d3e0f0f5761125065a19e3927e27364499a9b9c685f0a84eef9cbace",
+    "skills": {
+      "gathering/locate": 23,
+      "recovery/unstick": 167,
+      "recovery/restore_air": 155
+    },
+    "eligibility": {
+      "teacher_only": 190,
+      "candidate": 155
+    },
+    "log_gains": [],
+    "ray_log_chop_gain_steps": [],
+    "combat_retreat_rows": 0
+  },
+  {
+    "episode": "003_720102",
+    "seed": 720102,
+    "split": "validation",
+    "actions": 1447,
+    "trace_sha256": "df585b913ac4d50d816f1a9bc3784856c00c9778e7f946c80d5156b7cfec3774",
+    "skills": {
+      "gathering/locate": 14,
+      "gathering/harvest": 6,
+      "crafting/process_materials": 4,
+      "crafting/make_table": 1,
+      "crafting/place_table": 1,
+      "crafting/make_tools": 1,
+      "navigation/search": 799,
+      "hunting/find": 28,
+      "hunting/approach": 110,
+      "hunting/track": 174,
+      "hunting/strike": 11,
+      "food/equip": 3,
+      "food/consume": 4,
+      "hunting/pickup": 5,
+      "combat/retreat": 2,
+      "shelter/site": 279,
+      "shelter/dig": 1,
+      "shelter/seal": 4
+    },
+    "eligibility": {
+      "teacher_only": 1409,
+      "candidate": 38
+    },
+    "log_gains": [
+      {
+        "step": 15,
+        "action": "chop",
+        "delta": 1.0,
+        "ray": {
+          "distance": 0.6493167877197266,
+          "hit": "block",
+          "type": "log"
+        }
+      },
+      {
+        "step": 16,
+        "action": "chop",
+        "delta": 1.0,
+        "ray": {
+          "distance": 0.7600420713424683,
+          "hit": "block",
+          "type": "log"
+        }
+      },
+      {
+        "step": 19,
+        "action": "chop",
+        "delta": 1.0,
+        "ray": {
+          "distance": 1.9516147375106812,
+          "hit": "block",
+          "type": "log"
+        }
+      }
+    ],
+    "ray_log_chop_gain_steps": [
+      15,
+      16,
+      19
+    ],
+    "combat_retreat_rows": 2
+  },
+  {
+    "episode": "004_720103",
+    "seed": 720103,
+    "split": "train",
+    "actions": 58,
+    "trace_sha256": "837bbabd121e46b21fbfbeb62a35819d7af73782cea438f9e702e2fbb7a6683a",
+    "skills": {
+      "gathering/locate": 34,
+      "gathering/harvest": 7,
+      "recovery/restore_air": 17
+    },
+    "eligibility": {
+      "teacher_only": 58
+    },
+    "log_gains": [],
+    "ray_log_chop_gain_steps": [],
+    "combat_retreat_rows": 0
+  },
+  {
+    "episode": "005_720104",
+    "seed": 720104,
+    "split": "train",
+    "actions": 1439,
+    "trace_sha256": "5a617d799bbee7f791afd0fa4f6bc8d210b3fef7f4abfdf68d5206ba49df5dfb",
+    "skills": {
+      "gathering/locate": 6,
+      "gathering/harvest": 6,
+      "crafting/process_materials": 4,
+      "crafting/make_table": 1,
+      "crafting/place_table": 3,
+      "crafting/make_tools": 1,
+      "navigation/search": 848,
+      "hunting/find": 145,
+      "hunting/track": 169,
+      "hunting/approach": 57,
+      "hunting/strike": 30,
+      "hunting/pickup": 7,
+      "combat/retreat": 6,
+      "food/equip": 2,
+      "food/consume": 2,
+      "shelter/site": 149,
+      "shelter/dig": 2,
+      "shelter/seal": 1
+    },
+    "eligibility": {
+      "teacher_only": 1398,
+      "candidate": 41
+    },
+    "log_gains": [
+      {
+        "step": 2,
+        "action": "chop",
+        "delta": 1.0,
+        "ray": {
+          "distance": 0.9998892545700073,
+          "hit": "block",
+          "type": "log"
+        }
+      },
+      {
+        "step": 6,
+        "action": "chop",
+        "delta": 1.0,
+        "ray": {
+          "distance": 1.4708235263824463,
+          "hit": "block",
+          "type": "log"
+        }
+      },
+      {
+        "step": 10,
+        "action": "chop",
+        "delta": 1.0,
+        "ray": {
+          "distance": 1.9528168439865112,
+          "hit": "block",
+          "type": "log"
+        }
+      }
+    ],
+    "ray_log_chop_gain_steps": [
+      2,
+      6,
+      10
+    ],
+    "combat_retreat_rows": 6
+  },
+  {
+    "episode": "006_720105",
+    "seed": 720105,
+    "split": "validation",
+    "actions": 965,
+    "trace_sha256": "60874a9e961901da98dac69cb4c93df35bcebabcccf4038050ac523df8164aec",
+    "skills": {
+      "gathering/locate": 113,
+      "combat/retreat": 5,
+      "gathering/harvest": 6,
+      "crafting/process_materials": 4,
+      "crafting/make_table": 1,
+      "crafting/place_table": 1,
+      "crafting/make_tools": 1,
+      "navigation/search": 677,
+      "hunting/find": 4,
+      "hunting/approach": 12,
+      "hunting/track": 30,
+      "hunting/strike": 3,
+      "crafting/make_supplies": 104,
+      "recovery/restore_air": 1,
+      "food/equip": 1,
+      "food/consume": 2
+    },
+    "eligibility": {
+      "teacher_only": 958,
+      "candidate": 7
+    },
+    "log_gains": [
+      {
+        "step": 112,
+        "action": "forward",
+        "delta": 1.0,
+        "ray": {}
+      },
+      {
+        "step": 117,
+        "action": "chop",
+        "delta": 1.0,
+        "ray": {
+          "distance": 1.2399948835372925,
+          "hit": "block",
+          "type": "log"
+        }
+      },
+      {
+        "step": 123,
+        "action": "chop",
+        "delta": 1.0,
+        "ray": {
+          "distance": 0.7600283622741699,
+          "hit": "block",
+          "type": "log"
+        }
+      }
+    ],
+    "ray_log_chop_gain_steps": [
+      117,
+      123
+    ],
+    "combat_retreat_rows": 5
+  },
+  {
+    "episode": "007_720106",
+    "seed": 720106,
+    "split": "train",
+    "actions": 1299,
+    "trace_sha256": "12f69c4788431e1bc013efd9e3865c77e045ee30c93d74e06d806724b2beb5f4",
+    "skills": {
+      "gathering/locate": 35,
+      "gathering/harvest": 28,
+      "navigation/search": 714,
+      "hunting/find": 484,
+      "combat/retreat": 38
+    },
+    "eligibility": {
+      "teacher_only": 1257,
+      "candidate": 42
+    },
+    "log_gains": [],
+    "ray_log_chop_gain_steps": [],
+    "combat_retreat_rows": 38
+  },
+  {
+    "episode": "008_720107",
+    "seed": 720107,
+    "split": "train",
+    "actions": 1411,
+    "trace_sha256": "4dec6c29132097d40484483c4e4731ca10921ca7aa40fc7ad6f1bf4c121778fb",
+    "skills": {
+      "gathering/locate": 31,
+      "gathering/harvest": 18,
+      "crafting/process_materials": 5,
+      "crafting/make_table": 2,
+      "crafting/place_table": 1,
+      "crafting/make_tools": 2,
+      "navigation/search": 915,
+      "hunting/find": 16,
+      "hunting/approach": 49,
+      "hunting/track": 99,
+      "hunting/strike": 4,
+      "hunting/pickup": 4,
+      "combat/retreat": 1,
+      "crafting/make_supplies": 42,
+      "food/equip": 1,
+      "food/consume": 2,
+      "shelter/site": 211,
+      "shelter/dig": 7,
+      "shelter/seal": 1
+    },
+    "eligibility": {
+      "teacher_only": 1390,
+      "candidate": 21
+    },
+    "log_gains": [
+      {
+        "step": 10,
+        "action": "chop",
+        "delta": 1.0,
+        "ray": {
+          "distance": 1.3915477991104126,
+          "hit": "block",
+          "type": "log"
+        }
+      },
+      {
+        "step": 19,
+        "action": "chop",
+        "delta": 1.0,
+        "ray": {
+          "distance": 1.9516147375106812,
+          "hit": "block",
+          "type": "log"
+        }
+      },
+      {
+        "step": 41,
+        "action": "turn_left",
+        "delta": 2.0,
+        "ray": {}
+      },
+      {
+        "step": 48,
+        "action": "chop",
+        "delta": 1.0,
+        "ray": {
+          "distance": 1.9516147375106812,
+          "hit": "block",
+          "type": "log"
+        }
+      },
+      {
+        "step": 60,
+        "action": "forward",
+        "delta": 1.0,
+        "ray": {}
+      }
+    ],
+    "ray_log_chop_gain_steps": [
+      10,
+      19,
+      48
+    ],
+    "combat_retreat_rows": 1
+  },
+  {
+    "episode": "009_720108",
+    "seed": 720108,
+    "split": "validation",
+    "actions": 1063,
+    "trace_sha256": "a3c37f0eb9ba50e6f25d1572f8796a721e83761faa95dd2d72e236f3a11a7cef",
+    "skills": {
+      "gathering/locate": 26,
+      "gathering/harvest": 14,
+      "crafting/process_materials": 4,
+      "crafting/make_table": 1,
+      "crafting/place_table": 1,
+      "crafting/make_tools": 1,
+      "navigation/search": 945,
+      "combat/retreat": 2,
+      "hunting/find": 4,
+      "hunting/track": 31,
+      "hunting/approach": 24,
+      "hunting/strike": 3,
+      "hunting/pickup": 4,
+      "food/equip": 1,
+      "food/consume": 2
+    },
+    "eligibility": {
+      "teacher_only": 1056,
+      "candidate": 7
+    },
+    "log_gains": [
+      {
+        "step": 16,
+        "action": "chop",
+        "delta": 1.0,
+        "ray": {
+          "distance": 1.968661904335022,
+          "hit": "block",
+          "type": "log"
+        }
+      },
+      {
+        "step": 36,
+        "action": "forward_jump",
+        "delta": 1.0,
+        "ray": {
+          "distance": 3.299999952316284,
+          "hit": "block",
+          "type": "leaves"
+        }
+      },
+      {
+        "step": 39,
+        "action": "chop",
+        "delta": 1.0,
+        "ray": {
+          "distance": 0.30000001192092896,
+          "hit": "block",
+          "type": "log"
+        }
+      },
+      {
+        "step": 283,
+        "action": "sprint_jump",
+        "delta": 4.0,
+        "ray": {}
+      }
+    ],
+    "ray_log_chop_gain_steps": [
+      16,
+      39
+    ],
+    "combat_retreat_rows": 2
+  },
+  {
+    "episode": "010_720109",
+    "seed": 720109,
+    "split": "train",
+    "actions": 1620,
+    "trace_sha256": "797011a4212f88cace298f8b2118b239d061a72f3f9dcd96e684f07cd404c32c",
+    "skills": {
+      "gathering/locate": 27,
+      "gathering/harvest": 18,
+      "crafting/process_materials": 5,
+      "crafting/make_table": 2,
+      "crafting/place_table": 1,
+      "crafting/make_tools": 2,
+      "navigation/search": 722,
+      "hunting/find": 20,
+      "hunting/approach": 128,
+      "hunting/track": 127,
+      "hunting/strike": 4,
+      "crafting/make_supplies": 76,
+      "food/consume": 2,
+      "shelter/site": 485,
+      "food/equip": 1
+    },
+    "eligibility": {
+      "teacher_only": 1593,
+      "candidate": 27
+    },
+    "log_gains": [
+      {
+        "step": 6,
+        "action": "chop",
+        "delta": 1.0,
+        "ray": {
+          "distance": 1.9999538660049438,
+          "hit": "block",
+          "type": "log"
+        }
+      },
+      {
+        "step": 11,
+        "action": "chop",
+        "delta": 1.0,
+        "ray": {
+          "distance": 1.793087124824524,
+          "hit": "block",
+          "type": "log"
+        }
+      },
+      {
+        "step": 25,
+        "action": "chop",
+        "delta": 1.0,
+        "ray": {
+          "distance": 1.6162055730819702,
+          "hit": "block",
+          "type": "log"
+        }
+      },
+      {
+        "step": 44,
+        "action": "turn_right",
+        "delta": 3.0,
+        "ray": {
+          "distance": 4.0176897048950195,
+          "hit": "block",
+          "type": "log"
+        }
+      }
+    ],
+    "ray_log_chop_gain_steps": [
+      6,
+      11,
+      25
+    ],
+    "combat_retreat_rows": 0
+  },
+  {
+    "episode": "011_720110",
+    "seed": 720110,
+    "split": "train",
+    "actions": 326,
+    "trace_sha256": "6ea199bf1744a5cc45785bf97a56046855ee13841aeddf0311fdbca4be50c5b8",
+    "skills": {
+      "recovery/restore_air": 207,
+      "gathering/locate": 39,
+      "gathering/harvest": 17,
+      "navigation/search": 63
+    },
+    "eligibility": {
+      "teacher_only": 326
+    },
+    "log_gains": [],
+    "ray_log_chop_gain_steps": [],
+    "combat_retreat_rows": 0
+  },
+  {
+    "episode": "012_720111",
+    "seed": 720111,
+    "split": "validation",
+    "actions": 1016,
+    "trace_sha256": "5f92046fd91e1f99739d1551a7712e38a118d709323b86a625ec830fa23dd382",
+    "skills": {
+      "gathering/locate": 81,
+      "gathering/harvest": 23,
+      "crafting/process_materials": 5,
+      "crafting/make_table": 2,
+      "crafting/place_table": 1,
+      "crafting/make_tools": 2,
+      "navigation/search": 902
+    },
+    "eligibility": {
+      "teacher_only": 1016
+    },
+    "log_gains": [
+      {
+        "step": 9,
+        "action": "chop",
+        "delta": 1.0,
+        "ray": {
+          "distance": 0.9843962788581848,
+          "hit": "block",
+          "type": "log"
+        }
+      },
+      {
+        "step": 10,
+        "action": "chop",
+        "delta": 1.0,
+        "ray": {
+          "distance": 0.672004222869873,
+          "hit": "block",
+          "type": "log"
+        }
+      },
+      {
+        "step": 14,
+        "action": "chop",
+        "delta": 1.0,
+        "ray": {
+          "distance": 1.2399948835372925,
+          "hit": "block",
+          "type": "log"
+        }
+      },
+      {
+        "step": 23,
+        "action": "chop",
+        "delta": 1.0,
+        "ray": {
+          "distance": 1.468524694442749,
+          "hit": "block",
+          "type": "log"
+        }
+      },
+      {
+        "step": 103,
+        "action": "look_up",
+        "delta": 1.0,
+        "ray": {}
+      }
+    ],
+    "ray_log_chop_gain_steps": [
+      9,
+      10,
+      14,
+      23
+    ],
+    "combat_retreat_rows": 0
+  },
+  {
+    "episode": "013_720112",
+    "seed": 720112,
+    "split": "train",
+    "actions": 1248,
+    "trace_sha256": "7a9e383274f2c0afc856f051dc372d22b825bdf6ab11f4ddc1e4e423ec2474aa",
+    "skills": {
+      "gathering/locate": 125,
+      "combat/retreat": 29,
+      "gathering/harvest": 10,
+      "navigation/search": 440,
+      "hunting/find": 40,
+      "hunting/track": 398,
+      "hunting/approach": 177,
+      "hunting/strike": 29
+    },
+    "eligibility": {
+      "teacher_only": 1200,
+      "candidate": 48
+    },
+    "log_gains": [],
+    "ray_log_chop_gain_steps": [],
+    "combat_retreat_rows": 29
+  },
+  {
+    "episode": "014_720113",
+    "seed": 720113,
+    "split": "train",
+    "actions": 904,
+    "trace_sha256": "a35c5b194d2d1a9b5059bba22cff78e980c3ec9b36bfc53ba0ad467f9cc807e7",
+    "skills": {
+      "gathering/locate": 74,
+      "gathering/harvest": 21,
+      "crafting/process_materials": 5,
+      "crafting/make_table": 2,
+      "crafting/place_table": 1,
+      "crafting/make_tools": 2,
+      "navigation/search": 546,
+      "hunting/find": 16,
+      "hunting/approach": 82,
+      "hunting/track": 155
+    },
+    "eligibility": {
+      "teacher_only": 885,
+      "candidate": 19
+    },
+    "log_gains": [
+      {
+        "step": 49,
+        "action": "look_down",
+        "delta": 1.0,
+        "ray": {
+          "distance": 2.381094455718994,
+          "hit": "block",
+          "type": "leaves"
+        }
+      },
+      {
+        "step": 55,
+        "action": "chop",
+        "delta": 1.0,
+        "ray": {
+          "distance": 1.468557596206665,
+          "hit": "block",
+          "type": "log"
+        }
+      },
+      {
+        "step": 65,
+        "action": "forward",
+        "delta": 2.0,
+        "ray": {
+          "distance": 2.556866407394409,
+          "hit": "block",
+          "type": "leaves"
+        }
+      },
+      {
+        "step": 94,
+        "action": "turn_left_big",
+        "delta": 1.0,
+        "ray": {}
+      }
+    ],
+    "ray_log_chop_gain_steps": [
+      55
+    ],
+    "combat_retreat_rows": 0
+  },
+  {
+    "episode": "015_720118",
+    "seed": 720118,
+    "split": "train",
+    "actions": 313,
+    "trace_sha256": "142e040ed6d9d48bad3a11508023733ff05a1a2ede7ab183acde480a4ec1117c",
+    "skills": {
+      "gathering/locate": 8,
+      "gathering/harvest": 6,
+      "crafting/process_materials": 4,
+      "crafting/make_table": 1,
+      "crafting/place_table": 1,
+      "crafting/make_tools": 1,
+      "hunting/find": 262,
+      "navigation/search": 30
+    },
+    "eligibility": {
+      "teacher_only": 294,
+      "candidate": 19
+    },
+    "log_gains": [
+      {
+        "step": 3,
+        "action": "chop",
+        "delta": 1.0,
+        "ray": {
+          "distance": 0.31058552861213684,
+          "hit": "block",
+          "type": "log"
+        }
+      },
+      {
+        "step": 7,
+        "action": "chop",
+        "delta": 1.0,
+        "ray": {
+          "distance": 1.2400171756744385,
+          "hit": "block",
+          "type": "log"
+        }
+      },
+      {
+        "step": 13,
+        "action": "chop",
+        "delta": 1.0,
+        "ray": {
+          "distance": 0.7600420713424683,
+          "hit": "block",
+          "type": "log"
+        }
+      }
+    ],
+    "ray_log_chop_gain_steps": [
+      3,
+      7,
+      13
+    ],
+    "combat_retreat_rows": 0
+  },
+  {
+    "episode": "016_720123",
+    "seed": 720123,
+    "split": "validation",
+    "actions": 576,
+    "trace_sha256": "a28c008b2ab7d29913f202ef266dd209d928e5fd368293f28c65af9cb7e2e369",
+    "skills": {
+      "gathering/locate": 31,
+      "gathering/harvest": 18,
+      "crafting/process_materials": 5,
+      "crafting/make_table": 2,
+      "crafting/place_table": 1,
+      "crafting/make_tools": 2,
+      "hunting/find": 12,
+      "hunting/approach": 32,
+      "hunting/track": 27,
+      "hunting/pickup": 157,
+      "navigation/search": 199,
+      "crafting/make_supplies": 90
+    },
+    "eligibility": {
+      "teacher_only": 562,
+      "candidate": 14
+    },
+    "log_gains": [
+      {
+        "step": 24,
+        "action": "chop",
+        "delta": 1.0,
+        "ray": {
+          "distance": 1.9516147375106812,
+          "hit": "block",
+          "type": "log"
+        }
+      },
+      {
+        "step": 29,
+        "action": "turn_left",
+        "delta": 1.0,
+        "ray": {
+          "distance": 0.4242640733718872,
+          "hit": "block",
+          "type": "leaves"
+        }
+      },
+      {
+        "step": 34,
+        "action": "forward",
+        "delta": 1.0,
+        "ray": {}
+      },
+      {
+        "step": 37,
+        "action": "chop",
+        "delta": 1.0,
+        "ray": {
+          "distance": 0.4392237365245819,
+          "hit": "block",
+          "type": "log"
+        }
+      },
+      {
+        "step": 48,
+        "action": "chop",
+        "delta": 1.0,
+        "ray": {
+          "distance": 1.9516147375106812,
+          "hit": "block",
+          "type": "log"
+        }
+      },
+      {
+        "step": 54,
+        "action": "place_table",
+        "delta": 1.0,
+        "ray": {
+          "distance": 3.7560229301452637,
+          "hit": "block",
+          "type": "leaves"
+        }
+      },
+      {
+        "step": 70,
+        "action": "forward",
+        "delta": 2.0,
+        "ray": {}
+      }
+    ],
+    "ray_log_chop_gain_steps": [
+      24,
+      37,
+      48
+    ],
+    "combat_retreat_rows": 0
+  },
+  {
+    "episode": "017_720115",
+    "seed": 720115,
+    "split": "train",
+    "actions": 1450,
+    "trace_sha256": "f15dee2f93d943f7e7e650a3135a7cb44630e6abe52d99946c596943ebdce8b2",
+    "skills": {
+      "gathering/locate": 50,
+      "gathering/harvest": 33,
+      "crafting/process_materials": 1,
+      "crafting/make_table": 1,
+      "navigation/search": 774,
+      "hunting/find": 38,
+      "hunting/track": 303,
+      "hunting/strike": 15,
+      "hunting/approach": 200,
+      "combat/retreat": 35
+    },
+    "eligibility": {
+      "teacher_only": 1405,
+      "candidate": 45
+    },
+    "log_gains": [
+      {
+        "step": 37,
+        "action": "chop",
+        "delta": 1.0,
+        "ray": {
+          "distance": 1.468557596206665,
+          "hit": "block",
+          "type": "log"
+        }
+      },
+      {
+        "step": 39,
+        "action": "turn_left_big",
+        "delta": 1.0,
+        "ray": {}
+      },
+      {
+        "step": 63,
+        "action": "turn_left",
+        "delta": 1.0,
+        "ray": {
+          "distance": 2.8272268772125244,
+          "hit": "block",
+          "type": "leaves"
+        }
+      },
+      {
+        "step": 82,
+        "action": "turn_right",
+        "delta": 2.0,
+        "ray": {}
+      },
+      {
+        "step": 86,
+        "action": "sprint_jump",
+        "delta": 7.0,
+        "ray": {}
+      }
+    ],
+    "ray_log_chop_gain_steps": [
+      37
+    ],
+    "combat_retreat_rows": 35
+  },
+  {
+    "episode": "018_720116",
+    "seed": 720116,
+    "split": "train",
+    "actions": 879,
+    "trace_sha256": "23912d9582614769cc86bebc6f1ca82bf32d6c0486254dedf7dc177ec4f1bacb",
+    "skills": {
+      "gathering/locate": 88,
+      "gathering/harvest": 27,
+      "navigation/search": 764
+    },
+    "eligibility": {
+      "teacher_only": 879
+    },
+    "log_gains": [],
+    "ray_log_chop_gain_steps": [],
+    "combat_retreat_rows": 0
+  },
+  {
+    "episode": "019_720114",
+    "seed": 720114,
+    "split": "validation",
+    "actions": 1414,
+    "trace_sha256": "7b2089b7e57a9b5ffb90ac75ba8f5a191d02033fb9e5fa04b20e2c1e03fee349",
+    "skills": {
+      "gathering/locate": 157,
+      "gathering/harvest": 15,
+      "recovery/restore_air": 4,
+      "navigation/search": 533,
+      "hunting/find": 678,
+      "combat/retreat": 27
+    },
+    "eligibility": {
+      "teacher_only": 1351,
+      "candidate": 63
+    },
+    "log_gains": [
+      {
+        "step": 11,
+        "action": "chop",
+        "delta": 1.0,
+        "ray": {
+          "distance": 1.554020881652832,
+          "hit": "block",
+          "type": "log"
+        }
+      },
+      {
+        "step": 16,
+        "action": "look_level",
+        "delta": 1.0,
+        "ray": {}
+      },
+      {
+        "step": 48,
+        "action": "look_up",
+        "delta": 1.0,
+        "ray": {}
+      },
+      {
+        "step": 50,
+        "action": "chop",
+        "delta": 1.0,
+        "ray": {
+          "distance": 2.760152816772461,
+          "hit": "block",
+          "type": "log"
+        }
+      }
+    ],
+    "ray_log_chop_gain_steps": [
+      11,
+      50
+    ],
+    "combat_retreat_rows": 27
+  },
+  {
+    "episode": "020_720117",
+    "seed": 720117,
+    "split": "validation",
+    "actions": 1361,
+    "trace_sha256": "c8dc8d29602ef07312f233faf7d4053be0d12d9d470bad550d3f5e632e1115aa",
+    "skills": {
+      "gathering/locate": 28,
+      "gathering/harvest": 16,
+      "crafting/process_materials": 5,
+      "crafting/make_table": 2,
+      "crafting/place_table": 1,
+      "crafting/make_tools": 2,
+      "navigation/search": 708,
+      "hunting/find": 4,
+      "hunting/approach": 17,
+      "hunting/track": 26,
+      "hunting/strike": 1,
+      "hunting/pickup": 5,
+      "crafting/make_supplies": 282,
+      "food/equip": 1,
+      "food/consume": 1,
+      "shelter/site": 260,
+      "shelter/dig": 1,
+      "shelter/seal": 1
+    },
+    "eligibility": {
+      "teacher_only": 1355,
+      "candidate": 6
+    },
+    "log_gains": [
+      {
+        "step": 13,
+        "action": "chop",
+        "delta": 1.0,
+        "ray": {
+          "distance": 1.468557596206665,
+          "hit": "block",
+          "type": "log"
+        }
+      },
+      {
+        "step": 26,
+        "action": "look_down",
+        "delta": 1.0,
+        "ray": {}
+      },
+      {
+        "step": 29,
+        "action": "chop",
+        "delta": 1.0,
+        "ray": {
+          "distance": 1.2400171756744385,
+          "hit": "block",
+          "type": "log"
+        }
+      },
+      {
+        "step": 35,
+        "action": "chop",
+        "delta": 1.0,
+        "ray": {
+          "distance": 0.7600420713424683,
+          "hit": "block",
+          "type": "log"
+        }
+      },
+      {
+        "step": 53,
+        "action": "chop",
+        "delta": 1.0,
+        "ray": {
+          "distance": 1.7672889232635498,
+          "hit": "block",
+          "type": "log"
+        }
+      }
+    ],
+    "ray_log_chop_gain_steps": [
+      13,
+      29,
+      35,
+      53
+    ],
+    "combat_retreat_rows": 0
+  },
+  {
+    "episode": "021_720119",
+    "seed": 720119,
+    "split": "train",
+    "actions": 680,
+    "trace_sha256": "775a6abf4ef168578aadd6454e3a01883354b8f9c05be574421407ed92d84d21",
+    "skills": {
+      "gathering/locate": 40,
+      "gathering/harvest": 18,
+      "crafting/process_materials": 5,
+      "crafting/make_table": 2,
+      "crafting/place_table": 3,
+      "crafting/make_tools": 2,
+      "navigation/search": 610
+    },
+    "eligibility": {
+      "teacher_only": 680
+    },
+    "log_gains": [
+      {
+        "step": 9,
+        "action": "chop",
+        "delta": 1.0,
+        "ray": {
+          "distance": 0.7600147128105164,
+          "hit": "block",
+          "type": "log"
+        }
+      },
+      {
+        "step": 12,
+        "action": "chop",
+        "delta": 1.0,
+        "ray": {
+          "distance": 1.9515678882598877,
+          "hit": "block",
+          "type": "log"
+        }
+      },
+      {
+        "step": 41,
+        "action": "chop",
+        "delta": 1.0,
+        "ray": {
+          "distance": 1.3458360433578491,
+          "hit": "block",
+          "type": "log"
+        }
+      },
+      {
+        "step": 56,
+        "action": "forward",
+        "delta": 5.0,
+        "ray": {
+          "distance": 3.6645760536193848,
+          "hit": "block",
+          "type": "leaves"
+        }
+      }
+    ],
+    "ray_log_chop_gain_steps": [
+      9,
+      12,
+      41
+    ],
+    "combat_retreat_rows": 0
+  },
+  {
+    "episode": "022_720120",
+    "seed": 720120,
+    "split": "validation",
+    "actions": 1795,
+    "trace_sha256": "53726dedfbb2f0dbdc1f709184284abf649f9c55712d8a9fad20e05051a928f2",
+    "skills": {
+      "gathering/locate": 103,
+      "gathering/harvest": 20,
+      "crafting/process_materials": 5,
+      "crafting/make_table": 2,
+      "crafting/place_table": 1,
+      "crafting/make_tools": 2,
+      "navigation/search": 1106,
+      "hunting/find": 540,
+      "combat/retreat": 16
+    },
+    "eligibility": {
+      "teacher_only": 1747,
+      "candidate": 48
+    },
+    "log_gains": [
+      {
+        "step": 76,
+        "action": "chop",
+        "delta": 1.0,
+        "ray": {
+          "distance": 1.2948881387710571,
+          "hit": "block",
+          "type": "log"
+        }
+      },
+      {
+        "step": 79,
+        "action": "chop",
+        "delta": 1.0,
+        "ray": {
+          "distance": 1.9516147375106812,
+          "hit": "block",
+          "type": "log"
+        }
+      },
+      {
+        "step": 83,
+        "action": "chop",
+        "delta": 1.0,
+        "ray": {
+          "distance": 1.1609963178634644,
+          "hit": "block",
+          "type": "log"
+        }
+      },
+      {
+        "step": 109,
+        "action": "chop",
+        "delta": 1.0,
+        "ray": {
+          "distance": 1.468557596206665,
+          "hit": "block",
+          "type": "log"
+        }
+      },
+      {
+        "step": 132,
+        "action": "forward_jump",
+        "delta": 2.0,
+        "ray": {
+          "distance": 3.3934693336486816,
+          "hit": "block",
+          "type": "dirt"
+        }
+      },
+      {
+        "step": 133,
+        "action": "turn_right",
+        "delta": 1.0,
+        "ray": {
+          "distance": 2.139683485031128,
+          "hit": "block",
+          "type": "dirt"
+        }
+      }
+    ],
+    "ray_log_chop_gain_steps": [
+      76,
+      79,
+      83,
+      109
+    ],
+    "combat_retreat_rows": 16
+  },
+  {
+    "episode": "023_720121",
+    "seed": 720121,
+    "split": "train",
+    "actions": 1179,
+    "trace_sha256": "b01c37b89db0f83ceb0d7cba093c1a6c8adb39b43d74333d283bc92f8f706618",
+    "skills": {
+      "gathering/locate": 56,
+      "gathering/harvest": 25,
+      "crafting/process_materials": 5,
+      "crafting/make_table": 2,
+      "crafting/place_table": 3,
+      "crafting/make_tools": 2,
+      "navigation/search": 701,
+      "hunting/find": 186,
+      "hunting/approach": 32,
+      "hunting/track": 49,
+      "hunting/strike": 3,
+      "hunting/pickup": 2,
+      "crafting/make_supplies": 53,
+      "food/prepare": 1,
+      "food/equip": 1,
+      "food/consume": 1,
+      "shelter/site": 24,
+      "shelter/dig": 33
+    },
+    "eligibility": {
+      "teacher_only": 1157,
+      "candidate": 21,
+      "diagnostic": 1
+    },
+    "log_gains": [
+      {
+        "step": 8,
+        "action": "chop",
+        "delta": 1.0,
+        "ray": {
+          "distance": 2.396010160446167,
+          "hit": "block",
+          "type": "log"
+        }
+      },
+      {
+        "step": 40,
+        "action": "chop",
+        "delta": 1.0,
+        "ray": {
+          "distance": 2.760152816772461,
+          "hit": "block",
+          "type": "log"
+        }
+      },
+      {
+        "step": 47,
+        "action": "forward",
+        "delta": 1.0,
+        "ray": {
+          "distance": 2.1418960094451904,
+          "hit": "block",
+          "type": "leaves"
+        }
+      },
+      {
+        "step": 66,
+        "action": "forward_jump",
+        "delta": 1.0,
+        "ray": {
+          "distance": 1.963063359260559,
+          "hit": "block",
+          "type": "air"
+        }
+      },
+      {
+        "step": 92,
+        "action": "chop",
+        "delta": 1.0,
+        "ray": {
+          "distance": 2.3891940116882324,
+          "hit": "block",
+          "type": "log"
+        }
+      }
+    ],
+    "ray_log_chop_gain_steps": [
+      8,
+      40,
+      92
+    ],
+    "combat_retreat_rows": 0
+  },
+  {
+    "episode": "024_720122",
+    "seed": 720122,
+    "split": "train",
+    "actions": 1659,
+    "trace_sha256": "7de638fca29ac3ebf80760aa956e0dbf7607abcca739381e90e3c7237edebb27",
+    "skills": {
+      "gathering/locate": 23,
+      "gathering/harvest": 18,
+      "crafting/process_materials": 5,
+      "crafting/make_table": 2,
+      "crafting/place_table": 1,
+      "crafting/make_tools": 2,
+      "navigation/search": 653,
+      "hunting/find": 855,
+      "combat/retreat": 81,
+      "recovery/restore_air": 19
+    },
+    "eligibility": {
+      "teacher_only": 1555,
+      "candidate": 104
+    },
+    "log_gains": [
+      {
+        "step": 8,
+        "action": "turn_left",
+        "delta": 1.0,
+        "ray": {}
+      },
+      {
+        "step": 11,
+        "action": "chop",
+        "delta": 1.0,
+        "ray": {
+          "distance": 2.396010160446167,
+          "hit": "block",
+          "type": "log"
+        }
+      },
+      {
+        "step": 40,
+        "action": "chop",
+        "delta": 4.0,
+        "ray": {
+          "distance": 3.889766216278076,
+          "hit": "block",
+          "type": "log"
+        }
+      },
+      {
+        "step": 55,
+        "action": "sprint_jump",
+        "delta": 1.0,
+        "ray": {}
+      },
+      {
+        "step": 63,
+        "action": "turn_left_big",
+        "delta": 1.0,
+        "ray": {}
+      }
+    ],
+    "ray_log_chop_gain_steps": [
+      11,
+      40
+    ],
+    "combat_retreat_rows": 81
+  }
+]

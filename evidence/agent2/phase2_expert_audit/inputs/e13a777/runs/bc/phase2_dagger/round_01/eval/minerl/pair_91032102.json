@@ -1,0 +1,32 @@
+{
+  "arms": {
+    "baseline": {
+      "bc_macros": 2034,
+      "error": null,
+      "first_wood_evidence": 7032,
+      "first_wood_tick": 7032,
+      "game_ticks": 23800,
+      "illegal_macros": 0,
+      "life": 20.0,
+      "opportunity_tick": 0,
+      "stop": "tick_cap"
+    },
+    "candidate": {
+      "bc_macros": 2112,
+      "error": null,
+      "first_wood_evidence": null,
+      "first_wood_tick": null,
+      "game_ticks": 23800,
+      "illegal_macros": 0,
+      "life": 20.0,
+      "opportunity_tick": 0,
+      "stop": "tick_cap"
+    }
+  },
+  "order": [
+    "candidate",
+    "baseline"
+  ],
+  "outcome": "both_failed",
+  "seed": 91032102
+}

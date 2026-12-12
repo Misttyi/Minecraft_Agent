@@ -1,0 +1,257 @@
+{
+  "batch": 128,
+  "class_weight": 1,
+  "core": {
+    "craft": {
+      "crafting/make_table": {
+        "rows": 16,
+        "scored": true,
+        "worlds": [
+          "minerl:2602",
+          "minerl:2605",
+          "minerl:2611",
+          "minerl:3102",
+          "minerl:3122",
+          "minerl:3132",
+          "minerl:3142",
+          "minerl:3412",
+          "minerl:3920",
+          "minerl:3951",
+          "minerl:3953",
+          "minerl:3957"
+        ]
+      },
+      "crafting/make_tools": {
+        "rows": 19,
+        "scored": true,
+        "worlds": [
+          "minerl:2602",
+          "minerl:2605",
+          "minerl:2611",
+          "minerl:3102",
+          "minerl:3122",
+          "minerl:3132",
+          "minerl:3142",
+          "minerl:3412",
+          "minerl:3920"
+        ]
+      },
+      "crafting/place_table": {
+        "rows": 32,
+        "scored": true,
+        "worlds": [
+          "minerl:2602",
+          "minerl:2605",
+          "minerl:2611",
+          "minerl:3102",
+          "minerl:3122",
+          "minerl:3132",
+          "minerl:3142",
+          "minerl:3412",
+          "minerl:3920",
+          "minerl:3951",
+          "minerl:3953",
+          "minerl:3957"
+        ]
+      },
+      "crafting/process_materials": {
+        "rows": 65,
+        "scored": true,
+        "worlds": [
+          "minerl:2602",
+          "minerl:2605",
+          "minerl:2611",
+          "minerl:3102",
+          "minerl:3122",
+          "minerl:3132",
+          "minerl:3142",
+          "minerl:3412",
+          "minerl:3920",
+          "minerl:3951",
+          "minerl:3953",
+          "minerl:3957"
+        ]
+      }
+    },
+    "gather": {
+      "goal:gathering/approach": {
+        "rows": 134,
+        "scored": true,
+        "worlds": [
+          "minerl:2605",
+          "minerl:2611",
+          "minerl:3102",
+          "minerl:3122",
+          "minerl:3132",
+          "minerl:3142",
+          "minerl:3412",
+          "minerl:3920",
+          "minerl:3951"
+        ]
+      },
+      "goal:gathering/harvest": {
+        "rows": 388,
+        "scored": true,
+        "worlds": [
+          "minerl:2602",
+          "minerl:2605",
+          "minerl:2611",
+          "minerl:2702",
+          "minerl:3102",
+          "minerl:3112",
+          "minerl:3122",
+          "minerl:3132",
+          "minerl:3142",
+          "minerl:3412",
+          "minerl:3920",
+          "minerl:3923",
+          "minerl:3951",
+          "minerl:3953",
+          "minerl:3957",
+          "minerl:3965"
+        ]
+      },
+      "goal:gathering/pickup": {
+        "rows": 155,
+        "scored": true,
+        "worlds": [
+          "minerl:3951",
+          "minerl:3953",
+          "minerl:3957",
+          "minerl:3965"
+        ]
+      },
+      "goal:gathering/search": {
+        "rows": 0,
+        "scored": false,
+        "worlds": []
+      }
+    },
+    "navigation": {
+      "goal:navigation/forward": {
+        "rows": 271,
+        "scored": true,
+        "worlds": [
+          "minerl:2602",
+          "minerl:2605",
+          "minerl:2611",
+          "minerl:3102",
+          "minerl:3112",
+          "minerl:3122",
+          "minerl:3132",
+          "minerl:3142",
+          "minerl:3412",
+          "minerl:3965",
+          "minerl:61245"
+        ]
+      },
+      "goal:navigation/forward_jump": {
+        "rows": 415,
+        "scored": true,
+        "worlds": [
+          "minerl:2602",
+          "minerl:2605",
+          "minerl:2611",
+          "minerl:3102",
+          "minerl:3112",
+          "minerl:3122",
+          "minerl:3132",
+          "minerl:3142",
+          "minerl:3923",
+          "minerl:3965",
+          "minerl:61245"
+        ]
+      }
+    },
+    "recovery": {
+      "recovery/leave_water": {
+        "rows": 31,
+        "scored": true,
+        "worlds": [
+          "minerl:2605",
+          "minerl:3122",
+          "minerl:3965"
+        ]
+      },
+      "recovery/restore_air": {
+        "rows": 60,
+        "scored": true,
+        "worlds": [
+          "minerl:3112",
+          "minerl:3122",
+          "minerl:3142",
+          "minerl:3965",
+          "minerl:61243"
+        ]
+      },
+      "recovery/unstick": {
+        "rows": 6,
+        "scored": false,
+        "worlds": [
+          "minerl:3122",
+          "minerl:3142",
+          "minerl:61245"
+        ]
+      }
+    },
+    "shelter": {
+      "goal:shelter": {
+        "rows": 27,
+        "scored": true,
+        "worlds": [
+          "minerl:3102",
+          "minerl:3142"
+        ]
+      },
+      "shelter/dig": {
+        "rows": 7,
+        "scored": false,
+        "worlds": [
+          "minerl:3102",
+          "minerl:3142"
+        ]
+      },
+      "shelter/seal": {
+        "rows": 4,
+        "scored": false,
+        "worlds": [
+          "minerl:3102",
+          "minerl:3142"
+        ]
+      }
+    }
+  },
+  "core_weights": {
+    "craft": 0.15,
+    "gather": 0.35,
+    "navigation": 0.2,
+    "recovery": 0.15,
+    "shelter": 0.15
+  },
+  "device": "cpu",
+  "early_stop": "two epochs without improving a qualified candidate, >=3",
+  "epochs": 6,
+  "init": "6ab01d8e523fcef935240fd75b760bc86458304d94377e8ac6f88b498c61d883",
+  "loss": "masked_cross_entropy",
+  "lr": 5e-05,
+  "manager": "02b471d91696e6d1cfb61db284ebd4ed187ac511",
+  "max_updates": 282,
+  "optimizer": "Adam",
+  "preserve": {
+    "crafting/place_table": [
+      30,
+      32
+    ],
+    "gathering/harvest": [
+      378,
+      388
+    ],
+    "meal": [
+      24,
+      27
+    ]
+  },
+  "seed": 3303,
+  "train_game_decisions": 0,
+  "train_game_episodes": 0
+}

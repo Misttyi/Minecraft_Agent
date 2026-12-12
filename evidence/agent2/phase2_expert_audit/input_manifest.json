@@ -1,0 +1,746 @@
+{
+  "refs": {
+    "1f39de9": "1f39de9b8449d0ad011ceedf4ce53141da6719c0",
+    "e13a777": "e13a777e83ed9941a15b00ec1ee5b362534d60c1",
+    "039ff9d": "039ff9d6f508c9fbe3898cb74e2c3fb60dd35eb2",
+    "d9076f4": "d9076f42b1c6e8213ac592f63ea180f63a0675de"
+  },
+  "files": [
+    {
+      "commit": "e13a777e83ed9941a15b00ec1ee5b362534d60c1",
+      "source_path": "mc_rl/features.py",
+      "snapshot": "inputs/e13a777/mc_rl/features.py",
+      "bytes": 12464,
+      "sha256": "95aff7a927aa4fd9b540a463d4d5422676595f579627e4bb6de5be6cd0952de3",
+      "blob": "fa903acdec4901c7c052846a89c40465adcdc488"
+    },
+    {
+      "commit": "e13a777e83ed9941a15b00ec1ee5b362534d60c1",
+      "source_path": "mc_rl/macros.py",
+      "snapshot": "inputs/e13a777/mc_rl/macros.py",
+      "bytes": 9439,
+      "sha256": "4c9e6125fb665353b80bb58da59ebd983d2efbf93e7ffcf51e094b19712d7902",
+      "blob": "0ce27be8f3602932e13a0761efdde19c68f104a5"
+    },
+    {
+      "commit": "e13a777e83ed9941a15b00ec1ee5b362534d60c1",
+      "source_path": "mc_rl/phase2_dagger/__init__.py",
+      "snapshot": "inputs/e13a777/mc_rl/phase2_dagger/__init__.py",
+      "bytes": 82,
+      "sha256": "567c47b892cda11d8cc059fc4d8146ae647811b7602159e2c32919678c5e9b3a",
+      "blob": "b9878f9d248f4cdb6544cc05140848a8c586ad41"
+    },
+    {
+      "commit": "e13a777e83ed9941a15b00ec1ee5b362534d60c1",
+      "source_path": "mc_rl/phase2_dagger/aggregate.py",
+      "snapshot": "inputs/e13a777/mc_rl/phase2_dagger/aggregate.py",
+      "bytes": 8556,
+      "sha256": "ad212b0c2a0aef7a1a0e22741399472d04e6ad24b60f197d83f4362074581a03",
+      "blob": "05327ee6d458f5890a1b230224f4c670c5ddb290"
+    },
+    {
+      "commit": "e13a777e83ed9941a15b00ec1ee5b362534d60c1",
+      "source_path": "mc_rl/phase2_dagger/collector.py",
+      "snapshot": "inputs/e13a777/mc_rl/phase2_dagger/collector.py",
+      "bytes": 28519,
+      "sha256": "d9db08a846b57ecaeaadf61a475b1ea402b83b2f5412329ebd781073a4415d93",
+      "blob": "32f60a7bca53270b227261aee127b1540524b78b"
+    },
+    {
+      "commit": "e13a777e83ed9941a15b00ec1ee5b362534d60c1",
+      "source_path": "mc_rl/phase2_dagger/constants.py",
+      "snapshot": "inputs/e13a777/mc_rl/phase2_dagger/constants.py",
+      "bytes": 3672,
+      "sha256": "ebbd7ab6fc8668cfb0b624d23236692091fab342bffa9f8639cfc1d7a5c37b64",
+      "blob": "f31f88b6dcbc1f7e8bac3ab2defcdeef5c69153c"
+    },
+    {
+      "commit": "e13a777e83ed9941a15b00ec1ee5b362534d60c1",
+      "source_path": "mc_rl/phase2_dagger/evaluate.py",
+      "snapshot": "inputs/e13a777/mc_rl/phase2_dagger/evaluate.py",
+      "bytes": 8394,
+      "sha256": "33b61140e84492090da958f58f1b94dde1b7c29c2aa3a80ffd7e02361c6efa75",
+      "blob": "b2a451b68b2dbd15102843c54468c3cca5482feb"
+    },
+    {
+      "commit": "e13a777e83ed9941a15b00ec1ee5b362534d60c1",
+      "source_path": "mc_rl/phase2_dagger/ledger.py",
+      "snapshot": "inputs/e13a777/mc_rl/phase2_dagger/ledger.py",
+      "bytes": 4744,
+      "sha256": "75cf2c935a131d5bca40e5a88b9b61537ad1b777cc5aabecd704278f36125650",
+      "blob": "4af2a9bf996f79b08b2701f39fc2ab14026cf809"
+    },
+    {
+      "commit": "e13a777e83ed9941a15b00ec1ee5b362534d60c1",
+      "source_path": "mc_rl/phase2_dagger/report.py",
+      "snapshot": "inputs/e13a777/mc_rl/phase2_dagger/report.py",
+      "bytes": 6103,
+      "sha256": "23ce53a48f82ca47124e08c212c44b0119f216e75db0976e96dfc331420d3848",
+      "blob": "e68e4955aac33de6e7c21b0d3f3fba2c45663b31"
+    },
+    {
+      "commit": "e13a777e83ed9941a15b00ec1ee5b362534d60c1",
+      "source_path": "mc_rl/phase2_dagger/teacher.py",
+      "snapshot": "inputs/e13a777/mc_rl/phase2_dagger/teacher.py",
+      "bytes": 2461,
+      "sha256": "e538b3981b1eebdf9331619e5bd3c33727dbb039ff6c9e4dc189cade3cc44fe9",
+      "blob": "4cf4da020b32a55cbd8e6bd04b00472c8ddb8e0f"
+    },
+    {
+      "commit": "e13a777e83ed9941a15b00ec1ee5b362534d60c1",
+      "source_path": "mc_rl/phase2_dagger/teacher_controller.py",
+      "snapshot": "inputs/e13a777/mc_rl/phase2_dagger/teacher_controller.py",
+      "bytes": 81046,
+      "sha256": "a545816430ecab8b65dcd9aa25b35e76b83d4488d04d0665a8de395c76265d24",
+      "blob": "e797b8099a2ff4e88d7d325be2c9983800eee30f"
+    },
+    {
+      "commit": "e13a777e83ed9941a15b00ec1ee5b362534d60c1",
+      "source_path": "mc_rl/phase2_dagger/train.py",
+      "snapshot": "inputs/e13a777/mc_rl/phase2_dagger/train.py",
+      "bytes": 12061,
+      "sha256": "d093a0e9ace7c71dd61ee9bc266f894cd273f05f9a224fdaad84a7303fef74c9",
+      "blob": "5cbc0224cc226186e159a189c2f201cfc37059e1"
+    },
+    {
+      "commit": "e13a777e83ed9941a15b00ec1ee5b362534d60c1",
+      "source_path": "mc_rl/skill_agent.py",
+      "snapshot": "inputs/e13a777/mc_rl/skill_agent.py",
+      "bytes": 27155,
+      "sha256": "ad6eb7b87257b398c37232cd2ee4ba5ae8eb7267deff29dcbbe627046bcf6f04",
+      "blob": "7c45666e455952ab4f907c1e81cb918af31e8d20"
+    },
+    {
+      "commit": "e13a777e83ed9941a15b00ec1ee5b362534d60c1",
+      "source_path": "mc_rl/tasks.py",
+      "snapshot": "inputs/e13a777/mc_rl/tasks.py",
+      "bytes": 33612,
+      "sha256": "db2f8602c262424678cf637633a49598235b4a3dd16264ef15b2bc69285f5c3a",
+      "blob": "2aed7946043f69c1746d928b8fc404361cfaf69f"
+    },
+    {
+      "commit": "e13a777e83ed9941a15b00ec1ee5b362534d60c1",
+      "source_path": "runs/bc/phase1_2_joint_eval/eval/minerl/seed_91031611.json",
+      "snapshot": "inputs/e13a777/runs/bc/phase1_2_joint_eval/eval/minerl/seed_91031611.json",
+      "bytes": 313847,
+      "sha256": "b19c36c52eaad58aad63de8edf7eaf56073491d1fa88ad2f52edcecfa0bd603a",
+      "blob": "14e9c201fa3db9a0dddb1bf6e24c9e1b472cf4fd"
+    },
+    {
+      "commit": "e13a777e83ed9941a15b00ec1ee5b362534d60c1",
+      "source_path": "runs/bc/phase1_2_joint_eval/eval/minerl/seed_91031611.launch.json",
+      "snapshot": "inputs/e13a777/runs/bc/phase1_2_joint_eval/eval/minerl/seed_91031611.launch.json",
+      "bytes": 307,
+      "sha256": "3d2b5d6ee156e82f8416ed96e6f4a9634a3ea1aca245f3d4b8c6307293737117",
+      "blob": "cc0edc2474023c6bf0f9e04a6ba0259900a1fb4e"
+    },
+    {
+      "commit": "e13a777e83ed9941a15b00ec1ee5b362534d60c1",
+      "source_path": "runs/bc/phase1_2_joint_eval/eval/minerl/seed_91031611.macros.jsonl.gz",
+      "snapshot": "inputs/e13a777/runs/bc/phase1_2_joint_eval/eval/minerl/seed_91031611.macros.jsonl.gz",
+      "bytes": 121946,
+      "sha256": "3ae75f869dbd58a380d176d936761b0c8fa6fbf56592cac1d329fd442119a448",
+      "blob": "872babb4fd91ed8512a0b0bcb60b7aa79d8d9411"
+    },
+    {
+      "commit": "e13a777e83ed9941a15b00ec1ee5b362534d60c1",
+      "source_path": "runs/bc/phase1_2_joint_eval/eval/minerl/seed_91031611.observations.jsonl.gz",
+      "snapshot": "inputs/e13a777/runs/bc/phase1_2_joint_eval/eval/minerl/seed_91031611.observations.jsonl.gz",
+      "bytes": 91796,
+      "sha256": "f81a40d2dd2517e097846621059a30bbfcc46656370780fdece36b975c784e49",
+      "blob": "7ed55f448013500e5b87ac0e6fdc697897c66f6a"
+    },
+    {
+      "commit": "e13a777e83ed9941a15b00ec1ee5b362534d60c1",
+      "source_path": "runs/bc/phase1_2_joint_eval/eval/minerl/seed_91031611.pov.npz",
+      "snapshot": "inputs/e13a777/runs/bc/phase1_2_joint_eval/eval/minerl/seed_91031611.pov.npz",
+      "bytes": 5693964,
+      "sha256": "e077234222a6ef885f0786ab1f42496cfd2846f89a91171ad6a2dfbe716366af",
+      "blob": "6878e10aaeea29f7bdee9fed4f62c9dd57f6616f"
+    },
+    {
+      "commit": "e13a777e83ed9941a15b00ec1ee5b362534d60c1",
+      "source_path": "runs/bc/phase1_2_joint_eval/eval/minerl/seed_91031611.steps.jsonl.gz",
+      "snapshot": "inputs/e13a777/runs/bc/phase1_2_joint_eval/eval/minerl/seed_91031611.steps.jsonl.gz",
+      "bytes": 65680,
+      "sha256": "071281c163e6311513e389af26ef5eb41817aad930c0856a46ac2b0ae6e6e0f4",
+      "blob": "79f7481d1725f1bb1c373521b40d1ae630534eb6"
+    },
+    {
+      "commit": "e13a777e83ed9941a15b00ec1ee5b362534d60c1",
+      "source_path": "runs/bc/phase2_dagger/budget.sqlite",
+      "snapshot": "inputs/e13a777/runs/bc/phase2_dagger/budget.sqlite",
+      "bytes": 16384,
+      "sha256": "12c78f0f579d0a1b077d602a9e8feefa21efa3c05311aa15ec2a44604ec4127d",
+      "blob": "14129c89eea335d4055382c15a67fdc3d571a963"
+    },
+    {
+      "commit": "e13a777e83ed9941a15b00ec1ee5b362534d60c1",
+      "source_path": "runs/bc/phase2_dagger/budget_summary.json",
+      "snapshot": "inputs/e13a777/runs/bc/phase2_dagger/budget_summary.json",
+      "bytes": 1012,
+      "sha256": "44063792a21af3dae13d9e7ebd518aa6e3efc16c43e1ca3d1f52659b180c6ec7",
+      "blob": "857761e6895897eeac7017f53f5fbf8076370363"
+    },
+    {
+      "commit": "e13a777e83ed9941a15b00ec1ee5b362534d60c1",
+      "source_path": "runs/bc/phase2_dagger/locks/budget.json",
+      "snapshot": "inputs/e13a777/runs/bc/phase2_dagger/locks/budget.json",
+      "bytes": 2789,
+      "sha256": "560357ee7ecd298a2755c5db16191a94e74047fca81d175da137cb6539904a8a",
+      "blob": "1649be5436da938db9d94d51554a9df62c37c98b"
+    },
+    {
+      "commit": "e13a777e83ed9941a15b00ec1ee5b362534d60c1",
+      "source_path": "runs/bc/phase2_dagger/round_01/collection/seed_91032001.interventions.jsonl.gz",
+      "snapshot": "inputs/e13a777/runs/bc/phase2_dagger/round_01/collection/seed_91032001.interventions.jsonl.gz",
+      "bytes": 130448,
+      "sha256": "77604082b4aaea485c2caed9b5ed9a1401bf663a1f8771e68633f70dcb506d90",
+      "blob": "d75d0455209e7ac18ed58cf4322ed7f2cef8cf45"
+    },
+    {
+      "commit": "e13a777e83ed9941a15b00ec1ee5b362534d60c1",
+      "source_path": "runs/bc/phase2_dagger/round_01/collection/seed_91032001.json",
+      "snapshot": "inputs/e13a777/runs/bc/phase2_dagger/round_01/collection/seed_91032001.json",
+      "bytes": 362,
+      "sha256": "46a3298bf3a68cc5693a25be37779ad12e17f75fd3896b56460567b46cfad14a",
+      "blob": "954a782feaee0329c5e3bca5fae95e80ce832c42"
+    },
+    {
+      "commit": "e13a777e83ed9941a15b00ec1ee5b362534d60c1",
+      "source_path": "runs/bc/phase2_dagger/round_01/collection/seed_91032001.queries.jsonl.gz",
+      "snapshot": "inputs/e13a777/runs/bc/phase2_dagger/round_01/collection/seed_91032001.queries.jsonl.gz",
+      "bytes": 43184,
+      "sha256": "ae45247eb557fc422cb0dc0e7a66b389be4d894c0da322ffcfc0d2ab978537a7",
+      "blob": "1c8f6b4429018b7d0b6428e54c4dcad70a140d3e"
+    },
+    {
+      "commit": "e13a777e83ed9941a15b00ec1ee5b362534d60c1",
+      "source_path": "runs/bc/phase2_dagger/round_01/collection/seed_91032002.interventions.jsonl.gz",
+      "snapshot": "inputs/e13a777/runs/bc/phase2_dagger/round_01/collection/seed_91032002.interventions.jsonl.gz",
+      "bytes": 59,
+      "sha256": "c60c3c11c6564f9819af33c0c541c16efb0c7b76fe766f2b93bf1f7e57a26b1a",
+      "blob": "afcd66df09bfe877dfe3188353e98e9729c87dfe"
+    },
+    {
+      "commit": "e13a777e83ed9941a15b00ec1ee5b362534d60c1",
+      "source_path": "runs/bc/phase2_dagger/round_01/collection/seed_91032002.json",
+      "snapshot": "inputs/e13a777/runs/bc/phase2_dagger/round_01/collection/seed_91032002.json",
+      "bytes": 311,
+      "sha256": "5eb27d4973ed0396e5405a5fce1cfd5fe17f628d366bc3dc81bf8ec5baf5e37e",
+      "blob": "38b421ce806af0403b784be27c95035275642aed"
+    },
+    {
+      "commit": "e13a777e83ed9941a15b00ec1ee5b362534d60c1",
+      "source_path": "runs/bc/phase2_dagger/round_01/collection/seed_91032002.queries.jsonl.gz",
+      "snapshot": "inputs/e13a777/runs/bc/phase2_dagger/round_01/collection/seed_91032002.queries.jsonl.gz",
+      "bytes": 38815,
+      "sha256": "721b5d39e26ad47d43b223120372364e58bb5725bf20109bdbbb50bb0461726e",
+      "blob": "9388acb73e84587e86c73c3dc5ec952959858ee8"
+    },
+    {
+      "commit": "e13a777e83ed9941a15b00ec1ee5b362534d60c1",
+      "source_path": "runs/bc/phase2_dagger/round_01/collection/seed_91032003.interventions.jsonl.gz",
+      "snapshot": "inputs/e13a777/runs/bc/phase2_dagger/round_01/collection/seed_91032003.interventions.jsonl.gz",
+      "bytes": 147805,
+      "sha256": "50bf2129d4725b115c41ceeac51b2182d76dbf19dec5bcefa1aea61c4e32e122",
+      "blob": "2cda361582f1a87c6f5e5a41a2732d19011ca7e3"
+    },
+    {
+      "commit": "e13a777e83ed9941a15b00ec1ee5b362534d60c1",
+      "source_path": "runs/bc/phase2_dagger/round_01/collection/seed_91032003.json",
+      "snapshot": "inputs/e13a777/runs/bc/phase2_dagger/round_01/collection/seed_91032003.json",
+      "bytes": 363,
+      "sha256": "3d941d1d0cd69abf1578f7060356b24dbd74521468b0085de875b1835ad00cc8",
+      "blob": "af57c6664823a9e2db819db49323033d63c50b63"
+    },
+    {
+      "commit": "e13a777e83ed9941a15b00ec1ee5b362534d60c1",
+      "source_path": "runs/bc/phase2_dagger/round_01/collection/seed_91032003.queries.jsonl.gz",
+      "snapshot": "inputs/e13a777/runs/bc/phase2_dagger/round_01/collection/seed_91032003.queries.jsonl.gz",
+      "bytes": 53197,
+      "sha256": "242da04710c605f82a7e2d06f187e27dc069dc455ac7e87e6197d9e55dc47fe3",
+      "blob": "733b7b0f72370056fe026db92224ad248b7b3860"
+    },
+    {
+      "commit": "e13a777e83ed9941a15b00ec1ee5b362534d60c1",
+      "source_path": "runs/bc/phase2_dagger/round_01/collection/seed_91032004.interventions.jsonl.gz",
+      "snapshot": "inputs/e13a777/runs/bc/phase2_dagger/round_01/collection/seed_91032004.interventions.jsonl.gz",
+      "bytes": 59,
+      "sha256": "107bc4bea822b3969173c39fb3d5fd4a6d97fdd188fa88cc5056f102c81dc5e5",
+      "blob": "2f4a84e6f28615c191c482a947314dce42aa0c5e"
+    },
+    {
+      "commit": "e13a777e83ed9941a15b00ec1ee5b362534d60c1",
+      "source_path": "runs/bc/phase2_dagger/round_01/collection/seed_91032004.json",
+      "snapshot": "inputs/e13a777/runs/bc/phase2_dagger/round_01/collection/seed_91032004.json",
+      "bytes": 311,
+      "sha256": "cb030d9bff9ef34a173bb764b9cae333753d1774dbef16f9561e2d0333ec97d8",
+      "blob": "5cefad9f5253bba8e0b0c217eb38048b965e095c"
+    },
+    {
+      "commit": "e13a777e83ed9941a15b00ec1ee5b362534d60c1",
+      "source_path": "runs/bc/phase2_dagger/round_01/collection/seed_91032004.queries.jsonl.gz",
+      "snapshot": "inputs/e13a777/runs/bc/phase2_dagger/round_01/collection/seed_91032004.queries.jsonl.gz",
+      "bytes": 25772,
+      "sha256": "a552737edf22e4892af84c7bb83e16a8b429052f1b1bf4d1105b7db6c96b301e",
+      "blob": "6db565ef272074c8d52b92ce75f4e80196b077fa"
+    },
+    {
+      "commit": "e13a777e83ed9941a15b00ec1ee5b362534d60c1",
+      "source_path": "runs/bc/phase2_dagger/round_01/conditional/offline_metrics.json",
+      "snapshot": "inputs/e13a777/runs/bc/phase2_dagger/round_01/conditional/offline_metrics.json",
+      "bytes": 223,
+      "sha256": "6f11f427aa19fd7d8101215da08cd1035a6b5e1f7457a77a30a78d3961617a67",
+      "blob": "b8aeed766f6ece90a880041cb34f64ff752a09a2"
+    },
+    {
+      "commit": "e13a777e83ed9941a15b00ec1ee5b362534d60c1",
+      "source_path": "runs/bc/phase2_dagger/round_01/conditional/validation_01.json",
+      "snapshot": "inputs/e13a777/runs/bc/phase2_dagger/round_01/conditional/validation_01.json",
+      "bytes": 36969,
+      "sha256": "63a154557ce01dd807584277791ecb1b6a2287ae8e80e44d75f7e6fdce04c575",
+      "blob": "ae40a87406dbc0299f187966ae7c778decf8b846"
+    },
+    {
+      "commit": "e13a777e83ed9941a15b00ec1ee5b362534d60c1",
+      "source_path": "runs/bc/phase2_dagger/round_01/conditional/validation_02.json",
+      "snapshot": "inputs/e13a777/runs/bc/phase2_dagger/round_01/conditional/validation_02.json",
+      "bytes": 37749,
+      "sha256": "0d5ef5c4215c6459a4b02cc0b4313538c822a36e31670035302a4358532cd1e2",
+      "blob": "d494ec5dc9a81b30e23763c1eb7e0c4ead4f6c32"
+    },
+    {
+      "commit": "e13a777e83ed9941a15b00ec1ee5b362534d60c1",
+      "source_path": "runs/bc/phase2_dagger/round_01/conditional/validation_03.json",
+      "snapshot": "inputs/e13a777/runs/bc/phase2_dagger/round_01/conditional/validation_03.json",
+      "bytes": 38328,
+      "sha256": "d5b061fdf35e170f055471eac2ae18b299cb0ed1c0fa65dc3541f5268ff04d8b",
+      "blob": "d88df6c89ff090da9baad36393c1abc124dbf9d3"
+    },
+    {
+      "commit": "e13a777e83ed9941a15b00ec1ee5b362534d60c1",
+      "source_path": "runs/bc/phase2_dagger/round_01/data/aggregate_report.json",
+      "snapshot": "inputs/e13a777/runs/bc/phase2_dagger/round_01/data/aggregate_report.json",
+      "bytes": 308,
+      "sha256": "59b146da12116642b6328cb4730b1f4cdfbc2db4c4035b706067a5c529b76844",
+      "blob": "5df0817b79eb23c8040592b7dc3258e1646fe458"
+    },
+    {
+      "commit": "e13a777e83ed9941a15b00ec1ee5b362534d60c1",
+      "source_path": "runs/bc/phase2_dagger/round_01/data/coverage.json",
+      "snapshot": "inputs/e13a777/runs/bc/phase2_dagger/round_01/data/coverage.json",
+      "bytes": 752,
+      "sha256": "fd0e2e4dcbf6f83bba6958154486f32826f24aee2e028ad744e751f847dc1aae",
+      "blob": "428ad6ce0949d485de1c3d6ab8a9dd0d9fcca327"
+    },
+    {
+      "commit": "e13a777e83ed9941a15b00ec1ee5b362534d60c1",
+      "source_path": "runs/bc/phase2_dagger/round_01/data/dagger.npz",
+      "snapshot": "inputs/e13a777/runs/bc/phase2_dagger/round_01/data/dagger.npz",
+      "bytes": 160131,
+      "sha256": "aad52053943717aae7dd6aa04b23d95af82f1a65c7e48239a36a42e5b7538011",
+      "blob": "37d1b8d855d443f520fc7d40140bd60e234ebe99"
+    },
+    {
+      "commit": "e13a777e83ed9941a15b00ec1ee5b362534d60c1",
+      "source_path": "runs/bc/phase2_dagger/round_01/data/manifest.json",
+      "snapshot": "inputs/e13a777/runs/bc/phase2_dagger/round_01/data/manifest.json",
+      "bytes": 10755,
+      "sha256": "adc4848ab6e501ec0a3272d9b5b8303e7b90d9568d0faba581cd8bbaf3f94c2b",
+      "blob": "e89a56b7d7bf2e7a70a3aabee0a77dcd41b9b3d0"
+    },
+    {
+      "commit": "e13a777e83ed9941a15b00ec1ee5b362534d60c1",
+      "source_path": "runs/bc/phase2_dagger/round_01/data/train_gate.json",
+      "snapshot": "inputs/e13a777/runs/bc/phase2_dagger/round_01/data/train_gate.json",
+      "bytes": 189,
+      "sha256": "4e1426bf3d9356fc07d6f0a638541a622370c9bed548c8ccbfcfbed0983a8e71",
+      "blob": "69e966f4e76e342b7ee891d1e5f7a263c3dfd2f8"
+    },
+    {
+      "commit": "e13a777e83ed9941a15b00ec1ee5b362534d60c1",
+      "source_path": "runs/bc/phase2_dagger/round_01/eval/minerl/baseline/seed_91032101/seed_91032101.json",
+      "snapshot": "inputs/e13a777/runs/bc/phase2_dagger/round_01/eval/minerl/baseline/seed_91032101/seed_91032101.json",
+      "bytes": 138123,
+      "sha256": "9d2e583455e0dc84d40caff8ee2ecbe701efa1fafdf574456412699badc04993",
+      "blob": "0c3d065fe26e815d8a1c8392989bc00007c87a6c"
+    },
+    {
+      "commit": "e13a777e83ed9941a15b00ec1ee5b362534d60c1",
+      "source_path": "runs/bc/phase2_dagger/round_01/eval/minerl/baseline/seed_91032101/seed_91032101.launch.json",
+      "snapshot": "inputs/e13a777/runs/bc/phase2_dagger/round_01/eval/minerl/baseline/seed_91032101/seed_91032101.launch.json",
+      "bytes": 307,
+      "sha256": "9324e28d880306d694059550dfb2554d8fd251c026a597e0ecda4df7f630b317",
+      "blob": "372b9a08f4a023d93d6763bd78d7b46e77ce6a38"
+    },
+    {
+      "commit": "e13a777e83ed9941a15b00ec1ee5b362534d60c1",
+      "source_path": "runs/bc/phase2_dagger/round_01/eval/minerl/baseline/seed_91032101/seed_91032101.macros.jsonl.gz",
+      "snapshot": "inputs/e13a777/runs/bc/phase2_dagger/round_01/eval/minerl/baseline/seed_91032101/seed_91032101.macros.jsonl.gz",
+      "bytes": 124363,
+      "sha256": "379bbdb70a056947b9ec5304677383a14656f5519eee295bbac3181fb864ab5a",
+      "blob": "b93284440bc6946d3d2eddcaab8012e75609ed7f"
+    },
+    {
+      "commit": "e13a777e83ed9941a15b00ec1ee5b362534d60c1",
+      "source_path": "runs/bc/phase2_dagger/round_01/eval/minerl/baseline/seed_91032102/seed_91032102.json",
+      "snapshot": "inputs/e13a777/runs/bc/phase2_dagger/round_01/eval/minerl/baseline/seed_91032102/seed_91032102.json",
+      "bytes": 484525,
+      "sha256": "942b66a41bef46b810e5fdb06345709f3adbc21c8a89f9d3b711bce315ba7cfe",
+      "blob": "ba2197b50b4b1fb85a581d39705f9283eb2cea24"
+    },
+    {
+      "commit": "e13a777e83ed9941a15b00ec1ee5b362534d60c1",
+      "source_path": "runs/bc/phase2_dagger/round_01/eval/minerl/baseline/seed_91032102/seed_91032102.launch.json",
+      "snapshot": "inputs/e13a777/runs/bc/phase2_dagger/round_01/eval/minerl/baseline/seed_91032102/seed_91032102.launch.json",
+      "bytes": 306,
+      "sha256": "5354e8291b54fd648ca8ccc3f165a98573f23d481de1b7330c5ac363bb5f8204",
+      "blob": "542edaa5172be91cbfa81d9ee03ec52611ff1801"
+    },
+    {
+      "commit": "e13a777e83ed9941a15b00ec1ee5b362534d60c1",
+      "source_path": "runs/bc/phase2_dagger/round_01/eval/minerl/baseline/seed_91032102/seed_91032102.macros.jsonl.gz",
+      "snapshot": "inputs/e13a777/runs/bc/phase2_dagger/round_01/eval/minerl/baseline/seed_91032102/seed_91032102.macros.jsonl.gz",
+      "bytes": 165684,
+      "sha256": "fa7265d03bfcc6fee412b8369e80d7385fdf4d0e6d0fdcf5e090f9f081d03f9e",
+      "blob": "672bae24a60b85f2239bdcd07383fe486d3d1833"
+    },
+    {
+      "commit": "e13a777e83ed9941a15b00ec1ee5b362534d60c1",
+      "source_path": "runs/bc/phase2_dagger/round_01/eval/minerl/baseline/seed_91032103/seed_91032103.json",
+      "snapshot": "inputs/e13a777/runs/bc/phase2_dagger/round_01/eval/minerl/baseline/seed_91032103/seed_91032103.json",
+      "bytes": 410409,
+      "sha256": "bfa8c7fd37a912e820c4cd024ac22bbf8cfa4386ee17560c5f65d85a2e0c26ed",
+      "blob": "ddb13e856efbfa74e3e80ab64603fb42a7e768da"
+    },
+    {
+      "commit": "e13a777e83ed9941a15b00ec1ee5b362534d60c1",
+      "source_path": "runs/bc/phase2_dagger/round_01/eval/minerl/baseline/seed_91032103/seed_91032103.launch.json",
+      "snapshot": "inputs/e13a777/runs/bc/phase2_dagger/round_01/eval/minerl/baseline/seed_91032103/seed_91032103.launch.json",
+      "bytes": 307,
+      "sha256": "3d8d5d01fa7a756e2d88bfac11c8668d4a2669aefc91f3bcec3a5e9dc80e401d",
+      "blob": "4ea415d66cc4b81fb67760baad59e87b279aab3d"
+    },
+    {
+      "commit": "e13a777e83ed9941a15b00ec1ee5b362534d60c1",
+      "source_path": "runs/bc/phase2_dagger/round_01/eval/minerl/baseline/seed_91032103/seed_91032103.macros.jsonl.gz",
+      "snapshot": "inputs/e13a777/runs/bc/phase2_dagger/round_01/eval/minerl/baseline/seed_91032103/seed_91032103.macros.jsonl.gz",
+      "bytes": 154857,
+      "sha256": "0aab23151d7172c590b5bda863e58d8b14bdd4e7f5582b16c317c5e7b8b7f08a",
+      "blob": "47a39b11ed17d07671a54eb0ab4d75f7e073d782"
+    },
+    {
+      "commit": "e13a777e83ed9941a15b00ec1ee5b362534d60c1",
+      "source_path": "runs/bc/phase2_dagger/round_01/eval/minerl/baseline/seed_91032104/seed_91032104.json",
+      "snapshot": "inputs/e13a777/runs/bc/phase2_dagger/round_01/eval/minerl/baseline/seed_91032104/seed_91032104.json",
+      "bytes": 287183,
+      "sha256": "238fc826524eb4689311026dbd1231650c0a3db4c0c6b207a3ae51b03e724dc8",
+      "blob": "f8c8524c9d3b589b79e76d7817251af77b1854ec"
+    },
+    {
+      "commit": "e13a777e83ed9941a15b00ec1ee5b362534d60c1",
+      "source_path": "runs/bc/phase2_dagger/round_01/eval/minerl/baseline/seed_91032104/seed_91032104.launch.json",
+      "snapshot": "inputs/e13a777/runs/bc/phase2_dagger/round_01/eval/minerl/baseline/seed_91032104/seed_91032104.launch.json",
+      "bytes": 306,
+      "sha256": "93c0c77dbf9d2332d8c372c750a95aa1588542b12290b1fe51481e9b776c9b11",
+      "blob": "68c9a4d754c74fa6813e64d0fa58ec92a1267743"
+    },
+    {
+      "commit": "e13a777e83ed9941a15b00ec1ee5b362534d60c1",
+      "source_path": "runs/bc/phase2_dagger/round_01/eval/minerl/baseline/seed_91032104/seed_91032104.macros.jsonl.gz",
+      "snapshot": "inputs/e13a777/runs/bc/phase2_dagger/round_01/eval/minerl/baseline/seed_91032104/seed_91032104.macros.jsonl.gz",
+      "bytes": 148457,
+      "sha256": "a7517ea491b4399dfc9f8dde93cc4f139d88ba5ebbaf83149fd4fbdfd4a82b6d",
+      "blob": "98d27e4c70d4223f40ce816c6012be457302237d"
+    },
+    {
+      "commit": "e13a777e83ed9941a15b00ec1ee5b362534d60c1",
+      "source_path": "runs/bc/phase2_dagger/round_01/eval/minerl/candidate/seed_91032101/seed_91032101.json",
+      "snapshot": "inputs/e13a777/runs/bc/phase2_dagger/round_01/eval/minerl/candidate/seed_91032101/seed_91032101.json",
+      "bytes": 473871,
+      "sha256": "cf73becdd9090e540be0fb20371c4b3141ae994d7121d13f3509debf7ab2ed14",
+      "blob": "bfe881a49d55a0f4b5526e0e079cc6a168d18c6b"
+    },
+    {
+      "commit": "e13a777e83ed9941a15b00ec1ee5b362534d60c1",
+      "source_path": "runs/bc/phase2_dagger/round_01/eval/minerl/candidate/seed_91032101/seed_91032101.launch.json",
+      "snapshot": "inputs/e13a777/runs/bc/phase2_dagger/round_01/eval/minerl/candidate/seed_91032101/seed_91032101.launch.json",
+      "bytes": 306,
+      "sha256": "0f1090bf57f27e825e07c33a5405a71cbe1767d16ad9c8edcc0e8953b3188f21",
+      "blob": "e9a9271fff89c462ef50c2949c22619cc766d458"
+    },
+    {
+      "commit": "e13a777e83ed9941a15b00ec1ee5b362534d60c1",
+      "source_path": "runs/bc/phase2_dagger/round_01/eval/minerl/candidate/seed_91032101/seed_91032101.macros.jsonl.gz",
+      "snapshot": "inputs/e13a777/runs/bc/phase2_dagger/round_01/eval/minerl/candidate/seed_91032101/seed_91032101.macros.jsonl.gz",
+      "bytes": 154443,
+      "sha256": "750528d48a3153f28303775e357c11d6939bb0c6e6cd090cf222b2c631e95737",
+      "blob": "cd1686f52f0bf95fc087032a50d17a995005de8d"
+    },
+    {
+      "commit": "e13a777e83ed9941a15b00ec1ee5b362534d60c1",
+      "source_path": "runs/bc/phase2_dagger/round_01/eval/minerl/candidate/seed_91032102/seed_91032102.json",
+      "snapshot": "inputs/e13a777/runs/bc/phase2_dagger/round_01/eval/minerl/candidate/seed_91032102/seed_91032102.json",
+      "bytes": 485934,
+      "sha256": "c9f901fd34d8bc111007862621e4f96ad4edce48aa084c262875934e62c62b86",
+      "blob": "6bed8155b908dde78fd38078a472d7bc8fe3d69c"
+    },
+    {
+      "commit": "e13a777e83ed9941a15b00ec1ee5b362534d60c1",
+      "source_path": "runs/bc/phase2_dagger/round_01/eval/minerl/candidate/seed_91032102/seed_91032102.launch.json",
+      "snapshot": "inputs/e13a777/runs/bc/phase2_dagger/round_01/eval/minerl/candidate/seed_91032102/seed_91032102.launch.json",
+      "bytes": 307,
+      "sha256": "1a71f766d57a2db6a0b852dae525287134bf3c619dfc7da72c15566255f4de11",
+      "blob": "f08546c83afdc04a26d91e969092e39d3afbe180"
+    },
+    {
+      "commit": "e13a777e83ed9941a15b00ec1ee5b362534d60c1",
+      "source_path": "runs/bc/phase2_dagger/round_01/eval/minerl/candidate/seed_91032102/seed_91032102.macros.jsonl.gz",
+      "snapshot": "inputs/e13a777/runs/bc/phase2_dagger/round_01/eval/minerl/candidate/seed_91032102/seed_91032102.macros.jsonl.gz",
+      "bytes": 161125,
+      "sha256": "cff4bdddf37b8b61eb8807232740999fc3a4648cbf0f0faa94a3321240a9140b",
+      "blob": "5000ea7b24e198dc0a442e37dcea91afc3442df3"
+    },
+    {
+      "commit": "e13a777e83ed9941a15b00ec1ee5b362534d60c1",
+      "source_path": "runs/bc/phase2_dagger/round_01/eval/minerl/candidate/seed_91032103/seed_91032103.json",
+      "snapshot": "inputs/e13a777/runs/bc/phase2_dagger/round_01/eval/minerl/candidate/seed_91032103/seed_91032103.json",
+      "bytes": 252753,
+      "sha256": "5a06743c2d19351586ea856403e3640ee4791478d223d827d54a27fa4344a402",
+      "blob": "8788d3c8987ade05982fa585adefd902bf46c28c"
+    },
+    {
+      "commit": "e13a777e83ed9941a15b00ec1ee5b362534d60c1",
+      "source_path": "runs/bc/phase2_dagger/round_01/eval/minerl/candidate/seed_91032103/seed_91032103.launch.json",
+      "snapshot": "inputs/e13a777/runs/bc/phase2_dagger/round_01/eval/minerl/candidate/seed_91032103/seed_91032103.launch.json",
+      "bytes": 306,
+      "sha256": "77705593266fc349f0b1996efa558ec5dec20a1db0b51b0b1576c47fa993d55c",
+      "blob": "f75c987fc63482677e4a6a1f493e22cc3a09e7e2"
+    },
+    {
+      "commit": "e13a777e83ed9941a15b00ec1ee5b362534d60c1",
+      "source_path": "runs/bc/phase2_dagger/round_01/eval/minerl/candidate/seed_91032103/seed_91032103.macros.jsonl.gz",
+      "snapshot": "inputs/e13a777/runs/bc/phase2_dagger/round_01/eval/minerl/candidate/seed_91032103/seed_91032103.macros.jsonl.gz",
+      "bytes": 95649,
+      "sha256": "88f682d089daf46881a0ca8ebbd03f2bdde4b441cd140644afa9727693ec219c",
+      "blob": "6eaeaca55517c49da5be34f7c480fd10bea6fb7b"
+    },
+    {
+      "commit": "e13a777e83ed9941a15b00ec1ee5b362534d60c1",
+      "source_path": "runs/bc/phase2_dagger/round_01/eval/minerl/candidate/seed_91032104/seed_91032104.json",
+      "snapshot": "inputs/e13a777/runs/bc/phase2_dagger/round_01/eval/minerl/candidate/seed_91032104/seed_91032104.json",
+      "bytes": 224597,
+      "sha256": "31ce3b3bcb27fe9d32c44c3b3a2da7071b2185010d2e8879ce13cba3b6310d64",
+      "blob": "ba86c72d67710488deb24711b8bf7fac7dedc068"
+    },
+    {
+      "commit": "e13a777e83ed9941a15b00ec1ee5b362534d60c1",
+      "source_path": "runs/bc/phase2_dagger/round_01/eval/minerl/candidate/seed_91032104/seed_91032104.launch.json",
+      "snapshot": "inputs/e13a777/runs/bc/phase2_dagger/round_01/eval/minerl/candidate/seed_91032104/seed_91032104.launch.json",
+      "bytes": 306,
+      "sha256": "b6a37dac52b546261711f4955962e4c0a35144b8da3abca9f4d5912a7b62e8e0",
+      "blob": "7b15b3d9cda6ee66ce6abc690267fc71a7d6f3dd"
+    },
+    {
+      "commit": "e13a777e83ed9941a15b00ec1ee5b362534d60c1",
+      "source_path": "runs/bc/phase2_dagger/round_01/eval/minerl/candidate/seed_91032104/seed_91032104.macros.jsonl.gz",
+      "snapshot": "inputs/e13a777/runs/bc/phase2_dagger/round_01/eval/minerl/candidate/seed_91032104/seed_91032104.macros.jsonl.gz",
+      "bytes": 84616,
+      "sha256": "621748bae7fa8bd118fdef931e051725c3d06f6bc281b826dd99de4765821eea",
+      "blob": "f11dd498eeee1ac09c0d24d90c78b23c2f26bb5d"
+    },
+    {
+      "commit": "e13a777e83ed9941a15b00ec1ee5b362534d60c1",
+      "source_path": "runs/bc/phase2_dagger/round_01/eval/minerl/pair_91032101.json",
+      "snapshot": "inputs/e13a777/runs/bc/phase2_dagger/round_01/eval/minerl/pair_91032101.json",
+      "bytes": 648,
+      "sha256": "fec461d10c1e20089e9da9626de9e03150a2e7287c96a2275b17892329ece4a1",
+      "blob": "f78b95716c9c3f09a0dff5ed39a31c5c064ae6cc"
+    },
+    {
+      "commit": "e13a777e83ed9941a15b00ec1ee5b362534d60c1",
+      "source_path": "runs/bc/phase2_dagger/round_01/eval/minerl/pair_91032102.json",
+      "snapshot": "inputs/e13a777/runs/bc/phase2_dagger/round_01/eval/minerl/pair_91032102.json",
+      "bytes": 648,
+      "sha256": "98d7cae6ed17ecf5ed2c99ace1067912b318d3be60635a7192706339bb720e13",
+      "blob": "5e1aab292077e0d2432e16aa5b40d8ec6c1073f8"
+    },
+    {
+      "commit": "e13a777e83ed9941a15b00ec1ee5b362534d60c1",
+      "source_path": "runs/bc/phase2_dagger/round_01/eval/minerl/pair_91032103.json",
+      "snapshot": "inputs/e13a777/runs/bc/phase2_dagger/round_01/eval/minerl/pair_91032103.json",
+      "bytes": 642,
+      "sha256": "723d5c74aa997169e3c4574ced36633012b0991265e71de92f1a67c52122adba",
+      "blob": "17ac0729b4de7b886c9ef05847b2b0d534a7d8ac"
+    },
+    {
+      "commit": "e13a777e83ed9941a15b00ec1ee5b362534d60c1",
+      "source_path": "runs/bc/phase2_dagger/round_01/eval/minerl/pair_91032104.json",
+      "snapshot": "inputs/e13a777/runs/bc/phase2_dagger/round_01/eval/minerl/pair_91032104.json",
+      "bytes": 647,
+      "sha256": "89e0145bbeb9eb97be88a1fb85a64e54f2936ba1f601af29570bc57cef4a3002",
+      "blob": "6b3a8fcac8a7746331187c994acd48e98ab4c8a6"
+    },
+    {
+      "commit": "e13a777e83ed9941a15b00ec1ee5b362534d60c1",
+      "source_path": "runs/bc/phase2_dagger/round_01/eval/minerl/paired_summary.json",
+      "snapshot": "inputs/e13a777/runs/bc/phase2_dagger/round_01/eval/minerl/paired_summary.json",
+      "bytes": 196,
+      "sha256": "9f29f99509b7d12e419814e4e61936c155f0fd63fd971729f468e6726c237fbd",
+      "blob": "c2e2a7b37f65a94f8ef5760c458d11e1795ff7e9"
+    },
+    {
+      "commit": "e13a777e83ed9941a15b00ec1ee5b362534d60c1",
+      "source_path": "runs/bc/phase2_dagger/round_01/teacher_diagnostics/seed_91032003.diagnostics.jsonl.gz",
+      "snapshot": "inputs/e13a777/runs/bc/phase2_dagger/round_01/teacher_diagnostics/seed_91032003.diagnostics.jsonl.gz",
+      "bytes": 4911,
+      "sha256": "239dc4395d25d067ebc0f8a12f471143850611f34d341850223169e18b5df337",
+      "blob": "1aa83c405d2f86bb5eab89a82bcef40fd0333dd3"
+    },
+    {
+      "commit": "e13a777e83ed9941a15b00ec1ee5b362534d60c1",
+      "source_path": "runs/bc/phase2_dagger/round_01/teacher_diagnostics/seed_91032004.diagnostics.jsonl.gz",
+      "snapshot": "inputs/e13a777/runs/bc/phase2_dagger/round_01/teacher_diagnostics/seed_91032004.diagnostics.jsonl.gz",
+      "bytes": 57,
+      "sha256": "f3dfa6aa12150d72eafced52fc755c1820ec8882f5b11c331f94ad6a5031bb8f",
+      "blob": "012d63e6f545aa563fd037e57f1fd99dea2dcc1e"
+    },
+    {
+      "commit": "e13a777e83ed9941a15b00ec1ee5b362534d60c1",
+      "source_path": "runs/bc/phase2_dagger/round_01/train_gate.json",
+      "snapshot": "inputs/e13a777/runs/bc/phase2_dagger/round_01/train_gate.json",
+      "bytes": 189,
+      "sha256": "4e1426bf3d9356fc07d6f0a638541a622370c9bed548c8ccbfcfbed0983a8e71",
+      "blob": "69e966f4e76e342b7ee891d1e5f7a263c3dfd2f8"
+    },
+    {
+      "commit": "039ff9d6f508c9fbe3898cb74e2c3fb60dd35eb2",
+      "source_path": "handoff/phase2_dagger_pipeline_learnability_audit.md",
+      "snapshot": "inputs/039ff9d/handoff/phase2_dagger_pipeline_learnability_audit.md",
+      "bytes": 17112,
+      "sha256": "0e4766cceb053f4028c49d4be6de6e6c7516fcb93fd757a4db2fec0a8671fc9c",
+      "blob": "18d8d89c319b13ba5be3b6f6045a29c6a6f7de61"
+    },
+    {
+      "commit": "d9076f42b1c6e8213ac592f63ea180f63a0675de",
+      "source_path": "docs/agent-task-plans/phase-2/agent-2-expert-audit-and-targeted-data.md",
+      "snapshot": "inputs/d9076f4/docs/agent-task-plans/phase-2/agent-2-expert-audit-and-targeted-data.md",
+      "bytes": 11466,
+      "sha256": "00b4f3d630896ae3616baf791d16243c2bfe45a55effd95340ffaf18a583e2a9",
+      "blob": "21938f821d47eb5f6be5a0fa7e69a81d811e2c29"
+    },
+    {
+      "commit": "1f39de9b8449d0ad011ceedf4ce53141da6719c0",
+      "source_path": "mc_rl/privileged.py",
+      "snapshot": "inputs/1f39de9/mc_rl/privileged.py",
+      "bytes": 10749,
+      "sha256": "b035d01c7ce53b5f9df1113e053e6f9418c9ed1c00f0017c2d9dad933c4e1006",
+      "blob": "3495904b1cf934bed5ee7c09ffa216661c765a0a"
+    },
+    {
+      "commit": "1f39de9b8449d0ad011ceedf4ce53141da6719c0",
+      "source_path": "mc_rl/features.py",
+      "snapshot": "inputs/1f39de9/mc_rl/features.py",
+      "bytes": 12464,
+      "sha256": "95aff7a927aa4fd9b540a463d4d5422676595f579627e4bb6de5be6cd0952de3",
+      "blob": "fa903acdec4901c7c052846a89c40465adcdc488"
+    },
+    {
+      "commit": "1f39de9b8449d0ad011ceedf4ce53141da6719c0",
+      "source_path": "evidence/agent2/phase0_v2_supplement/controller.py",
+      "snapshot": "inputs/1f39de9/evidence/agent2/phase0_v2_supplement/controller.py",
+      "bytes": 81046,
+      "sha256": "a545816430ecab8b65dcd9aa25b35e76b83d4488d04d0665a8de395c76265d24",
+      "blob": "e797b8099a2ff4e88d7d325be2c9983800eee30f"
+    },
+    {
+      "commit": "e13a777e83ed9941a15b00ec1ee5b362534d60c1",
+      "source_path": "runs/bc/phase2_dagger/locks/inputs.json",
+      "snapshot": "inputs/e13a777/runs/bc/phase2_dagger/locks/inputs.json",
+      "bytes": 2247,
+      "sha256": "85d86cb07f50cf6ee365701fa133ca869afb86e88a4aae957de007fb81bb078f",
+      "blob": "f0752a0a43a42c558411a3f8a49a8dd0e8ef1bb3"
+    },
+    {
+      "commit": "e13a777e83ed9941a15b00ec1ee5b362534d60c1",
+      "source_path": "runs/bc/phase2_dagger/locks/seed_roster.json",
+      "snapshot": "inputs/e13a777/runs/bc/phase2_dagger/locks/seed_roster.json",
+      "bytes": 1598,
+      "sha256": "8a949f800eee2a2c0ec91e9127ed65203bfb506fd598021a5e7a11e714b7c8d7",
+      "blob": "6e1b954f416015a191e8892bde066e262ead4d63"
+    },
+    {
+      "commit": "e13a777e83ed9941a15b00ec1ee5b362534d60c1",
+      "source_path": "runs/bc/phase2_dagger/locks/collection_config.json",
+      "snapshot": "inputs/e13a777/runs/bc/phase2_dagger/locks/collection_config.json",
+      "bytes": 1039,
+      "sha256": "ec3fed59fccc987a4ed49b0d6c0cfc2597069d4f9a3aab55806a7defbdd998ec",
+      "blob": "ab71d561174e8b9490b7ec7fe8dad6f38b133e68"
+    },
+    {
+      "commit": "e13a777e83ed9941a15b00ec1ee5b362534d60c1",
+      "source_path": "runs/bc/phase1_1_bc/lock.json",
+      "snapshot": "inputs/e13a777/runs/bc/phase1_1_bc/lock.json",
+      "bytes": 1222,
+      "sha256": "b829692153dcead9935204c79a9f6ee27268424b63fd08b8663d1d30c7385675",
+      "blob": "c417d7620fe9a5c6f9070f8151517061adfd7e57"
+    },
+    {
+      "commit": "e13a777e83ed9941a15b00ec1ee5b362534d60c1",
+      "source_path": "runs/bc/phase1_1_bc/config.json",
+      "snapshot": "inputs/e13a777/runs/bc/phase1_1_bc/config.json",
+      "bytes": 5526,
+      "sha256": "5612d4fb2a54e7d43fec372f4fdf915fefb14e7e967fb83037c9deabbcc88d62",
+      "blob": "de1d006299fb413ff1d6999215759676fd87ea2a"
+    },
+    {
+      "commit": "e13a777e83ed9941a15b00ec1ee5b362534d60c1",
+      "source_path": "runs/demo/phase0_v2/train.txt",
+      "snapshot": "inputs/e13a777/runs/demo/phase0_v2/train.txt",
+      "bytes": 39656,
+      "sha256": "8f2aeba8b553fa3da2b25b926cdebb2023f274a1a4c680023ceb79d2662a98a8",
+      "blob": "8a0c64370928502f04b0bf25c948db8ca2a1080c"
+    },
+    {
+      "commit": "e13a777e83ed9941a15b00ec1ee5b362534d60c1",
+      "source_path": "runs/demo/phase0_v2/validation.txt",
+      "snapshot": "inputs/e13a777/runs/demo/phase0_v2/validation.txt",
+      "bytes": 7648,
+      "sha256": "bdcd7784d567edbd2cb4fbca717fd1ce71d0dd865d5f7870b2121f245f7d5c3a",
+      "blob": "eddee7c4c3ac50853be87ea7114ea9e8dcf6296b"
+    },
+    {
+      "commit": "e13a777e83ed9941a15b00ec1ee5b362534d60c1",
+      "source_path": "runs/demo/phase0_v2/package_manifest.json",
+      "snapshot": "inputs/e13a777/runs/demo/phase0_v2/package_manifest.json",
+      "bytes": 135168,
+      "sha256": "9b9db5fbb0d6d2a7d53508ad3c814568259efc18c72dc1497bc154b8809c4c92",
+      "blob": "502c9ed5e70a22e63d6d5841420fbbd57d4d5fd8"
+    },
+    {
+      "commit": "e13a777e83ed9941a15b00ec1ee5b362534d60c1",
+      "source_path": "runs/bc/phase1_2_joint_eval/eval/minerl/budget.json",
+      "snapshot": "inputs/e13a777/runs/bc/phase1_2_joint_eval/eval/minerl/budget.json",
+      "bytes": 499,
+      "sha256": "f62b0e4c3f43a5f70e0d16b44e739b312c69ccf0de04381c7b4b6bbd193eccf2",
+      "blob": "f6c5898265e5bfa5e3f1af5d57393627e6276db7"
+    },
+    {
+      "commit": "e13a777e83ed9941a15b00ec1ee5b362534d60c1",
+      "source_path": "runs/bc/phase1_1_bc/eval/minerl/budget.json",
+      "snapshot": "inputs/e13a777/runs/bc/phase1_1_bc/eval/minerl/budget.json",
+      "bytes": 503,
+      "sha256": "3466b1272369dbe6b3ac919575e29ff179189a292dc78c20af38cec0acf96fbb",
+      "blob": "aa69ebcaa58fde22d75f2c4287ce4704a3a28fb2"
+    },
+    {
+      "commit": "e13a777e83ed9941a15b00ec1ee5b362534d60c1",
+      "source_path": "runs/bc/phase1_1_manager/eval/minerl/budget.json",
+      "snapshot": "inputs/e13a777/runs/bc/phase1_1_manager/eval/minerl/budget.json",
+      "bytes": 616,
+      "sha256": "ecf8d612db5d15b730a194229bec6bc1a86e37c6f296b78e40e3d28a8dcb5e15",
+      "blob": "53aa694d39d2af9c66fbe442ca1b6034857f7697"
+    }
+  ]
+}

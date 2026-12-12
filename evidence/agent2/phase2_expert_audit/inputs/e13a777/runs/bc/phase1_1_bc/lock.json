@@ -1,0 +1,20 @@
+{
+  "candidate": {
+    "code": "4b673faba34641f9b9e2dbc7787c965c5ae53395aa3215c6fc0ea7fa1045580c",
+    "condition_map": "480b8bfa576a0f9675e607df978a9d796d9f1083e7b4e820641f5c059a0f5300",
+    "config": "5612d4fb2a54e7d43fec372f4fdf915fefb14e7e967fb83037c9deabbcc88d62",
+    "data": "5b8d57eeab9fc49fa58196e3f91f755a93f3cdd430d111deda69d1a16df8fe9e",
+    "dispatch": "62228b1adc173e225797a25fd2465aa1a81f5d11fc19c8fbc50fcb40850d3700",
+    "manager_commit": "02b471d91696e6d1cfb61db284ebd4ed187ac511",
+    "manager_inputs": {
+      "interface.json": "d539a87948b118183aae14001322794abf880adb693dae30ba47674ef9728e47",
+      "lock.json": "68f199418dbb5e4cdc5c3f0a1f195f48e166654905862c9a9a1d5d34e50d5bc9",
+      "routes.json": "fd2dce0e71b0f53ec6d8e6549d6013d5fdd486ec9b831b111c65476743cfd5ee"
+    },
+    "offline_report": "d8910836e21da2eb3e4acc4067d632ede465503d04a49f2b5ab42e5292001565",
+    "protocol": "f7b9e17e70f67ec954f8fdb28470d4d02d6a2fcf4ac430ac14559af41b940323",
+    "sampling": "5df70e9593751dca2be13bc0f512ad1e15469d886b25bd94dfbca1a59ccc7408",
+    "weight": "0f19ffd6f94b7934ae78c51531cacb10844158184dc48b57d221051af6ee53b6"
+  },
+  "smoke": "5aa53cf74c93a32fc8f16d4060d78a7a82240d9d61ecce36cd4c55608d066ca1"
+}

@@ -1,0 +1,489 @@
+{
+  "seed": 91031611,
+  "observations": 1488,
+  "macros": 1487,
+  "retained_frames": [
+    1428,
+    1429,
+    1430,
+    1431,
+    1432,
+    1433,
+    1434,
+    1435,
+    1436,
+    1478,
+    1479,
+    1480,
+    1481,
+    1482,
+    1483,
+    1484,
+    1485,
+    1486,
+    1487
+  ],
+  "retreat": [
+    {
+      "index": 1428,
+      "tick": 17230,
+      "tick_after": 17238,
+      "action": "forward_jump",
+      "source": "bc",
+      "pos": [
+        85.30000001192093,
+        60.0,
+        259.30000001192093
+      ],
+      "pos_after": [
+        85.30000001192093,
+        60.14124674902157,
+        259.30000001192093
+      ],
+      "life": 17.0,
+      "life_after": 17.833334,
+      "air": 221.0,
+      "air_after": 213.0,
+      "displacement": 0.0
+    },
+    {
+      "index": 1429,
+      "tick": 17238,
+      "tick_after": 17246,
+      "action": "forward_jump",
+      "source": "bc",
+      "pos": [
+        85.30000001192093,
+        60.14124674902157,
+        259.30000001192093
+      ],
+      "pos_after": [
+        85.30000001192093,
+        60.36626664888942,
+        259.30000001192093
+      ],
+      "life": 17.833334,
+      "life_after": 18.333334,
+      "air": 213.0,
+      "air_after": 205.0,
+      "displacement": 0.0
+    },
+    {
+      "index": 1430,
+      "tick": 17246,
+      "tick_after": 17254,
+      "action": "forward_jump",
+      "source": "bc",
+      "pos": [
+        85.30000001192093,
+        60.36626664888942,
+        259.30000001192093
+      ],
+      "pos_after": [
+        85.30000001192093,
+        60.60534135290023,
+        259.30000001192093
+      ],
+      "life": 18.333334,
+      "life_after": 18.333334,
+      "air": 205.0,
+      "air_after": 197.0,
+      "displacement": 0.0
+    },
+    {
+      "index": 1431,
+      "tick": 17254,
+      "tick_after": 17262,
+      "action": "sneak",
+      "source": "bc",
+      "pos": [
+        85.30000001192093,
+        60.60534135290023,
+        259.30000001192093
+      ],
+      "pos_after": [
+        85.30000001192093,
+        60.0,
+        259.30000001192093
+      ],
+      "life": 18.333334,
+      "life_after": 18.833334,
+      "air": 197.0,
+      "air_after": 189.0,
+      "displacement": 0.0
+    },
+    {
+      "index": 1432,
+      "tick": 17262,
+      "tick_after": 17270,
+      "action": "sneak",
+      "source": "bc",
+      "pos": [
+        85.30000001192093,
+        60.0,
+        259.30000001192093
+      ],
+      "pos_after": [
+        85.30000001192093,
+        60.0,
+        259.30000001192093
+      ],
+      "life": 18.833334,
+      "life_after": 19.166668,
+      "air": 189.0,
+      "air_after": 181.0,
+      "displacement": 0.0
+    },
+    {
+      "index": 1433,
+      "tick": 17270,
+      "tick_after": 17278,
+      "action": "forward_jump",
+      "source": "bc",
+      "pos": [
+        85.30000001192093,
+        60.0,
+        259.30000001192093
+      ],
+      "pos_after": [
+        85.30000001192093,
+        60.14124674902157,
+        259.30000001192093
+      ],
+      "life": 19.166668,
+      "life_after": 19.333334,
+      "air": 181.0,
+      "air_after": 173.0,
+      "displacement": 0.0
+    },
+    {
+      "index": 1434,
+      "tick": 17278,
+      "tick_after": 17286,
+      "action": "forward_jump",
+      "source": "bc",
+      "pos": [
+        85.30000001192093,
+        60.14124674902157,
+        259.30000001192093
+      ],
+      "pos_after": [
+        85.30000001192093,
+        60.36626664888942,
+        259.30000001192093
+      ],
+      "life": 19.333334,
+      "life_after": 19.5,
+      "air": 173.0,
+      "air_after": 165.0,
+      "displacement": 0.0
+    },
+    {
+      "index": 1435,
+      "tick": 17286,
+      "tick_after": 17294,
+      "action": "sneak",
+      "source": "bc",
+      "pos": [
+        85.30000001192093,
+        60.36626664888942,
+        259.30000001192093
+      ],
+      "pos_after": [
+        85.30000001192093,
+        60.0,
+        259.30000001192093
+      ],
+      "life": 19.5,
+      "life_after": 19.5,
+      "air": 165.0,
+      "air_after": 157.0,
+      "displacement": 0.0
+    },
+    {
+      "index": 1436,
+      "tick": 17294,
+      "tick_after": 17302,
+      "action": "forward_jump",
+      "source": "bc",
+      "pos": [
+        85.30000001192093,
+        60.0,
+        259.30000001192093
+      ],
+      "pos_after": [
+        85.30000001192093,
+        60.14124674902157,
+        259.30000001192093
+      ],
+      "life": 19.5,
+      "life_after": 19.666666,
+      "air": 157.0,
+      "air_after": 149.0,
+      "displacement": 0.0
+    },
+    {
+      "index": 1478,
+      "tick": 17630,
+      "tick_after": 17638,
+      "action": "forward_jump",
+      "source": "bc",
+      "pos": [
+        85.30000001192093,
+        61.97101650623632,
+        259.30000001192093
+      ],
+      "pos_after": [
+        85.30000001192093,
+        62.032974888685274,
+        259.30000001192093
+      ],
+      "life": 14.0,
+      "life_after": 11.0,
+      "air": 300.0,
+      "air_after": 300.0,
+      "displacement": 0.0
+    },
+    {
+      "index": 1479,
+      "tick": 17638,
+      "tick_after": 17646,
+      "action": "forward_jump",
+      "source": "bc",
+      "pos": [
+        85.30000001192093,
+        62.032974888685274,
+        259.30000001192093
+      ],
+      "pos_after": [
+        85.30000001192093,
+        62.79901521343351,
+        259.30000001192093
+      ],
+      "life": 11.0,
+      "life_after": 7.0,
+      "air": 300.0,
+      "air_after": 300.0,
+      "displacement": 0.0
+    },
+    {
+      "index": 1480,
+      "tick": 17646,
+      "tick_after": 17654,
+      "action": "forward_jump",
+      "source": "bc",
+      "pos": [
+        85.30000001192093,
+        62.79901521343351,
+        259.30000001192093
+      ],
+      "pos_after": [
+        85.30000001192093,
+        63.236046534984,
+        259.30000001192093
+      ],
+      "life": 7.0,
+      "life_after": 4.0,
+      "air": 300.0,
+      "air_after": 300.0,
+      "displacement": 0.0
+    },
+    {
+      "index": 1481,
+      "tick": 17654,
+      "tick_after": 17662,
+      "action": "forward_jump",
+      "source": "bc",
+      "pos": [
+        85.30000001192093,
+        63.236046534984,
+        259.30000001192093
+      ],
+      "pos_after": [
+        85.30000001192093,
+        60.90763406902868,
+        259.30000001192093
+      ],
+      "life": 4.0,
+      "life_after": 4.0,
+      "air": 300.0,
+      "air_after": 298.0,
+      "displacement": 0.0
+    },
+    {
+      "index": 1482,
+      "tick": 17662,
+      "tick_after": 17670,
+      "action": "forward_jump",
+      "source": "bc",
+      "pos": [
+        85.30000001192093,
+        60.90763406902868,
+        259.30000001192093
+      ],
+      "pos_after": [
+        85.30000001192093,
+        60.67059344986051,
+        259.30000001192093
+      ],
+      "life": 4.0,
+      "life_after": 5.0,
+      "air": 298.0,
+      "air_after": 290.0,
+      "displacement": 0.0
+    },
+    {
+      "index": 1483,
+      "tick": 17670,
+      "tick_after": 17678,
+      "action": "forward_jump",
+      "source": "bc",
+      "pos": [
+        85.30000001192093,
+        60.67059344986051,
+        259.30000001192093
+      ],
+      "pos_after": [
+        85.30000001192093,
+        60.48593228174246,
+        259.30000001192093
+      ],
+      "life": 5.0,
+      "life_after": 2.0,
+      "air": 290.0,
+      "air_after": 282.0,
+      "displacement": 0.0
+    },
+    {
+      "index": 1484,
+      "tick": 17678,
+      "tick_after": 17686,
+      "action": "forward_jump",
+      "source": "bc",
+      "pos": [
+        85.30000001192093,
+        60.48593228174246,
+        259.30000001192093
+      ],
+      "pos_after": [
+        85.30000001192093,
+        60.48015312772912,
+        259.30000001192093
+      ],
+      "life": 2.0,
+      "life_after": 2.0,
+      "air": 282.0,
+      "air_after": 274.0,
+      "displacement": 0.0
+    },
+    {
+      "index": 1485,
+      "tick": 17686,
+      "tick_after": 17694,
+      "action": "forward_jump",
+      "source": "bc",
+      "pos": [
+        85.30000001192093,
+        60.48015312772912,
+        259.30000001192093
+      ],
+      "pos_after": [
+        85.30000001192093,
+        60.69185401875885,
+        259.30000001192093
+      ],
+      "life": 2.0,
+      "life_after": 2.0,
+      "air": 274.0,
+      "air_after": 266.0,
+      "displacement": 0.0
+    },
+    {
+      "index": 1486,
+      "tick": 17694,
+      "tick_after": 17697,
+      "action": "forward_jump",
+      "source": "bc",
+      "pos": [
+        85.30000001192093,
+        60.69185401875885,
+        259.30000001192093
+      ],
+      "pos_after": [
+        85.30000001192093,
+        60.61432952186468,
+        259.30000001192093
+      ],
+      "life": 2.0,
+      "life_after": 0.0,
+      "air": 266.0,
+      "air_after": 265.0,
+      "displacement": 0.0
+    }
+  ],
+  "final": {
+    "index": 1487,
+    "pov_index": 1487,
+    "tick": 17697,
+    "raw": {
+      "life_stats": {
+        "air": 265,
+        "food": 17,
+        "is_alive": true,
+        "life": 0.0,
+        "saturation": 0.0,
+        "score": 0,
+        "xp": 0
+      },
+      "location_stats": {
+        "biome_id": 6,
+        "biome_rainfall": 0.9,
+        "biome_temperature": 0.8,
+        "can_see_sky": false,
+        "is_raining": false,
+        "light_level": 9,
+        "pitch": 25.0,
+        "sea_level": 63,
+        "sky_light_level": 0.2,
+        "sun_brightness": 0.0,
+        "xpos": 85.30000001192093,
+        "yaw": 120.0,
+        "ypos": 60.61432952186468,
+        "zpos": 259.30000001192093
+      },
+      "inventory": {
+        "beef": 0,
+        "chicken": 0,
+        "coal": 0,
+        "cobblestone": 0,
+        "cooked_beef": 0,
+        "cooked_chicken": 0,
+        "cooked_mutton": 0,
+        "cooked_porkchop": 0,
+        "cooked_rabbit": 0,
+        "crafting_table": 0,
+        "dirt": 16,
+        "furnace": 0,
+        "log": 0,
+        "mutton": 0,
+        "planks": 0,
+        "porkchop": 0,
+        "rabbit": 0,
+        "stick": 3,
+        "torch": 0,
+        "wooden_pickaxe": 0,
+        "wooden_sword": 1
+      },
+      "equipped_items": {
+        "mainhand": {
+          "damage": 0,
+          "maxDamage": -1,
+          "type": "other"
+        }
+      }
+    },
+    "actual_model_input": null
+  },
+  "real_starts": 0,
+  "limitation": "Original CBC1.1+M1.2 execution; no expert execution in this world."
+}

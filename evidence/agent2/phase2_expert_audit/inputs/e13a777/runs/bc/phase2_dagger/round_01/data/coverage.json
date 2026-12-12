@@ -1,0 +1,37 @@
+{
+  "eligible": 27,
+  "executed": 30,
+  "rejections": {
+    "condition": 49,
+    "expert_unsupported": 1303,
+    "no_disagreement": 146
+  },
+  "worlds": {
+    "91032001": {
+      "attempts": 14,
+      "diagnostic": 3,
+      "eligible": 11,
+      "executed_forward": 2,
+      "executed_turn_left": 1,
+      "executed_turn_left_big": 5,
+      "executed_turn_right": 2,
+      "executed_turn_right_big": 4,
+      "queries": 514
+    },
+    "91032002": {
+      "queries": 443
+    },
+    "91032003": {
+      "attempts": 16,
+      "eligible": 16,
+      "executed_turn_left": 2,
+      "executed_turn_left_big": 4,
+      "executed_turn_right": 4,
+      "executed_turn_right_big": 6,
+      "queries": 215
+    },
+    "91032004": {
+      "queries": 356
+    }
+  }
+}

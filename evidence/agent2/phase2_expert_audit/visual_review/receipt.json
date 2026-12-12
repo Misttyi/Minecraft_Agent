@@ -1,0 +1,82 @@
+{
+  "reviewer": "agent2",
+  "method": "native 64x64 POV enlarged with nearest-neighbor; no enhancement",
+  "dagger_indices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26
+  ],
+  "phase0_harvest_pairs": [
+    {
+      "episode": "001_720100",
+      "step": 461
+    },
+    {
+      "episode": "003_720102",
+      "step": 15
+    },
+    {
+      "episode": "005_720104",
+      "step": 2
+    },
+    {
+      "episode": "006_720105",
+      "step": 117
+    },
+    {
+      "episode": "008_720107",
+      "step": 10
+    },
+    {
+      "episode": "009_720108",
+      "step": 16
+    }
+  ],
+  "night_frames": [
+    1428,
+    1429,
+    1430,
+    1431,
+    1432,
+    1433,
+    1434,
+    1435,
+    1436,
+    1478,
+    1479,
+    1480,
+    1481,
+    1482,
+    1483,
+    1484,
+    1485,
+    1486,
+    1487
+  ],
+  "night_observation": "Dark dirt/water confinement; late frames show a pale skeletal figure and bow-like object. Enemy exact position and damage source not certified by pixels.",
+  "no_new_environment": true
+}

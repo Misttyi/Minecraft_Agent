@@ -1,0 +1,69 @@
+[
+  {
+    "capability": "采集接近与重新定位",
+    "conclusion": "必须修复专家",
+    "finding": "现有通用定位依赖隐藏网格且不读POV；可见目标子集未通过完整单帧证据门槛。",
+    "repair": "公开目标定位需要新视觉能力，超过最小修复；阶段1/3停止。",
+    "collect": false,
+    "evidence": [
+      "stage1_probes.json",
+      "dagger27_reuse.json"
+    ]
+  },
+  {
+    "capability": "原木掉落物拾取",
+    "conclusion": "专家无法有效处理",
+    "finding": "原木编码为通用item，nearest_drop仅肉；没有木材拾取原语或真实学生失败纠正证据。",
+    "repair": "仅扩编码不够且引入新隐藏目标依赖；不伪称修复。",
+    "collect": false,
+    "evidence": [
+      "stage1_probes.json",
+      "phase0_census.json"
+    ]
+  },
+  {
+    "capability": "战斗撤退",
+    "conclusion": "证据不足，先做小规模验证",
+    "finding": "隐藏敌位决定动作；历史单宏位移不证明可学习闭环脱离，91031611未执行专家。",
+    "repair": "公开威胁/路线、真实前态复现、预算授权均需先满足；本轮不启动。",
+    "collect": false,
+    "evidence": [
+      "phase0_retreat_rows.json",
+      "night_failure.json",
+      "stage4_validation.json"
+    ]
+  },
+  {
+    "capability": "受限地形导航/脱困调度",
+    "conclusion": "不属于 Agent 2 工作范围",
+    "finding": "Manager调度/退出与侧车记忆同步归Agent3；专家动作的隐藏网格/历史依赖已审计。",
+    "repair": "不修改Manager或sidecar；转交独立调用链复现。",
+    "collect": false,
+    "evidence": [
+      "stage4_validation.json",
+      "stage1_code_audit.md"
+    ]
+  },
+  {
+    "capability": "庇护选址衔接",
+    "conclusion": "复用现有数据即可",
+    "finding": "按任务书本轮不补采；沿用M1.2及既有审核，不给新闭环能力背书。",
+    "repair": "无。选址隐藏几何标签不擅自升级。",
+    "collect": false,
+    "evidence": [
+      "phase0_census.json",
+      "stage3_repair_decision.md"
+    ]
+  },
+  {
+    "capability": "已对准树木的收割",
+    "conclusion": "复用现有数据即可",
+    "finding": "已有真实chop/原木入包及可见前后态；无需新增普通示范。",
+    "repair": "保留原冻结准入和split，teacher_only不直接作为DAgger。",
+    "collect": false,
+    "evidence": [
+      "phase0_reuse.json",
+      "visual_review/phase0_harvest.png"
+    ]
+  }
+]

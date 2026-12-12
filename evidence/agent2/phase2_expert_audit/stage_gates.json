@@ -1,0 +1,30 @@
+{
+  "stages": [
+    {
+      "stage": 1,
+      "status": "code_audit_complete",
+      "commit": "9664b9bd1f481c85ffd54e9457cc69ac2e14e8e9"
+    },
+    {
+      "stage": 2,
+      "status": "history_review_complete_with_explicit_missing_evidence",
+      "commit": "04a6152d72560879453762530079f5ffd3dc429f"
+    },
+    {
+      "stage": 3,
+      "status": "stopped_no_safe_minimal_repair",
+      "commit": "00eda0fc0b6175d66f3bcf4c15a880b609252ae2"
+    },
+    {
+      "stage": 4,
+      "status": "offline_complete_real_capability_gate_not_passed",
+      "commit": "d959fe0dbc474aa9ffb17ff9066a5d3b995b6d09"
+    },
+    {
+      "stage": 5,
+      "status": "stopped_zero_collection_capability_and_budget_gates"
+    }
+  ],
+  "new_real_starts": 0,
+  "note": "Intermediate commits contain stage prose/scripts; final payload force-includes JSON and nested runs snapshots ignored by repository-wide rules. No stage result is a claim of full capability acceptance."
+}

@@ -1,0 +1,903 @@
+{
+  "status": "passed",
+  "real_starts": 0,
+  "cases": [
+    {
+      "id": "hidden_log_side",
+      "kind": "synthetic_same_public_input_dependency",
+      "public_sha256": "d4bbb86028564eafa92b11856b83510bf2aaab5deff92761bb872a2f853aca6f",
+      "left_action": "turn_right_big",
+      "right_action": "turn_left_big",
+      "different": true,
+      "legal": true
+    },
+    {
+      "id": "memory_attempts",
+      "kind": "synthetic_same_public_input_dependency",
+      "public_sha256": "d4bbb86028564eafa92b11856b83510bf2aaab5deff92761bb872a2f853aca6f",
+      "left_action": "forward",
+      "right_action": "turn_right_big",
+      "different": true,
+      "legal": true
+    },
+    {
+      "id": "memory_no_progress",
+      "kind": "synthetic_same_public_input_dependency",
+      "public_sha256": "d4bbb86028564eafa92b11856b83510bf2aaab5deff92761bb872a2f853aca6f",
+      "left_action": "forward",
+      "right_action": "turn_right_big",
+      "different": true,
+      "legal": true
+    },
+    {
+      "id": "memory_blacklist",
+      "kind": "synthetic_same_public_input_dependency",
+      "public_sha256": "d4bbb86028564eafa92b11856b83510bf2aaab5deff92761bb872a2f853aca6f",
+      "left_action": "turn_left_big",
+      "right_action": "forward",
+      "different": true,
+      "legal": true
+    },
+    {
+      "id": "memory_chops",
+      "kind": "synthetic_same_public_input_dependency",
+      "public_sha256": "d4bbb86028564eafa92b11856b83510bf2aaab5deff92761bb872a2f853aca6f",
+      "left_action": "chop",
+      "right_action": "turn_right_big",
+      "different": true,
+      "legal": true
+    },
+    {
+      "id": "hidden_enemy_side",
+      "kind": "synthetic_same_public_input_dependency",
+      "public_sha256": "d4bbb86028564eafa92b11856b83510bf2aaab5deff92761bb872a2f853aca6f",
+      "left_action": "turn_left_big",
+      "right_action": "turn_right_big",
+      "different": true,
+      "legal": true
+    },
+    {
+      "id": "memory_wander_cadence",
+      "kind": "synthetic_same_public_input_dependency",
+      "public_sha256": "d4bbb86028564eafa92b11856b83510bf2aaab5deff92761bb872a2f853aca6f",
+      "left_action": "forward",
+      "right_action": "turn_left_big",
+      "different": true,
+      "legal": true
+    },
+    {
+      "id": "raw_log_drop_identity_loss",
+      "kind": "actual_handler_offline_fixture",
+      "input_type": "log",
+      "encoded_code": 11,
+      "decoded_name": "item",
+      "log_only_nearest_drop": null,
+      "mixed_nearest_drop": 4.0
+    },
+    {
+      "id": "hazard_cooldown",
+      "kind": "synthetic_same_public_input_dependency",
+      "hazard_without_cooldown": true,
+      "hazard_with_cooldown": false
+    }
+  ],
+  "source_anchors": [
+    {
+      "path": "evidence/agent2/phase0_v2_supplement/controller.py",
+      "name": "wrap",
+      "line": 23,
+      "end_line": 24
+    },
+    {
+      "path": "evidence/agent2/phase0_v2_supplement/controller.py",
+      "name": "target_angles",
+      "line": 27,
+      "end_line": 32
+    },
+    {
+      "path": "evidence/agent2/phase0_v2_supplement/controller.py",
+      "name": "block_at",
+      "line": 35,
+      "end_line": 39
+    },
+    {
+      "path": "evidence/agent2/phase0_v2_supplement/controller.py",
+      "name": "sight_cells",
+      "line": 42,
+      "end_line": 59
+    },
+    {
+      "path": "evidence/agent2/phase0_v2_supplement/controller.py",
+      "name": "aimed_block",
+      "line": 62,
+      "end_line": 72
+    },
+    {
+      "path": "evidence/agent2/phase0_v2_supplement/controller.py",
+      "name": "Expert",
+      "line": 75,
+      "end_line": 1413
+    },
+    {
+      "path": "evidence/agent2/phase0_v2_supplement/controller.py",
+      "name": "SupplementTeacher",
+      "line": 1416,
+      "end_line": 1606
+    },
+    {
+      "path": "evidence/agent2/phase0_v2_supplement/controller.py",
+      "name": "__init__",
+      "line": 76,
+      "end_line": 81
+    },
+    {
+      "path": "evidence/agent2/phase0_v2_supplement/controller.py",
+      "name": "reset",
+      "line": 83,
+      "end_line": 130
+    },
+    {
+      "path": "evidence/agent2/phase0_v2_supplement/controller.py",
+      "name": "_turn_towards",
+      "line": 133,
+      "end_line": 139
+    },
+    {
+      "path": "evidence/agent2/phase0_v2_supplement/controller.py",
+      "name": "_pitch_towards",
+      "line": 141,
+      "end_line": 147
+    },
+    {
+      "path": "evidence/agent2/phase0_v2_supplement/controller.py",
+      "name": "_go",
+      "line": 149,
+      "end_line": 163
+    },
+    {
+      "path": "evidence/agent2/phase0_v2_supplement/controller.py",
+      "name": "_hazard_ahead",
+      "line": 165,
+      "end_line": 189
+    },
+    {
+      "path": "evidence/agent2/phase0_v2_supplement/controller.py",
+      "name": "go_home",
+      "line": 191,
+      "end_line": 201
+    },
+    {
+      "path": "evidence/agent2/phase0_v2_supplement/controller.py",
+      "name": "swim_to_shore",
+      "line": 203,
+      "end_line": 242
+    },
+    {
+      "path": "evidence/agent2/phase0_v2_supplement/controller.py",
+      "name": "sprint_jump",
+      "line": 244,
+      "end_line": 249
+    },
+    {
+      "path": "evidence/agent2/phase0_v2_supplement/controller.py",
+      "name": "follow_running_strip",
+      "line": 251,
+      "end_line": 321
+    },
+    {
+      "path": "evidence/agent2/phase0_v2_supplement/controller.py",
+      "name": "run_with_meat",
+      "line": 323,
+      "end_line": 331
+    },
+    {
+      "path": "evidence/agent2/phase0_v2_supplement/controller.py",
+      "name": "in_danger",
+      "line": 333,
+      "end_line": 334
+    },
+    {
+      "path": "evidence/agent2/phase0_v2_supplement/controller.py",
+      "name": "_safe_lower_wood_ground",
+      "line": 336,
+      "end_line": 355
+    },
+    {
+      "path": "evidence/agent2/phase0_v2_supplement/controller.py",
+      "name": "wander",
+      "line": 357,
+      "end_line": 371
+    },
+    {
+      "path": "evidence/agent2/phase0_v2_supplement/controller.py",
+      "name": "_key",
+      "line": 374,
+      "end_line": 375
+    },
+    {
+      "path": "evidence/agent2/phase0_v2_supplement/controller.py",
+      "name": "chop_toward",
+      "line": 377,
+      "end_line": 449
+    },
+    {
+      "path": "evidence/agent2/phase0_v2_supplement/controller.py",
+      "name": "_blocks",
+      "line": 451,
+      "end_line": 468
+    },
+    {
+      "path": "evidence/agent2/phase0_v2_supplement/controller.py",
+      "name": "approach_on_land",
+      "line": 470,
+      "end_line": 517
+    },
+    {
+      "path": "evidence/agent2/phase0_v2_supplement/controller.py",
+      "name": "get_sword",
+      "line": 519,
+      "end_line": 535
+    },
+    {
+      "path": "evidence/agent2/phase0_v2_supplement/controller.py",
+      "name": "explore_land",
+      "line": 537,
+      "end_line": 640
+    },
+    {
+      "path": "evidence/agent2/phase0_v2_supplement/controller.py",
+      "name": "hunt",
+      "line": 642,
+      "end_line": 711
+    },
+    {
+      "path": "evidence/agent2/phase0_v2_supplement/controller.py",
+      "name": "eat",
+      "line": 713,
+      "end_line": 728
+    },
+    {
+      "path": "evidence/agent2/phase0_v2_supplement/controller.py",
+      "name": "craft_chain",
+      "line": 730,
+      "end_line": 752
+    },
+    {
+      "path": "evidence/agent2/phase0_v2_supplement/controller.py",
+      "name": "resupply_at_table",
+      "line": 754,
+      "end_line": 794
+    },
+    {
+      "path": "evidence/agent2/phase0_v2_supplement/controller.py",
+      "name": "shaft_depth",
+      "line": 796,
+      "end_line": 801
+    },
+    {
+      "path": "evidence/agent2/phase0_v2_supplement/controller.py",
+      "name": "_ground",
+      "line": 803,
+      "end_line": 810
+    },
+    {
+      "path": "evidence/agent2/phase0_v2_supplement/controller.py",
+      "name": "chip_from_ledge",
+      "line": 812,
+      "end_line": 843
+    },
+    {
+      "path": "evidence/agent2/phase0_v2_supplement/controller.py",
+      "name": "finish_shaft",
+      "line": 845,
+      "end_line": 914
+    },
+    {
+      "path": "evidence/agent2/phase0_v2_supplement/controller.py",
+      "name": "shelter",
+      "line": 916,
+      "end_line": 1023
+    },
+    {
+      "path": "evidence/agent2/phase0_v2_supplement/controller.py",
+      "name": "homing",
+      "line": 1026,
+      "end_line": 1040
+    },
+    {
+      "path": "evidence/agent2/phase0_v2_supplement/controller.py",
+      "name": "fight",
+      "line": 1042,
+      "end_line": 1063
+    },
+    {
+      "path": "evidence/agent2/phase0_v2_supplement/controller.py",
+      "name": "combat",
+      "line": 1065,
+      "end_line": 1078
+    },
+    {
+      "path": "evidence/agent2/phase0_v2_supplement/controller.py",
+      "name": "cook",
+      "line": 1080,
+      "end_line": 1116
+    },
+    {
+      "path": "evidence/agent2/phase0_v2_supplement/controller.py",
+      "name": "go_to_furnace",
+      "line": 1118,
+      "end_line": 1127
+    },
+    {
+      "path": "evidence/agent2/phase0_v2_supplement/controller.py",
+      "name": "coal_observation",
+      "line": 1129,
+      "end_line": 1143
+    },
+    {
+      "path": "evidence/agent2/phase0_v2_supplement/controller.py",
+      "name": "mine_for_light",
+      "line": 1145,
+      "end_line": 1300
+    },
+    {
+      "path": "evidence/agent2/phase0_v2_supplement/controller.py",
+      "name": "act",
+      "line": 1303,
+      "end_line": 1359
+    },
+    {
+      "path": "evidence/agent2/phase0_v2_supplement/controller.py",
+      "name": "survival_strategy",
+      "line": 1361,
+      "end_line": 1413
+    },
+    {
+      "path": "evidence/agent2/phase0_v2_supplement/controller.py",
+      "name": "cook",
+      "line": 1417,
+      "end_line": 1441
+    },
+    {
+      "path": "evidence/agent2/phase0_v2_supplement/controller.py",
+      "name": "__init__",
+      "line": 1443,
+      "end_line": 1449
+    },
+    {
+      "path": "evidence/agent2/phase0_v2_supplement/controller.py",
+      "name": "in_danger",
+      "line": 1451,
+      "end_line": 1453
+    },
+    {
+      "path": "evidence/agent2/phase0_v2_supplement/controller.py",
+      "name": "reset",
+      "line": 1455,
+      "end_line": 1464
+    },
+    {
+      "path": "evidence/agent2/phase0_v2_supplement/controller.py",
+      "name": "label",
+      "line": 1466,
+      "end_line": 1470
+    },
+    {
+      "path": "evidence/agent2/phase0_v2_supplement/controller.py",
+      "name": "hunt",
+      "line": 1472,
+      "end_line": 1520
+    },
+    {
+      "path": "evidence/agent2/phase0_v2_supplement/controller.py",
+      "name": "act",
+      "line": 1522,
+      "end_line": 1606
+    },
+    {
+      "path": "evidence/agent2/phase0_v2_supplement/controller.py",
+      "name": "clearance",
+      "line": 256,
+      "end_line": 268
+    },
+    {
+      "path": "evidence/agent2/phase0_v2_supplement/controller.py",
+      "name": "walk_to",
+      "line": 853,
+      "end_line": 855
+    },
+    {
+      "path": "evidence/agent2/phase0_v2_supplement/controller.py",
+      "name": "safe_stop",
+      "line": 857,
+      "end_line": 865
+    },
+    {
+      "path": "evidence/agent2/phase0_v2_supplement/controller.py",
+      "name": "mining_cost",
+      "line": 1250,
+      "end_line": 1258
+    },
+    {
+      "path": "mc_rl/privileged.py",
+      "name": "observed_entity_name",
+      "line": 62,
+      "end_line": 66
+    },
+    {
+      "path": "mc_rl/privileged.py",
+      "name": "grid_index",
+      "line": 69,
+      "end_line": 74
+    },
+    {
+      "path": "mc_rl/privileged.py",
+      "name": "encode_block",
+      "line": 77,
+      "end_line": 78
+    },
+    {
+      "path": "mc_rl/privileged.py",
+      "name": "summarize_privileged",
+      "line": 81,
+      "end_line": 101
+    },
+    {
+      "path": "mc_rl/privileged.py",
+      "name": "extract",
+      "line": 104,
+      "end_line": 141
+    },
+    {
+      "path": "mc_rl/privileged.py",
+      "name": "_build_handlers",
+      "line": 147,
+      "end_line": 239
+    },
+    {
+      "path": "mc_rl/privileged.py",
+      "name": "make_privileged_env",
+      "line": 242,
+      "end_line": 262
+    },
+    {
+      "path": "mc_rl/privileged.py",
+      "name": "set_world_seed",
+      "line": 265,
+      "end_line": 277
+    },
+    {
+      "path": "mc_rl/privileged.py",
+      "name": "nearest",
+      "line": 85,
+      "end_line": 91
+    },
+    {
+      "path": "mc_rl/privileged.py",
+      "name": "_CodedObservation",
+      "line": 151,
+      "end_line": 158
+    },
+    {
+      "path": "mc_rl/privileged.py",
+      "name": "GridCodes",
+      "line": 160,
+      "end_line": 180
+    },
+    {
+      "path": "mc_rl/privileged.py",
+      "name": "EntityTable",
+      "line": 182,
+      "end_line": 219
+    },
+    {
+      "path": "mc_rl/privileged.py",
+      "name": "RayObservation",
+      "line": 221,
+      "end_line": 237
+    },
+    {
+      "path": "mc_rl/privileged.py",
+      "name": "PrivilegedSurviveDaySpec",
+      "line": 252,
+      "end_line": 254
+    },
+    {
+      "path": "mc_rl/privileged.py",
+      "name": "to_string",
+      "line": 154,
+      "end_line": 155
+    },
+    {
+      "path": "mc_rl/privileged.py",
+      "name": "from_universal",
+      "line": 157,
+      "end_line": 158
+    },
+    {
+      "path": "mc_rl/privileged.py",
+      "name": "__init__",
+      "line": 163,
+      "end_line": 164
+    },
+    {
+      "path": "mc_rl/privileged.py",
+      "name": "xml_template",
+      "line": 166,
+      "end_line": 173
+    },
+    {
+      "path": "mc_rl/privileged.py",
+      "name": "from_hero",
+      "line": 175,
+      "end_line": 180
+    },
+    {
+      "path": "mc_rl/privileged.py",
+      "name": "__init__",
+      "line": 185,
+      "end_line": 186
+    },
+    {
+      "path": "mc_rl/privileged.py",
+      "name": "xml_template",
+      "line": 188,
+      "end_line": 194
+    },
+    {
+      "path": "mc_rl/privileged.py",
+      "name": "from_hero",
+      "line": 196,
+      "end_line": 219
+    },
+    {
+      "path": "mc_rl/privileged.py",
+      "name": "__init__",
+      "line": 224,
+      "end_line": 225
+    },
+    {
+      "path": "mc_rl/privileged.py",
+      "name": "xml_template",
+      "line": 227,
+      "end_line": 228
+    },
+    {
+      "path": "mc_rl/privileged.py",
+      "name": "from_hero",
+      "line": 230,
+      "end_line": 237
+    },
+    {
+      "path": "mc_rl/privileged.py",
+      "name": "create_observables",
+      "line": 253,
+      "end_line": 254
+    },
+    {
+      "path": "mc_rl/features.py",
+      "name": "_scalar",
+      "line": 36,
+      "end_line": 45
+    },
+    {
+      "path": "mc_rl/features.py",
+      "name": "sky_flag",
+      "line": 48,
+      "end_line": 55
+    },
+    {
+      "path": "mc_rl/features.py",
+      "name": "hand_type",
+      "line": 58,
+      "end_line": 65
+    },
+    {
+      "path": "mc_rl/features.py",
+      "name": "EpisodeMemory",
+      "line": 68,
+      "end_line": 144
+    },
+    {
+      "path": "mc_rl/features.py",
+      "name": "snapshot",
+      "line": 147,
+      "end_line": 200
+    },
+    {
+      "path": "mc_rl/features.py",
+      "name": "_task_counts",
+      "line": 223,
+      "end_line": 226
+    },
+    {
+      "path": "mc_rl/features.py",
+      "name": "core_vector_size",
+      "line": 234,
+      "end_line": 237
+    },
+    {
+      "path": "mc_rl/features.py",
+      "name": "vector_size",
+      "line": 240,
+      "end_line": 247
+    },
+    {
+      "path": "mc_rl/features.py",
+      "name": "task_of_vectors",
+      "line": 250,
+      "end_line": 261
+    },
+    {
+      "path": "mc_rl/features.py",
+      "name": "vectorize",
+      "line": 264,
+      "end_line": 296
+    },
+    {
+      "path": "mc_rl/features.py",
+      "name": "pov_array",
+      "line": 299,
+      "end_line": 309
+    },
+    {
+      "path": "mc_rl/features.py",
+      "name": "__init__",
+      "line": 74,
+      "end_line": 75
+    },
+    {
+      "path": "mc_rl/features.py",
+      "name": "reset",
+      "line": 77,
+      "end_line": 90
+    },
+    {
+      "path": "mc_rl/features.py",
+      "name": "observe",
+      "line": 92,
+      "end_line": 102
+    },
+    {
+      "path": "mc_rl/features.py",
+      "name": "_front_block",
+      "line": 105,
+      "end_line": 108
+    },
+    {
+      "path": "mc_rl/features.py",
+      "name": "place_furnace",
+      "line": 110,
+      "end_line": 111
+    },
+    {
+      "path": "mc_rl/features.py",
+      "name": "_offset",
+      "line": 114,
+      "end_line": 117
+    },
+    {
+      "path": "mc_rl/features.py",
+      "name": "_near",
+      "line": 120,
+      "end_line": 125
+    },
+    {
+      "path": "mc_rl/features.py",
+      "name": "place_table",
+      "line": 127,
+      "end_line": 130
+    },
+    {
+      "path": "mc_rl/features.py",
+      "name": "table_offset",
+      "line": 132,
+      "end_line": 135
+    },
+    {
+      "path": "mc_rl/features.py",
+      "name": "table_near",
+      "line": 137,
+      "end_line": 144
+    },
+    {
+      "path": "evidence/agent2/phase2_expert_audit/inputs/e13a777/mc_rl/phase2_dagger/teacher.py",
+      "name": "TeacherSidecar",
+      "line": 17,
+      "end_line": 66
+    },
+    {
+      "path": "evidence/agent2/phase2_expert_audit/inputs/e13a777/mc_rl/phase2_dagger/teacher.py",
+      "name": "__init__",
+      "line": 18,
+      "end_line": 21
+    },
+    {
+      "path": "evidence/agent2/phase2_expert_audit/inputs/e13a777/mc_rl/phase2_dagger/teacher.py",
+      "name": "reset",
+      "line": 23,
+      "end_line": 29
+    },
+    {
+      "path": "evidence/agent2/phase2_expert_audit/inputs/e13a777/mc_rl/phase2_dagger/teacher.py",
+      "name": "_tracker",
+      "line": 31,
+      "end_line": 36
+    },
+    {
+      "path": "evidence/agent2/phase2_expert_audit/inputs/e13a777/mc_rl/phase2_dagger/teacher.py",
+      "name": "begin_boundary",
+      "line": 38,
+      "end_line": 46
+    },
+    {
+      "path": "evidence/agent2/phase2_expert_audit/inputs/e13a777/mc_rl/phase2_dagger/teacher.py",
+      "name": "settle_previous",
+      "line": 48,
+      "end_line": 59
+    },
+    {
+      "path": "evidence/agent2/phase2_expert_audit/inputs/e13a777/mc_rl/phase2_dagger/teacher.py",
+      "name": "query",
+      "line": 61,
+      "end_line": 66
+    },
+    {
+      "path": "evidence/agent2/phase2_expert_audit/inputs/e13a777/mc_rl/phase2_dagger/collector.py",
+      "name": "_wrap",
+      "line": 42,
+      "end_line": 43
+    },
+    {
+      "path": "evidence/agent2/phase2_expert_audit/inputs/e13a777/mc_rl/phase2_dagger/collector.py",
+      "name": "_target_angles",
+      "line": 46,
+      "end_line": 52
+    },
+    {
+      "path": "evidence/agent2/phase2_expert_audit/inputs/e13a777/mc_rl/phase2_dagger/collector.py",
+      "name": "_nearest_log",
+      "line": 55,
+      "end_line": 65
+    },
+    {
+      "path": "evidence/agent2/phase2_expert_audit/inputs/e13a777/mc_rl/phase2_dagger/collector.py",
+      "name": "DaggerCollector",
+      "line": 68,
+      "end_line": 483
+    },
+    {
+      "path": "evidence/agent2/phase2_expert_audit/inputs/e13a777/mc_rl/phase2_dagger/collector.py",
+      "name": "_priv_summary",
+      "line": 486,
+      "end_line": 491
+    },
+    {
+      "path": "evidence/agent2/phase2_expert_audit/inputs/e13a777/mc_rl/phase2_dagger/collector.py",
+      "name": "_serial",
+      "line": 494,
+      "end_line": 501
+    },
+    {
+      "path": "evidence/agent2/phase2_expert_audit/inputs/e13a777/mc_rl/phase2_dagger/collector.py",
+      "name": "_dump_jsonl_gz",
+      "line": 504,
+      "end_line": 513
+    },
+    {
+      "path": "evidence/agent2/phase2_expert_audit/inputs/e13a777/mc_rl/phase2_dagger/collector.py",
+      "name": "collect_episode",
+      "line": 516,
+      "end_line": 607
+    },
+    {
+      "path": "evidence/agent2/phase2_expert_audit/inputs/e13a777/mc_rl/phase2_dagger/collector.py",
+      "name": "__init__",
+      "line": 71,
+      "end_line": 85
+    },
+    {
+      "path": "evidence/agent2/phase2_expert_audit/inputs/e13a777/mc_rl/phase2_dagger/collector.py",
+      "name": "reset",
+      "line": 88,
+      "end_line": 103
+    },
+    {
+      "path": "evidence/agent2/phase2_expert_audit/inputs/e13a777/mc_rl/phase2_dagger/collector.py",
+      "name": "macros",
+      "line": 106,
+      "end_line": 107
+    },
+    {
+      "path": "evidence/agent2/phase2_expert_audit/inputs/e13a777/mc_rl/phase2_dagger/collector.py",
+      "name": "boundaries",
+      "line": 110,
+      "end_line": 111
+    },
+    {
+      "path": "evidence/agent2/phase2_expert_audit/inputs/e13a777/mc_rl/phase2_dagger/collector.py",
+      "name": "observations",
+      "line": 114,
+      "end_line": 115
+    },
+    {
+      "path": "evidence/agent2/phase2_expert_audit/inputs/e13a777/mc_rl/phase2_dagger/collector.py",
+      "name": "decision_limit",
+      "line": 118,
+      "end_line": 119
+    },
+    {
+      "path": "evidence/agent2/phase2_expert_audit/inputs/e13a777/mc_rl/phase2_dagger/collector.py",
+      "name": "decision_limit",
+      "line": 122,
+      "end_line": 123
+    },
+    {
+      "path": "evidence/agent2/phase2_expert_audit/inputs/e13a777/mc_rl/phase2_dagger/collector.py",
+      "name": "_env",
+      "line": 126,
+      "end_line": 127
+    },
+    {
+      "path": "evidence/agent2/phase2_expert_audit/inputs/e13a777/mc_rl/phase2_dagger/collector.py",
+      "name": "_env",
+      "line": 130,
+      "end_line": 131
+    },
+    {
+      "path": "evidence/agent2/phase2_expert_audit/inputs/e13a777/mc_rl/phase2_dagger/collector.py",
+      "name": "__call__",
+      "line": 134,
+      "end_line": 289
+    },
+    {
+      "path": "evidence/agent2/phase2_expert_audit/inputs/e13a777/mc_rl/phase2_dagger/collector.py",
+      "name": "_intercept",
+      "line": 292,
+      "end_line": 338
+    },
+    {
+      "path": "evidence/agent2/phase2_expert_audit/inputs/e13a777/mc_rl/phase2_dagger/collector.py",
+      "name": "_validate",
+      "line": 340,
+      "end_line": 354
+    },
+    {
+      "path": "evidence/agent2/phase2_expert_audit/inputs/e13a777/mc_rl/phase2_dagger/collector.py",
+      "name": "_validate_gathering",
+      "line": 356,
+      "end_line": 383
+    },
+    {
+      "path": "evidence/agent2/phase2_expert_audit/inputs/e13a777/mc_rl/phase2_dagger/collector.py",
+      "name": "_new_record",
+      "line": 386,
+      "end_line": 414
+    },
+    {
+      "path": "evidence/agent2/phase2_expert_audit/inputs/e13a777/mc_rl/phase2_dagger/collector.py",
+      "name": "_state_projection",
+      "line": 416,
+      "end_line": 421
+    },
+    {
+      "path": "evidence/agent2/phase2_expert_audit/inputs/e13a777/mc_rl/phase2_dagger/collector.py",
+      "name": "_finalize_boundary",
+      "line": 423,
+      "end_line": 445
+    },
+    {
+      "path": "evidence/agent2/phase2_expert_audit/inputs/e13a777/mc_rl/phase2_dagger/collector.py",
+      "name": "_verify",
+      "line": 447,
+      "end_line": 478
+    },
+    {
+      "path": "evidence/agent2/phase2_expert_audit/inputs/e13a777/mc_rl/phase2_dagger/collector.py",
+      "name": "_priv",
+      "line": 480,
+      "end_line": 483
+    }
+  ],
+  "limitation": "Dependency witnesses, not real closed-loop or causal action-effect validation."
+}
