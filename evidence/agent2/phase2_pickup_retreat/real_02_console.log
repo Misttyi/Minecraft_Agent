@@ -1,0 +1,19 @@
+/home/weixi/.local/share/mc-lwy/py38/lib/python3.8/site-packages/sitecustomize.py:12: FutureWarning: In the future `np.bool` will be defined as the corresponding NumPy scalar.
+  if not hasattr(_np, _name):
+/home/weixi/.local/share/mc-lwy/py38/lib/python3.8/site-packages/sitecustomize.py:12: FutureWarning: In the future `np.object` will be defined as the corresponding NumPy scalar.
+  if not hasattr(_np, _name):
+/home/weixi/.local/share/mc-lwy/py38/lib/python3.8/site-packages/sitecustomize.py:12: FutureWarning: In the future `np.str` will be defined as the corresponding NumPy scalar.
+  if not hasattr(_np, _name):
+/home/weixi/.local/share/mc-lwy/py38/lib/python3.8/site-packages/gym/logger.py:30: UserWarning: [33mWARN: Box bound precision lowered by casting to float32[0m
+  warnings.warn(colorize('%s: %s'%('WARN', msg % args), 'yellow'))
+/home/weixi/.local/share/mc-lwy/py38/lib/python3.8/runpy.py:127: RuntimeWarning: 'minerl.utils.process_watcher' found in sys.modules after import of package 'minerl.utils', but prior to execution of 'minerl.utils.process_watcher'; this may result in unpredictable behaviour
+  warn(RuntimeWarning(msg))
+{"seed": 91032003, "mode": "pickup", "status": "closed", "started": 1797056158.7576149, "macros": 21, "ticks": 336, "expert_macros": 2, "candidate_opportunities": 3, "folder": "evidence/agent2/phase2_pickup_retreat/real/02_pickup_91032003", "takeover_tick": 320, "takeover_condition": "goal:gathering", "first_failure": "student_air_chop_with_current_log_drop", "stop": "expert_abstained", "final": {"alive": 1.0, "life": 20.0, "food": 20.0, "saturation": 5.0, "air": 300.0, "xp": 0.0, "sun": 1.0, "sky_light": 0.8623277, "light": 11.0, "sky": 0.0, "x": -252.00458653992416, "y": 78.0, "z": 197.1274816770617, "pitch": 0.0, "yaw": -90.0, "rain": 0.0, "hand": "air", "log": 0.0, "planks": 0.0, "stick": 0.0, "crafting_table": 0.0, "wooden_pickaxe": 0.0, "wooden_sword": 0.0, "dirt": 0.0, "cobblestone": 0.0, "coal": 0.0, "torch": 0.0, "furnace": 0.0, "beef": 0.0, "porkchop": 0.0, "cooked_beef": 0.0, "cooked_porkchop": 0.0, "mutton": 0.0, "chicken": 0.0, "cooked_mutton": 0.0, "cooked_chicken": 0.0, "rabbit": 0.0, "cooked_rabbit": 0.0, "meat": 0.0, "raw_meat": 0.0, "cooked": 0.0, "dy": 0.0, "dist": 3.923631574701467, "ticks": 336.0, "sealed": 0.0, "table_near": 0.0, "table_offset": null, "damage_recent": 0.0, "stuck": 3.0, "furnace_offset": null, "furnace_near": 0.0, "home_rel": -112.40369121163997}, "ended": 1797056231.1503358}
+/home/weixi/.local/share/mc-lwy/py38/lib/python3.8/site-packages/sitecustomize.py:12: FutureWarning: In the future `np.bool` will be defined as the corresponding NumPy scalar.
+  if not hasattr(_np, _name):
+/home/weixi/.local/share/mc-lwy/py38/lib/python3.8/site-packages/sitecustomize.py:12: FutureWarning: In the future `np.object` will be defined as the corresponding NumPy scalar.
+  if not hasattr(_np, _name):
+/home/weixi/.local/share/mc-lwy/py38/lib/python3.8/site-packages/sitecustomize.py:12: FutureWarning: In the future `np.str` will be defined as the corresponding NumPy scalar.
+  if not hasattr(_np, _name):
+/home/weixi/.local/share/mc-lwy/py38/lib/python3.8/site-packages/gym/logger.py:30: UserWarning: [33mWARN: Box bound precision lowered by casting to float32[0m
+  warnings.warn(colorize('%s: %s'%('WARN', msg % args), 'yellow'))

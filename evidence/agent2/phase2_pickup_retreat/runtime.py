@@ -1,7 +1,7 @@
 """Frozen student roll-in; pickup-only or night-only bounded intervention.
 No tree correction, state injection, spawning, teleport, time change or training.
 """
-import argparse,copy,gzip,hashlib,json,math,signal,sys,time,traceback
+import argparse,copy,gzip,hashlib,json,logging,math,signal,sys,time,traceback
 from pathlib import Path
 H=Path(__file__).resolve().parent;ROOT=H.parents[2]
 FROZEN=H.with_name('phase2_expert_repair')
@@ -33,6 +33,9 @@ def run(seed,mode,kind):
     ledger=json.loads(lp.read_text()) if lp.exists() else dict(started=time.time(),starts=0,macros=0,attempts=[])
     caps=reg['limits'];assert ledger['starts']<caps['starts'] and time.time()<ledger['started']+caps['wall_seconds']
     folder=H/('real' if kind=='minerl' else 'mock')/('%02d_%s_%s'%(ledger['starts']+1,mode,seed));folder.mkdir(parents=True,exist_ok=False)
+    runtime_log=logging.FileHandler(str(folder/'runtime_debug.log'),encoding='utf8')
+    runtime_log.setFormatter(logging.Formatter('%(asctime)s %(name)s %(levelname)s %(message)s'))
+    logging.getLogger('minerl').setLevel(logging.DEBUG);logging.getLogger('minerl').addHandler(runtime_log)
     write(folder/'registration.json',reg)
     for name in reg['source_hashes']:
         p=folder/'source_snapshot'/name;p.parent.mkdir(exist_ok=True);p.write_bytes((H/name).read_bytes())
@@ -55,7 +58,10 @@ def run(seed,mode,kind):
         row.update(state_after=after,tick_after=end,log_delta=after['log']-row['state_before']['log'],life_delta=after['life']-row['state_before']['life'])
         row['displacement']=math.hypot(after['x']-row['state_before']['x'],after['z']-row['state_before']['z'])
         append(folder/'completed.jsonl.gz',row)
-        history.append({k:row[k] for k in ('action','log_delta','life_delta','displacement')});del history[:-8]
+        h={k:row[k] for k in ('action','log_delta','life_delta','displacement')}
+        h.update(drop_visible=bool(row['query'].get('roi') and row['query'].get('kind')=='pickup'),
+            unproductive_action=row['action'] in ('noop','sneak','back') or (row['action']=='chop' and not row['priv'].get('ray')))
+        history.append(h);del history[:-8]
     try:
         if kind=='minerl':env=make_privileged_env(seed,action_repeat=1,strip_reward=True,resolution=(64,64))
         else:
@@ -136,6 +142,7 @@ def run(seed,mode,kind):
             try:env.close()
             except Exception as exc:write(folder/'cleanup_error.json',dict(error=repr(exc)))
         fcntl.flock(lock,fcntl.LOCK_UN);lock.close();print(json.dumps(a,default=serial),flush=True)
+        logging.getLogger('minerl').removeHandler(runtime_log);runtime_log.close()
     if fail:raise fail
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('--seed',type=int,required=True);p.add_argument('--mode',choices=['pickup','night'],required=True);p.add_argument('--kind',choices=['minerl','mock'],default='minerl');a=p.parse_args();run(a.seed,a.mode,a.kind)

@@ -1,0 +1,14 @@
+{
+  "seed": 91032003,
+  "mode": "pickup",
+  "status": "error",
+  "started": 1797055924.1631155,
+  "macros": 0,
+  "ticks": 0,
+  "expert_macros": 0,
+  "candidate_opportunities": 0,
+  "folder": "evidence/agent2/phase2_pickup_retreat/real/01_pickup_91032003",
+  "error": "TypeError(\"a bytes-like object is required, not 'NoneType'\")",
+  "traceback": "Traceback (most recent call last):\n  File \"/mnt/c/Users/weixi/.codex/worktrees/agent2-phase2-audit/Minecraft_Agent/evidence/agent2/phase2_pickup_retreat/runtime.py\", line 64, in run\n    raw=env.reset();view=AgentEnvView(env);assert all(float(v)==0 for v in raw.get('inventory',{}).values())\n  File \"/mnt/c/Users/weixi/.codex/worktrees/agent2-phase2-audit/Minecraft_Agent/evidence/agent2/phase2_expert_repair/runtime_snapshot/survive_day/wrappers.py\", line 85, in reset\n    return self.env.reset(**kwargs)\n  File \"/home/weixi/.local/share/mc-lwy/py38/lib/python3.8/site-packages/minerl/env/_singleagent.py\", line 22, in reset\n    multi_obs = super().reset()\n  File \"/home/weixi/.local/share/mc-lwy/py38/lib/python3.8/site-packages/minerl/env/_multiagent.py\", line 455, in reset\n    self._setup_instances()\n  File \"/home/weixi/.local/share/mc-lwy/py38/lib/python3.8/site-packages/minerl/env/_multiagent.py\", line 569, in _setup_instances\n    self._TO_MOVE_quit_current_episode(instance)\n  File \"/home/weixi/.local/share/mc-lwy/py38/lib/python3.8/site-packages/minerl/env/_multiagent.py\", line 758, in _TO_MOVE_quit_current_episode\n    ok, = struct.unpack('!I', reply)\nTypeError: a bytes-like object is required, not 'NoneType'\n",
+  "ended": 1797055963.4312437
+}

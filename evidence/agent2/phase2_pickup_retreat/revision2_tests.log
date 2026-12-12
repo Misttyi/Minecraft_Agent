@@ -1,0 +1,14 @@
+.....F...
+======================================================================
+FAIL: test_real_step_under_three_high_ceiling (evidence.agent2.phase2_pickup_retreat.test_expert.Tests.test_real_step_under_three_high_ceiling)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\weixi\.codex\worktrees\agent2-phase2-audit\Minecraft_Agent\evidence\agent2\phase2_pickup_retreat\test_expert.py", line 44, in test_real_step_under_three_high_ceiling
+    q=json.loads(f.read_text());self.assertEqual(pickup_path(q['state'],q['priv']),'forward_jump')
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None != 'forward_jump'
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.007s
+
+FAILED (failures=1)

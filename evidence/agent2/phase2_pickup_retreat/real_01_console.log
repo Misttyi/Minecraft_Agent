@@ -1,0 +1,42 @@
+/home/weixi/.local/share/mc-lwy/py38/lib/python3.8/site-packages/sitecustomize.py:12: FutureWarning: In the future `np.bool` will be defined as the corresponding NumPy scalar.
+  if not hasattr(_np, _name):
+/home/weixi/.local/share/mc-lwy/py38/lib/python3.8/site-packages/sitecustomize.py:12: FutureWarning: In the future `np.object` will be defined as the corresponding NumPy scalar.
+  if not hasattr(_np, _name):
+/home/weixi/.local/share/mc-lwy/py38/lib/python3.8/site-packages/sitecustomize.py:12: FutureWarning: In the future `np.str` will be defined as the corresponding NumPy scalar.
+  if not hasattr(_np, _name):
+/home/weixi/.local/share/mc-lwy/py38/lib/python3.8/site-packages/gym/logger.py:30: UserWarning: [33mWARN: Box bound precision lowered by casting to float32[0m
+  warnings.warn(colorize('%s: %s'%('WARN', msg % args), 'yellow'))
+/home/weixi/.local/share/mc-lwy/py38/lib/python3.8/runpy.py:127: RuntimeWarning: 'minerl.utils.process_watcher' found in sys.modules after import of package 'minerl.utils', but prior to execution of 'minerl.utils.process_watcher'; this may result in unpredictable behaviour
+  warn(RuntimeWarning(msg))
+/home/weixi/.local/share/mc-lwy/py38/lib/python3.8/site-packages/sitecustomize.py:12: FutureWarning: In the future `np.bool` will be defined as the corresponding NumPy scalar.
+  if not hasattr(_np, _name):
+/home/weixi/.local/share/mc-lwy/py38/lib/python3.8/site-packages/sitecustomize.py:12: FutureWarning: In the future `np.object` will be defined as the corresponding NumPy scalar.
+  if not hasattr(_np, _name):
+/home/weixi/.local/share/mc-lwy/py38/lib/python3.8/site-packages/sitecustomize.py:12: FutureWarning: In the future `np.str` will be defined as the corresponding NumPy scalar.
+  if not hasattr(_np, _name):
+/home/weixi/.local/share/mc-lwy/py38/lib/python3.8/site-packages/gym/logger.py:30: UserWarning: [33mWARN: Box bound precision lowered by casting to float32[0m
+  warnings.warn(colorize('%s: %s'%('WARN', msg % args), 'yellow'))
+Attempted to send kill command to minecraft process and failed with exception a bytes-like object is required, not 'NoneType'
+{"seed": 91032003, "mode": "pickup", "status": "error", "started": 1797055924.1631155, "macros": 0, "ticks": 0, "expert_macros": 0, "candidate_opportunities": 0, "folder": "evidence/agent2/phase2_pickup_retreat/real/01_pickup_91032003", "error": "TypeError(\"a bytes-like object is required, not 'NoneType'\")", "traceback": "Traceback (most recent call last):\n  File \"/mnt/c/Users/weixi/.codex/worktrees/agent2-phase2-audit/Minecraft_Agent/evidence/agent2/phase2_pickup_retreat/runtime.py\", line 64, in run\n    raw=env.reset();view=AgentEnvView(env);assert all(float(v)==0 for v in raw.get('inventory',{}).values())\n  File \"/mnt/c/Users/weixi/.codex/worktrees/agent2-phase2-audit/Minecraft_Agent/evidence/agent2/phase2_expert_repair/runtime_snapshot/survive_day/wrappers.py\", line 85, in reset\n    return self.env.reset(**kwargs)\n  File \"/home/weixi/.local/share/mc-lwy/py38/lib/python3.8/site-packages/minerl/env/_singleagent.py\", line 22, in reset\n    multi_obs = super().reset()\n  File \"/home/weixi/.local/share/mc-lwy/py38/lib/python3.8/site-packages/minerl/env/_multiagent.py\", line 455, in reset\n    self._setup_instances()\n  File \"/home/weixi/.local/share/mc-lwy/py38/lib/python3.8/site-packages/minerl/env/_multiagent.py\", line 569, in _setup_instances\n    self._TO_MOVE_quit_current_episode(instance)\n  File \"/home/weixi/.local/share/mc-lwy/py38/lib/python3.8/site-packages/minerl/env/_multiagent.py\", line 758, in _TO_MOVE_quit_current_episode\n    ok, = struct.unpack('!I', reply)\nTypeError: a bytes-like object is required, not 'NoneType'\n", "ended": 1797055963.4312437}
+Traceback (most recent call last):
+  File "/home/weixi/.local/share/mc-lwy/py38/lib/python3.8/runpy.py", line 194, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/home/weixi/.local/share/mc-lwy/py38/lib/python3.8/runpy.py", line 87, in _run_code
+    exec(code, run_globals)
+  File "/mnt/c/Users/weixi/.codex/worktrees/agent2-phase2-audit/Minecraft_Agent/evidence/agent2/phase2_pickup_retreat/runtime.py", line 141, in <module>
+    p=argparse.ArgumentParser();p.add_argument('--seed',type=int,required=True);p.add_argument('--mode',choices=['pickup','night'],required=True);p.add_argument('--kind',choices=['minerl','mock'],default='minerl');a=p.parse_args();run(a.seed,a.mode,a.kind)
+  File "/mnt/c/Users/weixi/.codex/worktrees/agent2-phase2-audit/Minecraft_Agent/evidence/agent2/phase2_pickup_retreat/runtime.py", line 139, in run
+    if fail:raise fail
+  File "/mnt/c/Users/weixi/.codex/worktrees/agent2-phase2-audit/Minecraft_Agent/evidence/agent2/phase2_pickup_retreat/runtime.py", line 64, in run
+    raw=env.reset();view=AgentEnvView(env);assert all(float(v)==0 for v in raw.get('inventory',{}).values())
+  File "/mnt/c/Users/weixi/.codex/worktrees/agent2-phase2-audit/Minecraft_Agent/evidence/agent2/phase2_expert_repair/runtime_snapshot/survive_day/wrappers.py", line 85, in reset
+    return self.env.reset(**kwargs)
+  File "/home/weixi/.local/share/mc-lwy/py38/lib/python3.8/site-packages/minerl/env/_singleagent.py", line 22, in reset
+    multi_obs = super().reset()
+  File "/home/weixi/.local/share/mc-lwy/py38/lib/python3.8/site-packages/minerl/env/_multiagent.py", line 455, in reset
+    self._setup_instances()
+  File "/home/weixi/.local/share/mc-lwy/py38/lib/python3.8/site-packages/minerl/env/_multiagent.py", line 569, in _setup_instances
+    self._TO_MOVE_quit_current_episode(instance)
+  File "/home/weixi/.local/share/mc-lwy/py38/lib/python3.8/site-packages/minerl/env/_multiagent.py", line 758, in _TO_MOVE_quit_current_episode
+    ok, = struct.unpack('!I', reply)
+TypeError: a bytes-like object is required, not 'NoneType'

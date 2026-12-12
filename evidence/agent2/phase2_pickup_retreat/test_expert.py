@@ -4,7 +4,7 @@ import numpy as np
 from mc_rl.features import snapshot
 from mc_rl.privileged import grid_index
 from mc_rl.macros import action_mask,MACRO_INDEX
-from .expert import pickup,retreat,entity_roi,pickup_failure,retreat_failure
+from .expert import pickup,retreat,entity_roi,pickup_failure,retreat_failure,pickup_path
 class Tests(unittest.TestCase):
     def setUp(self):
         self.s=snapshot({});self.s.update(x=.5,y=64,z=.5,yaw=0,pitch=0)
@@ -39,4 +39,14 @@ class Tests(unittest.TestCase):
     def test_student_failure_contract_excludes_wrong_condition(self):
         p=self.priv(dict(name='log',dx=0,dy=0,dz=2))
         self.assertIsNone(pickup(self.s,p,self.pov,self.mask,'goal:shelter')['action'])
+    def test_real_step_under_three_high_ceiling(self):
+        f=Path(__file__).resolve().parent/'real/02_pickup_91032003/terminal_query.json'
+        q=json.loads(f.read_text());self.assertEqual(pickup_path(q['state'],q['priv']),'forward_jump')
+    def test_two_high_obstruction_still_rejected(self):
+        self.grid[grid_index(0,0,1)]=4;self.grid[grid_index(0,2,1)]=2
+        self.assertIsNone(pickup_path(self.s,dict(grid=self.grid)))
+    def test_harvesting_before_drop_appears_is_not_pickup_failure(self):
+        history=[dict(action='chop',log_delta=0,displacement=0,drop_visible=False,unproductive_action=False)]*2
+        q=dict(action='forward',target=[0,.2,2])
+        self.assertIsNone(pickup_failure('chop',q,self.s,dict(ray=dict(type='log')),history))
 if __name__=='__main__':unittest.main()
