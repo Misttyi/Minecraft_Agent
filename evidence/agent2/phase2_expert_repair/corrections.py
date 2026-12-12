@@ -29,7 +29,11 @@ def visible_candidate(state,priv,point,block=False):
 
 def clear_forward(state,priv):
     raw=(priv or {}).get('grid')
-    if raw is None or state['stuck']>=2:return False
+    # EpisodeMemory counts ALL stationary boundaries, including successful turns
+    # and chops. Actual recorded states 01/7..9 have high stuck but a clear path.
+    # The bounded validation window handles repeated failure; do not treat this
+    # counter alone as evidence that walking is blocked.
+    if raw is None:return False
     if abs(state['y']-round(state['y']))>.05:return False
     grid=np.asarray(raw).reshape(9,21,21);angle=math.radians(state['yaw'])
     for distance in (.4,.8,1.2):

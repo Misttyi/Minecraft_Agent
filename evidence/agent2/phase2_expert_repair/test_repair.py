@@ -33,8 +33,17 @@ class RepairTests(unittest.TestCase):
     def test_chop_requires_ray(self):
         priv=self.log(dz=2);priv['ray']=dict(hit='block',type='log',distance=1.5)
         self.assertEqual(self.query(priv)['action'],'chop')
-    def test_stuck_abstains_without_random_turn(self):
-        self.s['stuck']=3;self.assertIsNone(self.query(self.log())['action'])
+    def test_stationary_turns_do_not_veto_clear_path(self):
+        self.s['stuck']=3;self.assertEqual(self.query(self.log())['action'],'forward')
+    def test_real_clear_path_after_stationary_chop(self):
+        import json
+        from pathlib import Path
+        from .corrections import clear_forward
+        f=Path(__file__).resolve().parent/'real/01_91032003/boundaries.jsonl'
+        rows=[json.loads(l) for l in f.read_text().splitlines()]
+        for row in rows[7:10]:
+            self.assertGreater(row['state_before']['stuck'],2)
+            self.assertTrue(clear_forward(row['state_before'],row['priv']))
     def test_drop_identity_and_meat_compatibility(self):
         before=p.summarize_privileged(dict(logs=[],entities=[dict(name='beef',dx=4,dy=0,dz=0)]))
         old=dict(p.ENTITY_CODES);install()

@@ -1,0 +1,16 @@
+test_behind_rejected (evidence.agent2.phase2_expert_repair.test_repair.RepairTests.test_behind_rejected) ... ok
+test_chop_requires_ray (evidence.agent2.phase2_expert_repair.test_repair.RepairTests.test_chop_requires_ray) ... ok
+test_drop_identity_and_meat_compatibility (evidence.agent2.phase2_expert_repair.test_repair.RepairTests.test_drop_identity_and_meat_compatibility) ... ok
+test_generic_item_never_claimed_log (evidence.agent2.phase2_expert_repair.test_repair.RepairTests.test_generic_item_never_claimed_log) ... ok
+test_grid_missing_abstains (evidence.agent2.phase2_expert_repair.test_repair.RepairTests.test_grid_missing_abstains) ... ok
+test_history_independence (evidence.agent2.phase2_expert_repair.test_repair.RepairTests.test_history_independence) ... ok
+test_mask_respected (evidence.agent2.phase2_expert_repair.test_repair.RepairTests.test_mask_respected) ... ok
+test_obstruction_rejected (evidence.agent2.phase2_expert_repair.test_repair.RepairTests.test_obstruction_rejected) ... ok
+test_real_clear_path_after_stationary_chop (evidence.agent2.phase2_expert_repair.test_repair.RepairTests.test_real_clear_path_after_stationary_chop) ... ok
+test_stationary_turns_do_not_veto_clear_path (evidence.agent2.phase2_expert_repair.test_repair.RepairTests.test_stationary_turns_do_not_veto_clear_path) ... ok
+test_visible_target_approach (evidence.agent2.phase2_expert_repair.test_repair.RepairTests.test_visible_target_approach) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.016s
+
+OK

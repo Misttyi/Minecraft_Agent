@@ -48,6 +48,10 @@ def run(seed,kind='minerl'):
     assert time.time()-ledger['started']<caps['wall_seconds']
     folder=H/('real' if kind=='minerl' else 'mock')/('%02d_%s'%(ledger['starts']+1,seed))
     folder.mkdir(parents=True,exist_ok=False)
+    write(folder/'registration.json',reg)
+    for name in reg['source_hashes']:
+        dest=folder/'source_snapshot'/name;dest.parent.mkdir(exist_ok=True)
+        dest.write_bytes((H/name).read_bytes())
     from scripts.phase1_2_joint_eval import load_joint_agent
     from mc_rl.features import EpisodeMemory,snapshot,vectorize,pov_array
     from mc_rl.macros import MACROS,MACRO_INDEX,expand,action_mask
@@ -117,6 +121,8 @@ def run(seed,kind='minerl'):
                 expert_mode=True;expert_start_log=s['log'];agent.queue.clear()
             chosen=candidate['action'] if expert_mode else student
             if expert_mode and (not chosen or expert_macros>=16):
+                write(folder/'terminal_query.json',dict(tick=tick,state=s,priv=priv,candidate=candidate,condition=condition))
+                np.savez_compressed(folder/'terminal_query.npz',pov=pov,vec=vectorize(s,agent.task_index),mask=effective)
                 attempt['stop']='expert_abstained' if not chosen else 'bounded_expert_window';break
             if chosen is None:chosen=agent.pending
             idx=attempt['macros'];frames.append(pov.copy());frame_ticks.append(tick)
@@ -149,6 +155,8 @@ def run(seed,kind='minerl'):
             if expert_mode and snapshot(raw,mem)['log']>expert_start_log:
                 attempt['stop']='expert_log_gain';break
         mem.ticks=tick;after=snapshot(raw,mem)
+        write(folder/'terminal.json',dict(tick=tick,state=after,priv=extract(raw),
+            raw={k:raw.get(k) for k in ('life_stats','location_stats','inventory','equipped_items')}))
         if previous is not None:
             previous.update(tick_after=tick,state_after=after,log_delta=after['log']-previous['state_before']['log'],
                 interrupted=bool(own_queue if expert_mode else agent.queue));append(folder/'completed.jsonl',previous)
