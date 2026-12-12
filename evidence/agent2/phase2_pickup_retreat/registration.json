@@ -1,0 +1,51 @@
+{
+  "status": "authorized_by_user_continue_with_prior_budget_waiver",
+  "user_instruction": "继续把本轮范围内能做的做完，优先完成学生真实拾取失败前态的纠正补采，以及可见威胁下的夜间撤退验证。",
+  "prior_commit": "b438fbd0077d2a8c7dd83fc338d66dd9c19bb9aa",
+  "prior_spend": {
+    "starts": 5,
+    "macros": 225,
+    "ticks": 3560
+  },
+  "project_remaining_balance_gate": "waived by earlier explicit user instruction",
+  "limits": {
+    "starts": 4,
+    "macros": 10000,
+    "wall_seconds": 4800,
+    "concurrency": 1
+  },
+  "seeds": {
+    "pickup": [
+      91032003
+    ],
+    "night": [
+      91031611
+    ]
+  },
+  "entrypoint": "evidence.agent2.phase2_pickup_retreat.runtime",
+  "student": "CBC1.1+M1.2 unchanged",
+  "pickup": {
+    "max_ticks": 6000,
+    "max_macros": 1000,
+    "first_takeover": "visible typed log and concrete student failure; no prior tree intervention",
+    "success": "inventory log increase after actual correction",
+    "max_expert_macros": 48
+  },
+  "night": {
+    "max_ticks": 23800,
+    "max_macros": 3000,
+    "first_takeover": "night>=13000; current-view hostile plus actual damage or blocked moves",
+    "success": ">=2 block displacement; nearest hostile>=8 blocks and no further life loss for96 ticks",
+    "stop": "4 consecutive expert macros <.15 horizontal displacement, abstention,48 expert macros,death,cap"
+  },
+  "training_gate": "actual model POV/vec/mask/condition, independent pixel review, genuine failure and actual effect; teacher continuations excluded",
+  "isolation": "91031611 is historical evaluation seed: validation-only, never training;91032003 collection seed only.",
+  "no_world_manipulation": true,
+  "training_updates": 0,
+  "source_hashes": {
+    "expert.py": "d9f7977b3ad5256904a77d6e4169c92a9642c2334bb98899cd6072d98e3c35aa",
+    "prepare.py": "6a9ae8b9d8d1ccc9790f3c6b44246f12a1735f9053bafea9ed9b3f16262e62f3",
+    "runtime.py": "2c8378ea31b10538e37979c0d73e5d1bf49fce344584d2bb7675922ea2954ab3",
+    "test_expert.py": "c840bee0ae112350fb27c5efd164976b1c73ac47bc3f8db8d4f277bbb38d4cb9"
+  }
+}
