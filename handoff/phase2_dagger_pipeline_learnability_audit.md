@@ -13,7 +13,7 @@
 
 DAgger1.0 退化不是「样本太少」一个原因，而是采集链路、训练条件与选点规则三处叠加的系统性问题。最直接的三条证据：
 
-1. 71% 的专家查询被结构性浪费。全部 1528 次真实查询里，1086 次（goal:navigation 794 + goal:shelter 168 + recovery/restore_air 14 + 部分 navigation 语义）落在可选技能条件上，而采集器 `_validate()` 只实现了 `goal:gathering` 的验证，其余条件一律返回 `expert_unsupported`。战斗撤退、导航恢复、庇护选址这三类纠错从代码上就不可能被接受。
+1. 约 64% 的专家查询被结构性浪费。全部 1528 次真实查询里，1086 次落在可选技能条件（goal:navigation 904、goal:shelter 168、recovery/restore_air 14）。其中 110 次 goal:navigation 是「教师与学生一致」的 no_disagreement，属于正确判定；其余 794+168+14=976 次因采集器 `_validate()` 只实现了 `goal:gathering` 验证、其余条件一律返回 `expert_unsupported`，导致战斗撤退、导航恢复、庇护选址这三类纠错从代码上就不可能被接受。
 2. 27 条纠错全部是 `goal:gathering` 的「转向/前进」，并且与冻结训练数据里 `goal:gathering` 粗条件下含有的「砍树 chop」共用同一条件 ID 36。微调把这 27 条「转向」信号混进同时含约 250 条 chop 的粗条件桶，直接挤压 chop。真机里候选在 goal:gathering 下 chop 占比 0.209→0.132、forward 0.363→0.176、forward_jump 0.215→0.461，这正是候选落水死亡的行为来源（91032104 有 477 次 recovery/leave_water）。
 3. 选点规则与主目标冲突。唯一提升 approach/pickup 的是 epoch 2（0.097 > 基线 0.073），但它把粗收割从 314/388 打到 296/388、越过保留线被否决；最终选出的 epoch 1 主目标分 0.062 反而低于 CBC1.1 基线 0.073。
 
