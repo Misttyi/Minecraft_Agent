@@ -329,8 +329,6 @@ class SkillAgent(MacroAgent):
                 heading = (math.degrees(math.atan2(-dx, dz)) - state["yaw"] + 180) % 360 - 180
                 action = "turn_right" if heading > 15 else "turn_left" if heading < -15 else "forward_jump"
                 forced = action, "table_anchor_navigation"
-            elif decision.reason == "shelter_site_rule":
-                forced = "forward_jump", "site_wait_limit"
             elif decision.reason == "shelter_retry_cooldown":
                 forced = "sneak", "shelter_retry_cooldown"
             elif memory.recovery_goal is not None and decision.reason == memory.recovery_reason:

@@ -1,0 +1,76 @@
+{
+  "before": {
+    "loop_macros": 571,
+    "first_tick": 13008,
+    "last_tick": 23184,
+    "action": "forward_jump",
+    "reason": "shelter_site_rule"
+  },
+  "after": {
+    "decisions": [
+      {
+        "skill": "shelter",
+        "phase": "site",
+        "reason": "shelter_site"
+      },
+      {
+        "skill": "shelter",
+        "phase": "site",
+        "reason": "shelter_site"
+      },
+      {
+        "skill": "recovery",
+        "phase": "reorient",
+        "reason": "shelter_relocate"
+      },
+      {
+        "skill": "recovery",
+        "phase": "reorient",
+        "reason": "shelter_relocate"
+      },
+      {
+        "skill": "recovery",
+        "phase": "reorient",
+        "reason": "shelter_relocate"
+      },
+      {
+        "skill": "recovery",
+        "phase": "reorient",
+        "reason": "shelter_relocate"
+      },
+      {
+        "skill": "recovery",
+        "phase": "reorient",
+        "reason": "shelter_relocate"
+      },
+      {
+        "skill": "recovery",
+        "phase": "reorient",
+        "reason": "shelter_relocate"
+      },
+      {
+        "skill": "recovery",
+        "phase": "reorient",
+        "reason": "shelter_relocate"
+      },
+      {
+        "skill": "recovery",
+        "phase": "reorient",
+        "reason": "shelter_relocate"
+      },
+      {
+        "skill": "survival",
+        "phase": "hold_night",
+        "reason": "shelter_retry_cooldown"
+      },
+      {
+        "skill": "survival",
+        "phase": "hold_night",
+        "reason": "shelter_retry_cooldown"
+      }
+    ],
+    "bounded_exit": true,
+    "relocation_recovery": true,
+    "reentered_old_loop": false
+  }
+}

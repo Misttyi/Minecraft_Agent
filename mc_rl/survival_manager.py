@@ -99,6 +99,9 @@ class Memory:
     placement_misses: int = 0
     controller_misses: int = 0
     site_waits: int = 0
+    site_anchor: tuple = None
+    site_move_failures: int = 0
+    shelter_relocate_exhausted: bool = False
 
 
 def can(context, macro):
@@ -430,6 +433,10 @@ def shelter_rule(context, state, memory, dusk, day):
                 return step
         if cooling(memory, "shelter"):
             return Decision("survival", "hold_night", "shelter_retry_cooldown")
+        if memory.shelter_relocate_exhausted:
+            # Bounded safe fallback: do not re-enter the same failed site relocation
+            # loop once the limited attempts have been used up.
+            return Decision("survival", "hold_night", "shelter_retry_cooldown")
         if memory.last and memory.last.skill_id == "shelter":
             phase = memory.last.phase_id
             expired = memory.tick - max(memory.phase_tick, memory.progress_tick) >= revised["shelter_idle_ticks"]
@@ -439,10 +446,13 @@ def shelter_rule(context, state, memory, dusk, day):
                 memory.rejected_site = memory.shaft or state.get("pos")
                 memory.shaft = None
                 memory.seal_proxy = False
-                memory.shade_count = memory.site_waits = 0
+                memory.shade_count = memory.site_waits = memory.site_move_failures = 0
+                memory.site_anchor = None
                 memory.retries.pop("seal", None)
-                return start_recovery(memory, "shelter", "shelter_relocate", revised) or Decision(
-                    "survival", "hold_night", "shelter_retry_cooldown")
+                step = start_recovery(memory, "shelter", "shelter_relocate", revised)
+                if step is None:
+                    memory.shelter_relocate_exhausted = True
+                return step or Decision("survival", "hold_night", "shelter_retry_cooldown")
     if cooling(memory, "shelter"):
         return None
     if memory.planned_day != day and dusk:
@@ -463,6 +473,19 @@ def shelter_rule(context, state, memory, dusk, day):
         return Decision("shelter", "site", "shaft_overshot")
     if current_depth is not None and can(context, "dig_down"):
         return Decision("shelter", "dig", "shaft_continue")
+    site_stuck = revised and (
+        memory.site_waits >= revised["site_waits"]
+        or memory.site_move_failures >= CONFIG["retry_limit"]
+    )
+    if site_stuck:
+        if memory.shelter_relocate_exhausted:
+            return Decision("survival", "hold_night", "shelter_retry_cooldown")
+        memory.rejected_site = memory.shaft or memory.site_anchor or state.get("pos")
+        step = start_recovery(memory, "shelter", "shelter_relocate", revised)
+        if step is None:
+            memory.shelter_relocate_exhausted = True
+            return Decision("survival", "hold_night", "shelter_retry_cooldown")
+        return step
     drift = distance(memory.rejected_site, state.get("pos"))
     if (memory.last and memory.last.phase_id == "site" and can(context, "dig_down")
             and not memory.water_alert and state.get("pos") is not None
@@ -471,8 +494,7 @@ def shelter_rule(context, state, memory, dusk, day):
                  or (context.get("phase1_routes") and state.get("air") is not None
                      and state["air"] >= CONFIG["air_exit"] and not memory.low_life))):
         return Decision("shelter", "dig", "shaft_begin")
-    reason = "shelter_site_rule" if revised and memory.site_waits >= revised["site_waits"] else "shelter_site"
-    return Decision("shelter", "site", reason)
+    return Decision("shelter", "site", "shelter_site")
 
 
 def food_rule(context, state, memory, dusk):
@@ -620,12 +642,28 @@ def settle_revised(context, state, memory, moved):
         return
     if last.skill_id == "shelter":
         if last.phase_id == "site":
-            if action in ("noop", "sneak") and outcome["progress"] is not True:
+            pos = state.get("pos")
+            if memory.site_anchor is None:
+                memory.site_anchor = before.get("pos") or pos
+            net = distance(memory.site_anchor, pos)
+            if action in MOVEMENT:
+                # Only an actual horizontal relocation away from the site anchor
+                # counts as progress. Executing a move that wiggles or bounces in
+                # place (no net horizontal displacement) is a failed attempt.
+                if net is not None and net >= CONFIG["shaft_radius"]:
+                    memory.site_move_failures = 0
+                    memory.site_waits = 0
+                    memory.shelter_relocate_exhausted = False
+                    memory.site_anchor = pos
+                else:
+                    memory.site_move_failures += 1
+            elif action in ("noop", "sneak"):
                 memory.site_waits += 1
-            elif outcome["progress"] is True:
-                memory.site_waits = 0
+            # Turning or looking neither advances nor clears the no-progress history.
         else:
             memory.site_waits = 0
+            memory.site_move_failures = 0
+            memory.site_anchor = None
 
     expected = before.get("recipe_opportunity")
     if last.skill_id == "crafting" and expected:
@@ -1011,6 +1049,9 @@ def decide(context, memory):
             memory.seal_proxy = False
             memory.shade_count = 0
             memory.shaft = None
+            memory.site_anchor = None
+            memory.site_move_failures = 0
+            memory.shelter_relocate_exhausted = False
             decision = Decision("survival", "resume_day", "dawn_resumed")
         elif rule == "recovery":
             decision = fallback
