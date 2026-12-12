@@ -9,10 +9,17 @@ deployment, training or evaluation paths.
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-RUN = ROOT / "runs/bc/phase2_dagger"
+RUN = ROOT / "runs/bc/phase2_dagger_1_1"
 
 # ---------------------------------------------------------------- frozen inputs
-START_COMMIT = "c90ae947f3d24f8e6b641338e8f6456f1fa072a2"
+START_COMMIT = "32ad021c0fc83826bdd38905867ea2e8c162d7b3"
+M13_COMMIT = "f9be758c198a48f8e106b38b0befa31a028b22e2"
+AGENT2_COMMIT = "144db42a917aef2a197ea3ae5a48f00aa6ccdd00"
+AGENT2_DIR = ROOT / "evidence/agent2"
+M13_HASHES = {
+    "mc_rl/survival_manager.py": "489107b14b07a50a7a8fd1af10c5ce27e6b91202c9d3f16e8aee4897f9915967",
+    "mc_rl/skill_agent.py": "51ff2d44011029a5b28aafbebd0f6c353845304fdd77723c17d2b752dcc94c05",
+}
 BC_RUN = ROOT / "runs/bc/phase1_1_bc"
 M12_RUN = ROOT / "runs/bc/phase1_2_manager"
 JOINT_RUN = ROOT / "runs/bc/phase1_2_joint_eval"
@@ -35,7 +42,8 @@ TEACHER_SHA256 = "a545816430ecab8b65dcd9aa25b35e76b83d4488d04d0665a8de395c76265d
 PRIMARY_CONDITION = "goal:gathering"
 PRIMARY_CONDITIONS = ("goal:gathering", "gathering/harvest", "gathering/pickup")
 OPTIONAL_CONDITIONS = ("combat/retreat", "goal:navigation", "recovery/restore_air",
-                       "recovery/unstick", "goal:shelter")
+                       "recovery/unstick")
+TRAIN_CONDITIONS = PRIMARY_CONDITIONS + ("goal:navigation", "recovery/restore_air")
 
 # ---------------------------------------------------------------- task budgets
 # Hard technical ceilings from the task book section 5.  Real runs use the
@@ -59,11 +67,9 @@ EVAL_BUDGET = dict(max_worlds=4, max_starts=8, ticks_per_world=23800, max_ticks=
 GLOBAL_TRAINING_BUDGET = dict(decisions=100000, episodes=100)
 
 # ---------------------------------------------------------------- seeds
-# Collection 91032001..91032004 and evaluation 91032101..91032104 are the task
-# book's starting candidates.  They are checked against every frozen exclusion
-# list before the roster is frozen in locks/seed_roster.json.
-COLLECTION_SEED_CANDIDATES = (91032001, 91032002, 91032003, 91032004)
-EVAL_SEED_CANDIDATES = (91032101, 91032102, 91032103, 91032104)
+# Fresh collection and evaluation candidates, checked against the frozen exclusions.
+COLLECTION_SEED_CANDIDATES = (91032201, 91032202, 91032203, 91032204)
+EVAL_SEED_CANDIDATES = (91032301, 91032302, 91032303, 91032304)
 
 
 def collection_targets():

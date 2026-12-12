@@ -278,6 +278,84 @@ def _movement_progress(before, state_after, name):
     return ok, (None if ok else EXECUTED_NO_PROGRESS)
 
 
+def validate_current_proposal(condition, proposal, priv, row):
+    """Validate an Agent 2 first action at the actual frozen policy boundary."""
+    from mc_rl.phase2_dagger.constants import TRAIN_CONDITIONS
+
+    idx = MACRO_INDEX.get(proposal.get("action"))
+    if proposal.get("diagnostic_only"):
+        return False, proposal.get("reason") or CONDITION_OUT_OF_SCOPE
+    if idx is None:
+        return False, proposal.get("reason") or EXPERT_UNSUPPORTED
+    if not row["course_mask"][idx] or not row["effective_mask"][idx]:
+        return False, MASK_ILLEGAL
+    if idx == row["student_action"]:
+        return False, NO_DISAGREEMENT
+    if condition not in TRAIN_CONDITIONS:
+        return False, CONDITION_OUT_OF_SCOPE
+    kind = proposal.get("kind")
+    action = proposal["action"]
+    if kind == "restore_air":
+        return (True, None) if condition == "recovery/restore_air" else (False, CONDITION_MISMATCH)
+    if not proposal.get("pixel_evidence") and not proposal.get("roi"):
+        return False, PUBLIC_EVIDENCE_MISSING
+    if condition == "gathering/harvest" and action != "chop":
+        return False, CONDITION_MISMATCH
+    if (condition == "gathering/pickup") != (kind == "pickup") and condition != "goal:gathering":
+        return False, CONDITION_MISMATCH
+    if action == "chop":
+        # Require the ray to hit the same foreground trunk selected by the expert.
+        if not _ray_on_block(priv, kinds=("log",)):
+            return False, CONDITION_MISMATCH
+        before = row["state_before"]
+        yaw = math.radians(before["yaw"])
+        pitch = math.radians(before["pitch"])
+        reach = priv["ray"]["distance"] + 0.001
+        hit = tuple(math.floor(x) for x in (
+            before["x"] - math.sin(yaw) * math.cos(pitch) * reach,
+            before["y"] + EYE - math.sin(pitch) * reach,
+            before["z"] + math.cos(yaw) * math.cos(pitch) * reach,
+        ))
+        if list(hit) != proposal["pixel_evidence"]["cell"]:
+            return False, CONDITION_MISMATCH
+    return True, None
+
+
+def verify_current_progress(row, after, priv):
+    """Measure the executed first action against its original target."""
+    before = row["state_before"]
+    name = row["executed_action_name"]
+    q = row["query"]["proposal"]
+    if after["life"] < before["life"] or row["tick_after"] <= row["tick_before"]:
+        return False
+    if q["kind"] == "restore_air":
+        return after["air"] > before["air"] + 1
+    if q["kind"] == "pickup" and after["log"] > before["log"]:
+        return True
+    if name == "chop":
+        if after["log"] > before["log"]:
+            return True
+        if not priv or priv.get("grid") is None:
+            return False
+        from evidence.agent2.phase0_v2_supplement.controller import block_at
+        import numpy as np
+
+        grid = np.asarray(priv["grid"]).reshape(9, 21, 21)
+        return block_at(grid, after, q["pixel_evidence"]["cell"]) == 1
+    point = q["target"]
+    moved = tuple(after[k] - before[k] for k in ("x", "y", "z"))
+    now = tuple(v - delta for v, delta in zip(point, moved))
+    yaw, pitch, distance = _target_angles(before, point)
+    yaw_after, pitch_after, distance_after = _target_angles(after, now)
+    if name.startswith("turn_"):
+        if q["kind"] == "pickup":
+            yaw = yaw_after = q["route"]["heading"]
+        return abs(_wrap(yaw_after - after["yaw"])) < abs(_wrap(yaw - before["yaw"])) - 1
+    if name.startswith("look_"):
+        return abs(pitch_after - after["pitch"]) < abs(pitch - before["pitch"]) - 1
+    return distance_after < distance - 0.1
+
+
 # ---------------------------------------------------------------- training partition
 # At training time, the frozen ``goal:gathering`` coarse bucket conflates
 # locate/approach (turn/forward) with harvest (chop).  DAgger locate/approach
@@ -290,20 +368,18 @@ HARVEST_FINES = frozenset({"gathering/harvest"})
 PICKUP_FINES = frozenset({"gathering/pickup"})
 
 
-def training_slice_for(condition, action):
+def training_slice_for(condition, action, correction_kind=None):
     """Return the old-data sub-slice a DAgger row belongs to.
 
     The returned string is only used to partition the *old* frozen data during
     mixing; the condition ID itself stays frozen and CBC1.1-compatible.
     """
     if condition == "goal:gathering":
+        if correction_kind == "pickup":
+            return "goal:gathering/pickup"
         if action == "chop":
             return "goal:gathering/harvest"
         return "goal:gathering/approach"
-    if condition == "gathering/harvest":
-        return "goal:gathering/harvest"
-    if condition == "gathering/pickup":
-        return "goal:gathering/pickup"
     return condition
 
 

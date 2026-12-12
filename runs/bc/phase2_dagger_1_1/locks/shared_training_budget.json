@@ -1,0 +1,10 @@
+{
+  "status": "exhausted",
+  "minimum_used": {"decisions": 88517, "episodes": 103},
+  "available_episodes": 0,
+  "evidence": [
+    {"commit": "758e29a", "path": "handoff/agent4.md", "decisions": 77261, "completed_episodes": 99},
+    {"commit": "039ff9d", "path": "handoff/phase2_dagger.md", "decisions_including_failed_starts": 11256, "completed_episodes": 4, "additional_failed_starts": 2}
+  ],
+  "accounting": "Counts 99 settled episodes plus four later completed training worlds. Excludes the two failed starts from the lower-bound episode count. No Agent 2 exemption is assumed."
+}

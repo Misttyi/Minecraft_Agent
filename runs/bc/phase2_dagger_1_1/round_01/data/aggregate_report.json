@@ -1,0 +1,17 @@
+{
+  "eligible": 1,
+  "eligible_after_dedup": 1,
+  "eligible_before_dedup": 1,
+  "executed": 0,
+  "filter_reasons": {},
+  "harvest_or_pickup": 0,
+  "min_rows": 16,
+  "min_worlds": 2,
+  "new_primary_rows": 0,
+  "passed": false,
+  "rejections": {},
+  "student_only_worlds": [],
+  "worlds": [
+    "91032003"
+  ]
+}

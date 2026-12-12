@@ -1,66 +1,41 @@
-"""Sidecar adapter around the frozen Phase 0 supplement teacher.
+"""Current-frame Agent 2 experts, imported only by the DAgger collector."""
 
-The teacher only ever runs inside the collector process.  It is given its own
-EpisodeMemory and TaskTracker that mirror the *actually executed* trajectory,
-so a shadow query never mutates the student runtime state.
-"""
-
-from __future__ import annotations
-
-from mc_rl.features import EpisodeMemory, snapshot
+from evidence.agent2.phase2_completion import expert
+from evidence.agent2.phase2_expert_followup.corrections import CorrectionExpert
+from evidence.agent2.phase2_expert_followup.typed_privileged import install
 from mc_rl.privileged import extract
-from mc_rl.tasks import get_task
-
-from mc_rl.phase2_dagger.teacher_controller import SupplementTeacher
 
 
 class TeacherSidecar:
-    def __init__(self, seed=0):
-        self.teacher = SupplementTeacher(seed=seed)
-        self.task = get_task("survive_day")
-        self.reset()
+    def __init__(self):
+        install()
+        self.wood = CorrectionExpert()
 
-    def reset(self):
-        self.teacher.reset(self.task)
-        self.mem = EpisodeMemory()
-        self.tracker = None
-        self._prev_state = None
-        self._prev_macro = None
-        self._prev_tick = None
-
-    def _tracker(self):
-        from mc_rl.tasks import TaskTracker
-
-        if self.tracker is None:
-            self.tracker = TaskTracker(self.task)
-        return self.tracker
-
-    def begin_boundary(self, raw, tick, last_macro):
-        """Prepare the teacher for a query at a macro boundary pre-state."""
-        self.mem.ticks = int(tick)
-        self.mem.last_macro = last_macro or "noop"
-        state = snapshot(raw, self.mem)
-        if self.mem.spawn is None:
-            self.mem.observe(state)
-        self._prev_state = state
-        return state, extract(raw)
-
-    def settle_previous(self, raw_after, macro, ticks_delta, priv_after=None):
-        """Feed the actually executed macro result into the teacher tracker."""
-        if macro is None or self._prev_state is None:
-            return
-        state_after = snapshot(raw_after, self.mem)
-        tracker = self._tracker()
-        if tracker.state is None:
-            tracker.start(self._prev_state, self.mem)
-        if priv_after is None:
-            priv_after = extract(raw_after)
-        tracker.update(state_after, macro, max(0, int(ticks_delta)),
-                       privileged=priv_after)
-
-    def query(self, raw, tick, last_macro):
-        """Return (state, priv, action_name, intent_dict)."""
-        state, priv = self.begin_boundary(raw, tick, last_macro)
-        action = self.teacher.act(state, priv, self.mem, self._tracker())
-        intent = dict(self.teacher.intent) if getattr(self.teacher, "intent", None) else None
-        return state, priv, action, intent
+    def query(self, raw, obs, state, condition, mask, student):
+        priv = extract(raw)
+        if not priv or priv.get("grid") is None:
+            return priv, dict(action=None, reason="public_evidence_missing")
+        pov = obs["pov"]
+        if condition == "combat/retreat":
+            proposal = expert.retreat(state, priv, pov, mask)
+            return priv, dict(proposal, method="phase2_completion.expert.retreat",
+                              diagnostic_only=True)
+        if condition in ("goal:gathering", "gathering/pickup"):
+            proposal = expert.pickup(state, priv, pov, mask, condition)
+            if expert.pickup_failure(student, proposal, state, priv, ()):
+                return priv, dict(proposal, method="phase2_completion.expert.pickup")
+            if condition == "gathering/pickup":
+                return priv, dict(proposal, action=None, method="phase2_completion.expert.pickup",
+                                  reason=proposal["reason"] if not proposal["action"]
+                                  else "student_failure_unverified")
+        if condition.startswith("recovery/"):
+            if condition == "recovery/restore_air" and state["air"] < 290:
+                return priv, dict(action="forward_jump", kind="restore_air",
+                                  method="standard_air_recovery", reason="low_air")
+            # A stuck count alone does not justify a specific escape direction.
+            return priv, dict(action=None, reason="public_evidence_missing")
+        proposal = self.wood.query(state, priv, pov, mask,
+                                   "goal:gathering" if condition == "goal:navigation" else condition)
+        if condition == "goal:navigation" and proposal.get("action") == "chop":
+            proposal = dict(proposal, action=None, reason="condition_mismatch")
+        return priv, dict(proposal, method="phase2_expert_followup.CorrectionExpert.query")

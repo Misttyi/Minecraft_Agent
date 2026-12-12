@@ -1,0 +1,34 @@
+[
+  {
+    "accepted": true,
+    "origin": "agent2_natural",
+    "pre_sha256": "1014a65aa3486a1685eacc317ec0a9895515b62a3163624bdcd280ebcdfcf324",
+    "reason": "Reviewed visible trunk and same-target yaw improvement.",
+    "row_id": "agent2_followup_02_91032003_0",
+    "source": "evidence/agent2/phase2_expert_followup/targeted_data/corrections.npz"
+  },
+  {
+    "accepted": false,
+    "origin": "agent2_controlled",
+    "pre_sha256": "7f8e0e78c7b95266f64dd7584a89488bbbec87784dc13889309f096d124f0653",
+    "reason": "First side turn lacks independent single-action pickup validation.",
+    "row_id": "controlled_pickup_archived_08_0",
+    "source": "evidence/agent2/phase2_completion/targeted_data/controlled_pickup_archived_08_0.npz"
+  },
+  {
+    "accepted": false,
+    "origin": "agent2_controlled",
+    "pre_sha256": "2cc5d73b09effddc6c0a5f25a26eebc49c5341b94b69ae23ee039ae926f6ec46",
+    "reason": "First-action escape route is uncertified.",
+    "row_id": "controlled_night_04_10",
+    "source": "evidence/agent2/phase2_completion/targeted_data/controlled_night_04_10.npz"
+  },
+  {
+    "accepted": false,
+    "origin": "agent2_controlled",
+    "pre_sha256": "7ec26ae500bc54ddb6b8d326f2f02178b1123bf97c7f447c69d217ec9494766e",
+    "reason": "First-action escape route is uncertified.",
+    "row_id": "controlled_night_final_12_62",
+    "source": "evidence/agent2/phase2_completion/targeted_data/controlled_night_final_12_62.npz"
+  }
+]

@@ -1,4 +1,4 @@
-"""Paired real-game evaluation: CBC1.1 + M1.2 versus DAgger candidate + M1.2."""
+"""Paired real-game evaluation: CBC1.1 + M1.3 versus DAgger candidate + M1.3."""
 
 from __future__ import annotations
 
@@ -18,13 +18,16 @@ from mc_rl.phase0_v2_data import file_sha
 from mc_rl.skill_agent import Dispatch
 from mc_rl.skill_bc import ConditionalBC, read_json
 from mc_rl.phase2_dagger.aggregate import write_json
-from mc_rl.phase2_dagger.constants import EVAL_BUDGET, PRIMARY_CONDITION
+from mc_rl.phase2_dagger.constants import EVAL_BUDGET, M13_HASHES, PRIMARY_CONDITIONS, ROOT, WEIGHTS
 
 
 def load_arm(weights_path):
     from scripts.phase1_2_manager import material
 
+    if any(file_sha(ROOT / p) != digest for p, digest in M13_HASHES.items()):
+        raise ValueError("current Manager does not match the pinned M1.3")
     dispatch, routes = material()
+    torch.set_num_threads(2)
     checkpoint = torch.load(weights_path, map_location="cpu", weights_only=True)
     ids = {name: cid for cid, name in checkpoint["conditions"].items()}
     if ids != {name: info["id"] for name, info in dispatch.conditions.items()}:
@@ -35,6 +38,8 @@ def load_arm(weights_path):
 
     @torch.inference_mode()
     def policy(obs, condition):
+        agent.model_input = dict(condition=condition, vec=obs["vec"].copy(),
+                                 effective_mask=obs["mask"].copy())
         batch = to_tensors({key: value[None] for key, value in obs.items()}, "cpu")
         return model(batch, torch.tensor([ids[condition]], dtype=torch.long))[0].numpy()
 
@@ -46,9 +51,7 @@ def load_arm(weights_path):
 
 
 def load_baseline():
-    from scripts.phase1_2_joint_eval import load_joint_agent
-
-    return load_joint_agent()
+    return load_arm(WEIGHTS)
 
 
 def _read_macros(path):
@@ -61,7 +64,7 @@ def _read_macros(path):
 
 def opportunity(macros):
     for row in macros:
-        if row.get("actual_condition") == PRIMARY_CONDITION \
+        if row.get("actual_condition") in PRIMARY_CONDITIONS \
                 and row.get("action_source") == "bc" and row.get("action"):
             return row["tick_before"]
     return None
@@ -91,14 +94,18 @@ def run_arm(output, seed, agent, kind, tick_cap, macro_cap, lock, deadline):
 def run_paired(run_dir, round_dir):
     from survive_day.survive_specs import require_java8
 
+    from scripts.phase2_dagger import require_shared_budget
+
+    require_shared_budget(run_dir)
     require_java8()
     roster = read_json(run_dir / "locks/seed_roster.json")
     seeds = roster["evaluation"]
     output = round_dir / "eval/minerl"
     output.mkdir(parents=True, exist_ok=True)
-    baseline_weights = Path("runs/bc/phase1_1_bc/conditional/bc.pt")
     candidate_weights = round_dir / "conditional/bc.pt"
-    lock = file_sha(Path("runs/bc/phase1_2_manager/lock.json"))
+    if read_json(round_dir / "conditional/offline_metrics.json")["selection"] != "qualified":
+        raise ValueError("paired evaluation requires a qualified offline candidate")
+    lock = file_sha(run_dir / "locks/inputs.json")
     spec = EVAL_BUDGET
     spent_ticks = spent_macros = spent_starts = 0
     # Account already-completed arms when resuming an interrupted evaluation.
@@ -128,7 +135,7 @@ def run_paired(run_dir, round_dir):
                 continue
             tick_cap = min(spec["ticks_per_world"], spec["max_ticks"] - spent_ticks)
             macro_cap = min(spec["max_macros_per_world"], spec["max_macros"] - spent_macros)
-            if tick_cap <= 0 or macro_cap <= 0:
+            if tick_cap <= 0 or macro_cap <= 0 or spent_starts >= spec["max_starts"]:
                 break
             agent = load_baseline() if arm == "baseline" else load_arm(candidate_weights)
             result = run_arm(arm_output, seed, agent, "minerl", tick_cap, macro_cap,
@@ -161,15 +168,26 @@ def _compare_pair(seed, results, output):
             opportunity_tick=opportunity(macros),
             bc_macros=result.get("bc_macros"),
             illegal_macros=result.get("illegal_macros"),
-            error=result.get("error"),
+            error=result.get("error"), budget_limit=result.get("budget_limit"),
+            wood=first_wood(macros) is not None,
+            complete_craft_chain=result.get("complete_craft_chain", False),
+            sealed="shaft_sealed" in result.get("environmental_evidence", ()),
+            completed_day=result.get("completed_day", False),
+            recovery_events=result.get("recovery_evidence", []),
+            relocate_macros=sum(row["requested"]["reason"] == "shelter_relocate" or
+                                row["requested"].get("recovery_reason") == "shelter_relocate"
+                                for row in macros),
+            action_counts=dict(Counter(row["action"] for row in macros if
+                                      row.get("actual_condition") in PRIMARY_CONDITIONS)),
         )
     b = pair["arms"]["baseline"]
     c = pair["arms"]["candidate"]
     outcome = "infra_truncated"
-    if b["opportunity_tick"] is None and c["opportunity_tick"] is None:
-        outcome = "no_opportunity"
-    elif b["error"] or c["error"]:
+    if any(a["error"] or a["budget_limit"] or
+           (not a["completed_day"] and a["life"] != 0) for a in (b, c)):
         outcome = "infra_truncated"
+    elif b["opportunity_tick"] is None and c["opportunity_tick"] is None:
+        outcome = "no_opportunity"
     else:
         b_success = _opportunity_success(b)
         c_success = _opportunity_success(c)
@@ -200,16 +218,18 @@ def _opportunity_success(arm):
 
 
 def _summarize(pairs):
-    complete = [p for p in pairs
-                if p["arms"]["baseline"]["opportunity_tick"] is not None
-                or p["arms"]["candidate"]["opportunity_tick"] is not None]
+    complete = [p for p in pairs if p["outcome"] not in ("infra_truncated", "no_opportunity")]
+    retained = all(
+        sum(bool(p["arms"]["candidate"][key]) for p in complete)
+        >= sum(bool(p["arms"]["baseline"][key]) for p in complete)
+        for key in ("wood", "complete_craft_chain", "sealed", "completed_day", "recovery_events"))
     wins = Counter(p["outcome"] for p in pairs)
     candidate_wins = wins["candidate"]
     baseline_wins = wins["baseline"]
     promote = (len(complete) >= EVAL_BUDGET["min_complete_pairs"]
-               and candidate_wins >= 2 and candidate_wins > baseline_wins)
+               and candidate_wins >= 2 and candidate_wins > baseline_wins and retained)
     decision = "promote" if promote else "keep_cbc1_1"
     return dict(decision=decision, pairs=len(pairs), complete_pairs=len(complete),
                 outcomes=dict(wins),
                 candidate_wins=candidate_wins, baseline_wins=baseline_wins,
-                promote=promote)
+                promote=promote, retained=retained)

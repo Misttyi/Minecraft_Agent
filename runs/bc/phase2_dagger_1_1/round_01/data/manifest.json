@@ -1,0 +1,32 @@
+{
+  "condition": "goal:gathering",
+  "condition_ids": {
+    "goal:gathering": 36
+  },
+  "count": 1,
+  "rows": [
+    {
+      "actual_condition": "goal:gathering",
+      "correction_kind": "log_block",
+      "executed_action": "turn_right",
+      "first_pass_eligibility": "eligible",
+      "origin": "agent2_natural",
+      "phase": null,
+      "pov_review": {
+        "accepted": true,
+        "reason": "Agent 2 inspected original 64x64 POV and calibrated ROI: brown trunk right of centre is visible under canopy; after right turn it centres and ray hits log. Original unmodified arrays retained."
+      },
+      "reclassified_at": null,
+      "reclassified_from": null,
+      "reclassify_reason": null,
+      "rollin": "agent2_natural",
+      "row_id": "agent2_followup_02_91032003_0",
+      "skill": null,
+      "source_path": "evidence/agent2/phase2_expert_followup/targeted_data/corrections.npz",
+      "source_row": null,
+      "tick_after": 8,
+      "tick_before": 0,
+      "world_id": "91032003"
+    }
+  ]
+}

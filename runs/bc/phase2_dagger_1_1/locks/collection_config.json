@@ -1,0 +1,32 @@
+{
+  "collection": {
+    "first_batch_worlds": 2,
+    "intervention_gap_bc_boundaries": 8,
+    "max_expert_macros": 64,
+    "max_expert_macros_per_world": 16,
+    "max_macros": 12000,
+    "max_macros_per_world": 3000,
+    "max_starts": 4,
+    "max_ticks": 95200,
+    "max_worlds": 4,
+    "ticks_per_world": 23800,
+    "wall_seconds": 4800
+  },
+  "evaluation": {
+    "max_macros": 24000,
+    "max_macros_per_world": 3000,
+    "max_starts": 8,
+    "max_ticks": 190400,
+    "max_worlds": 4,
+    "min_complete_pairs": 3,
+    "ticks_per_world": 23800,
+    "wall_seconds": 7200
+  },
+  "manager": "f9be758c198a48f8e106b38b0befa31a028b22e2",
+  "primary_conditions": [
+    "goal:gathering",
+    "gathering/harvest",
+    "gathering/pickup"
+  ],
+  "teacher": "144db42a917aef2a197ea3ae5a48f00aa6ccdd00"
+}

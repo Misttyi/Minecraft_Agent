@@ -42,7 +42,11 @@ class BuildEpochPreservesHarvestTest(unittest.TestCase):
             == "goal:gathering/harvest")
         approach_dagger = sum(1 for kind, _, _ in combined if kind == "dagger")
 
-        self.assertEqual(approach_dagger, n_dagger)
+        self.assertEqual(report["unique_dagger"], n_dagger)
+        self.assertEqual(report["dagger_sampled"], approach_dagger)
+        self.assertGreater(approach_dagger, n_dagger)
+        self.assertEqual(report["max_repeats"], 2)
+        self.assertLessEqual(max(report["dagger_worlds"].values()), (approach_dagger + 1) // 2)
         self.assertGreater(harvest_in_combined, 0)
         # the harvest slice is exactly the frozen draw's harvest share; at the
         # very least it is not reduced below a sane floor for a 4096 epoch.

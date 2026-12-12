@@ -1,6 +1,6 @@
 """Targeted DAgger collector: one student/teacher query on the same pre-state.
 
-DaggerCollector wraps the frozen CBC1.1 + M1.2 recording runtime and overrides
+DaggerCollector wraps the frozen CBC1.1 + M1.3 recording runtime and overrides
 only __call__ so the correction hook runs after the frozen route has chosen its
 macro but *before* the macro is expanded into the action queue.  The student
 input (single-frame POV + 67-d vector + course mask) is never augmented with
@@ -29,11 +29,10 @@ from mc_rl.phase2_dagger.constants import (
     PRIMARY_CONDITIONS,
 )
 from mc_rl.phase2_dagger.conditions import (
-    CONDITION_OUT_OF_SCOPE,
+    validate_current_proposal,
+    verify_current_progress,
     EXECUTED_NO_PROGRESS,
-    nearest_log,
     validate_expert,
-    verify_progress,
 )
 from mc_rl.phase2_dagger.teacher import TeacherSidecar
 
@@ -41,12 +40,12 @@ STANDARD_FIELDS = ("life_stats", "location_stats", "inventory", "equipped_items"
 
 
 class DaggerCollector:
-    """Collector runtime built directly on the frozen CBC1.1 + M1.2 SkillAgent."""
+    """Collector runtime built directly on the frozen CBC1.1 + M1.3 SkillAgent."""
 
-    def __init__(self, agent, *, teacher_seed=0, max_expert_per_world=None,
+    def __init__(self, agent, *, max_expert_per_world=None,
                  max_expert_total=None, target_conditions=None, config_sha="00000000"):
         self.agent = agent
-        self.teacher = TeacherSidecar(seed=teacher_seed)
+        self.teacher = TeacherSidecar()
         self.max_expert_per_world = (max_expert_per_world
                                      or COLLECTION_BUDGET["max_expert_macros_per_world"])
         self.max_expert_total = (max_expert_total
@@ -62,12 +61,9 @@ class DaggerCollector:
     # ------------------------------------------------------------------ state
     def reset(self):
         self.agent.reset()
-        self.teacher.reset()
         self.records = []
         self.interventions = []
         self._pending = None
-        self._t_prev_macro = None
-        self._t_prev_tick = 0
         self._cooldown = 0
         self._expert_episode = 0
         self._expert_total = 0
@@ -280,16 +276,15 @@ class DaggerCollector:
                 or self._expert_total >= self.max_expert_total):
             return action, source
         tick = int(log["tick"])
-        last_macro = self.agent.pending or "noop"
-        tstate, priv, expert_name, intent = self.teacher.query(
-            observation, tick, last_macro)
         student_idx = MACRO_INDEX.get(action)
         row = self._new_record(observation, log, student_idx, tick)
-        row["query"] = dict(method="SupplementTeacher.act", expert_action_name=expert_name,
-                            intent=intent)
+        priv, proposal = self.teacher.query(observation, obs, state, condition,
+                                            row["effective_mask"], action)
+        expert_name = proposal.get("action")
+        row["query"] = dict(method=proposal.get("method"), expert_action_name=expert_name,
+                            proposal=proposal)
         row["priv_before"] = _priv_summary(priv)
-        ok, reason = self._validate(condition, priv, state, expert_name, intent,
-                                    student_idx, row)
+        ok, reason = validate_current_proposal(condition, proposal, priv, row)
         if not ok:
             self._rejected[reason] += 1
             row["eligibility"] = "diagnostic"
@@ -298,11 +293,9 @@ class DaggerCollector:
             return action, source
         expert_idx = MACRO_INDEX[expert_name]
         row.update(expert_action=expert_idx, executed_action=expert_idx,
-                   executed_source="expert", label_basis=(intent or {}).get("basis"),
-                   eligibility="pending", rejection_reason=None)
-        nearest_before = nearest_log(state, priv)
-        row["nearest_log_before"] = (list(nearest_before)
-                                     if nearest_before is not None else None)
+                   executed_source="expert", label_basis=proposal.get("reason"),
+                   eligibility="pending", rejection_reason=None,
+                   correction_kind=proposal.get("kind"))
         row["executed_action_name"] = expert_name
         self._expert_episode += 1
         self._expert_total += 1
@@ -344,6 +337,7 @@ class DaggerCollector:
             actual_condition=condition, student_action=student_idx,
             expert_action=None, executed_action=None, bc_called=bool(log.get("bc_called")),
             action_source=log.get("source"), executed_source=None,
+            origin="student_rollin",
             rollin=("mixed" if self._has_intervened else "student_only"),
             last_intervention_id=self._last_intervention_id, label_basis=None,
             eligibility="diagnostic", rejection_reason=None,
@@ -359,11 +353,6 @@ class DaggerCollector:
         return {k: (None if k not in state else float(state[k])) for k in keys}
 
     def _finalize_boundary(self, observation, state, terminal):
-        prev_macro = self._t_prev_macro
-        if prev_macro is not None:
-            self.teacher.mem.ticks = int(self.agent.mem.ticks)
-            self.teacher.settle_previous(observation, prev_macro,
-                                         int(self.agent.mem.ticks) - self._t_prev_tick)
         if self._pending is not None:
             row = self._pending
             self._pending = None
@@ -372,17 +361,15 @@ class DaggerCollector:
             row["terminated"] = bool(terminal)
             priv = self._priv(observation)
             row["priv_after"] = _priv_summary(priv)
-            success, failure = verify_progress(row["actual_condition"], row,
-                                               state, priv)
+            success = verify_current_progress(row, state, priv)
+            failure = None if success else EXECUTED_NO_PROGRESS
             row["success"] = success
             row["failure_reason"] = failure
-            row["first_pass_eligibility"] = "eligible" if success else "diagnostic"
-            row["eligibility"] = "eligible" if success else "diagnostic"
+            status = "pending_pov_review" if success else "diagnostic"
+            row["first_pass_eligibility"] = row["eligibility"] = status
             if not success:
                 self._rejected[failure or EXECUTED_NO_PROGRESS] += 1
             self.interventions.append(row)
-        self._t_prev_macro = self.agent.pending
-        self._t_prev_tick = int(self.agent.mem.ticks)
 
     def _priv(self, observation):
         from mc_rl.privileged import extract
@@ -435,7 +422,7 @@ def collect_episode(output, seed, tick_cap, macro_cap, collector, env_kind="mine
     from survive_day.eval import AgentEnvView
 
     collector.seed = seed
-    collector.episode_id = seed
+    collector.episode_id = launch_id if launch_id is not None else seed
     collector.config_sha = config_sha
     collector.reset()
     base = output / ("seed_%s" % seed)
@@ -478,7 +465,7 @@ def collect_episode(output, seed, tick_cap, macro_cap, collector, env_kind="mine
             if tick_after != tick + 1:
                 raise ValueError("repeat=1 must advance exactly one game tick")
             tick = tick_after
-        if (not done and collector.agent.boundaries
+        if (collector.agent.boundaries
                 and tick > collector.agent.boundaries[-1]["tick"]):
             collector(raw, view, tick=tick, terminal=True)
             frames.append(raw["pov"].copy())
@@ -487,8 +474,8 @@ def collect_episode(output, seed, tick_cap, macro_cap, collector, env_kind="mine
                        macros=len(collector.agent.macros),
                        wall_seconds=monotonic() - start)
     except Exception as exc:  # noqa: BLE001
-        receipt.update(status="failed", error=repr(exc),
-                       wall_seconds=monotonic() - start)
+        receipt.update(status="failed", error=repr(exc), ticks=tick,
+                       macros=len(collector.agent.macros), wall_seconds=monotonic() - start)
     finally:
         if env is not None:
             try:

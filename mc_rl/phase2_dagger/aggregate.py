@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import gzip
+import hashlib
 import json
 from collections import Counter, defaultdict
 from datetime import datetime, timezone
@@ -10,9 +11,9 @@ from pathlib import Path
 
 import numpy as np
 
-from mc_rl.macros import MACROS
+from mc_rl.macros import MACROS, MACRO_INDEX
 from mc_rl.phase2_dagger.conditions import EXECUTED_NO_PROGRESS, verify_progress
-from mc_rl.phase2_dagger.constants import PRIMARY_CONDITION, PRIMARY_CONDITIONS
+from mc_rl.phase2_dagger.constants import AGENT2_DIR, PRIMARY_CONDITION, ROOT, TRAIN_CONDITIONS
 
 
 def write_json(path, value):
@@ -68,7 +69,7 @@ def reclassify_unverified(records, now=None):
     """
     now = now or datetime.now(timezone.utc).isoformat()
     for row in records:
-        if row.get("executed_source") != "expert":
+        if row.get("executed_source") != "expert" or row.get("origin") == "student_rollin":
             continue
         if row.get("failure_reason") not in (EXECUTED_NO_PROGRESS, "outcome_unverified"):
             continue
@@ -132,8 +133,8 @@ def eligible_records(records):
         if row.get("executed_source") != "expert":
             reasons["not_expert_executed"] += 1
             continue
-        if row.get("actual_condition") not in PRIMARY_CONDITIONS:
-            reasons["not_primary_condition"] += 1
+        if row.get("actual_condition") not in TRAIN_CONDITIONS:
+            reasons["condition_out_of_scope"] += 1
             continue
         if not row.get("success"):
             reasons[EXECUTED_NO_PROGRESS] += 1
@@ -148,11 +149,75 @@ def eligible_records(records):
         if not np.isfinite(row["vec"]).all():
             reasons["nonfinite_vec"] += 1
             continue
-        if row["executed_action"] is None or not row["effective_mask"][row["executed_action"]]:
+        label = row.get("executed_action")
+        if (label is None or not 0 <= label < len(MACROS) or label == row.get("student_action")
+                or not row["course_mask"][label] or not row["effective_mask"][label]):
             reasons["illegal_label"] += 1
             continue
         out.append(row)
     return out, reasons
+
+
+def apply_pov_review(records, review):
+    """Admit individually reviewed original inputs and the exact executed label."""
+    for row in records:
+        if row.get("eligibility") != "pending_pov_review":
+            continue
+        check = review.get(row["row_id"], {})
+        if check.get("accepted") is not True or not check.get("reason", "").strip():
+            continue
+        pre = hashlib.sha256(row["pov"].tobytes() + row["vec"].tobytes()).hexdigest()
+        if (check.get("pre_sha256") == pre == row["pre_sha256"]
+                and check.get("action") == row["executed_action_name"]):
+            row.update(eligibility="eligible", pov_review=check)
+
+
+def review_agent2_rows(condition_ids):
+    """Validate the four published archives and admit the reviewed natural row only."""
+    followup = AGENT2_DIR / "phase2_expert_followup/targeted_data"
+    controlled = AGENT2_DIR / "phase2_completion/targeted_data"
+    natural = json.loads((followup / "manifest.json").read_text(encoding="utf-8"))
+    fixtures = json.loads((controlled / "manifest.json").read_text(encoding="utf-8"))
+    jobs = [(natural["eligible_rows"][0], followup / natural["dataset_file"],
+             natural["dataset_sha256"], "agent2_natural",
+             "Reviewed visible trunk and same-target yaw improvement.")]
+    for item in fixtures["rows"]:
+        reason = ("First side turn lacks independent single-action pickup validation."
+                  if item["capability"] == "pickup" else "First-action escape route is uncertified.")
+        jobs.append((item, controlled / item["dataset"], item["dataset_sha256"],
+                     "agent2_controlled", reason))
+    reports, admitted = [], []
+    for item, path, expected_sha, origin, reason in jobs:
+        if hashlib.sha256(path.read_bytes()).hexdigest() != expected_sha:
+            raise ValueError("Agent 2 dataset hash mismatch: " + str(path))
+        with np.load(path, allow_pickle=False) as arrays:
+            pov, vec, mask = (arrays[key][0] for key in ("pov", "vec", "mask"))
+            label, cid, student = (int(arrays[key][0]) for key in ("action", "condition_id",
+                                                                 "student_action"))
+        source = path.relative_to(ROOT).as_posix()
+        pre = hashlib.sha256(pov.tobytes() + vec.tobytes()).hexdigest()
+        if (pov.shape != (64, 64, 3) or pov.dtype != np.uint8
+                or vec.shape != (67,) or vec.dtype != np.float32 or not np.isfinite(vec).all()
+                or mask.shape != (33,) or mask.dtype != bool or pre != item["pre_sha256"]
+                or cid != item["condition_id"] or cid != condition_ids[item["condition"]]
+                or label != MACRO_INDEX[item["action"]]
+                or student != MACRO_INDEX[item["original_student_action"]]
+                or student == label or not mask[label]):
+            raise ValueError("Agent 2 student boundary mismatch: " + item["id"])
+        accept = origin == "agent2_natural"
+        reports.append(dict(row_id=item["id"], origin=origin, accepted=accept,
+                            reason=reason, source=source, pre_sha256=pre))
+        if accept:
+            progress = item["progress"]
+            admitted.append(dict(row_id=item["id"], origin=origin, rollin="agent2_natural",
+                                 seed=item["seed"], world_id=str(item["seed"]),
+                                 tick_before=item["tick"], tick_after=item["tick"] + progress["macro_ticks"],
+                                 actual_condition=item["condition"], correction_kind="log_block",
+                                 student_action=student, executed_action=label, executed_source="expert",
+                                 source_file=source, pre_sha256=pre, eligibility="eligible", success=True,
+                                 pov=pov, vec=vec, course_mask=mask, effective_mask=mask,
+                                 pov_review=dict(reason=item["visual_review"], accepted=True)))
+    return admitted, reports
 
 
 def deduplicate(rows):
@@ -203,6 +268,8 @@ def build_aggregate(rows, condition_ids, output_dir):
     for row in rows:
         manifest.append(dict(
             source_path=row.get("source_file"),
+            origin=row.get("origin"), correction_kind=row.get("correction_kind"),
+            pov_review=row.get("pov_review"),
             source_row=row.get("step"),
             row_id=row["row_id"],
             world_id=row["world_id"],

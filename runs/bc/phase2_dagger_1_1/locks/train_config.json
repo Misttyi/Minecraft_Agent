@@ -1,0 +1,17 @@
+{
+  "batch_size": 128,
+  "dagger_per_row_cap": 2,
+  "dagger_per_world_share": 0.5,
+  "dagger_share": 0.2,
+  "lr": 3e-05,
+  "max_epochs": 3,
+  "max_updates": 96,
+  "min_primary_rows": 16,
+  "min_worlds": 2,
+  "optimizer": "Adam",
+  "optional_max_share": 0.25,
+  "optional_min_rows": 6,
+  "rows_per_epoch": 4096,
+  "seed": 3303,
+  "wall_seconds": 1800
+}

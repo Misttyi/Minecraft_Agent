@@ -1,13 +1,13 @@
 """Phase 2 targeted DAgger entrypoint.
 
 Commands:
-  preflight --run runs/bc/phase2_dagger --offline
-  budget    --run runs/bc/phase2_dagger --verify
-  collect   --run runs/bc/phase2_dagger --round round_01 --env minerl
-  aggregate --run runs/bc/phase2_dagger --round round_01
-  train     --run runs/bc/phase2_dagger --round round_01
-  eval      --run runs/bc/phase2_dagger --round round_01 --env minerl
-  report    --run runs/bc/phase2_dagger
+  preflight --run runs/bc/phase2_dagger_1_1 --offline
+  budget    --run runs/bc/phase2_dagger_1_1 --verify
+  collect   --run runs/bc/phase2_dagger_1_1 --round round_01 --env minerl
+  aggregate --run runs/bc/phase2_dagger_1_1 --round round_01
+  train     --run runs/bc/phase2_dagger_1_1 --round round_01
+  eval      --run runs/bc/phase2_dagger_1_1 --round round_01 --env minerl
+  report    --run runs/bc/phase2_dagger_1_1
 """
 
 from __future__ import annotations
@@ -28,7 +28,8 @@ from mc_rl.phase2_dagger.aggregate import (  # noqa: E402
 )
 from mc_rl.phase2_dagger.constants import (  # noqa: E402
     BC_RUN, CHECKPOINT_SHA256, COLLECTION_BUDGET, COLLECTION_SEED_CANDIDATES,
-    DATA, EVAL_BUDGET, EVAL_SEED_CANDIDATES, M12_LOCK_SHA256, M12_RUN,
+    AGENT2_COMMIT, DATA, EVAL_BUDGET, EVAL_SEED_CANDIDATES, GLOBAL_TRAINING_BUDGET,
+    M12_LOCK_SHA256, M12_RUN, M13_COMMIT, M13_HASHES, PRIMARY_CONDITIONS, TRAIN_BUDGET,
     PHASE0_PACKAGE_SHA256, PRIMARY_CONDITION, RUN, START_COMMIT, TEACHER_FILE,
     TEACHER_SHA256, WEIGHTS,
 )
@@ -42,11 +43,12 @@ def verify_frozen_inputs():
     checks["weights_sha256"] = file_sha(WEIGHTS) == CHECKPOINT_SHA256
     checks["m12_lock_sha256"] = file_sha(M12_RUN / "lock.json") == M12_LOCK_SHA256
     try:
-        from scripts.phase1_2_manager import binding as m12_binding
+        from scripts.phase1_2_manager import binding
 
-        checks["m12_binding"] = read_json(M12_RUN / "lock.json") == m12_binding()
+        expected = dict(read_json(M12_RUN / "lock.json")["files"], **M13_HASHES)
+        checks["m13_binding"] = binding()["files"] == expected
     except Exception as exc:  # noqa: BLE001
-        checks["m12_binding"] = repr(exc)
+        checks["m13_binding"] = repr(exc)
     checks["teacher_sha256"] = file_sha(TEACHER_FILE) == TEACHER_SHA256
     try:
         data = FrozenData(DATA)
@@ -65,7 +67,9 @@ def build_exclusions(data):
     excluded.update(int(s) for s in data.reserved_seeds)
     historical = {91031521, 91031537, 91031551, 91031611,
                   91031001, 91031347, 91031409, 3900,
-                  3840, 3841, 3842, 3880, 3881, 3882, 3883}
+                  3840, 3841, 3842, 3880, 3881, 3882, 3883, 92022001}
+    historical.update(range(91032001, 91032005))
+    historical.update(range(91032101, 91032105))
     excluded.update(historical)
     return excluded
 
@@ -89,9 +93,9 @@ def seed_roster(data):
 
 
 def load_frozen_runtime_agent():
-    from scripts.phase1_2_joint_eval import load_joint_agent
+    from mc_rl.phase2_dagger.evaluate import load_baseline
 
-    return load_joint_agent()
+    return load_baseline()
 
 
 def preflight(run, offline=True):
@@ -101,12 +105,15 @@ def preflight(run, offline=True):
     locks = run / "locks"
     locks.mkdir(parents=True, exist_ok=True)
     checks = verify_frozen_inputs()
+    if any(value is not True for key, value in checks.items() if key != "reserved_seeds"):
+        raise ValueError("frozen inputs failed verification: " + repr(checks))
     data = FrozenData(DATA)
     roster = seed_roster(data)
     write_json(locks / "inputs.json", dict(
         start_commit=START_COMMIT,
         weights=str(WEIGHTS.relative_to(ROOT)), weights_sha256=CHECKPOINT_SHA256,
-        m12_lock_sha256=M12_LOCK_SHA256,
+        manager="M1.3", manager_commit=M13_COMMIT, agent2_commit=AGENT2_COMMIT,
+        manager_files=M13_HASHES, m12_lock_sha256=M12_LOCK_SHA256,
         phase0_package_sha256=PHASE0_PACKAGE_SHA256,
         teacher_file=str(TEACHER_FILE.relative_to(ROOT)),
         teacher_sha256=TEACHER_SHA256,
@@ -114,14 +121,9 @@ def preflight(run, offline=True):
     ))
     write_json(locks / "seed_roster.json", roster)
     config = dict(collection=COLLECTION_BUDGET, evaluation=EVAL_BUDGET,
-                  primary_condition=PRIMARY_CONDITION,
-                  teacher_capability=dict(
-                      wood_locate="supported (privileged grid -> turn toward nearest log)",
-                      wood_approach="supported (approach_on_land / forward / forward_jump)",
-                      wood_harvest="supported (chop when ray on log or within reach)",
-                      wood_pickup="not_supported (nearest_drop only summarizes meat drops)",
-                      combat_retreat="limited (uses hidden hostile positions; public POV required)",
-                  ))
+                  primary_conditions=PRIMARY_CONDITIONS, manager=M13_COMMIT,
+                  teacher=AGENT2_COMMIT)
+    write_json(locks / "train_config.json", TRAIN_BUDGET)
     write_json(locks / "collection_config.json", config)
     import hashlib
 
@@ -144,55 +146,13 @@ def preflight(run, offline=True):
     return checks, roster, config_sha
 
 
-def historical_ledger_summary():
-    import hashlib
-    import sqlite3
-
-    rows = []
-    seen = set()
-    history_dir = ROOT / "runs/dagger/history"
-    for p in sorted(history_dir.glob("*.sqlite")):
-        db = sqlite3.connect("file:" + str(p) + "?mode=ro", uri=True)
-        actions = db.execute("select count(*) from actions").fetchone()[0]
-        episodes = db.execute("select count(*) from episodes").fetchone()[0]
-        seeds = sorted({r[3] for r in db.execute("select * from episodes").fetchall()})
-        db.close()
-        fingerprint = hashlib.sha256(
-            json.dumps([actions, episodes, seeds], sort_keys=True).encode()).hexdigest()
-        smoke = "smoke" in p.name
-        rows.append(dict(path=str(p), actions=actions, episodes=episodes,
-                         seeds=seeds, smoke=smoke, fingerprint=fingerprint,
-                         duplicate=fingerprint in seen))
-        seen.add(fingerprint)
-    return rows
-
-
 def budget_verify(run):
-    from mc_rl.phase2_dagger.constants import GLOBAL_TRAINING_BUDGET
-
     run = Path(run)
-    history = historical_ledger_summary()
-    ledger = Ledger(run / "budget.sqlite")
-    summary = ledger.summary()
-    summary["historical"] = history
-    unique = [r for r in history if not r.get("duplicate")]
-    historical_actions = sum(r.get("actions", 0) for r in unique
-                             if not r.get("smoke"))
-    historical_episodes = sum(r.get("episodes", 0) for r in unique
-                              if not r.get("smoke"))
-    smoke_actions = sum(r.get("actions", 0) for r in unique if r.get("smoke"))
-    global_remaining = dict(
-        decisions=max(0, GLOBAL_TRAINING_BUDGET["decisions"] - historical_actions),
-        episodes=max(0, GLOBAL_TRAINING_BUDGET["episodes"] - historical_episodes))
-    summary["global_remaining"] = global_remaining
-    summary["historical_used"] = dict(decisions=historical_actions,
-                                      episodes=historical_episodes,
-                                      smoke_actions=smoke_actions)
-    write_json(run / "locks/budget.json", summary)
-    ledger.write_summary()
-    ledger.close()
-    print("budget verified; global remaining", global_remaining, flush=True)
-    return summary
+    lock = read_json(run / "locks/shared_training_budget.json")
+    used = lock["minimum_used"]
+    remaining = {key: max(0, limit - used[key]) for key, limit in GLOBAL_TRAINING_BUDGET.items()}
+    print("shared budget upper bound", remaining, flush=True)
+    return dict(lock, remaining_upper_bound=remaining)
 
 
 def load_collector(config_sha):
@@ -202,11 +162,24 @@ def load_collector(config_sha):
     return DaggerCollector(agent, config_sha=config_sha)
 
 
+def require_shared_budget(run):
+    path = Path(run) / "locks/shared_training_budget.json"
+    if not path.is_file():
+        raise ValueError("missing reconciled shared training budget")
+    budget = read_json(path)
+    used = budget["minimum_used"]
+    remaining = {key: max(0, limit - used[key]) for key, limit in GLOBAL_TRAINING_BUDGET.items()}
+    if budget["status"] != "available" or not all(remaining.values()):
+        raise ValueError("real interaction blocked by the shared training budget: " + str(remaining))
+    return remaining
+
+
 def collect(run, round_id, env_kind):
     from mc_rl.phase2_dagger.collector import collect_episode
     from mc_rl.phase2_dagger.ledger import Ledger
 
     run = Path(run)
+    remaining = require_shared_budget(run) if env_kind == "minerl" else None
     round_dir = run / round_id
     output = round_dir / ("collection" if env_kind == "minerl" else "collection_mock")
     output.mkdir(parents=True, exist_ok=True)
@@ -228,7 +201,13 @@ def collect(run, round_id, env_kind):
                 continue
         remaining_worlds.append(seed)
     for seed in remaining_worlds[:COLLECTION_BUDGET["first_batch_worlds"]]:
-        launch_id = ledger.precharge("collect", seed, "collector") if env_kind == "minerl" else None
+        launch_id = None
+        if remaining is not None:
+            spent = ledger.totals("collect")
+            if spent["launches"] >= min(COLLECTION_BUDGET["max_starts"], remaining["episodes"]):
+                break
+            if spent["wall_seconds"] >= COLLECTION_BUDGET["wall_seconds"]:
+                break
         if env_kind == "mock":
             # Mock smoke is offline and never charged against the real budget.
             tick_cap, macro_cap = 1100, 3250
@@ -236,7 +215,12 @@ def collect(run, round_id, env_kind):
             tick_cap = min(COLLECTION_BUDGET["ticks_per_world"],
                            COLLECTION_BUDGET["max_ticks"] - spent["ticks"])
             macro_cap = min(COLLECTION_BUDGET["max_macros_per_world"],
-                            COLLECTION_BUDGET["max_macros"] - spent["macros"])
+                            COLLECTION_BUDGET["max_macros"] - spent["macros"],
+                            remaining["decisions"] - spent["macros"])
+            if (tick_cap <= 0 or macro_cap <= 0 or
+                    ledger.db.execute("SELECT 1 FROM launches WHERE status = 'precharged'").fetchone()):
+                break
+            launch_id = ledger.precharge("collect", seed, "collector")
         collector.decision_limit = macro_cap
         receipt = collect_episode(output, seed, tick_cap, macro_cap, collector,
                                   env_kind=env_kind, ledger=ledger, launch_id=launch_id,
@@ -258,15 +242,17 @@ def aggregate(run, round_id):
     data_dir.mkdir(parents=True, exist_ok=True)
     interventions = load_interventions(collection)
     queries = load_queries(collection)
-    from mc_rl.phase2_dagger.aggregate import reclassify_unverified
-
-    interventions = reclassify_unverified(interventions)
-    eligible, reasons = eligible_records(interventions)
-    kept = deduplicate(eligible)
+    from mc_rl.phase2_dagger.aggregate import apply_pov_review, review_agent2_rows
     from scripts.phase1_2_manager import material
 
     dispatch, _ = material()
     ids = {name: info["id"] for name, info in dispatch.conditions.items()}
+    review = data_dir / "pov_review.json"
+    apply_pov_review(interventions, read_json(review) if review.is_file() else {})
+    archived, admission = review_agent2_rows(ids)
+    write_json(data_dir / "agent2_admission.json", admission)
+    eligible, reasons = eligible_records([*interventions, *archived])
+    kept = deduplicate(eligible)
     n = build_aggregate(kept, ids, data_dir) if kept else 0
     if not kept:
         write_json(data_dir / "manifest.json", dict(count=0, rows=[],
@@ -283,13 +269,18 @@ def aggregate(run, round_id):
                   filter_reasons=dict(reasons),
                   worlds=sorted({r["world_id"] for r in kept}))
     write_json(data_dir / "aggregate_report.json", report)
-    student_only_worlds = sorted({r["world_id"] for r in kept
-                                  if r.get("rollin") == "student_only"})
+    primary = [r for r in kept if r["actual_condition"] in PRIMARY_CONDITIONS
+               and r.get("origin") == "student_rollin"]
+    student_only_worlds = sorted({r["world_id"] for r in primary if r["rollin"] == "student_only"})
+    harvest_or_pickup = sum(r["correction_kind"] == "pickup" or r["executed_action_name"] == "chop"
+                            for r in primary)
     gate = dict(eligible=n, worlds=sorted({r["world_id"] for r in kept}),
+                new_primary_rows=len(primary), harvest_or_pickup=harvest_or_pickup,
                 student_only_worlds=student_only_worlds,
-                min_rows=16, min_worlds=2,
-                passed=(n >= 16 and len({r["world_id"] for r in kept}) >= 2
-                        and len(student_only_worlds) >= 2))
+                min_rows=TRAIN_BUDGET["min_primary_rows"], min_worlds=TRAIN_BUDGET["min_worlds"],
+                passed=(len(primary) >= TRAIN_BUDGET["min_primary_rows"]
+                        and len(student_only_worlds) >= TRAIN_BUDGET["min_worlds"]
+                        and harvest_or_pickup > 0))
     write_json(data_dir / "train_gate.json", gate)
     print("aggregate: eligible", n, "worlds", report["worlds"],
           "gate", gate["passed"], flush=True)
@@ -319,17 +310,33 @@ def evaluate(run, round_id):
     from mc_rl.phase2_dagger.evaluate import run_paired
 
     run = Path(run)
+    require_shared_budget(run)
     round_dir = run / round_id
     return run_paired(run, round_dir)
 
 
-def report(run):
-    run = Path(run)
-    # handoff report is written by the report command in a separate module to keep
-    # this entrypoint small.
-    from mc_rl.phase2_dagger.report import build_report
+def report(run, round_id):
+    from mc_rl.phase2_dagger.constants import ROOT
 
-    return build_report(run)
+    run = Path(run)
+    rnd = run / round_id
+
+    def saved(path):
+        return read_json(path) if path.is_file() else None
+
+    result = dict(
+        budget=budget_verify(run),
+        train_gate=saved(rnd / "data/train_gate.json"),
+        agent2_admission=saved(rnd / "data/agent2_admission.json"),
+        offline=saved(rnd / "conditional/offline_metrics.json"),
+        paired=saved(rnd / "eval/minerl/paired_summary.json"),
+        accepted_baseline="CBC1.1 + M1.2",
+        baseline_evaluation="runs/bc/phase1_2_joint_eval/eval/minerl/summary.json",
+        handoff=(ROOT / "handoff/phase2_dagger_1_1.md").relative_to(ROOT).as_posix(),
+    )
+    result["decision"] = ("promote" if (result["paired"] or {}).get("promote") else "keep_cbc1_1")
+    write_json(run / "result.json", result)
+    return result
 
 
 def main():
@@ -353,9 +360,11 @@ def main():
     elif args.command == "train":
         train(args.run, args.round)
     elif args.command == "eval":
+        if args.env != "minerl":
+            parser.error("paired acceptance requires --env minerl")
         evaluate(args.run, args.round)
     elif args.command == "report":
-        report(args.run)
+        report(args.run, args.round)
 
 
 if __name__ == "__main__":

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import json
 import time
-from collections import defaultdict
+from collections import Counter, defaultdict
 from dataclasses import replace
 from pathlib import Path
 
@@ -22,6 +22,7 @@ from mc_rl.phase2_dagger.constants import (
     DATA,
     PRIMARY_CONDITION,
     PRIMARY_CONDITIONS,
+    TRAIN_CONDITIONS,
     RUN,
     TRAIN_BUDGET,
     WEIGHTS,
@@ -75,9 +76,9 @@ def load_dagger(path):
 def _dagger_support(dagger, ids):
     n = len(dagger["labels"])
     condition_ids = dagger["conditions"].astype(np.int64)
-    allowed = {ids[c] for c in PRIMARY_CONDITIONS}
+    allowed = {ids[c] for c in TRAIN_CONDITIONS}
     if not set(np.unique(condition_ids).tolist()) <= allowed:
-        raise ValueError("dagger aggregate contains a non-primary condition")
+        raise ValueError("dagger aggregate contains an out-of-scope condition")
     return n
 
 
@@ -95,23 +96,42 @@ def sample_dagger(dagger_meta, epoch, n_dagger, seed):
     to dagger_per_row_cap uses per epoch and no single world may contribute more
     than dagger_per_world_share of the sampled DAgger rows.
     """
-    worlds = sorted({int(m["world_id"]) for m in dagger_meta})
     rng = np.random.default_rng(np.random.SeedSequence([seed, epoch]))
     cap = int(TRAIN_BUDGET["dagger_per_row_cap"])
-    per_world_cap = max(1, int(np.ceil(n_dagger * TRAIN_BUDGET["dagger_per_world_share"])))
-    counts = np.zeros(len(dagger_meta), dtype=np.int64)
     chosen = []
-    order = rng.permutation(len(dagger_meta))
-    for idx in order:
-        w = int(dagger_meta[idx]["world_id"])
-        if counts[idx] >= cap:
-            continue
-        if sum(1 for c in chosen if int(dagger_meta[c]["world_id"]) == w) >= per_world_cap:
-            continue
-        counts[idx] += 1
-        chosen.append(int(idx))
-        if len(chosen) >= n_dagger:
+    world_counts = Counter()
+    optional = [m["actual_condition"] not in PRIMARY_CONDITIONS for m in dagger_meta]
+    support = Counter(m["actual_condition"] for m, extra in zip(dagger_meta, optional) if extra)
+    extras = 0
+    optional_limit = int(n_dagger * TRAIN_BUDGET["optional_max_share"])
+    world_limit = int(np.ceil(n_dagger * TRAIN_BUDGET["dagger_per_world_share"]))
+    for _ in range(cap):
+        for idx in rng.permutation(len(dagger_meta)):
+            if len(chosen) == n_dagger:
+                break
+            meta = dagger_meta[idx]
+            world = meta["world_id"]
+            if world_counts[world] >= world_limit:
+                continue
+            if optional[idx]:
+                if extras >= optional_limit or support[meta["actual_condition"]] < TRAIN_BUDGET["optional_min_rows"]:
+                    continue
+                extras += 1
+            chosen.append(int(idx))
+            world_counts[world] += 1
+    # Enforce shares against actual support after truncating sparse optional/world pools.
+    while chosen:
+        idx = next((i for i in reversed(chosen) if
+                    world_counts[dagger_meta[i]["world_id"]] >
+                    np.ceil(len(chosen) * TRAIN_BUDGET["dagger_per_world_share"]) or
+                    (optional[i] and extras > len(chosen) * TRAIN_BUDGET["optional_max_share"])), None)
+        if idx is None:
             break
+        chosen.reverse()
+        chosen.remove(idx)
+        chosen.reverse()
+        world_counts[dagger_meta[idx]["world_id"]] -= 1
+        extras -= int(optional[idx])
     return chosen
 
 
@@ -124,8 +144,9 @@ def build_epoch(data, routes, vocab, names, ids, dagger, dagger_meta, epoch):
     """
     budget = TRAIN_BUDGET
     rows_per_epoch = int(budget["rows_per_epoch"])
-    n_dagger = min(int(rows_per_epoch * budget["dagger_share"]), len(dagger_meta))
     old_seq, old_report = sample_old(data, vocab, epoch, rows_per_epoch)
+    n_dagger = min(int(len(old_seq) * budget["dagger_share"]),
+                   len(dagger_meta) * budget["dagger_per_row_cap"])
     dagger_idx = sample_dagger(dagger_meta, epoch, n_dagger, budget["seed"])
 
     # Classify every frozen old row into a training slice.
@@ -138,7 +159,8 @@ def build_epoch(data, routes, vocab, names, ids, dagger, dagger_meta, epoch):
 
     # DAgger rows replace old rows of the same slice only.
     removed = [False] * len(old_seq)
-    dagger_slices = [training_slice_for(m["actual_condition"], m["executed_action"])
+    dagger_slices = [training_slice_for(m["actual_condition"], m["executed_action"],
+                                       m.get("correction_kind"))
                      for m in dagger_meta]
     for d in dagger_idx:
         sl = dagger_slices[d]
@@ -152,14 +174,15 @@ def build_epoch(data, routes, vocab, names, ids, dagger, dagger_meta, epoch):
     order = rng.permutation(len(combined))
     combined = [combined[i] for i in order]
 
-    from collections import Counter
     source_counts = Counter(kind for kind, _, _ in combined)
     condition_counts = Counter(
         names[int(cid)] for _, _, cid in combined)
     report = dict(
         epoch=epoch, old_rows=int(source_counts["old"]),
         dagger_rows=int(len(dagger_idx)),
-        dagger_sampled=int(len(dagger_idx)),
+        dagger_sampled=int(len(dagger_idx)), unique_dagger=len(set(dagger_idx)),
+        dagger_slices=dict(Counter(dagger_slices[i] for i in dagger_idx)),
+        max_repeats=max(Counter(dagger_idx).values(), default=0),
         total=len(combined),
         old_sampling=old_report,
         source_counts=dict(source_counts),
@@ -266,8 +289,11 @@ def train(run_dir, round_dir):
     manifest = read_json(round_dir / "data/manifest.json")
     dagger_meta = [dict(world_id=int(r["world_id"]),
                         actual_condition=r["actual_condition"],
-                        executed_action=r["executed_action"])
+                        executed_action=r["executed_action"],
+                        correction_kind=r.get("correction_kind"))
                    for r in manifest["rows"]]
+    if _dagger_support(dagger, ids) != len(dagger_meta):
+        raise ValueError("Dagger arrays and manifest differ")
     model, cp_names, cp_ids, checkpoint = load_frozen_model()
     if cp_names != names:
         raise ValueError("frozen checkpoint conditions differ from dispatch vocabulary")
@@ -288,6 +314,7 @@ def train(run_dir, round_dir):
         model.train()
         total_loss = 0.0
         seen = 0
+        seen_sources = Counter()
         batch = TRAIN_BUDGET["batch_size"]
         for offset in range(0, len(combined), batch):
             if updates >= TRAIN_BUDGET["max_updates"]:
@@ -304,7 +331,10 @@ def train(run_dir, round_dir):
             optimizer.step()
             updates += 1
             seen += len(labels)
+            seen_sources.update(kind for kind, _, _ in combined[offset:offset + batch])
             total_loss += value.detach().item() * len(labels)
+        sampling.update(consumed=dict(seen_sources),
+                        consumed_dagger_share=seen_sources["dagger"] / max(seen, 1))
         validation = frozen_validation(model.eval(), data, routes, names, points)
         elapsed += time.monotonic() - epoch_start
         row = dict(epoch=epoch, updates=updates, seen=seen,
