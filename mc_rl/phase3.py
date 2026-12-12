@@ -91,6 +91,10 @@ class Skills(RecordedAgent):
             return self.local(s, obs, log, False)
         if task == "wood":
             return self.local(s, obs, log, False)
+        return self.craft(s, obs, log)
+
+    def craft(self, s, obs, log):
+        task = self.task
         self.build += 1
         if self.build % 18 == 0:
             self.mem.table_pos = None
@@ -221,14 +225,77 @@ class Skills(RecordedAgent):
         return "chop", "gathering/harvest"
 
 
-def load_phase3(task="survive_day"):
+class Followup(Skills):
+    """One bounded follow-up on fresh worlds. Same checkpoint and masks."""
+    def reset(self):
+        super().reset()
+        self.dry_at = 0
+        self.last_gain = 0
+        self.stump = []
+        self.heading_steps = 0
+        self.prey_window = 0
+
+    def _choose_phase1(self, decision, obs, state, log):
+        if (state["air"] or 0) < 300 or decision.phase_id in ("restore_air","leave_water"):
+            self.dry_at = self.mem.ticks+160
+            self.stump.clear()
+        if decision.skill_id == "combat":
+            self.stump.clear()
+        return super()._choose_phase1(decision,obs,state,log)
+
+    def schedule(self,s,obs,log):
+        day = self.task in ("nightfall","survive_day")
+        t = self.mem.ticks
+        if self.wood_count>self.last_gain:
+            self.last_gain = self.wood_count
+            # Work the adjacent trunk blocks while yaw and position are stable.
+            if self.pending in ("chop","forward") and abs(s["pitch"] or 0)<12:
+                self.stump = (["look_up"]*3+["chop","look_up","look_up","chop","look_level",
+                              "look_level"]+["look_down"]*3+["chop","forward","look_level"])
+                self.plan.clear()
+        if self.task in ("hunt","eat") and not s["meat"] and not s["wooden_sword"]:
+            if self.wood_count<2 and t>=1350 and t<2450 and self.wood_count==1:
+                return self.local(s,obs,log,False)
+            if (self.wood_count>=2 and t>=1350 and t<2800
+                    and (s["log"] or s["crafting_table"] or s["planks"]>=2)):
+                return self.craft(s,obs,log)
+        if day and t>=8350 and not (s["meat"] and s["food"]<=18):
+            if t<self.dry_at and self.site is None and t<11750:
+                return self.move(),"recovery/leave_water"
+            return self.shelter(s,obs)
+        if day and s["wooden_sword"] and s["wooden_pickaxe"] and not s["meat"]:
+            # End discretionary pursuit after a short outing, prefer dry ground.
+            if not self.prey_window:
+                self.prey_window = t+1400
+            if t>self.prey_window and t>=6000 and t>=self.dry_at:
+                return self.shelter(s,obs)
+        return super().schedule(s,obs,log)
+
+    def local(self,s,obs,log,hunt):
+        if self.mem.ticks < self.dry_at:
+            return self.move(),"recovery/leave_water"
+        if not hunt and self.stump:
+            return self.stump.pop(0),"gathering/harvest"
+        if hunt:
+            self.stump.clear()
+            self.plan.clear()
+            # In open terrain keep walking in the same direction instead of
+            # completing a hexagon. Turn out only when movement fails.
+            self.seeks = 0
+            self.heading_steps += 1
+            if self.blocked or self.heading_steps%21==0:
+                return (self.move() if self.blocked else "turn_right"), "goal:hunting"
+        return super().local(s,obs,log,hunt)
+
+
+def load_phase3(task="survive_day", *, followup=False):
     root = PATHS["dagger12"].parents[1]/"phase3_skills"
     assert file_sha(root/"bc.pt")==read_json(root/"training.json")["sha256"]
     cp = torch.load(root/"bc.pt", map_location="cpu", weights_only=True)
     if cp["frozen"] != file_sha(PATHS["dagger12"]):
         raise ValueError("Base weights changed")
     base = load_dagger12()
-    agent = Skills(base.policy, task=task, dispatch=base.dispatch, routes=base.routes)
+    agent = (Followup if followup else Skills)(base.policy, task=task, dispatch=base.dispatch, routes=base.routes)
     agent.skills = ActionBC()
     agent.skills.load_state_dict(cp["model"])
     agent.skills.eval()

@@ -1,0 +1,11 @@
+{
+  "arm": "candidate",
+  "decisions": 1400,
+  "horizon": 16000,
+  "launches": 1,
+  "repeat": 8,
+  "seed": 97351008,
+  "task": "nightfall",
+  "ticks": 16000,
+  "weights": "c44fb494bacce12596709207f441eec088dff379d8be3f501d5c03bf95da8bac"
+}

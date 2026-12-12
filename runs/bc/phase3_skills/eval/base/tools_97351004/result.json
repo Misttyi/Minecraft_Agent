@@ -1,0 +1,27 @@
+{
+  "actions": {
+    "forward": 207,
+    "forward_jump": 173,
+    "turn_left": 2,
+    "turn_left_big": 11,
+    "turn_right": 1,
+    "turn_right_big": 37
+  },
+  "alive": false,
+  "arm": "base",
+  "decisions": 431,
+  "first": {},
+  "horizon": 6000,
+  "illegal": null,
+  "launches": 1,
+  "life": 0,
+  "milestones": {},
+  "partial": "Last TaskTracker score from terminal trace. No final summary.",
+  "repeat": 8,
+  "score": 0,
+  "seed": 97351004,
+  "success": false,
+  "task": "tools",
+  "ticks": 3448,
+  "weights": "89d889c815db914f914541b9573e929eac1557c9e80264c35dfb9d127dee0dd8"
+}

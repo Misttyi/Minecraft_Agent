@@ -1,0 +1,11 @@
+{
+  "arm": "base",
+  "decisions": 2432,
+  "horizon": 24000,
+  "launches": 1,
+  "repeat": 8,
+  "seed": 97351104,
+  "task": "survive_day",
+  "ticks": 23963,
+  "weights": "89d889c815db914f914541b9573e929eac1557c9e80264c35dfb9d127dee0dd8"
+}

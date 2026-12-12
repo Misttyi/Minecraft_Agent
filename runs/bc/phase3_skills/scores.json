@@ -1,0 +1,122 @@
+{
+  "craft": {
+    "base": {
+      "mean_score": 90.0,
+      "n": 1,
+      "successes": 1
+    },
+    "candidate": {
+      "mean_score": 100.0,
+      "n": 1,
+      "successes": 1
+    }
+  },
+  "eat": {
+    "base": {
+      "mean_score": 0,
+      "n": 2,
+      "successes": 0
+    },
+    "candidate": {
+      "mean_score": 0,
+      "n": 2,
+      "successes": 0
+    }
+  },
+  "explore": {
+    "base": {
+      "mean_score": 45.0,
+      "n": 1,
+      "successes": 0
+    },
+    "candidate": {
+      "mean_score": 100.0,
+      "n": 1,
+      "successes": 1
+    }
+  },
+  "hunt": {
+    "base": {
+      "mean_score": 0,
+      "n": 2,
+      "successes": 0
+    },
+    "candidate": {
+      "mean_score": 0,
+      "n": 2,
+      "successes": 0
+    }
+  },
+  "nightfall": {
+    "base": {
+      "mean_score": 90.0,
+      "n": 1,
+      "successes": 1
+    },
+    "candidate": {
+      "mean_score": 65.0,
+      "n": 1,
+      "successes": 1
+    }
+  },
+  "shelter": {
+    "base": {
+      "mean_score": 0,
+      "n": 1,
+      "successes": 0
+    },
+    "candidate": {
+      "mean_score": 100.0,
+      "n": 1,
+      "successes": 1
+    }
+  },
+  "survive_day": {
+    "base": {
+      "mean_score": 100.0,
+      "n": 2,
+      "successes": 2
+    },
+    "candidate": {
+      "mean_score": 95.0,
+      "n": 2,
+      "successes": 2
+    }
+  },
+  "tools": {
+    "base": {
+      "mean_score": 0,
+      "n": 1,
+      "successes": 0
+    },
+    "candidate": {
+      "mean_score": 0,
+      "n": 1,
+      "successes": 0
+    }
+  },
+  "torch": {
+    "base": {
+      "mean_score": 0,
+      "n": 2,
+      "successes": 0
+    },
+    "candidate": {
+      "mean_score": 0,
+      "n": 2,
+      "successes": 0
+    }
+  },
+  "wood": {
+    "base": {
+      "mean_score": 0,
+      "n": 1,
+      "successes": 0
+    },
+    "candidate": {
+      "mean_score": 0,
+      "n": 1,
+      "successes": 0
+    }
+  }
+}

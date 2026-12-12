@@ -1,0 +1,84 @@
+{
+  "achievements": {},
+  "actions": {
+    "chop": 31,
+    "craft_planks": 2,
+    "craft_stick": 1,
+    "craft_sword": 1,
+    "craft_table": 1,
+    "forward": 87,
+    "forward_jump": 49,
+    "look_down": 2,
+    "look_level": 4,
+    "look_up": 2,
+    "place_table": 1,
+    "turn_left": 12,
+    "turn_left_big": 19,
+    "turn_right": 13,
+    "turn_right_big": 68
+  },
+  "alive": true,
+  "arm": "base",
+  "collected": {
+    "crafting_table": 1.0,
+    "log": 2.0,
+    "planks": 8.0,
+    "stick": 4.0,
+    "wooden_sword": 1.0
+  },
+  "decisions": 293,
+  "events": {
+    "table_placed": 1
+  },
+  "first": {
+    "log": 1720,
+    "wooden_sword": 2904
+  },
+  "food": 20.0,
+  "horizon": 3600,
+  "illegal": 0,
+  "launches": 1,
+  "life": 20.0,
+  "max_dist": 26.16975939774767,
+  "milestones": {
+    "log1": 1720,
+    "placed": 1752,
+    "planks": 1728,
+    "stick": 2184,
+    "table": 1736
+  },
+  "phases": {
+    "day_explore": 87,
+    "gather_stalled": 24,
+    "macro_loop": 37,
+    "production_cooldown": 3,
+    "recipe_craft_planks": 2,
+    "recipe_craft_stick": 1,
+    "recipe_craft_sword": 1,
+    "recipe_craft_table": 1,
+    "recipe_place_table": 1,
+    "table_clear": 16,
+    "table_reposition": 16,
+    "table_return": 42,
+    "wood_needed": 62
+  },
+  "repeat": 8,
+  "reward_parts": {
+    "achievement": 0.0,
+    "alive": 0.0,
+    "approach": 0.0,
+    "damage": 0.0,
+    "death": 0.0,
+    "hunger": 0.0,
+    "milestone": 25.0,
+    "night_exposed": 0.0,
+    "night_sheltered": 0.0
+  },
+  "score": 90.0,
+  "seed": 97351003,
+  "shaft_depth": 0.0,
+  "success": true,
+  "task": "craft",
+  "ticks": 3600,
+  "weights": "89d889c815db914f914541b9573e929eac1557c9e80264c35dfb9d127dee0dd8"
+}

@@ -1,0 +1,5 @@
+arm,task,seed,score,success,decisions,ticks,alive,life,illegal,first_log,logs,placed,sword,pickaxe,chops,attacks,meat,ate,min_food,cobble,coal,torch,light,seal,hunt_routes,hunt_with_sword,spatial_calls,min_life,partial
+followup,hunt,97352001,0,False,282,3832,False,0.0,0,,,,,,13,1,,,15.0,,,,,,130,0,159,0.0,
+followup,eat,97352002,0,False,507,7208,True,20.0,0,,,,,,7,3,,,20.0,,,,,,369,0,427,20.0,
+followup,torch,97352003,0,False,780,12000,True,20.0,0,,,,,,107,0,,,20.0,,,,0,,0,0,517,18.0,
+followup,nightfall,97352004,100.0,True,1560,16000,True,20.0,0,120,3.0,1,5440,5456,65,2,,,20.0,,,,,6992,125,125,295,19.0,

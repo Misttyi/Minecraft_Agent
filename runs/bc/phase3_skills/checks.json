@@ -1,0 +1,106 @@
+{
+  "distinct_worlds": 21,
+  "inputs": 222,
+  "rows": {
+    "overlap": 28,
+    "train": 123,
+    "validation": 71
+  },
+  "train_hunt_new": {
+    "wooden_sword": 51
+  },
+  "train_hunt_v2": {
+    "hunting/approach/sword": 2,
+    "hunting/find/other": 146,
+    "hunting/find/sword": 178,
+    "hunting/pickup/sword": 1,
+    "hunting/strike/sword": 4,
+    "hunting/track/sword": 2
+  },
+  "validation_probes": {
+    "crafting/make_supplies/torch": {
+      "exact": 2,
+      "n": 2
+    },
+    "crafting/make_table/crafting_table": {
+      "exact": 3,
+      "n": 4
+    },
+    "crafting/make_tools/wooden_pickaxe": {
+      "exact": 3,
+      "n": 4
+    },
+    "crafting/make_tools/wooden_sword": {
+      "exact": 4,
+      "n": 5
+    },
+    "crafting/place_table/crafting_table": {
+      "exact": 4,
+      "n": 4
+    },
+    "crafting/process_materials/planks": {
+      "exact": 4,
+      "n": 4
+    },
+    "crafting/process_materials/stick": {
+      "exact": 2,
+      "n": 5
+    },
+    "food/consume/beef": {
+      "exact": 2,
+      "n": 2
+    },
+    "food/consume/chicken": {
+      "exact": 1,
+      "n": 1
+    },
+    "food/consume/mutton": {
+      "exact": 2,
+      "n": 2
+    },
+    "food/consume/porkchop": {
+      "exact": 1,
+      "n": 1
+    },
+    "food/equip/beef": {
+      "exact": 1,
+      "n": 1
+    },
+    "food/equip/chicken": {
+      "exact": 1,
+      "n": 1
+    },
+    "food/equip/mutton": {
+      "exact": 1,
+      "n": 1
+    },
+    "food/equip/porkchop": {
+      "exact": 1,
+      "n": 1
+    },
+    "gathering/harvest/coal_ore": {
+      "exact": 0,
+      "n": 1
+    },
+    "gathering/locate/coal_ore": {
+      "exact": 0,
+      "n": 1
+    },
+    "hunting/approach/animal": {
+      "exact": 1,
+      "n": 12
+    },
+    "hunting/pickup/meat_drop": {
+      "exact": 0,
+      "n": 2
+    },
+    "hunting/strike/animal": {
+      "exact": 4,
+      "n": 12
+    },
+    "hunting/track/animal": {
+      "exact": 9,
+      "n": 17
+    }
+  }
+}

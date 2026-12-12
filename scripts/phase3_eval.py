@@ -16,6 +16,9 @@ ROSTER = [(name, 97351001+i) for i, name in enumerate(TASK_NAMES)]
 ROSTER += [(name, 97351101+i) for i, name in enumerate(("hunt", "eat", "torch", "survive_day"))]
 
 
+PILOT = [(name, 97352001+i) for i, name in enumerate(("hunt","eat","torch","nightfall"))]
+
+
 def player(arm, task):
     if arm == "base":
         agent = load_dagger12()
@@ -23,7 +26,7 @@ def player(arm, task):
         agent.task_index = TASK_INDEX[task]
     else:
         from mc_rl.phase3 import load_phase3
-        agent = load_phase3(task)
+        agent = load_phase3(task,followup=arm=="followup")
     agent.decision_limit = 4000
     return agent
 
@@ -152,12 +155,13 @@ def episode(arm, name, seed):
 def main(arm):
     from survive_day.survive_specs import require_java8
     require_java8()
-    assert arm in ("base","candidate")
-    assert len(set(s for _,s in ROSTER)) == len(ROSTER)
+    assert arm in ("base","candidate","followup")
+    assert len(set(s for _,s in ROSTER+PILOT)) == len(ROSTER+PILOT)
     roster = read_json(ROOT/"runs/bc/phase2_dagger_1_1/locks/seed_roster.json")
-    assert not set(s for _,s in ROSTER).intersection(sum(roster.values(), []))
-    write_json(OUT / "eval/roster.json", ROSTER)
-    for task, seed in ROSTER:
+    assert not set(s for _,s in ROSTER+PILOT).intersection(sum(roster.values(), []))
+    runs = PILOT if arm=="followup" else ROSTER
+    write_json(OUT / ("eval/pilot.json" if arm=="followup" else "eval/roster.json"), runs)
+    for task, seed in runs:
         episode(arm, task, seed)
 
 
