@@ -67,3 +67,12 @@ python -B -m evidence.agent2.phase2_expert_audit.finalize_audit
 ```
 
 Agent3可使用这些审计和隔离清单开展准入/调用链修复，但**本交付不构成第二轮DAgger训练或实机采集的放行**。无需等待本Agent新增普通示范。
+
+## 发布收据
+
+- 远端执行分支：`origin/agent2/phase2-expert-audit`。
+- 审计载荷提交：`3aaf2876826578bf1c332bcdb4fe0d23021e535f`；后续收据提交只更新本交接文件。
+- 审计包SHA-256：`1bd6c8e1c0fd104fe9fb371963a8ad25bd4b3f75d2d9ba4b291ce4aa845b94b6`。
+- 载荷129文件、13,393,259字节，另含清单文件本身。canonical算法在delivery_manifest中明确；清单不包含自身及本交接收据，避免自引用。
+- Git暂存区逐文件字节/散列与清单全部一致，允许CRLF的空白检查通过。原始快照保持原字节；未为了行尾格式改写证据。
+- 最终收据提交SHA由发布后的远端回读提供；中间阶段提交不能替代此完整载荷（仓库通用忽略规则中的JSON/runs快照已在载荷提交强制纳入）。
