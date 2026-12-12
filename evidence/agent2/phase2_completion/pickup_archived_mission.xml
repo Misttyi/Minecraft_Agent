@@ -1,0 +1,1614 @@
+<Mission xmlns="http://ProjectMalmo.microsoft.com">
+    <About>
+        <Summary>MineRLSurviveDay-v0</Summary>
+    </About>
+
+    <ModSettings>
+        <MsPerTick>50</MsPerTick>
+    </ModSettings>
+
+    <ServerSection>
+        <ServerInitialConditions>
+            <!-- Initial Conditions -->
+
+            
+            <Time>
+                   
+                   <StartTime>1000</StartTime>
+                   
+                   <AllowPassageOfTime>false</AllowPassageOfTime>
+                </Time>
+
+            
+            <Weather>clear</Weather>
+
+            
+            <AllowSpawning>false</AllowSpawning>
+
+            
+
+        </ServerInitialConditions>
+        <ServerHandlers>
+
+            
+            <FlatWorldGenerator forceReset="true" generatorString="3;7,2*3,2;1;"/>
+
+            
+
+            
+            <DrawingDecorator>
+  <DrawBlock x="-263" y="75" z="187" type="dirt"/>
+  <DrawBlock x="-262" y="75" z="187" type="dirt"/>
+  <DrawBlock x="-261" y="75" z="187" type="dirt"/>
+  <DrawBlock x="-260" y="75" z="187" type="dirt"/>
+  <DrawBlock x="-259" y="75" z="187" type="dirt"/>
+  <DrawBlock x="-258" y="75" z="187" type="dirt"/>
+  <DrawBlock x="-257" y="75" z="187" type="dirt"/>
+  <DrawBlock x="-263" y="75" z="188" type="stone"/>
+  <DrawBlock x="-262" y="75" z="188" type="dirt"/>
+  <DrawBlock x="-261" y="75" z="188" type="dirt"/>
+  <DrawBlock x="-260" y="75" z="188" type="dirt"/>
+  <DrawBlock x="-259" y="75" z="188" type="dirt"/>
+  <DrawBlock x="-258" y="75" z="188" type="dirt"/>
+  <DrawBlock x="-257" y="75" z="188" type="dirt"/>
+  <DrawBlock x="-256" y="75" z="188" type="dirt"/>
+  <DrawBlock x="-255" y="75" z="188" type="dirt"/>
+  <DrawBlock x="-254" y="75" z="188" type="dirt"/>
+  <DrawBlock x="-253" y="75" z="188" type="dirt"/>
+  <DrawBlock x="-252" y="75" z="188" type="dirt"/>
+  <DrawBlock x="-251" y="75" z="188" type="dirt"/>
+  <DrawBlock x="-250" y="75" z="188" type="dirt"/>
+  <DrawBlock x="-263" y="75" z="189" type="stone"/>
+  <DrawBlock x="-262" y="75" z="189" type="stone"/>
+  <DrawBlock x="-261" y="75" z="189" type="dirt"/>
+  <DrawBlock x="-260" y="75" z="189" type="dirt"/>
+  <DrawBlock x="-259" y="75" z="189" type="dirt"/>
+  <DrawBlock x="-258" y="75" z="189" type="dirt"/>
+  <DrawBlock x="-257" y="75" z="189" type="dirt"/>
+  <DrawBlock x="-256" y="75" z="189" type="dirt"/>
+  <DrawBlock x="-255" y="75" z="189" type="dirt"/>
+  <DrawBlock x="-254" y="75" z="189" type="dirt"/>
+  <DrawBlock x="-253" y="75" z="189" type="dirt"/>
+  <DrawBlock x="-252" y="75" z="189" type="dirt"/>
+  <DrawBlock x="-251" y="75" z="189" type="dirt"/>
+  <DrawBlock x="-250" y="75" z="189" type="dirt"/>
+  <DrawBlock x="-263" y="75" z="190" type="stone"/>
+  <DrawBlock x="-262" y="75" z="190" type="stone"/>
+  <DrawBlock x="-261" y="75" z="190" type="stone"/>
+  <DrawBlock x="-260" y="75" z="190" type="dirt"/>
+  <DrawBlock x="-259" y="75" z="190" type="dirt"/>
+  <DrawBlock x="-258" y="75" z="190" type="dirt"/>
+  <DrawBlock x="-257" y="75" z="190" type="dirt"/>
+  <DrawBlock x="-256" y="75" z="190" type="dirt"/>
+  <DrawBlock x="-255" y="75" z="190" type="dirt"/>
+  <DrawBlock x="-254" y="75" z="190" type="dirt"/>
+  <DrawBlock x="-253" y="75" z="190" type="dirt"/>
+  <DrawBlock x="-252" y="75" z="190" type="dirt"/>
+  <DrawBlock x="-251" y="75" z="190" type="dirt"/>
+  <DrawBlock x="-250" y="75" z="190" type="dirt"/>
+  <DrawBlock x="-247" y="75" z="190" type="log"/>
+  <DrawBlock x="-263" y="75" z="191" type="stone"/>
+  <DrawBlock x="-262" y="75" z="191" type="stone"/>
+  <DrawBlock x="-261" y="75" z="191" type="stone"/>
+  <DrawBlock x="-260" y="75" z="191" type="dirt"/>
+  <DrawBlock x="-259" y="75" z="191" type="dirt"/>
+  <DrawBlock x="-258" y="75" z="191" type="dirt"/>
+  <DrawBlock x="-257" y="75" z="191" type="dirt"/>
+  <DrawBlock x="-256" y="75" z="191" type="dirt"/>
+  <DrawBlock x="-255" y="75" z="191" type="dirt"/>
+  <DrawBlock x="-254" y="75" z="191" type="dirt"/>
+  <DrawBlock x="-253" y="75" z="191" type="dirt"/>
+  <DrawBlock x="-252" y="75" z="191" type="dirt"/>
+  <DrawBlock x="-251" y="75" z="191" type="dirt"/>
+  <DrawBlock x="-250" y="75" z="191" type="dirt"/>
+  <DrawBlock x="-263" y="75" z="192" type="stone"/>
+  <DrawBlock x="-262" y="75" z="192" type="stone"/>
+  <DrawBlock x="-261" y="75" z="192" type="stone"/>
+  <DrawBlock x="-260" y="75" z="192" type="stone"/>
+  <DrawBlock x="-259" y="75" z="192" type="stone"/>
+  <DrawBlock x="-258" y="75" z="192" type="dirt"/>
+  <DrawBlock x="-257" y="75" z="192" type="dirt"/>
+  <DrawBlock x="-256" y="75" z="192" type="dirt"/>
+  <DrawBlock x="-255" y="75" z="192" type="dirt"/>
+  <DrawBlock x="-254" y="75" z="192" type="dirt"/>
+  <DrawBlock x="-253" y="75" z="192" type="dirt"/>
+  <DrawBlock x="-252" y="75" z="192" type="dirt"/>
+  <DrawBlock x="-251" y="75" z="192" type="dirt"/>
+  <DrawBlock x="-250" y="75" z="192" type="dirt"/>
+  <DrawBlock x="-245" y="75" z="192" type="dirt"/>
+  <DrawBlock x="-244" y="75" z="192" type="dirt"/>
+  <DrawBlock x="-263" y="75" z="193" type="stone"/>
+  <DrawBlock x="-262" y="75" z="193" type="stone"/>
+  <DrawBlock x="-261" y="75" z="193" type="stone"/>
+  <DrawBlock x="-260" y="75" z="193" type="stone"/>
+  <DrawBlock x="-259" y="75" z="193" type="stone"/>
+  <DrawBlock x="-258" y="75" z="193" type="stone"/>
+  <DrawBlock x="-257" y="75" z="193" type="dirt"/>
+  <DrawBlock x="-256" y="75" z="193" type="dirt"/>
+  <DrawBlock x="-255" y="75" z="193" type="dirt"/>
+  <DrawBlock x="-254" y="75" z="193" type="dirt"/>
+  <DrawBlock x="-253" y="75" z="193" type="dirt"/>
+  <DrawBlock x="-252" y="75" z="193" type="dirt"/>
+  <DrawBlock x="-251" y="75" z="193" type="dirt"/>
+  <DrawBlock x="-250" y="75" z="193" type="dirt"/>
+  <DrawBlock x="-249" y="75" z="193" type="dirt"/>
+  <DrawBlock x="-263" y="75" z="194" type="stone"/>
+  <DrawBlock x="-262" y="75" z="194" type="stone"/>
+  <DrawBlock x="-261" y="75" z="194" type="stone"/>
+  <DrawBlock x="-260" y="75" z="194" type="stone"/>
+  <DrawBlock x="-259" y="75" z="194" type="stone"/>
+  <DrawBlock x="-258" y="75" z="194" type="stone"/>
+  <DrawBlock x="-257" y="75" z="194" type="stone"/>
+  <DrawBlock x="-256" y="75" z="194" type="dirt"/>
+  <DrawBlock x="-255" y="75" z="194" type="dirt"/>
+  <DrawBlock x="-254" y="75" z="194" type="dirt"/>
+  <DrawBlock x="-253" y="75" z="194" type="dirt"/>
+  <DrawBlock x="-252" y="75" z="194" type="dirt"/>
+  <DrawBlock x="-251" y="75" z="194" type="dirt"/>
+  <DrawBlock x="-250" y="75" z="194" type="dirt"/>
+  <DrawBlock x="-249" y="75" z="194" type="dirt"/>
+  <DrawBlock x="-248" y="75" z="194" type="dirt"/>
+  <DrawBlock x="-263" y="75" z="195" type="stone"/>
+  <DrawBlock x="-262" y="75" z="195" type="stone"/>
+  <DrawBlock x="-261" y="75" z="195" type="stone"/>
+  <DrawBlock x="-260" y="75" z="195" type="stone"/>
+  <DrawBlock x="-259" y="75" z="195" type="stone"/>
+  <DrawBlock x="-258" y="75" z="195" type="stone"/>
+  <DrawBlock x="-257" y="75" z="195" type="stone"/>
+  <DrawBlock x="-256" y="75" z="195" type="dirt"/>
+  <DrawBlock x="-255" y="75" z="195" type="dirt"/>
+  <DrawBlock x="-254" y="75" z="195" type="dirt"/>
+  <DrawBlock x="-253" y="75" z="195" type="dirt"/>
+  <DrawBlock x="-252" y="75" z="195" type="dirt"/>
+  <DrawBlock x="-251" y="75" z="195" type="dirt"/>
+  <DrawBlock x="-250" y="75" z="195" type="dirt"/>
+  <DrawBlock x="-249" y="75" z="195" type="dirt"/>
+  <DrawBlock x="-248" y="75" z="195" type="dirt"/>
+  <DrawBlock x="-263" y="75" z="196" type="stone"/>
+  <DrawBlock x="-262" y="75" z="196" type="stone"/>
+  <DrawBlock x="-261" y="75" z="196" type="stone"/>
+  <DrawBlock x="-260" y="75" z="196" type="stone"/>
+  <DrawBlock x="-259" y="75" z="196" type="stone"/>
+  <DrawBlock x="-258" y="75" z="196" type="stone"/>
+  <DrawBlock x="-257" y="75" z="196" type="stone"/>
+  <DrawBlock x="-256" y="75" z="196" type="stone"/>
+  <DrawBlock x="-255" y="75" z="196" type="dirt"/>
+  <DrawBlock x="-254" y="75" z="196" type="dirt"/>
+  <DrawBlock x="-253" y="75" z="196" type="dirt"/>
+  <DrawBlock x="-252" y="75" z="196" type="dirt"/>
+  <DrawBlock x="-251" y="75" z="196" type="dirt"/>
+  <DrawBlock x="-250" y="75" z="196" type="dirt"/>
+  <DrawBlock x="-249" y="75" z="196" type="dirt"/>
+  <DrawBlock x="-248" y="75" z="196" type="dirt"/>
+  <DrawBlock x="-263" y="75" z="197" type="stone"/>
+  <DrawBlock x="-262" y="75" z="197" type="stone"/>
+  <DrawBlock x="-261" y="75" z="197" type="stone"/>
+  <DrawBlock x="-260" y="75" z="197" type="stone"/>
+  <DrawBlock x="-259" y="75" z="197" type="stone"/>
+  <DrawBlock x="-258" y="75" z="197" type="stone"/>
+  <DrawBlock x="-257" y="75" z="197" type="stone"/>
+  <DrawBlock x="-256" y="75" z="197" type="stone"/>
+  <DrawBlock x="-255" y="75" z="197" type="stone"/>
+  <DrawBlock x="-254" y="75" z="197" type="stone"/>
+  <DrawBlock x="-253" y="75" z="197" type="dirt"/>
+  <DrawBlock x="-252" y="75" z="197" type="dirt"/>
+  <DrawBlock x="-251" y="75" z="197" type="stone"/>
+  <DrawBlock x="-250" y="75" z="197" type="stone"/>
+  <DrawBlock x="-249" y="75" z="197" type="stone"/>
+  <DrawBlock x="-248" y="75" z="197" type="stone"/>
+  <DrawBlock x="-263" y="75" z="198" type="stone"/>
+  <DrawBlock x="-262" y="75" z="198" type="stone"/>
+  <DrawBlock x="-261" y="75" z="198" type="stone"/>
+  <DrawBlock x="-260" y="75" z="198" type="stone"/>
+  <DrawBlock x="-259" y="75" z="198" type="stone"/>
+  <DrawBlock x="-258" y="75" z="198" type="stone"/>
+  <DrawBlock x="-257" y="75" z="198" type="stone"/>
+  <DrawBlock x="-256" y="75" z="198" type="stone"/>
+  <DrawBlock x="-255" y="75" z="198" type="stone"/>
+  <DrawBlock x="-254" y="75" z="198" type="coal_ore"/>
+  <DrawBlock x="-253" y="75" z="198" type="coal_ore"/>
+  <DrawBlock x="-252" y="75" z="198" type="stone"/>
+  <DrawBlock x="-251" y="75" z="198" type="stone"/>
+  <DrawBlock x="-250" y="75" z="198" type="stone"/>
+  <DrawBlock x="-249" y="75" z="198" type="stone"/>
+  <DrawBlock x="-248" y="75" z="198" type="stone"/>
+  <DrawBlock x="-247" y="75" z="198" type="dirt"/>
+  <DrawBlock x="-263" y="75" z="199" type="stone"/>
+  <DrawBlock x="-262" y="75" z="199" type="stone"/>
+  <DrawBlock x="-261" y="75" z="199" type="stone"/>
+  <DrawBlock x="-260" y="75" z="199" type="stone"/>
+  <DrawBlock x="-259" y="75" z="199" type="stone"/>
+  <DrawBlock x="-258" y="75" z="199" type="stone"/>
+  <DrawBlock x="-257" y="75" z="199" type="stone"/>
+  <DrawBlock x="-256" y="75" z="199" type="stone"/>
+  <DrawBlock x="-255" y="75" z="199" type="coal_ore"/>
+  <DrawBlock x="-254" y="75" z="199" type="coal_ore"/>
+  <DrawBlock x="-253" y="75" z="199" type="coal_ore"/>
+  <DrawBlock x="-252" y="75" z="199" type="stone"/>
+  <DrawBlock x="-251" y="75" z="199" type="stone"/>
+  <DrawBlock x="-250" y="75" z="199" type="stone"/>
+  <DrawBlock x="-249" y="75" z="199" type="stone"/>
+  <DrawBlock x="-248" y="75" z="199" type="stone"/>
+  <DrawBlock x="-247" y="75" z="199" type="dirt"/>
+  <DrawBlock x="-263" y="75" z="200" type="stone"/>
+  <DrawBlock x="-262" y="75" z="200" type="stone"/>
+  <DrawBlock x="-261" y="75" z="200" type="stone"/>
+  <DrawBlock x="-260" y="75" z="200" type="stone"/>
+  <DrawBlock x="-259" y="75" z="200" type="stone"/>
+  <DrawBlock x="-258" y="75" z="200" type="stone"/>
+  <DrawBlock x="-257" y="75" z="200" type="stone"/>
+  <DrawBlock x="-256" y="75" z="200" type="stone"/>
+  <DrawBlock x="-255" y="75" z="200" type="coal_ore"/>
+  <DrawBlock x="-254" y="75" z="200" type="coal_ore"/>
+  <DrawBlock x="-253" y="75" z="200" type="stone"/>
+  <DrawBlock x="-252" y="75" z="200" type="stone"/>
+  <DrawBlock x="-251" y="75" z="200" type="stone"/>
+  <DrawBlock x="-250" y="75" z="200" type="stone"/>
+  <DrawBlock x="-249" y="75" z="200" type="stone"/>
+  <DrawBlock x="-248" y="75" z="200" type="stone"/>
+  <DrawBlock x="-247" y="75" z="200" type="dirt"/>
+  <DrawBlock x="-263" y="75" z="201" type="dirt"/>
+  <DrawBlock x="-262" y="75" z="201" type="stone"/>
+  <DrawBlock x="-261" y="75" z="201" type="stone"/>
+  <DrawBlock x="-260" y="75" z="201" type="stone"/>
+  <DrawBlock x="-259" y="75" z="201" type="stone"/>
+  <DrawBlock x="-258" y="75" z="201" type="stone"/>
+  <DrawBlock x="-257" y="75" z="201" type="stone"/>
+  <DrawBlock x="-256" y="75" z="201" type="stone"/>
+  <DrawBlock x="-255" y="75" z="201" type="stone"/>
+  <DrawBlock x="-254" y="75" z="201" type="stone"/>
+  <DrawBlock x="-253" y="75" z="201" type="stone"/>
+  <DrawBlock x="-252" y="75" z="201" type="stone"/>
+  <DrawBlock x="-251" y="75" z="201" type="stone"/>
+  <DrawBlock x="-250" y="75" z="201" type="stone"/>
+  <DrawBlock x="-249" y="75" z="201" type="stone"/>
+  <DrawBlock x="-248" y="75" z="201" type="stone"/>
+  <DrawBlock x="-247" y="75" z="201" type="dirt"/>
+  <DrawBlock x="-243" y="75" z="201" type="leaves"/>
+  <DrawBlock x="-263" y="75" z="202" type="dirt"/>
+  <DrawBlock x="-262" y="75" z="202" type="dirt"/>
+  <DrawBlock x="-261" y="75" z="202" type="stone"/>
+  <DrawBlock x="-260" y="75" z="202" type="stone"/>
+  <DrawBlock x="-259" y="75" z="202" type="stone"/>
+  <DrawBlock x="-258" y="75" z="202" type="stone"/>
+  <DrawBlock x="-257" y="75" z="202" type="stone"/>
+  <DrawBlock x="-256" y="75" z="202" type="stone"/>
+  <DrawBlock x="-255" y="75" z="202" type="stone"/>
+  <DrawBlock x="-254" y="75" z="202" type="stone"/>
+  <DrawBlock x="-253" y="75" z="202" type="stone"/>
+  <DrawBlock x="-252" y="75" z="202" type="stone"/>
+  <DrawBlock x="-251" y="75" z="202" type="stone"/>
+  <DrawBlock x="-250" y="75" z="202" type="stone"/>
+  <DrawBlock x="-249" y="75" z="202" type="stone"/>
+  <DrawBlock x="-248" y="75" z="202" type="stone"/>
+  <DrawBlock x="-247" y="75" z="202" type="dirt"/>
+  <DrawBlock x="-243" y="75" z="202" type="leaves"/>
+  <DrawBlock x="-263" y="75" z="203" type="dirt"/>
+  <DrawBlock x="-262" y="75" z="203" type="dirt"/>
+  <DrawBlock x="-261" y="75" z="203" type="dirt"/>
+  <DrawBlock x="-260" y="75" z="203" type="dirt"/>
+  <DrawBlock x="-259" y="75" z="203" type="stone"/>
+  <DrawBlock x="-258" y="75" z="203" type="stone"/>
+  <DrawBlock x="-257" y="75" z="203" type="stone"/>
+  <DrawBlock x="-256" y="75" z="203" type="stone"/>
+  <DrawBlock x="-255" y="75" z="203" type="stone"/>
+  <DrawBlock x="-254" y="75" z="203" type="stone"/>
+  <DrawBlock x="-253" y="75" z="203" type="stone"/>
+  <DrawBlock x="-252" y="75" z="203" type="stone"/>
+  <DrawBlock x="-251" y="75" z="203" type="stone"/>
+  <DrawBlock x="-250" y="75" z="203" type="stone"/>
+  <DrawBlock x="-249" y="75" z="203" type="stone"/>
+  <DrawBlock x="-248" y="75" z="203" type="stone"/>
+  <DrawBlock x="-247" y="75" z="203" type="dirt"/>
+  <DrawBlock x="-243" y="75" z="203" type="leaves"/>
+  <DrawBlock x="-263" y="75" z="204" type="dirt"/>
+  <DrawBlock x="-262" y="75" z="204" type="dirt"/>
+  <DrawBlock x="-261" y="75" z="204" type="dirt"/>
+  <DrawBlock x="-260" y="75" z="204" type="dirt"/>
+  <DrawBlock x="-259" y="75" z="204" type="dirt"/>
+  <DrawBlock x="-258" y="75" z="204" type="dirt"/>
+  <DrawBlock x="-257" y="75" z="204" type="stone"/>
+  <DrawBlock x="-256" y="75" z="204" type="stone"/>
+  <DrawBlock x="-255" y="75" z="204" type="stone"/>
+  <DrawBlock x="-254" y="75" z="204" type="stone"/>
+  <DrawBlock x="-253" y="75" z="204" type="stone"/>
+  <DrawBlock x="-252" y="75" z="204" type="stone"/>
+  <DrawBlock x="-251" y="75" z="204" type="stone"/>
+  <DrawBlock x="-250" y="75" z="204" type="stone"/>
+  <DrawBlock x="-249" y="75" z="204" type="dirt"/>
+  <DrawBlock x="-248" y="75" z="204" type="dirt"/>
+  <DrawBlock x="-247" y="75" z="204" type="dirt"/>
+  <DrawBlock x="-263" y="76" z="187" type="dirt"/>
+  <DrawBlock x="-262" y="76" z="187" type="dirt"/>
+  <DrawBlock x="-261" y="76" z="187" type="dirt"/>
+  <DrawBlock x="-260" y="76" z="187" type="dirt"/>
+  <DrawBlock x="-263" y="76" z="188" type="dirt"/>
+  <DrawBlock x="-262" y="76" z="188" type="dirt"/>
+  <DrawBlock x="-261" y="76" z="188" type="dirt"/>
+  <DrawBlock x="-260" y="76" z="188" type="dirt"/>
+  <DrawBlock x="-259" y="76" z="188" type="dirt"/>
+  <DrawBlock x="-258" y="76" z="188" type="dirt"/>
+  <DrawBlock x="-257" y="76" z="188" type="dirt"/>
+  <DrawBlock x="-256" y="76" z="188" type="dirt"/>
+  <DrawBlock x="-255" y="76" z="188" type="dirt"/>
+  <DrawBlock x="-254" y="76" z="188" type="dirt"/>
+  <DrawBlock x="-253" y="76" z="188" type="dirt"/>
+  <DrawBlock x="-252" y="76" z="188" type="dirt"/>
+  <DrawBlock x="-249" y="76" z="188" type="leaves"/>
+  <DrawBlock x="-248" y="76" z="188" type="leaves"/>
+  <DrawBlock x="-247" y="76" z="188" type="leaves"/>
+  <DrawBlock x="-246" y="76" z="188" type="leaves"/>
+  <DrawBlock x="-245" y="76" z="188" type="leaves"/>
+  <DrawBlock x="-263" y="76" z="189" type="stone"/>
+  <DrawBlock x="-262" y="76" z="189" type="dirt"/>
+  <DrawBlock x="-261" y="76" z="189" type="dirt"/>
+  <DrawBlock x="-260" y="76" z="189" type="dirt"/>
+  <DrawBlock x="-259" y="76" z="189" type="dirt"/>
+  <DrawBlock x="-258" y="76" z="189" type="dirt"/>
+  <DrawBlock x="-257" y="76" z="189" type="dirt"/>
+  <DrawBlock x="-256" y="76" z="189" type="dirt"/>
+  <DrawBlock x="-255" y="76" z="189" type="dirt"/>
+  <DrawBlock x="-254" y="76" z="189" type="dirt"/>
+  <DrawBlock x="-253" y="76" z="189" type="dirt"/>
+  <DrawBlock x="-252" y="76" z="189" type="dirt"/>
+  <DrawBlock x="-249" y="76" z="189" type="leaves"/>
+  <DrawBlock x="-248" y="76" z="189" type="leaves"/>
+  <DrawBlock x="-247" y="76" z="189" type="leaves"/>
+  <DrawBlock x="-246" y="76" z="189" type="leaves"/>
+  <DrawBlock x="-245" y="76" z="189" type="leaves"/>
+  <DrawBlock x="-263" y="76" z="190" type="stone"/>
+  <DrawBlock x="-262" y="76" z="190" type="stone"/>
+  <DrawBlock x="-261" y="76" z="190" type="dirt"/>
+  <DrawBlock x="-260" y="76" z="190" type="dirt"/>
+  <DrawBlock x="-259" y="76" z="190" type="dirt"/>
+  <DrawBlock x="-258" y="76" z="190" type="dirt"/>
+  <DrawBlock x="-257" y="76" z="190" type="dirt"/>
+  <DrawBlock x="-256" y="76" z="190" type="dirt"/>
+  <DrawBlock x="-255" y="76" z="190" type="dirt"/>
+  <DrawBlock x="-254" y="76" z="190" type="dirt"/>
+  <DrawBlock x="-253" y="76" z="190" type="dirt"/>
+  <DrawBlock x="-252" y="76" z="190" type="dirt"/>
+  <DrawBlock x="-249" y="76" z="190" type="leaves"/>
+  <DrawBlock x="-248" y="76" z="190" type="leaves"/>
+  <DrawBlock x="-247" y="76" z="190" type="log"/>
+  <DrawBlock x="-246" y="76" z="190" type="leaves"/>
+  <DrawBlock x="-245" y="76" z="190" type="leaves"/>
+  <DrawBlock x="-263" y="76" z="191" type="stone"/>
+  <DrawBlock x="-262" y="76" z="191" type="stone"/>
+  <DrawBlock x="-261" y="76" z="191" type="stone"/>
+  <DrawBlock x="-260" y="76" z="191" type="dirt"/>
+  <DrawBlock x="-259" y="76" z="191" type="dirt"/>
+  <DrawBlock x="-258" y="76" z="191" type="dirt"/>
+  <DrawBlock x="-257" y="76" z="191" type="dirt"/>
+  <DrawBlock x="-256" y="76" z="191" type="dirt"/>
+  <DrawBlock x="-255" y="76" z="191" type="dirt"/>
+  <DrawBlock x="-254" y="76" z="191" type="dirt"/>
+  <DrawBlock x="-253" y="76" z="191" type="dirt"/>
+  <DrawBlock x="-252" y="76" z="191" type="dirt"/>
+  <DrawBlock x="-249" y="76" z="191" type="leaves"/>
+  <DrawBlock x="-248" y="76" z="191" type="leaves"/>
+  <DrawBlock x="-247" y="76" z="191" type="leaves"/>
+  <DrawBlock x="-246" y="76" z="191" type="leaves"/>
+  <DrawBlock x="-245" y="76" z="191" type="leaves"/>
+  <DrawBlock x="-263" y="76" z="192" type="stone"/>
+  <DrawBlock x="-262" y="76" z="192" type="stone"/>
+  <DrawBlock x="-261" y="76" z="192" type="stone"/>
+  <DrawBlock x="-260" y="76" z="192" type="dirt"/>
+  <DrawBlock x="-259" y="76" z="192" type="dirt"/>
+  <DrawBlock x="-258" y="76" z="192" type="dirt"/>
+  <DrawBlock x="-257" y="76" z="192" type="dirt"/>
+  <DrawBlock x="-256" y="76" z="192" type="dirt"/>
+  <DrawBlock x="-255" y="76" z="192" type="dirt"/>
+  <DrawBlock x="-254" y="76" z="192" type="dirt"/>
+  <DrawBlock x="-253" y="76" z="192" type="dirt"/>
+  <DrawBlock x="-252" y="76" z="192" type="dirt"/>
+  <DrawBlock x="-249" y="76" z="192" type="leaves"/>
+  <DrawBlock x="-248" y="76" z="192" type="leaves"/>
+  <DrawBlock x="-247" y="76" z="192" type="leaves"/>
+  <DrawBlock x="-246" y="76" z="192" type="leaves"/>
+  <DrawBlock x="-245" y="76" z="192" type="leaves"/>
+  <DrawBlock x="-263" y="76" z="193" type="stone"/>
+  <DrawBlock x="-262" y="76" z="193" type="stone"/>
+  <DrawBlock x="-261" y="76" z="193" type="stone"/>
+  <DrawBlock x="-260" y="76" z="193" type="dirt"/>
+  <DrawBlock x="-259" y="76" z="193" type="dirt"/>
+  <DrawBlock x="-258" y="76" z="193" type="dirt"/>
+  <DrawBlock x="-257" y="76" z="193" type="dirt"/>
+  <DrawBlock x="-256" y="76" z="193" type="dirt"/>
+  <DrawBlock x="-255" y="76" z="193" type="dirt"/>
+  <DrawBlock x="-254" y="76" z="193" type="dirt"/>
+  <DrawBlock x="-253" y="76" z="193" type="dirt"/>
+  <DrawBlock x="-252" y="76" z="193" type="dirt"/>
+  <DrawBlock x="-251" y="76" z="193" type="dirt"/>
+  <DrawBlock x="-263" y="76" z="194" type="stone"/>
+  <DrawBlock x="-262" y="76" z="194" type="stone"/>
+  <DrawBlock x="-261" y="76" z="194" type="stone"/>
+  <DrawBlock x="-260" y="76" z="194" type="dirt"/>
+  <DrawBlock x="-259" y="76" z="194" type="dirt"/>
+  <DrawBlock x="-258" y="76" z="194" type="dirt"/>
+  <DrawBlock x="-257" y="76" z="194" type="dirt"/>
+  <DrawBlock x="-256" y="76" z="194" type="dirt"/>
+  <DrawBlock x="-255" y="76" z="194" type="dirt"/>
+  <DrawBlock x="-254" y="76" z="194" type="dirt"/>
+  <DrawBlock x="-253" y="76" z="194" type="dirt"/>
+  <DrawBlock x="-252" y="76" z="194" type="dirt"/>
+  <DrawBlock x="-251" y="76" z="194" type="dirt"/>
+  <DrawBlock x="-250" y="76" z="194" type="dirt"/>
+  <DrawBlock x="-263" y="76" z="195" type="stone"/>
+  <DrawBlock x="-262" y="76" z="195" type="stone"/>
+  <DrawBlock x="-261" y="76" z="195" type="stone"/>
+  <DrawBlock x="-260" y="76" z="195" type="stone"/>
+  <DrawBlock x="-259" y="76" z="195" type="dirt"/>
+  <DrawBlock x="-258" y="76" z="195" type="dirt"/>
+  <DrawBlock x="-257" y="76" z="195" type="dirt"/>
+  <DrawBlock x="-256" y="76" z="195" type="dirt"/>
+  <DrawBlock x="-255" y="76" z="195" type="dirt"/>
+  <DrawBlock x="-254" y="76" z="195" type="dirt"/>
+  <DrawBlock x="-253" y="76" z="195" type="dirt"/>
+  <DrawBlock x="-252" y="76" z="195" type="dirt"/>
+  <DrawBlock x="-251" y="76" z="195" type="dirt"/>
+  <DrawBlock x="-250" y="76" z="195" type="dirt"/>
+  <DrawBlock x="-249" y="76" z="195" type="dirt"/>
+  <DrawBlock x="-248" y="76" z="195" type="dirt"/>
+  <DrawBlock x="-263" y="76" z="196" type="stone"/>
+  <DrawBlock x="-262" y="76" z="196" type="stone"/>
+  <DrawBlock x="-261" y="76" z="196" type="stone"/>
+  <DrawBlock x="-260" y="76" z="196" type="stone"/>
+  <DrawBlock x="-259" y="76" z="196" type="stone"/>
+  <DrawBlock x="-258" y="76" z="196" type="dirt"/>
+  <DrawBlock x="-257" y="76" z="196" type="dirt"/>
+  <DrawBlock x="-256" y="76" z="196" type="dirt"/>
+  <DrawBlock x="-255" y="76" z="196" type="dirt"/>
+  <DrawBlock x="-254" y="76" z="196" type="dirt"/>
+  <DrawBlock x="-253" y="76" z="196" type="dirt"/>
+  <DrawBlock x="-252" y="76" z="196" type="dirt"/>
+  <DrawBlock x="-251" y="76" z="196" type="dirt"/>
+  <DrawBlock x="-250" y="76" z="196" type="dirt"/>
+  <DrawBlock x="-249" y="76" z="196" type="dirt"/>
+  <DrawBlock x="-248" y="76" z="196" type="dirt"/>
+  <DrawBlock x="-263" y="76" z="197" type="stone"/>
+  <DrawBlock x="-262" y="76" z="197" type="stone"/>
+  <DrawBlock x="-261" y="76" z="197" type="stone"/>
+  <DrawBlock x="-260" y="76" z="197" type="stone"/>
+  <DrawBlock x="-259" y="76" z="197" type="stone"/>
+  <DrawBlock x="-258" y="76" z="197" type="dirt"/>
+  <DrawBlock x="-257" y="76" z="197" type="dirt"/>
+  <DrawBlock x="-256" y="76" z="197" type="dirt"/>
+  <DrawBlock x="-255" y="76" z="197" type="dirt"/>
+  <DrawBlock x="-254" y="76" z="197" type="dirt"/>
+  <DrawBlock x="-253" y="76" z="197" type="dirt"/>
+  <DrawBlock x="-252" y="76" z="197" type="dirt"/>
+  <DrawBlock x="-251" y="76" z="197" type="dirt"/>
+  <DrawBlock x="-250" y="76" z="197" type="dirt"/>
+  <DrawBlock x="-249" y="76" z="197" type="dirt"/>
+  <DrawBlock x="-248" y="76" z="197" type="dirt"/>
+  <DrawBlock x="-263" y="76" z="198" type="stone"/>
+  <DrawBlock x="-262" y="76" z="198" type="stone"/>
+  <DrawBlock x="-261" y="76" z="198" type="stone"/>
+  <DrawBlock x="-260" y="76" z="198" type="stone"/>
+  <DrawBlock x="-259" y="76" z="198" type="stone"/>
+  <DrawBlock x="-258" y="76" z="198" type="dirt"/>
+  <DrawBlock x="-257" y="76" z="198" type="dirt"/>
+  <DrawBlock x="-256" y="76" z="198" type="dirt"/>
+  <DrawBlock x="-255" y="76" z="198" type="dirt"/>
+  <DrawBlock x="-254" y="76" z="198" type="dirt"/>
+  <DrawBlock x="-253" y="76" z="198" type="dirt"/>
+  <DrawBlock x="-252" y="76" z="198" type="dirt"/>
+  <DrawBlock x="-251" y="76" z="198" type="dirt"/>
+  <DrawBlock x="-250" y="76" z="198" type="dirt"/>
+  <DrawBlock x="-249" y="76" z="198" type="dirt"/>
+  <DrawBlock x="-248" y="76" z="198" type="stone"/>
+  <DrawBlock x="-263" y="76" z="199" type="stone"/>
+  <DrawBlock x="-262" y="76" z="199" type="stone"/>
+  <DrawBlock x="-261" y="76" z="199" type="stone"/>
+  <DrawBlock x="-260" y="76" z="199" type="stone"/>
+  <DrawBlock x="-259" y="76" z="199" type="dirt"/>
+  <DrawBlock x="-258" y="76" z="199" type="dirt"/>
+  <DrawBlock x="-257" y="76" z="199" type="dirt"/>
+  <DrawBlock x="-256" y="76" z="199" type="dirt"/>
+  <DrawBlock x="-255" y="76" z="199" type="dirt"/>
+  <DrawBlock x="-254" y="76" z="199" type="dirt"/>
+  <DrawBlock x="-253" y="76" z="199" type="dirt"/>
+  <DrawBlock x="-252" y="76" z="199" type="dirt"/>
+  <DrawBlock x="-251" y="76" z="199" type="dirt"/>
+  <DrawBlock x="-250" y="76" z="199" type="stone"/>
+  <DrawBlock x="-249" y="76" z="199" type="stone"/>
+  <DrawBlock x="-248" y="76" z="199" type="stone"/>
+  <DrawBlock x="-247" y="76" z="199" type="dirt"/>
+  <DrawBlock x="-263" y="76" z="200" type="dirt"/>
+  <DrawBlock x="-262" y="76" z="200" type="dirt"/>
+  <DrawBlock x="-261" y="76" z="200" type="dirt"/>
+  <DrawBlock x="-260" y="76" z="200" type="stone"/>
+  <DrawBlock x="-259" y="76" z="200" type="dirt"/>
+  <DrawBlock x="-258" y="76" z="200" type="dirt"/>
+  <DrawBlock x="-257" y="76" z="200" type="dirt"/>
+  <DrawBlock x="-256" y="76" z="200" type="dirt"/>
+  <DrawBlock x="-255" y="76" z="200" type="dirt"/>
+  <DrawBlock x="-254" y="76" z="200" type="dirt"/>
+  <DrawBlock x="-253" y="76" z="200" type="dirt"/>
+  <DrawBlock x="-252" y="76" z="200" type="stone"/>
+  <DrawBlock x="-251" y="76" z="200" type="stone"/>
+  <DrawBlock x="-250" y="76" z="200" type="stone"/>
+  <DrawBlock x="-249" y="76" z="200" type="stone"/>
+  <DrawBlock x="-248" y="76" z="200" type="stone"/>
+  <DrawBlock x="-247" y="76" z="200" type="dirt"/>
+  <DrawBlock x="-263" y="76" z="201" type="dirt"/>
+  <DrawBlock x="-262" y="76" z="201" type="dirt"/>
+  <DrawBlock x="-261" y="76" z="201" type="dirt"/>
+  <DrawBlock x="-260" y="76" z="201" type="dirt"/>
+  <DrawBlock x="-259" y="76" z="201" type="dirt"/>
+  <DrawBlock x="-258" y="76" z="201" type="dirt"/>
+  <DrawBlock x="-257" y="76" z="201" type="dirt"/>
+  <DrawBlock x="-256" y="76" z="201" type="dirt"/>
+  <DrawBlock x="-255" y="76" z="201" type="dirt"/>
+  <DrawBlock x="-254" y="76" z="201" type="dirt"/>
+  <DrawBlock x="-253" y="76" z="201" type="dirt"/>
+  <DrawBlock x="-252" y="76" z="201" type="dirt"/>
+  <DrawBlock x="-251" y="76" z="201" type="stone"/>
+  <DrawBlock x="-250" y="76" z="201" type="stone"/>
+  <DrawBlock x="-249" y="76" z="201" type="stone"/>
+  <DrawBlock x="-248" y="76" z="201" type="stone"/>
+  <DrawBlock x="-247" y="76" z="201" type="dirt"/>
+  <DrawBlock x="-263" y="76" z="202" type="dirt"/>
+  <DrawBlock x="-262" y="76" z="202" type="dirt"/>
+  <DrawBlock x="-261" y="76" z="202" type="dirt"/>
+  <DrawBlock x="-260" y="76" z="202" type="dirt"/>
+  <DrawBlock x="-259" y="76" z="202" type="dirt"/>
+  <DrawBlock x="-258" y="76" z="202" type="dirt"/>
+  <DrawBlock x="-257" y="76" z="202" type="dirt"/>
+  <DrawBlock x="-256" y="76" z="202" type="dirt"/>
+  <DrawBlock x="-255" y="76" z="202" type="dirt"/>
+  <DrawBlock x="-254" y="76" z="202" type="dirt"/>
+  <DrawBlock x="-253" y="76" z="202" type="dirt"/>
+  <DrawBlock x="-252" y="76" z="202" type="dirt"/>
+  <DrawBlock x="-251" y="76" z="202" type="dirt"/>
+  <DrawBlock x="-250" y="76" z="202" type="dirt"/>
+  <DrawBlock x="-249" y="76" z="202" type="dirt"/>
+  <DrawBlock x="-248" y="76" z="202" type="dirt"/>
+  <DrawBlock x="-247" y="76" z="202" type="dirt"/>
+  <DrawBlock x="-243" y="76" z="202" type="leaves"/>
+  <DrawBlock x="-263" y="76" z="203" type="dirt"/>
+  <DrawBlock x="-262" y="76" z="203" type="dirt"/>
+  <DrawBlock x="-261" y="76" z="203" type="dirt"/>
+  <DrawBlock x="-260" y="76" z="203" type="dirt"/>
+  <DrawBlock x="-259" y="76" z="203" type="dirt"/>
+  <DrawBlock x="-258" y="76" z="203" type="dirt"/>
+  <DrawBlock x="-257" y="76" z="203" type="dirt"/>
+  <DrawBlock x="-256" y="76" z="203" type="dirt"/>
+  <DrawBlock x="-255" y="76" z="203" type="dirt"/>
+  <DrawBlock x="-254" y="76" z="203" type="dirt"/>
+  <DrawBlock x="-253" y="76" z="203" type="dirt"/>
+  <DrawBlock x="-252" y="76" z="203" type="dirt"/>
+  <DrawBlock x="-251" y="76" z="203" type="dirt"/>
+  <DrawBlock x="-250" y="76" z="203" type="dirt"/>
+  <DrawBlock x="-249" y="76" z="203" type="dirt"/>
+  <DrawBlock x="-248" y="76" z="203" type="dirt"/>
+  <DrawBlock x="-247" y="76" z="203" type="dirt"/>
+  <DrawBlock x="-263" y="76" z="204" type="dirt"/>
+  <DrawBlock x="-262" y="76" z="204" type="dirt"/>
+  <DrawBlock x="-261" y="76" z="204" type="dirt"/>
+  <DrawBlock x="-260" y="76" z="204" type="dirt"/>
+  <DrawBlock x="-259" y="76" z="204" type="dirt"/>
+  <DrawBlock x="-258" y="76" z="204" type="dirt"/>
+  <DrawBlock x="-257" y="76" z="204" type="dirt"/>
+  <DrawBlock x="-256" y="76" z="204" type="dirt"/>
+  <DrawBlock x="-255" y="76" z="204" type="dirt"/>
+  <DrawBlock x="-254" y="76" z="204" type="dirt"/>
+  <DrawBlock x="-253" y="76" z="204" type="dirt"/>
+  <DrawBlock x="-252" y="76" z="204" type="dirt"/>
+  <DrawBlock x="-251" y="76" z="204" type="dirt"/>
+  <DrawBlock x="-250" y="76" z="204" type="dirt"/>
+  <DrawBlock x="-249" y="76" z="204" type="dirt"/>
+  <DrawBlock x="-248" y="76" z="204" type="dirt"/>
+  <DrawBlock x="-247" y="76" z="204" type="dirt"/>
+  <DrawBlock x="-263" y="77" z="187" type="dirt"/>
+  <DrawBlock x="-262" y="77" z="187" type="dirt"/>
+  <DrawBlock x="-263" y="77" z="188" type="dirt"/>
+  <DrawBlock x="-262" y="77" z="188" type="dirt"/>
+  <DrawBlock x="-260" y="77" z="188" type="log"/>
+  <DrawBlock x="-248" y="77" z="188" type="leaves"/>
+  <DrawBlock x="-247" y="77" z="188" type="leaves"/>
+  <DrawBlock x="-246" y="77" z="188" type="leaves"/>
+  <DrawBlock x="-263" y="77" z="189" type="dirt"/>
+  <DrawBlock x="-262" y="77" z="189" type="dirt"/>
+  <DrawBlock x="-261" y="77" z="189" type="dirt"/>
+  <DrawBlock x="-249" y="77" z="189" type="leaves"/>
+  <DrawBlock x="-248" y="77" z="189" type="leaves"/>
+  <DrawBlock x="-247" y="77" z="189" type="leaves"/>
+  <DrawBlock x="-246" y="77" z="189" type="leaves"/>
+  <DrawBlock x="-245" y="77" z="189" type="leaves"/>
+  <DrawBlock x="-263" y="77" z="190" type="dirt"/>
+  <DrawBlock x="-262" y="77" z="190" type="dirt"/>
+  <DrawBlock x="-261" y="77" z="190" type="dirt"/>
+  <DrawBlock x="-260" y="77" z="190" type="dirt"/>
+  <DrawBlock x="-259" y="77" z="190" type="dirt"/>
+  <DrawBlock x="-258" y="77" z="190" type="dirt"/>
+  <DrawBlock x="-257" y="77" z="190" type="dirt"/>
+  <DrawBlock x="-249" y="77" z="190" type="leaves"/>
+  <DrawBlock x="-248" y="77" z="190" type="leaves"/>
+  <DrawBlock x="-247" y="77" z="190" type="log"/>
+  <DrawBlock x="-246" y="77" z="190" type="leaves"/>
+  <DrawBlock x="-245" y="77" z="190" type="leaves"/>
+  <DrawBlock x="-263" y="77" z="191" type="dirt"/>
+  <DrawBlock x="-262" y="77" z="191" type="dirt"/>
+  <DrawBlock x="-261" y="77" z="191" type="dirt"/>
+  <DrawBlock x="-260" y="77" z="191" type="dirt"/>
+  <DrawBlock x="-259" y="77" z="191" type="dirt"/>
+  <DrawBlock x="-258" y="77" z="191" type="dirt"/>
+  <DrawBlock x="-257" y="77" z="191" type="dirt"/>
+  <DrawBlock x="-256" y="77" z="191" type="dirt"/>
+  <DrawBlock x="-249" y="77" z="191" type="leaves"/>
+  <DrawBlock x="-248" y="77" z="191" type="leaves"/>
+  <DrawBlock x="-247" y="77" z="191" type="leaves"/>
+  <DrawBlock x="-246" y="77" z="191" type="leaves"/>
+  <DrawBlock x="-245" y="77" z="191" type="leaves"/>
+  <DrawBlock x="-263" y="77" z="192" type="dirt"/>
+  <DrawBlock x="-262" y="77" z="192" type="dirt"/>
+  <DrawBlock x="-261" y="77" z="192" type="dirt"/>
+  <DrawBlock x="-260" y="77" z="192" type="dirt"/>
+  <DrawBlock x="-259" y="77" z="192" type="dirt"/>
+  <DrawBlock x="-258" y="77" z="192" type="dirt"/>
+  <DrawBlock x="-257" y="77" z="192" type="dirt"/>
+  <DrawBlock x="-256" y="77" z="192" type="dirt"/>
+  <DrawBlock x="-255" y="77" z="192" type="dirt"/>
+  <DrawBlock x="-254" y="77" z="192" type="dirt"/>
+  <DrawBlock x="-248" y="77" z="192" type="leaves"/>
+  <DrawBlock x="-247" y="77" z="192" type="leaves"/>
+  <DrawBlock x="-246" y="77" z="192" type="leaves"/>
+  <DrawBlock x="-263" y="77" z="193" type="stone"/>
+  <DrawBlock x="-262" y="77" z="193" type="dirt"/>
+  <DrawBlock x="-261" y="77" z="193" type="dirt"/>
+  <DrawBlock x="-260" y="77" z="193" type="dirt"/>
+  <DrawBlock x="-259" y="77" z="193" type="dirt"/>
+  <DrawBlock x="-258" y="77" z="193" type="dirt"/>
+  <DrawBlock x="-257" y="77" z="193" type="dirt"/>
+  <DrawBlock x="-256" y="77" z="193" type="dirt"/>
+  <DrawBlock x="-255" y="77" z="193" type="dirt"/>
+  <DrawBlock x="-254" y="77" z="193" type="dirt"/>
+  <DrawBlock x="-253" y="77" z="193" type="dirt"/>
+  <DrawBlock x="-263" y="77" z="194" type="stone"/>
+  <DrawBlock x="-262" y="77" z="194" type="stone"/>
+  <DrawBlock x="-261" y="77" z="194" type="stone"/>
+  <DrawBlock x="-260" y="77" z="194" type="dirt"/>
+  <DrawBlock x="-259" y="77" z="194" type="dirt"/>
+  <DrawBlock x="-258" y="77" z="194" type="dirt"/>
+  <DrawBlock x="-257" y="77" z="194" type="dirt"/>
+  <DrawBlock x="-256" y="77" z="194" type="dirt"/>
+  <DrawBlock x="-255" y="77" z="194" type="dirt"/>
+  <DrawBlock x="-254" y="77" z="194" type="dirt"/>
+  <DrawBlock x="-253" y="77" z="194" type="dirt"/>
+  <DrawBlock x="-252" y="77" z="194" type="dirt"/>
+  <DrawBlock x="-263" y="77" z="195" type="stone"/>
+  <DrawBlock x="-262" y="77" z="195" type="stone"/>
+  <DrawBlock x="-261" y="77" z="195" type="stone"/>
+  <DrawBlock x="-260" y="77" z="195" type="dirt"/>
+  <DrawBlock x="-259" y="77" z="195" type="dirt"/>
+  <DrawBlock x="-258" y="77" z="195" type="dirt"/>
+  <DrawBlock x="-257" y="77" z="195" type="dirt"/>
+  <DrawBlock x="-256" y="77" z="195" type="dirt"/>
+  <DrawBlock x="-255" y="77" z="195" type="dirt"/>
+  <DrawBlock x="-254" y="77" z="195" type="dirt"/>
+  <DrawBlock x="-253" y="77" z="195" type="dirt"/>
+  <DrawBlock x="-252" y="77" z="195" type="dirt"/>
+  <DrawBlock x="-251" y="77" z="195" type="dirt"/>
+  <DrawBlock x="-263" y="77" z="196" type="stone"/>
+  <DrawBlock x="-262" y="77" z="196" type="stone"/>
+  <DrawBlock x="-261" y="77" z="196" type="stone"/>
+  <DrawBlock x="-260" y="77" z="196" type="dirt"/>
+  <DrawBlock x="-259" y="77" z="196" type="dirt"/>
+  <DrawBlock x="-258" y="77" z="196" type="dirt"/>
+  <DrawBlock x="-257" y="77" z="196" type="dirt"/>
+  <DrawBlock x="-256" y="77" z="196" type="dirt"/>
+  <DrawBlock x="-255" y="77" z="196" type="dirt"/>
+  <DrawBlock x="-254" y="77" z="196" type="dirt"/>
+  <DrawBlock x="-253" y="77" z="196" type="dirt"/>
+  <DrawBlock x="-252" y="77" z="196" type="dirt"/>
+  <DrawBlock x="-251" y="77" z="196" type="dirt"/>
+  <DrawBlock x="-250" y="77" z="196" type="dirt"/>
+  <DrawBlock x="-249" y="77" z="196" type="dirt"/>
+  <DrawBlock x="-248" y="77" z="196" type="dirt"/>
+  <DrawBlock x="-263" y="77" z="197" type="stone"/>
+  <DrawBlock x="-262" y="77" z="197" type="stone"/>
+  <DrawBlock x="-261" y="77" z="197" type="stone"/>
+  <DrawBlock x="-260" y="77" z="197" type="dirt"/>
+  <DrawBlock x="-259" y="77" z="197" type="dirt"/>
+  <DrawBlock x="-258" y="77" z="197" type="dirt"/>
+  <DrawBlock x="-257" y="77" z="197" type="dirt"/>
+  <DrawBlock x="-256" y="77" z="197" type="dirt"/>
+  <DrawBlock x="-255" y="77" z="197" type="dirt"/>
+  <DrawBlock x="-254" y="77" z="197" type="dirt"/>
+  <DrawBlock x="-253" y="77" z="197" type="dirt"/>
+  <DrawBlock x="-252" y="77" z="197" type="dirt"/>
+  <DrawBlock x="-251" y="77" z="197" type="dirt"/>
+  <DrawBlock x="-250" y="77" z="197" type="dirt"/>
+  <DrawBlock x="-249" y="77" z="197" type="dirt"/>
+  <DrawBlock x="-248" y="77" z="197" type="dirt"/>
+  <DrawBlock x="-263" y="77" z="198" type="stone"/>
+  <DrawBlock x="-262" y="77" z="198" type="stone"/>
+  <DrawBlock x="-261" y="77" z="198" type="dirt"/>
+  <DrawBlock x="-260" y="77" z="198" type="dirt"/>
+  <DrawBlock x="-259" y="77" z="198" type="dirt"/>
+  <DrawBlock x="-258" y="77" z="198" type="dirt"/>
+  <DrawBlock x="-257" y="77" z="198" type="dirt"/>
+  <DrawBlock x="-256" y="77" z="198" type="dirt"/>
+  <DrawBlock x="-255" y="77" z="198" type="dirt"/>
+  <DrawBlock x="-254" y="77" z="198" type="dirt"/>
+  <DrawBlock x="-253" y="77" z="198" type="dirt"/>
+  <DrawBlock x="-252" y="77" z="198" type="dirt"/>
+  <DrawBlock x="-251" y="77" z="198" type="dirt"/>
+  <DrawBlock x="-250" y="77" z="198" type="dirt"/>
+  <DrawBlock x="-249" y="77" z="198" type="dirt"/>
+  <DrawBlock x="-248" y="77" z="198" type="dirt"/>
+  <DrawBlock x="-263" y="77" z="199" type="dirt"/>
+  <DrawBlock x="-262" y="77" z="199" type="dirt"/>
+  <DrawBlock x="-261" y="77" z="199" type="dirt"/>
+  <DrawBlock x="-260" y="77" z="199" type="dirt"/>
+  <DrawBlock x="-259" y="77" z="199" type="dirt"/>
+  <DrawBlock x="-258" y="77" z="199" type="dirt"/>
+  <DrawBlock x="-257" y="77" z="199" type="dirt"/>
+  <DrawBlock x="-256" y="77" z="199" type="dirt"/>
+  <DrawBlock x="-255" y="77" z="199" type="dirt"/>
+  <DrawBlock x="-254" y="77" z="199" type="dirt"/>
+  <DrawBlock x="-253" y="77" z="199" type="dirt"/>
+  <DrawBlock x="-252" y="77" z="199" type="dirt"/>
+  <DrawBlock x="-251" y="77" z="199" type="dirt"/>
+  <DrawBlock x="-250" y="77" z="199" type="dirt"/>
+  <DrawBlock x="-249" y="77" z="199" type="dirt"/>
+  <DrawBlock x="-248" y="77" z="199" type="dirt"/>
+  <DrawBlock x="-263" y="77" z="200" type="dirt"/>
+  <DrawBlock x="-262" y="77" z="200" type="dirt"/>
+  <DrawBlock x="-261" y="77" z="200" type="dirt"/>
+  <DrawBlock x="-260" y="77" z="200" type="dirt"/>
+  <DrawBlock x="-259" y="77" z="200" type="dirt"/>
+  <DrawBlock x="-258" y="77" z="200" type="dirt"/>
+  <DrawBlock x="-257" y="77" z="200" type="dirt"/>
+  <DrawBlock x="-256" y="77" z="200" type="dirt"/>
+  <DrawBlock x="-255" y="77" z="200" type="dirt"/>
+  <DrawBlock x="-254" y="77" z="200" type="dirt"/>
+  <DrawBlock x="-253" y="77" z="200" type="dirt"/>
+  <DrawBlock x="-252" y="77" z="200" type="dirt"/>
+  <DrawBlock x="-251" y="77" z="200" type="dirt"/>
+  <DrawBlock x="-250" y="77" z="200" type="dirt"/>
+  <DrawBlock x="-249" y="77" z="200" type="stone"/>
+  <DrawBlock x="-248" y="77" z="200" type="stone"/>
+  <DrawBlock x="-263" y="77" z="201" type="dirt"/>
+  <DrawBlock x="-262" y="77" z="201" type="dirt"/>
+  <DrawBlock x="-261" y="77" z="201" type="dirt"/>
+  <DrawBlock x="-260" y="77" z="201" type="dirt"/>
+  <DrawBlock x="-259" y="77" z="201" type="dirt"/>
+  <DrawBlock x="-258" y="77" z="201" type="dirt"/>
+  <DrawBlock x="-257" y="77" z="201" type="dirt"/>
+  <DrawBlock x="-256" y="77" z="201" type="dirt"/>
+  <DrawBlock x="-255" y="77" z="201" type="dirt"/>
+  <DrawBlock x="-254" y="77" z="201" type="dirt"/>
+  <DrawBlock x="-253" y="77" z="201" type="dirt"/>
+  <DrawBlock x="-252" y="77" z="201" type="dirt"/>
+  <DrawBlock x="-251" y="77" z="201" type="dirt"/>
+  <DrawBlock x="-250" y="77" z="201" type="dirt"/>
+  <DrawBlock x="-249" y="77" z="201" type="dirt"/>
+  <DrawBlock x="-248" y="77" z="201" type="dirt"/>
+  <DrawBlock x="-263" y="77" z="202" type="dirt"/>
+  <DrawBlock x="-262" y="77" z="202" type="dirt"/>
+  <DrawBlock x="-261" y="77" z="202" type="dirt"/>
+  <DrawBlock x="-260" y="77" z="202" type="dirt"/>
+  <DrawBlock x="-259" y="77" z="202" type="dirt"/>
+  <DrawBlock x="-258" y="77" z="202" type="dirt"/>
+  <DrawBlock x="-257" y="77" z="202" type="dirt"/>
+  <DrawBlock x="-256" y="77" z="202" type="dirt"/>
+  <DrawBlock x="-255" y="77" z="202" type="dirt"/>
+  <DrawBlock x="-254" y="77" z="202" type="dirt"/>
+  <DrawBlock x="-253" y="77" z="202" type="dirt"/>
+  <DrawBlock x="-252" y="77" z="202" type="dirt"/>
+  <DrawBlock x="-251" y="77" z="202" type="dirt"/>
+  <DrawBlock x="-250" y="77" z="202" type="dirt"/>
+  <DrawBlock x="-249" y="77" z="202" type="dirt"/>
+  <DrawBlock x="-248" y="77" z="202" type="dirt"/>
+  <DrawBlock x="-262" y="77" z="203" type="dirt"/>
+  <DrawBlock x="-261" y="77" z="203" type="dirt"/>
+  <DrawBlock x="-260" y="77" z="203" type="dirt"/>
+  <DrawBlock x="-259" y="77" z="203" type="dirt"/>
+  <DrawBlock x="-258" y="77" z="203" type="dirt"/>
+  <DrawBlock x="-257" y="77" z="203" type="dirt"/>
+  <DrawBlock x="-256" y="77" z="203" type="dirt"/>
+  <DrawBlock x="-255" y="77" z="203" type="dirt"/>
+  <DrawBlock x="-254" y="77" z="203" type="dirt"/>
+  <DrawBlock x="-253" y="77" z="203" type="dirt"/>
+  <DrawBlock x="-252" y="77" z="203" type="dirt"/>
+  <DrawBlock x="-251" y="77" z="203" type="dirt"/>
+  <DrawBlock x="-250" y="77" z="203" type="dirt"/>
+  <DrawBlock x="-249" y="77" z="203" type="dirt"/>
+  <DrawBlock x="-248" y="77" z="203" type="dirt"/>
+  <DrawBlock x="-261" y="77" z="204" type="dirt"/>
+  <DrawBlock x="-260" y="77" z="204" type="dirt"/>
+  <DrawBlock x="-259" y="77" z="204" type="dirt"/>
+  <DrawBlock x="-258" y="77" z="204" type="dirt"/>
+  <DrawBlock x="-257" y="77" z="204" type="dirt"/>
+  <DrawBlock x="-256" y="77" z="204" type="dirt"/>
+  <DrawBlock x="-255" y="77" z="204" type="dirt"/>
+  <DrawBlock x="-254" y="77" z="204" type="dirt"/>
+  <DrawBlock x="-253" y="77" z="204" type="dirt"/>
+  <DrawBlock x="-252" y="77" z="204" type="dirt"/>
+  <DrawBlock x="-251" y="77" z="204" type="dirt"/>
+  <DrawBlock x="-250" y="77" z="204" type="dirt"/>
+  <DrawBlock x="-249" y="77" z="204" type="dirt"/>
+  <DrawBlock x="-248" y="77" z="204" type="dirt"/>
+  <DrawBlock x="-263" y="78" z="188" type="dirt"/>
+  <DrawBlock x="-260" y="78" z="188" type="log"/>
+  <DrawBlock x="-263" y="78" z="189" type="dirt"/>
+  <DrawBlock x="-262" y="78" z="189" type="dirt"/>
+  <DrawBlock x="-248" y="78" z="189" type="leaves"/>
+  <DrawBlock x="-247" y="78" z="189" type="leaves"/>
+  <DrawBlock x="-246" y="78" z="189" type="leaves"/>
+  <DrawBlock x="-263" y="78" z="190" type="dirt"/>
+  <DrawBlock x="-262" y="78" z="190" type="dirt"/>
+  <DrawBlock x="-261" y="78" z="190" type="dirt"/>
+  <DrawBlock x="-248" y="78" z="190" type="leaves"/>
+  <DrawBlock x="-247" y="78" z="190" type="log"/>
+  <DrawBlock x="-246" y="78" z="190" type="leaves"/>
+  <DrawBlock x="-263" y="78" z="191" type="dirt"/>
+  <DrawBlock x="-262" y="78" z="191" type="dirt"/>
+  <DrawBlock x="-261" y="78" z="191" type="dirt"/>
+  <DrawBlock x="-248" y="78" z="191" type="leaves"/>
+  <DrawBlock x="-247" y="78" z="191" type="leaves"/>
+  <DrawBlock x="-246" y="78" z="191" type="leaves"/>
+  <DrawBlock x="-263" y="78" z="192" type="dirt"/>
+  <DrawBlock x="-262" y="78" z="192" type="dirt"/>
+  <DrawBlock x="-261" y="78" z="192" type="dirt"/>
+  <DrawBlock x="-260" y="78" z="192" type="dirt"/>
+  <DrawBlock x="-259" y="78" z="192" type="dirt"/>
+  <DrawBlock x="-263" y="78" z="193" type="dirt"/>
+  <DrawBlock x="-262" y="78" z="193" type="dirt"/>
+  <DrawBlock x="-261" y="78" z="193" type="dirt"/>
+  <DrawBlock x="-260" y="78" z="193" type="dirt"/>
+  <DrawBlock x="-259" y="78" z="193" type="dirt"/>
+  <DrawBlock x="-258" y="78" z="193" type="dirt"/>
+  <DrawBlock x="-263" y="78" z="194" type="stone"/>
+  <DrawBlock x="-262" y="78" z="194" type="dirt"/>
+  <DrawBlock x="-261" y="78" z="194" type="dirt"/>
+  <DrawBlock x="-260" y="78" z="194" type="dirt"/>
+  <DrawBlock x="-259" y="78" z="194" type="dirt"/>
+  <DrawBlock x="-258" y="78" z="194" type="dirt"/>
+  <DrawBlock x="-257" y="78" z="194" type="dirt"/>
+  <DrawBlock x="-254" y="78" z="194" type="log"/>
+  <DrawBlock x="-263" y="78" z="195" type="stone"/>
+  <DrawBlock x="-262" y="78" z="195" type="stone"/>
+  <DrawBlock x="-261" y="78" z="195" type="dirt"/>
+  <DrawBlock x="-260" y="78" z="195" type="dirt"/>
+  <DrawBlock x="-259" y="78" z="195" type="dirt"/>
+  <DrawBlock x="-258" y="78" z="195" type="dirt"/>
+  <DrawBlock x="-257" y="78" z="195" type="dirt"/>
+  <DrawBlock x="-263" y="78" z="196" type="stone"/>
+  <DrawBlock x="-262" y="78" z="196" type="stone"/>
+  <DrawBlock x="-261" y="78" z="196" type="dirt"/>
+  <DrawBlock x="-260" y="78" z="196" type="dirt"/>
+  <DrawBlock x="-259" y="78" z="196" type="dirt"/>
+  <DrawBlock x="-258" y="78" z="196" type="dirt"/>
+  <DrawBlock x="-257" y="78" z="196" type="dirt"/>
+  <DrawBlock x="-256" y="78" z="196" type="dirt"/>
+  <DrawBlock x="-263" y="78" z="197" type="stone"/>
+  <DrawBlock x="-262" y="78" z="197" type="dirt"/>
+  <DrawBlock x="-261" y="78" z="197" type="dirt"/>
+  <DrawBlock x="-260" y="78" z="197" type="dirt"/>
+  <DrawBlock x="-259" y="78" z="197" type="dirt"/>
+  <DrawBlock x="-258" y="78" z="197" type="dirt"/>
+  <DrawBlock x="-257" y="78" z="197" type="dirt"/>
+  <DrawBlock x="-256" y="78" z="197" type="dirt"/>
+  <DrawBlock x="-255" y="78" z="197" type="dirt"/>
+  <DrawBlock x="-254" y="78" z="197" type="dirt"/>
+  <DrawBlock x="-251" y="78" z="197" type="dirt"/>
+  <DrawBlock x="-250" y="78" z="197" type="dirt"/>
+  <DrawBlock x="-249" y="78" z="197" type="dirt"/>
+  <DrawBlock x="-248" y="78" z="197" type="dirt"/>
+  <DrawBlock x="-263" y="78" z="198" type="dirt"/>
+  <DrawBlock x="-262" y="78" z="198" type="dirt"/>
+  <DrawBlock x="-261" y="78" z="198" type="dirt"/>
+  <DrawBlock x="-260" y="78" z="198" type="dirt"/>
+  <DrawBlock x="-259" y="78" z="198" type="dirt"/>
+  <DrawBlock x="-258" y="78" z="198" type="dirt"/>
+  <DrawBlock x="-257" y="78" z="198" type="dirt"/>
+  <DrawBlock x="-256" y="78" z="198" type="dirt"/>
+  <DrawBlock x="-255" y="78" z="198" type="dirt"/>
+  <DrawBlock x="-254" y="78" z="198" type="dirt"/>
+  <DrawBlock x="-253" y="78" z="198" type="dirt"/>
+  <DrawBlock x="-252" y="78" z="198" type="dirt"/>
+  <DrawBlock x="-251" y="78" z="198" type="dirt"/>
+  <DrawBlock x="-250" y="78" z="198" type="dirt"/>
+  <DrawBlock x="-249" y="78" z="198" type="dirt"/>
+  <DrawBlock x="-248" y="78" z="198" type="dirt"/>
+  <DrawBlock x="-263" y="78" z="199" type="dirt"/>
+  <DrawBlock x="-262" y="78" z="199" type="dirt"/>
+  <DrawBlock x="-261" y="78" z="199" type="dirt"/>
+  <DrawBlock x="-260" y="78" z="199" type="dirt"/>
+  <DrawBlock x="-259" y="78" z="199" type="dirt"/>
+  <DrawBlock x="-258" y="78" z="199" type="dirt"/>
+  <DrawBlock x="-257" y="78" z="199" type="dirt"/>
+  <DrawBlock x="-256" y="78" z="199" type="dirt"/>
+  <DrawBlock x="-255" y="78" z="199" type="dirt"/>
+  <DrawBlock x="-254" y="78" z="199" type="dirt"/>
+  <DrawBlock x="-253" y="78" z="199" type="dirt"/>
+  <DrawBlock x="-252" y="78" z="199" type="dirt"/>
+  <DrawBlock x="-251" y="78" z="199" type="dirt"/>
+  <DrawBlock x="-250" y="78" z="199" type="dirt"/>
+  <DrawBlock x="-249" y="78" z="199" type="dirt"/>
+  <DrawBlock x="-248" y="78" z="199" type="dirt"/>
+  <DrawBlock x="-263" y="78" z="200" type="dirt"/>
+  <DrawBlock x="-262" y="78" z="200" type="dirt"/>
+  <DrawBlock x="-261" y="78" z="200" type="dirt"/>
+  <DrawBlock x="-260" y="78" z="200" type="dirt"/>
+  <DrawBlock x="-259" y="78" z="200" type="dirt"/>
+  <DrawBlock x="-258" y="78" z="200" type="dirt"/>
+  <DrawBlock x="-257" y="78" z="200" type="dirt"/>
+  <DrawBlock x="-256" y="78" z="200" type="dirt"/>
+  <DrawBlock x="-255" y="78" z="200" type="dirt"/>
+  <DrawBlock x="-254" y="78" z="200" type="dirt"/>
+  <DrawBlock x="-253" y="78" z="200" type="dirt"/>
+  <DrawBlock x="-252" y="78" z="200" type="dirt"/>
+  <DrawBlock x="-251" y="78" z="200" type="dirt"/>
+  <DrawBlock x="-250" y="78" z="200" type="dirt"/>
+  <DrawBlock x="-249" y="78" z="200" type="dirt"/>
+  <DrawBlock x="-248" y="78" z="200" type="dirt"/>
+  <DrawBlock x="-262" y="78" z="201" type="dirt"/>
+  <DrawBlock x="-261" y="78" z="201" type="dirt"/>
+  <DrawBlock x="-260" y="78" z="201" type="dirt"/>
+  <DrawBlock x="-259" y="78" z="201" type="dirt"/>
+  <DrawBlock x="-258" y="78" z="201" type="dirt"/>
+  <DrawBlock x="-257" y="78" z="201" type="dirt"/>
+  <DrawBlock x="-256" y="78" z="201" type="dirt"/>
+  <DrawBlock x="-255" y="78" z="201" type="dirt"/>
+  <DrawBlock x="-254" y="78" z="201" type="dirt"/>
+  <DrawBlock x="-253" y="78" z="201" type="dirt"/>
+  <DrawBlock x="-252" y="78" z="201" type="dirt"/>
+  <DrawBlock x="-251" y="78" z="201" type="dirt"/>
+  <DrawBlock x="-250" y="78" z="201" type="dirt"/>
+  <DrawBlock x="-249" y="78" z="201" type="dirt"/>
+  <DrawBlock x="-248" y="78" z="201" type="dirt"/>
+  <DrawBlock x="-261" y="78" z="202" type="dirt"/>
+  <DrawBlock x="-260" y="78" z="202" type="dirt"/>
+  <DrawBlock x="-259" y="78" z="202" type="dirt"/>
+  <DrawBlock x="-258" y="78" z="202" type="dirt"/>
+  <DrawBlock x="-257" y="78" z="202" type="dirt"/>
+  <DrawBlock x="-256" y="78" z="202" type="dirt"/>
+  <DrawBlock x="-255" y="78" z="202" type="dirt"/>
+  <DrawBlock x="-254" y="78" z="202" type="dirt"/>
+  <DrawBlock x="-253" y="78" z="202" type="dirt"/>
+  <DrawBlock x="-252" y="78" z="202" type="dirt"/>
+  <DrawBlock x="-251" y="78" z="202" type="dirt"/>
+  <DrawBlock x="-250" y="78" z="202" type="dirt"/>
+  <DrawBlock x="-249" y="78" z="202" type="dirt"/>
+  <DrawBlock x="-248" y="78" z="202" type="dirt"/>
+  <DrawBlock x="-259" y="78" z="203" type="dirt"/>
+  <DrawBlock x="-258" y="78" z="203" type="dirt"/>
+  <DrawBlock x="-257" y="78" z="203" type="dirt"/>
+  <DrawBlock x="-256" y="78" z="203" type="dirt"/>
+  <DrawBlock x="-255" y="78" z="203" type="dirt"/>
+  <DrawBlock x="-254" y="78" z="203" type="dirt"/>
+  <DrawBlock x="-253" y="78" z="203" type="dirt"/>
+  <DrawBlock x="-252" y="78" z="203" type="dirt"/>
+  <DrawBlock x="-251" y="78" z="203" type="dirt"/>
+  <DrawBlock x="-250" y="78" z="203" type="dirt"/>
+  <DrawBlock x="-249" y="78" z="203" type="dirt"/>
+  <DrawBlock x="-248" y="78" z="203" type="dirt"/>
+  <DrawBlock x="-257" y="78" z="204" type="dirt"/>
+  <DrawBlock x="-256" y="78" z="204" type="dirt"/>
+  <DrawBlock x="-255" y="78" z="204" type="dirt"/>
+  <DrawBlock x="-254" y="78" z="204" type="dirt"/>
+  <DrawBlock x="-253" y="78" z="204" type="dirt"/>
+  <DrawBlock x="-252" y="78" z="204" type="dirt"/>
+  <DrawBlock x="-251" y="78" z="204" type="dirt"/>
+  <DrawBlock x="-250" y="78" z="204" type="dirt"/>
+  <DrawBlock x="-262" y="79" z="187" type="leaves"/>
+  <DrawBlock x="-261" y="79" z="187" type="leaves"/>
+  <DrawBlock x="-260" y="79" z="187" type="leaves"/>
+  <DrawBlock x="-259" y="79" z="187" type="leaves"/>
+  <DrawBlock x="-258" y="79" z="187" type="leaves"/>
+  <DrawBlock x="-262" y="79" z="188" type="leaves"/>
+  <DrawBlock x="-261" y="79" z="188" type="leaves"/>
+  <DrawBlock x="-260" y="79" z="188" type="log"/>
+  <DrawBlock x="-259" y="79" z="188" type="leaves"/>
+  <DrawBlock x="-258" y="79" z="188" type="leaves"/>
+  <DrawBlock x="-263" y="79" z="189" type="dirt"/>
+  <DrawBlock x="-262" y="79" z="189" type="leaves"/>
+  <DrawBlock x="-261" y="79" z="189" type="leaves"/>
+  <DrawBlock x="-260" y="79" z="189" type="leaves"/>
+  <DrawBlock x="-259" y="79" z="189" type="leaves"/>
+  <DrawBlock x="-258" y="79" z="189" type="leaves"/>
+  <DrawBlock x="-247" y="79" z="189" type="leaves"/>
+  <DrawBlock x="-263" y="79" z="190" type="dirt"/>
+  <DrawBlock x="-262" y="79" z="190" type="dirt"/>
+  <DrawBlock x="-261" y="79" z="190" type="leaves"/>
+  <DrawBlock x="-260" y="79" z="190" type="leaves"/>
+  <DrawBlock x="-259" y="79" z="190" type="leaves"/>
+  <DrawBlock x="-248" y="79" z="190" type="leaves"/>
+  <DrawBlock x="-247" y="79" z="190" type="leaves"/>
+  <DrawBlock x="-246" y="79" z="190" type="leaves"/>
+  <DrawBlock x="-263" y="79" z="191" type="dirt"/>
+  <DrawBlock x="-262" y="79" z="191" type="dirt"/>
+  <DrawBlock x="-261" y="79" z="191" type="dirt"/>
+  <DrawBlock x="-247" y="79" z="191" type="leaves"/>
+  <DrawBlock x="-263" y="79" z="192" type="dirt"/>
+  <DrawBlock x="-262" y="79" z="192" type="dirt"/>
+  <DrawBlock x="-261" y="79" z="192" type="dirt"/>
+  <DrawBlock x="-263" y="79" z="193" type="dirt"/>
+  <DrawBlock x="-262" y="79" z="193" type="dirt"/>
+  <DrawBlock x="-261" y="79" z="193" type="dirt"/>
+  <DrawBlock x="-263" y="79" z="194" type="dirt"/>
+  <DrawBlock x="-262" y="79" z="194" type="dirt"/>
+  <DrawBlock x="-261" y="79" z="194" type="dirt"/>
+  <DrawBlock x="-259" y="79" z="194" type="log"/>
+  <DrawBlock x="-254" y="79" z="194" type="stone"/>
+  <DrawBlock x="-263" y="79" z="195" type="dirt"/>
+  <DrawBlock x="-262" y="79" z="195" type="dirt"/>
+  <DrawBlock x="-261" y="79" z="195" type="dirt"/>
+  <DrawBlock x="-260" y="79" z="195" type="dirt"/>
+  <DrawBlock x="-263" y="79" z="196" type="stone"/>
+  <DrawBlock x="-262" y="79" z="196" type="dirt"/>
+  <DrawBlock x="-261" y="79" z="196" type="dirt"/>
+  <DrawBlock x="-260" y="79" z="196" type="dirt"/>
+  <DrawBlock x="-259" y="79" z="196" type="dirt"/>
+  <DrawBlock x="-263" y="79" z="197" type="dirt"/>
+  <DrawBlock x="-262" y="79" z="197" type="dirt"/>
+  <DrawBlock x="-261" y="79" z="197" type="dirt"/>
+  <DrawBlock x="-260" y="79" z="197" type="dirt"/>
+  <DrawBlock x="-259" y="79" z="197" type="dirt"/>
+  <DrawBlock x="-254" y="79" z="197" type="log"/>
+  <DrawBlock x="-263" y="79" z="198" type="dirt"/>
+  <DrawBlock x="-262" y="79" z="198" type="dirt"/>
+  <DrawBlock x="-261" y="79" z="198" type="dirt"/>
+  <DrawBlock x="-260" y="79" z="198" type="dirt"/>
+  <DrawBlock x="-259" y="79" z="198" type="dirt"/>
+  <DrawBlock x="-248" y="79" z="198" type="dirt"/>
+  <DrawBlock x="-263" y="79" z="199" type="dirt"/>
+  <DrawBlock x="-262" y="79" z="199" type="dirt"/>
+  <DrawBlock x="-261" y="79" z="199" type="dirt"/>
+  <DrawBlock x="-260" y="79" z="199" type="dirt"/>
+  <DrawBlock x="-258" y="79" z="199" type="log"/>
+  <DrawBlock x="-250" y="79" z="199" type="dirt"/>
+  <DrawBlock x="-248" y="79" z="199" type="dirt"/>
+  <DrawBlock x="-260" y="79" z="200" type="dirt"/>
+  <DrawBlock x="-252" y="79" z="200" type="dirt"/>
+  <DrawBlock x="-251" y="79" z="200" type="dirt"/>
+  <DrawBlock x="-250" y="79" z="200" type="dirt"/>
+  <DrawBlock x="-249" y="79" z="200" type="dirt"/>
+  <DrawBlock x="-248" y="79" z="200" type="dirt"/>
+  <DrawBlock x="-251" y="79" z="201" type="dirt"/>
+  <DrawBlock x="-250" y="79" z="201" type="dirt"/>
+  <DrawBlock x="-249" y="79" z="201" type="dirt"/>
+  <DrawBlock x="-248" y="79" z="201" type="dirt"/>
+  <DrawBlock x="-253" y="79" z="203" type="log"/>
+  <DrawBlock x="-262" y="80" z="187" type="leaves"/>
+  <DrawBlock x="-261" y="80" z="187" type="leaves"/>
+  <DrawBlock x="-260" y="80" z="187" type="leaves"/>
+  <DrawBlock x="-259" y="80" z="187" type="leaves"/>
+  <DrawBlock x="-258" y="80" z="187" type="leaves"/>
+  <DrawBlock x="-262" y="80" z="188" type="leaves"/>
+  <DrawBlock x="-261" y="80" z="188" type="leaves"/>
+  <DrawBlock x="-260" y="80" z="188" type="log"/>
+  <DrawBlock x="-259" y="80" z="188" type="leaves"/>
+  <DrawBlock x="-258" y="80" z="188" type="leaves"/>
+  <DrawBlock x="-262" y="80" z="189" type="leaves"/>
+  <DrawBlock x="-261" y="80" z="189" type="leaves"/>
+  <DrawBlock x="-260" y="80" z="189" type="leaves"/>
+  <DrawBlock x="-259" y="80" z="189" type="leaves"/>
+  <DrawBlock x="-258" y="80" z="189" type="leaves"/>
+  <DrawBlock x="-263" y="80" z="190" type="dirt"/>
+  <DrawBlock x="-261" y="80" z="190" type="leaves"/>
+  <DrawBlock x="-260" y="80" z="190" type="leaves"/>
+  <DrawBlock x="-259" y="80" z="190" type="leaves"/>
+  <DrawBlock x="-258" y="80" z="190" type="leaves"/>
+  <DrawBlock x="-263" y="80" z="191" type="dirt"/>
+  <DrawBlock x="-262" y="80" z="191" type="dirt"/>
+  <DrawBlock x="-263" y="80" z="192" type="dirt"/>
+  <DrawBlock x="-262" y="80" z="192" type="dirt"/>
+  <DrawBlock x="-263" y="80" z="193" type="dirt"/>
+  <DrawBlock x="-262" y="80" z="193" type="dirt"/>
+  <DrawBlock x="-261" y="80" z="193" type="dirt"/>
+  <DrawBlock x="-263" y="80" z="194" type="dirt"/>
+  <DrawBlock x="-262" y="80" z="194" type="dirt"/>
+  <DrawBlock x="-261" y="80" z="194" type="dirt"/>
+  <DrawBlock x="-259" y="80" z="194" type="log"/>
+  <DrawBlock x="-254" y="80" z="194" type="log"/>
+  <DrawBlock x="-263" y="80" z="195" type="dirt"/>
+  <DrawBlock x="-262" y="80" z="195" type="dirt"/>
+  <DrawBlock x="-261" y="80" z="195" type="dirt"/>
+  <DrawBlock x="-263" y="80" z="196" type="dirt"/>
+  <DrawBlock x="-262" y="80" z="196" type="dirt"/>
+  <DrawBlock x="-261" y="80" z="196" type="dirt"/>
+  <DrawBlock x="-263" y="80" z="197" type="dirt"/>
+  <DrawBlock x="-262" y="80" z="197" type="dirt"/>
+  <DrawBlock x="-261" y="80" z="197" type="dirt"/>
+  <DrawBlock x="-260" y="80" z="197" type="leaves"/>
+  <DrawBlock x="-259" y="80" z="197" type="leaves"/>
+  <DrawBlock x="-258" y="80" z="197" type="leaves"/>
+  <DrawBlock x="-257" y="80" z="197" type="leaves"/>
+  <DrawBlock x="-254" y="80" z="197" type="log"/>
+  <DrawBlock x="-251" y="80" z="197" type="log"/>
+  <DrawBlock x="-263" y="80" z="198" type="dirt"/>
+  <DrawBlock x="-262" y="80" z="198" type="dirt"/>
+  <DrawBlock x="-261" y="80" z="198" type="log"/>
+  <DrawBlock x="-260" y="80" z="198" type="leaves"/>
+  <DrawBlock x="-259" y="80" z="198" type="leaves"/>
+  <DrawBlock x="-258" y="80" z="198" type="leaves"/>
+  <DrawBlock x="-257" y="80" z="198" type="leaves"/>
+  <DrawBlock x="-256" y="80" z="198" type="leaves"/>
+  <DrawBlock x="-260" y="80" z="199" type="leaves"/>
+  <DrawBlock x="-259" y="80" z="199" type="leaves"/>
+  <DrawBlock x="-258" y="80" z="199" type="log"/>
+  <DrawBlock x="-257" y="80" z="199" type="leaves"/>
+  <DrawBlock x="-256" y="80" z="199" type="leaves"/>
+  <DrawBlock x="-260" y="80" z="200" type="leaves"/>
+  <DrawBlock x="-259" y="80" z="200" type="leaves"/>
+  <DrawBlock x="-258" y="80" z="200" type="leaves"/>
+  <DrawBlock x="-257" y="80" z="200" type="leaves"/>
+  <DrawBlock x="-256" y="80" z="200" type="leaves"/>
+  <DrawBlock x="-249" y="80" z="200" type="dirt"/>
+  <DrawBlock x="-248" y="80" z="200" type="dirt"/>
+  <DrawBlock x="-259" y="80" z="201" type="leaves"/>
+  <DrawBlock x="-258" y="80" z="201" type="leaves"/>
+  <DrawBlock x="-257" y="80" z="201" type="leaves"/>
+  <DrawBlock x="-253" y="80" z="203" type="log"/>
+  <DrawBlock x="-261" y="81" z="187" type="leaves"/>
+  <DrawBlock x="-260" y="81" z="187" type="leaves"/>
+  <DrawBlock x="-261" y="81" z="188" type="leaves"/>
+  <DrawBlock x="-260" y="81" z="188" type="log"/>
+  <DrawBlock x="-259" y="81" z="188" type="leaves"/>
+  <DrawBlock x="-261" y="81" z="189" type="leaves"/>
+  <DrawBlock x="-260" y="81" z="189" type="leaves"/>
+  <DrawBlock x="-259" y="81" z="189" type="leaves"/>
+  <DrawBlock x="-263" y="81" z="192" type="dirt"/>
+  <DrawBlock x="-255" y="81" z="192" type="leaves"/>
+  <DrawBlock x="-254" y="81" z="192" type="leaves"/>
+  <DrawBlock x="-253" y="81" z="192" type="leaves"/>
+  <DrawBlock x="-252" y="81" z="192" type="leaves"/>
+  <DrawBlock x="-263" y="81" z="193" type="dirt"/>
+  <DrawBlock x="-256" y="81" z="193" type="leaves"/>
+  <DrawBlock x="-255" y="81" z="193" type="leaves"/>
+  <DrawBlock x="-254" y="81" z="193" type="leaves"/>
+  <DrawBlock x="-253" y="81" z="193" type="leaves"/>
+  <DrawBlock x="-252" y="81" z="193" type="leaves"/>
+  <DrawBlock x="-263" y="81" z="194" type="dirt"/>
+  <DrawBlock x="-259" y="81" z="194" type="log"/>
+  <DrawBlock x="-256" y="81" z="194" type="leaves"/>
+  <DrawBlock x="-255" y="81" z="194" type="leaves"/>
+  <DrawBlock x="-254" y="81" z="194" type="log"/>
+  <DrawBlock x="-253" y="81" z="194" type="leaves"/>
+  <DrawBlock x="-252" y="81" z="194" type="leaves"/>
+  <DrawBlock x="-263" y="81" z="195" type="dirt"/>
+  <DrawBlock x="-262" y="81" z="195" type="dirt"/>
+  <DrawBlock x="-256" y="81" z="195" type="leaves"/>
+  <DrawBlock x="-255" y="81" z="195" type="leaves"/>
+  <DrawBlock x="-254" y="81" z="195" type="leaves"/>
+  <DrawBlock x="-253" y="81" z="195" type="leaves"/>
+  <DrawBlock x="-252" y="81" z="195" type="leaves"/>
+  <DrawBlock x="-251" y="81" z="195" type="leaves"/>
+  <DrawBlock x="-250" y="81" z="195" type="leaves"/>
+  <DrawBlock x="-263" y="81" z="196" type="dirt"/>
+  <DrawBlock x="-262" y="81" z="196" type="dirt"/>
+  <DrawBlock x="-256" y="81" z="196" type="leaves"/>
+  <DrawBlock x="-255" y="81" z="196" type="leaves"/>
+  <DrawBlock x="-254" y="81" z="196" type="leaves"/>
+  <DrawBlock x="-253" y="81" z="196" type="leaves"/>
+  <DrawBlock x="-252" y="81" z="196" type="leaves"/>
+  <DrawBlock x="-251" y="81" z="196" type="leaves"/>
+  <DrawBlock x="-250" y="81" z="196" type="leaves"/>
+  <DrawBlock x="-249" y="81" z="196" type="leaves"/>
+  <DrawBlock x="-263" y="81" z="197" type="dirt"/>
+  <DrawBlock x="-259" y="81" z="197" type="leaves"/>
+  <DrawBlock x="-258" y="81" z="197" type="leaves"/>
+  <DrawBlock x="-257" y="81" z="197" type="leaves"/>
+  <DrawBlock x="-254" y="81" z="197" type="log"/>
+  <DrawBlock x="-253" y="81" z="197" type="leaves"/>
+  <DrawBlock x="-252" y="81" z="197" type="leaves"/>
+  <DrawBlock x="-251" y="81" z="197" type="log"/>
+  <DrawBlock x="-250" y="81" z="197" type="leaves"/>
+  <DrawBlock x="-249" y="81" z="197" type="leaves"/>
+  <DrawBlock x="-261" y="81" z="198" type="log"/>
+  <DrawBlock x="-260" y="81" z="198" type="leaves"/>
+  <DrawBlock x="-259" y="81" z="198" type="leaves"/>
+  <DrawBlock x="-258" y="81" z="198" type="leaves"/>
+  <DrawBlock x="-257" y="81" z="198" type="leaves"/>
+  <DrawBlock x="-256" y="81" z="198" type="leaves"/>
+  <DrawBlock x="-253" y="81" z="198" type="leaves"/>
+  <DrawBlock x="-252" y="81" z="198" type="leaves"/>
+  <DrawBlock x="-251" y="81" z="198" type="leaves"/>
+  <DrawBlock x="-250" y="81" z="198" type="leaves"/>
+  <DrawBlock x="-249" y="81" z="198" type="leaves"/>
+  <DrawBlock x="-260" y="81" z="199" type="leaves"/>
+  <DrawBlock x="-259" y="81" z="199" type="leaves"/>
+  <DrawBlock x="-258" y="81" z="199" type="log"/>
+  <DrawBlock x="-257" y="81" z="199" type="leaves"/>
+  <DrawBlock x="-256" y="81" z="199" type="leaves"/>
+  <DrawBlock x="-252" y="81" z="199" type="leaves"/>
+  <DrawBlock x="-251" y="81" z="199" type="leaves"/>
+  <DrawBlock x="-250" y="81" z="199" type="leaves"/>
+  <DrawBlock x="-260" y="81" z="200" type="leaves"/>
+  <DrawBlock x="-259" y="81" z="200" type="leaves"/>
+  <DrawBlock x="-258" y="81" z="200" type="leaves"/>
+  <DrawBlock x="-257" y="81" z="200" type="leaves"/>
+  <DrawBlock x="-256" y="81" z="200" type="leaves"/>
+  <DrawBlock x="-260" y="81" z="201" type="leaves"/>
+  <DrawBlock x="-259" y="81" z="201" type="leaves"/>
+  <DrawBlock x="-258" y="81" z="201" type="leaves"/>
+  <DrawBlock x="-257" y="81" z="201" type="leaves"/>
+  <DrawBlock x="-253" y="81" z="203" type="log"/>
+  <DrawBlock x="-260" y="82" z="187" type="leaves"/>
+  <DrawBlock x="-261" y="82" z="188" type="leaves"/>
+  <DrawBlock x="-260" y="82" z="188" type="leaves"/>
+  <DrawBlock x="-259" y="82" z="188" type="leaves"/>
+  <DrawBlock x="-260" y="82" z="189" type="leaves"/>
+  <DrawBlock x="-260" y="82" z="192" type="leaves"/>
+  <DrawBlock x="-259" y="82" z="192" type="leaves"/>
+  <DrawBlock x="-258" y="82" z="192" type="leaves"/>
+  <DrawBlock x="-255" y="82" z="192" type="leaves"/>
+  <DrawBlock x="-254" y="82" z="192" type="leaves"/>
+  <DrawBlock x="-253" y="82" z="192" type="leaves"/>
+  <DrawBlock x="-252" y="82" z="192" type="leaves"/>
+  <DrawBlock x="-261" y="82" z="193" type="leaves"/>
+  <DrawBlock x="-260" y="82" z="193" type="leaves"/>
+  <DrawBlock x="-259" y="82" z="193" type="leaves"/>
+  <DrawBlock x="-258" y="82" z="193" type="leaves"/>
+  <DrawBlock x="-257" y="82" z="193" type="leaves"/>
+  <DrawBlock x="-256" y="82" z="193" type="leaves"/>
+  <DrawBlock x="-255" y="82" z="193" type="leaves"/>
+  <DrawBlock x="-254" y="82" z="193" type="leaves"/>
+  <DrawBlock x="-253" y="82" z="193" type="leaves"/>
+  <DrawBlock x="-252" y="82" z="193" type="leaves"/>
+  <DrawBlock x="-261" y="82" z="194" type="leaves"/>
+  <DrawBlock x="-260" y="82" z="194" type="leaves"/>
+  <DrawBlock x="-259" y="82" z="194" type="log"/>
+  <DrawBlock x="-258" y="82" z="194" type="leaves"/>
+  <DrawBlock x="-257" y="82" z="194" type="leaves"/>
+  <DrawBlock x="-256" y="82" z="194" type="leaves"/>
+  <DrawBlock x="-255" y="82" z="194" type="leaves"/>
+  <DrawBlock x="-254" y="82" z="194" type="log"/>
+  <DrawBlock x="-253" y="82" z="194" type="leaves"/>
+  <DrawBlock x="-252" y="82" z="194" type="leaves"/>
+  <DrawBlock x="-261" y="82" z="195" type="leaves"/>
+  <DrawBlock x="-260" y="82" z="195" type="leaves"/>
+  <DrawBlock x="-259" y="82" z="195" type="leaves"/>
+  <DrawBlock x="-258" y="82" z="195" type="leaves"/>
+  <DrawBlock x="-257" y="82" z="195" type="leaves"/>
+  <DrawBlock x="-256" y="82" z="195" type="leaves"/>
+  <DrawBlock x="-255" y="82" z="195" type="leaves"/>
+  <DrawBlock x="-254" y="82" z="195" type="leaves"/>
+  <DrawBlock x="-253" y="82" z="195" type="leaves"/>
+  <DrawBlock x="-252" y="82" z="195" type="leaves"/>
+  <DrawBlock x="-251" y="82" z="195" type="leaves"/>
+  <DrawBlock x="-250" y="82" z="195" type="leaves"/>
+  <DrawBlock x="-249" y="82" z="195" type="leaves"/>
+  <DrawBlock x="-263" y="82" z="196" type="dirt"/>
+  <DrawBlock x="-262" y="82" z="196" type="leaves"/>
+  <DrawBlock x="-261" y="82" z="196" type="leaves"/>
+  <DrawBlock x="-260" y="82" z="196" type="leaves"/>
+  <DrawBlock x="-259" y="82" z="196" type="leaves"/>
+  <DrawBlock x="-258" y="82" z="196" type="leaves"/>
+  <DrawBlock x="-257" y="82" z="196" type="leaves"/>
+  <DrawBlock x="-256" y="82" z="196" type="leaves"/>
+  <DrawBlock x="-255" y="82" z="196" type="leaves"/>
+  <DrawBlock x="-254" y="82" z="196" type="leaves"/>
+  <DrawBlock x="-253" y="82" z="196" type="leaves"/>
+  <DrawBlock x="-252" y="82" z="196" type="leaves"/>
+  <DrawBlock x="-251" y="82" z="196" type="leaves"/>
+  <DrawBlock x="-250" y="82" z="196" type="leaves"/>
+  <DrawBlock x="-249" y="82" z="196" type="leaves"/>
+  <DrawBlock x="-263" y="82" z="197" type="leaves"/>
+  <DrawBlock x="-262" y="82" z="197" type="leaves"/>
+  <DrawBlock x="-261" y="82" z="197" type="leaves"/>
+  <DrawBlock x="-260" y="82" z="197" type="leaves"/>
+  <DrawBlock x="-259" y="82" z="197" type="leaves"/>
+  <DrawBlock x="-256" y="82" z="197" type="leaves"/>
+  <DrawBlock x="-255" y="82" z="197" type="leaves"/>
+  <DrawBlock x="-254" y="82" z="197" type="log"/>
+  <DrawBlock x="-253" y="82" z="197" type="leaves"/>
+  <DrawBlock x="-252" y="82" z="197" type="leaves"/>
+  <DrawBlock x="-251" y="82" z="197" type="log"/>
+  <DrawBlock x="-250" y="82" z="197" type="leaves"/>
+  <DrawBlock x="-249" y="82" z="197" type="leaves"/>
+  <DrawBlock x="-263" y="82" z="198" type="leaves"/>
+  <DrawBlock x="-262" y="82" z="198" type="leaves"/>
+  <DrawBlock x="-261" y="82" z="198" type="log"/>
+  <DrawBlock x="-260" y="82" z="198" type="leaves"/>
+  <DrawBlock x="-259" y="82" z="198" type="leaves"/>
+  <DrawBlock x="-258" y="82" z="198" type="leaves"/>
+  <DrawBlock x="-256" y="82" z="198" type="leaves"/>
+  <DrawBlock x="-255" y="82" z="198" type="leaves"/>
+  <DrawBlock x="-254" y="82" z="198" type="leaves"/>
+  <DrawBlock x="-253" y="82" z="198" type="leaves"/>
+  <DrawBlock x="-252" y="82" z="198" type="leaves"/>
+  <DrawBlock x="-251" y="82" z="198" type="leaves"/>
+  <DrawBlock x="-250" y="82" z="198" type="leaves"/>
+  <DrawBlock x="-249" y="82" z="198" type="leaves"/>
+  <DrawBlock x="-263" y="82" z="199" type="leaves"/>
+  <DrawBlock x="-262" y="82" z="199" type="leaves"/>
+  <DrawBlock x="-261" y="82" z="199" type="leaves"/>
+  <DrawBlock x="-260" y="82" z="199" type="leaves"/>
+  <DrawBlock x="-259" y="82" z="199" type="leaves"/>
+  <DrawBlock x="-258" y="82" z="199" type="log"/>
+  <DrawBlock x="-257" y="82" z="199" type="leaves"/>
+  <DrawBlock x="-255" y="82" z="199" type="leaves"/>
+  <DrawBlock x="-254" y="82" z="199" type="leaves"/>
+  <DrawBlock x="-253" y="82" z="199" type="leaves"/>
+  <DrawBlock x="-252" y="82" z="199" type="leaves"/>
+  <DrawBlock x="-251" y="82" z="199" type="leaves"/>
+  <DrawBlock x="-250" y="82" z="199" type="leaves"/>
+  <DrawBlock x="-249" y="82" z="199" type="leaves"/>
+  <DrawBlock x="-262" y="82" z="200" type="leaves"/>
+  <DrawBlock x="-261" y="82" z="200" type="leaves"/>
+  <DrawBlock x="-260" y="82" z="200" type="leaves"/>
+  <DrawBlock x="-259" y="82" z="200" type="leaves"/>
+  <DrawBlock x="-258" y="82" z="200" type="leaves"/>
+  <DrawBlock x="-257" y="82" z="200" type="leaves"/>
+  <DrawBlock x="-253" y="82" z="201" type="leaves"/>
+  <DrawBlock x="-254" y="82" z="202" type="leaves"/>
+  <DrawBlock x="-253" y="82" z="202" type="leaves"/>
+  <DrawBlock x="-252" y="82" z="202" type="leaves"/>
+  <DrawBlock x="-253" y="82" z="203" type="log"/>
+  <DrawBlock x="-252" y="82" z="203" type="leaves"/>
+  <DrawBlock x="-251" y="82" z="203" type="leaves"/>
+  <DrawBlock x="-252" y="82" z="204" type="leaves"/>
+  <DrawBlock x="-261" y="83" z="192" type="leaves"/>
+  <DrawBlock x="-260" y="83" z="192" type="leaves"/>
+  <DrawBlock x="-259" y="83" z="192" type="leaves"/>
+  <DrawBlock x="-258" y="83" z="192" type="leaves"/>
+  <DrawBlock x="-257" y="83" z="192" type="leaves"/>
+  <DrawBlock x="-261" y="83" z="193" type="leaves"/>
+  <DrawBlock x="-260" y="83" z="193" type="leaves"/>
+  <DrawBlock x="-259" y="83" z="193" type="leaves"/>
+  <DrawBlock x="-258" y="83" z="193" type="leaves"/>
+  <DrawBlock x="-257" y="83" z="193" type="leaves"/>
+  <DrawBlock x="-254" y="83" z="193" type="leaves"/>
+  <DrawBlock x="-253" y="83" z="193" type="leaves"/>
+  <DrawBlock x="-261" y="83" z="194" type="leaves"/>
+  <DrawBlock x="-260" y="83" z="194" type="leaves"/>
+  <DrawBlock x="-259" y="83" z="194" type="log"/>
+  <DrawBlock x="-258" y="83" z="194" type="leaves"/>
+  <DrawBlock x="-257" y="83" z="194" type="leaves"/>
+  <DrawBlock x="-255" y="83" z="194" type="leaves"/>
+  <DrawBlock x="-254" y="83" z="194" type="log"/>
+  <DrawBlock x="-253" y="83" z="194" type="leaves"/>
+  <DrawBlock x="-261" y="83" z="195" type="leaves"/>
+  <DrawBlock x="-260" y="83" z="195" type="leaves"/>
+  <DrawBlock x="-259" y="83" z="195" type="leaves"/>
+  <DrawBlock x="-258" y="83" z="195" type="leaves"/>
+  <DrawBlock x="-257" y="83" z="195" type="leaves"/>
+  <DrawBlock x="-255" y="83" z="195" type="leaves"/>
+  <DrawBlock x="-254" y="83" z="195" type="leaves"/>
+  <DrawBlock x="-253" y="83" z="195" type="leaves"/>
+  <DrawBlock x="-252" y="83" z="195" type="leaves"/>
+  <DrawBlock x="-263" y="83" z="196" type="leaves"/>
+  <DrawBlock x="-262" y="83" z="196" type="leaves"/>
+  <DrawBlock x="-261" y="83" z="196" type="leaves"/>
+  <DrawBlock x="-260" y="83" z="196" type="leaves"/>
+  <DrawBlock x="-259" y="83" z="196" type="leaves"/>
+  <DrawBlock x="-258" y="83" z="196" type="leaves"/>
+  <DrawBlock x="-257" y="83" z="196" type="leaves"/>
+  <DrawBlock x="-256" y="83" z="196" type="leaves"/>
+  <DrawBlock x="-255" y="83" z="196" type="leaves"/>
+  <DrawBlock x="-254" y="83" z="196" type="leaves"/>
+  <DrawBlock x="-253" y="83" z="196" type="leaves"/>
+  <DrawBlock x="-252" y="83" z="196" type="leaves"/>
+  <DrawBlock x="-251" y="83" z="196" type="leaves"/>
+  <DrawBlock x="-250" y="83" z="196" type="leaves"/>
+  <DrawBlock x="-263" y="83" z="197" type="leaves"/>
+  <DrawBlock x="-262" y="83" z="197" type="leaves"/>
+  <DrawBlock x="-261" y="83" z="197" type="leaves"/>
+  <DrawBlock x="-260" y="83" z="197" type="leaves"/>
+  <DrawBlock x="-259" y="83" z="197" type="leaves"/>
+  <DrawBlock x="-256" y="83" z="197" type="leaves"/>
+  <DrawBlock x="-255" y="83" z="197" type="leaves"/>
+  <DrawBlock x="-254" y="83" z="197" type="log"/>
+  <DrawBlock x="-253" y="83" z="197" type="leaves"/>
+  <DrawBlock x="-252" y="83" z="197" type="leaves"/>
+  <DrawBlock x="-251" y="83" z="197" type="log"/>
+  <DrawBlock x="-250" y="83" z="197" type="leaves"/>
+  <DrawBlock x="-263" y="83" z="198" type="leaves"/>
+  <DrawBlock x="-262" y="83" z="198" type="leaves"/>
+  <DrawBlock x="-261" y="83" z="198" type="log"/>
+  <DrawBlock x="-260" y="83" z="198" type="leaves"/>
+  <DrawBlock x="-259" y="83" z="198" type="leaves"/>
+  <DrawBlock x="-258" y="83" z="198" type="leaves"/>
+  <DrawBlock x="-256" y="83" z="198" type="leaves"/>
+  <DrawBlock x="-255" y="83" z="198" type="leaves"/>
+  <DrawBlock x="-254" y="83" z="198" type="leaves"/>
+  <DrawBlock x="-253" y="83" z="198" type="leaves"/>
+  <DrawBlock x="-252" y="83" z="198" type="leaves"/>
+  <DrawBlock x="-251" y="83" z="198" type="leaves"/>
+  <DrawBlock x="-250" y="83" z="198" type="leaves"/>
+  <DrawBlock x="-263" y="83" z="199" type="leaves"/>
+  <DrawBlock x="-262" y="83" z="199" type="leaves"/>
+  <DrawBlock x="-261" y="83" z="199" type="leaves"/>
+  <DrawBlock x="-260" y="83" z="199" type="leaves"/>
+  <DrawBlock x="-259" y="83" z="199" type="leaves"/>
+  <DrawBlock x="-258" y="83" z="199" type="leaves"/>
+  <DrawBlock x="-257" y="83" z="199" type="leaves"/>
+  <DrawBlock x="-255" y="83" z="199" type="leaves"/>
+  <DrawBlock x="-254" y="83" z="199" type="leaves"/>
+  <DrawBlock x="-253" y="83" z="199" type="leaves"/>
+  <DrawBlock x="-252" y="83" z="199" type="leaves"/>
+  <DrawBlock x="-262" y="83" z="200" type="leaves"/>
+  <DrawBlock x="-261" y="83" z="200" type="leaves"/>
+  <DrawBlock x="-260" y="83" z="200" type="leaves"/>
+  <DrawBlock x="-259" y="83" z="200" type="leaves"/>
+  <DrawBlock x="-258" y="83" z="200" type="leaves"/>
+  <DrawBlock x="-254" y="83" z="200" type="leaves"/>
+  <DrawBlock x="-253" y="83" z="200" type="leaves"/>
+  <DrawBlock x="-252" y="83" z="200" type="leaves"/>
+  <DrawBlock x="-255" y="83" z="201" type="leaves"/>
+  <DrawBlock x="-254" y="83" z="201" type="leaves"/>
+  <DrawBlock x="-253" y="83" z="201" type="leaves"/>
+  <DrawBlock x="-252" y="83" z="201" type="leaves"/>
+  <DrawBlock x="-251" y="83" z="201" type="leaves"/>
+  <DrawBlock x="-255" y="83" z="202" type="leaves"/>
+  <DrawBlock x="-254" y="83" z="202" type="leaves"/>
+  <DrawBlock x="-253" y="83" z="202" type="leaves"/>
+  <DrawBlock x="-252" y="83" z="202" type="leaves"/>
+  <DrawBlock x="-251" y="83" z="202" type="leaves"/>
+  <DrawBlock x="-250" y="83" z="202" type="leaves"/>
+  <DrawBlock x="-255" y="83" z="203" type="leaves"/>
+  <DrawBlock x="-254" y="83" z="203" type="leaves"/>
+  <DrawBlock x="-253" y="83" z="203" type="log"/>
+  <DrawBlock x="-252" y="83" z="203" type="leaves"/>
+  <DrawBlock x="-251" y="83" z="203" type="leaves"/>
+  <DrawBlock x="-250" y="83" z="203" type="leaves"/>
+  <DrawBlock x="-254" y="83" z="204" type="leaves"/>
+  <DrawBlock x="-253" y="83" z="204" type="leaves"/>
+  <DrawBlock x="-252" y="83" z="204" type="log"/>
+  <DrawBlock x="-251" y="83" z="204" type="log"/>
+  <DrawBlock x="-250" y="83" z="204" type="leaves"/>
+  <DrawBlock x="-253" y="83" z="205" type="leaves"/>
+  <DrawBlock x="-252" y="83" z="205" type="leaves"/>
+  <DrawBlock x="-251" y="83" z="205" type="leaves"/>
+  <DrawItem x="-250" y="79" z="197" type="log"/>
+</DrawingDecorator>
+
+            
+
+            
+            <ServerQuitFromTimeUp timeLimitMs="1200000" description="out_of_time"/>
+
+            
+            <ServerQuitWhenAnyAgentFinishes/>
+
+            
+
+
+        </ServerHandlers>
+    </ServerSection>
+
+
+    
+    <AgentSection mode="Survival">
+        <Name>MineRLAgent0</Name>
+
+        <AgentStart>
+
+            
+            <Placement x="-252.00458653992416" y="78.0" z="197.1274816770617" yaw="-60.0" pitch="0.0"/>
+
+            
+
+        </AgentStart>
+        <AgentHandlers>
+            <!-- These area  bit of boilerplate that
+             we always expect to be included ... -->
+            <FileBasedPerformanceProducer/>
+            <ObservationFromDamage/>
+            <PauseCommand/>
+
+            <!--  Observations     -->
+
+            
+            <VideoProducer want_depth="false">
+                <Width>64 </Width>
+                <Height>64</Height>
+            </VideoProducer>
+
+            
+            <ObservationFromFullInventory flat="false"/>
+
+            
+            <ObservationFromEquippedItem/>
+
+            
+            <ObservationFromFullStats/>
+
+            
+            <ObservationFromGrid>
+  <Grid name="priv_grid">
+    <min x="-10" y="-3" z="-10"/>
+    <max x="10" y="5" z="10"/>
+  </Grid>
+</ObservationFromGrid>
+
+            
+            <ObservationFromNearbyEntities>
+  <Range name="priv_entities" xrange="32" yrange="8" zrange="32"/>
+</ObservationFromNearbyEntities>
+
+            
+            <ObservationFromRay/>
+
+            
+
+            <!--  Monitors     -->
+
+            
+
+            <!--  Actions   -->
+
+            
+            <HumanLevelCommands/>
+
+            
+            <CameraCommands/>
+
+            
+            <SimpleCraftCommands/>
+
+            
+            <NearbyCraftCommands/>
+
+            
+            <NearbySmeltCommands/>
+
+            
+            <EquipCommands/>
+
+            
+            <PlaceCommands/>
+
+            
+
+            <!--  Rewards   -->
+
+            
+            <RewardForPossessingItem sparse="true" excludeLoops="true">
+                    
+                    <Item amount="1" reward="1" type="log"/>
+                    
+                    <Item amount="1" reward="2" type="planks"/>
+                    
+                    <Item amount="1" reward="4" type="stick"/>
+                    
+                    <Item amount="1" reward="4" type="crafting_table"/>
+                    
+                    <Item amount="1" reward="8" type="wooden_pickaxe"/>
+                    
+                    <Item amount="1" reward="8" type="wooden_sword"/>
+                    
+                    <Item amount="1" reward="16" type="beef"/>
+                    
+                    <Item amount="1" reward="16" type="porkchop"/>
+                    
+                    <Item amount="1" reward="16" type="mutton"/>
+                    
+                    <Item amount="1" reward="16" type="chicken"/>
+                    
+                    <Item amount="1" reward="16" type="rabbit"/>
+                    
+                    <Item amount="1" reward="16" type="coal"/>
+                    
+                    <Item amount="1" reward="32" type="torch"/>
+                    
+                    <Item amount="1" reward="64" type="cooked_beef"/>
+                    
+                    <Item amount="1" reward="64" type="cooked_porkchop"/>
+                    
+                    <Item amount="1" reward="64" type="cooked_mutton"/>
+                    
+                    <Item amount="1" reward="64" type="cooked_chicken"/>
+                    
+                    <Item amount="1" reward="64" type="cooked_rabbit"/>
+                    
+                </RewardForPossessingItem>
+
+            
+
+            <!-- Additional Agent Handlers like quitting -->
+            
+
+            <!-- Env Monitors? -->
+            
+        </AgentHandlers>
+    </AgentSection>
+    
+</Mission>

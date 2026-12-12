@@ -1,0 +1,13 @@
+{
+  "new_starts": 12,
+  "new_macros": 1235,
+  "new_ticks": 15919,
+  "batch_elapsed_seconds": 1812.0346283912659,
+  "real_runtime_seconds": 1362.0052559375763,
+  "phase2_total_starts": 22,
+  "phase2_total_macros": 4145,
+  "phase2_total_ticks": 51471,
+  "previous_spend_retained": true,
+  "concurrency": 1,
+  "training_updates": 0
+}

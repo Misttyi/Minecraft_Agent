@@ -1,0 +1,1865 @@
+[
+  {
+    "folder": "controlled/01_pickup",
+    "receipt": {
+      "case": "pickup",
+      "source": "controlled_real_fixture_validation_only",
+      "started": 1797063893.0336034,
+      "status": "error",
+      "macros": 0,
+      "ticks": 0,
+      "error": "TimeoutError('controlled fixture 600second limit')",
+      "traceback": "Traceback (most recent call last):\n  File \"/mnt/c/Users/weixi/.codex/worktrees/agent2-phase2-audit/Minecraft_Agent/evidence/agent2/phase2_completion/fixture_runtime.py\", line 33, in run\n    env=make_fixture(case);raw=env.reset();view=AgentEnvView(env);start=snapshot(raw,mem)\n  File \"/mnt/c/Users/weixi/.codex/worktrees/agent2-phase2-audit/Minecraft_Agent/evidence/agent2/phase2_expert_repair/runtime_snapshot/survive_day/wrappers.py\", line 85, in reset\n    return self.env.reset(**kwargs)\n  File \"/home/weixi/.local/share/mc-lwy/py38/lib/python3.8/site-packages/minerl/env/_singleagent.py\", line 22, in reset\n    multi_obs = super().reset()\n  File \"/home/weixi/.local/share/mc-lwy/py38/lib/python3.8/site-packages/minerl/env/_multiagent.py\", line 465, in reset\n    self._send_mission(self.instances[0], agent_xmls[0], self._get_token(0, ep_uid))  # Master\n  File \"/home/weixi/.local/share/mc-lwy/py38/lib/python3.8/site-packages/minerl/env/_multiagent.py\", line 623, in _send_mission\n    time.sleep(1)\n  File \"/mnt/c/Users/weixi/.codex/worktrees/agent2-phase2-audit/Minecraft_Agent/evidence/agent2/phase2_completion/fixture_runtime.py\", line 30, in timeout\n    def timeout(*args):raise TimeoutError('controlled fixture 600second limit')\nTimeoutError: controlled fixture 600second limit\n",
+      "ended": 1797063985.4686298
+    },
+    "alignment": "no_executed_macro"
+  },
+  {
+    "folder": "controlled/02_pickup",
+    "receipt": {
+      "case": "pickup",
+      "source": "controlled_real_fixture_validation_only",
+      "started": 1797064014.6145952,
+      "status": "closed",
+      "macros": 3,
+      "ticks": 24,
+      "stop": "log_inventory_gain",
+      "final": {
+        "alive": 1.0,
+        "life": 20.0,
+        "food": 20.0,
+        "saturation": 5.0,
+        "air": 300.0,
+        "xp": 0.0,
+        "sun": 1.0,
+        "sky_light": 1.0,
+        "light": 15.0,
+        "sky": 1.0,
+        "x": 1.2346199853360997,
+        "y": 4.0,
+        "z": 1.699999988079071,
+        "pitch": 0.0,
+        "yaw": -30.0,
+        "rain": 0.0,
+        "hand": "other",
+        "log": 1.0,
+        "planks": 0.0,
+        "stick": 0.0,
+        "crafting_table": 0.0,
+        "wooden_pickaxe": 0.0,
+        "wooden_sword": 0.0,
+        "dirt": 0.0,
+        "cobblestone": 0.0,
+        "coal": 0.0,
+        "torch": 0.0,
+        "furnace": 0.0,
+        "beef": 0.0,
+        "porkchop": 0.0,
+        "cooked_beef": 0.0,
+        "cooked_porkchop": 0.0,
+        "mutton": 0.0,
+        "chicken": 0.0,
+        "cooked_mutton": 0.0,
+        "cooked_chicken": 0.0,
+        "rabbit": 0.0,
+        "cooked_rabbit": 0.0,
+        "meat": 0.0,
+        "raw_meat": 0.0,
+        "cooked": 0.0,
+        "dy": 0.0,
+        "dist": 1.4070062168466002,
+        "ticks": 24.0,
+        "sealed": 0.0,
+        "table_near": 0.0,
+        "table_offset": null,
+        "damage_recent": 0.0,
+        "stuck": 2.0,
+        "furnace_offset": null,
+        "furnace_near": 0.0,
+        "home_rel": 178.52572664491072
+      },
+      "safe_ticks": 24,
+      "ended": 1797064058.6028278
+    },
+    "alignment": "passed",
+    "training_origin": "controlled_fixture_separate_provenance",
+    "corrections": [],
+    "expert_log_gain": 1.0,
+    "expert_min_life": 20.0,
+    "target_track": [
+      {
+        "tick": 0,
+        "life": 20.0,
+        "nearest": null
+      },
+      {
+        "tick": 8,
+        "life": 20.0,
+        "nearest": null
+      },
+      {
+        "tick": 16,
+        "life": 20.0,
+        "nearest": null
+      }
+    ]
+  },
+  {
+    "folder": "controlled/03_night",
+    "receipt": {
+      "case": "night",
+      "source": "controlled_real_fixture_validation_only",
+      "started": 1797064114.1239736,
+      "status": "closed",
+      "macros": 17,
+      "ticks": 136,
+      "stop": "separated_and_stable",
+      "final": {
+        "alive": 1.0,
+        "life": 20.0,
+        "food": 20.0,
+        "saturation": 5.0,
+        "air": 300.0,
+        "xp": 0.0,
+        "sun": 0.0,
+        "sky_light": 0.2,
+        "light": 15.0,
+        "sky": 1.0,
+        "x": 0.5,
+        "y": 4.0,
+        "z": -23.416610894949603,
+        "pitch": 0.0,
+        "yaw": 180.0,
+        "rain": 0.0,
+        "hand": "air",
+        "log": 0.0,
+        "planks": 0.0,
+        "stick": 0.0,
+        "crafting_table": 0.0,
+        "wooden_pickaxe": 0.0,
+        "wooden_sword": 0.0,
+        "dirt": 0.0,
+        "cobblestone": 0.0,
+        "coal": 0.0,
+        "torch": 0.0,
+        "furnace": 0.0,
+        "beef": 0.0,
+        "porkchop": 0.0,
+        "cooked_beef": 0.0,
+        "cooked_porkchop": 0.0,
+        "mutton": 0.0,
+        "chicken": 0.0,
+        "cooked_mutton": 0.0,
+        "cooked_chicken": 0.0,
+        "rabbit": 0.0,
+        "cooked_rabbit": 0.0,
+        "meat": 0.0,
+        "raw_meat": 0.0,
+        "cooked": 0.0,
+        "dy": 0.0,
+        "dist": 23.916610894949603,
+        "ticks": 136.0,
+        "sealed": 0.0,
+        "table_near": 0.0,
+        "table_offset": null,
+        "damage_recent": 0.0,
+        "stuck": 0.0,
+        "furnace_offset": null,
+        "furnace_near": 0.0,
+        "home_rel": -180.0
+      },
+      "safe_ticks": 96,
+      "ended": 1797064168.5829482
+    },
+    "alignment": "passed",
+    "training_origin": "controlled_fixture_separate_provenance",
+    "corrections": [],
+    "expert_log_gain": 0.0,
+    "expert_min_life": 20.0,
+    "target_track": [
+      {
+        "tick": 0,
+        "life": 20.0,
+        "nearest": 3.8078865529319543
+      },
+      {
+        "tick": 8,
+        "life": 20.0,
+        "nearest": 3.8078865529319543
+      },
+      {
+        "tick": 16,
+        "life": 20.0,
+        "nearest": 3.8078865529319543
+      },
+      {
+        "tick": 24,
+        "life": 20.0,
+        "nearest": 3.8078865529319543
+      },
+      {
+        "tick": 32,
+        "life": 20.0,
+        "nearest": 5.190775827831583
+      },
+      {
+        "tick": 40,
+        "life": 20.0,
+        "nearest": 6.860158271878232
+      },
+      {
+        "tick": 48,
+        "life": 20.0,
+        "nearest": 8.553566863239666
+      },
+      {
+        "tick": 56,
+        "life": 20.0,
+        "nearest": 10.258149666812317
+      },
+      {
+        "tick": 64,
+        "life": 20.0,
+        "nearest": 11.969123498275588
+      },
+      {
+        "tick": 72,
+        "life": 20.0,
+        "nearest": 13.68409281901919
+      },
+      {
+        "tick": 80,
+        "life": 20.0,
+        "nearest": 15.401722375073543
+      },
+      {
+        "tick": 88,
+        "life": 20.0,
+        "nearest": 17.12121249694218
+      },
+      {
+        "tick": 96,
+        "life": 20.0,
+        "nearest": 18.842051226650035
+      },
+      {
+        "tick": 104,
+        "life": 20.0,
+        "nearest": 20.563901424078413
+      },
+      {
+        "tick": 112,
+        "life": 20.0,
+        "nearest": 22.286530556449613
+      },
+      {
+        "tick": 120,
+        "life": 20.0,
+        "nearest": 23.553429813811366
+      },
+      {
+        "tick": 128,
+        "life": 20.0,
+        "nearest": 24.379709934073837
+      }
+    ]
+  },
+  {
+    "folder": "controlled/07_night_obstacle",
+    "receipt": {
+      "case": "night_obstacle",
+      "source": "controlled_real_fixture_validation_only",
+      "started": 1797064866.8886042,
+      "status": "closed",
+      "macros": 34,
+      "ticks": 272,
+      "stop": "separated_and_stable",
+      "final": {
+        "alive": 1.0,
+        "life": 20.0,
+        "food": 20.0,
+        "saturation": 13.0,
+        "air": 300.0,
+        "xp": 0.0,
+        "sun": 0.0,
+        "sky_light": 0.2,
+        "light": 15.0,
+        "sky": 1.0,
+        "x": -28.343360025663188,
+        "y": 4.0,
+        "z": 13.427449907261371,
+        "pitch": 0.0,
+        "yaw": 60.0,
+        "rain": 0.0,
+        "hand": "air",
+        "log": 0.0,
+        "planks": 0.0,
+        "stick": 0.0,
+        "crafting_table": 0.0,
+        "wooden_pickaxe": 0.0,
+        "wooden_sword": 0.0,
+        "dirt": 0.0,
+        "cobblestone": 0.0,
+        "coal": 0.0,
+        "torch": 0.0,
+        "furnace": 0.0,
+        "beef": 0.0,
+        "porkchop": 0.0,
+        "cooked_beef": 0.0,
+        "cooked_porkchop": 0.0,
+        "mutton": 0.0,
+        "chicken": 0.0,
+        "cooked_mutton": 0.0,
+        "cooked_chicken": 0.0,
+        "rabbit": 0.0,
+        "cooked_rabbit": 0.0,
+        "meat": 0.0,
+        "raw_meat": 0.0,
+        "cooked": 0.0,
+        "dy": 0.0,
+        "dist": 31.60788475483257,
+        "ticks": 272.0,
+        "sealed": 0.0,
+        "table_near": 0.0,
+        "table_offset": null,
+        "damage_recent": 0.06821029497705496,
+        "stuck": 0.0,
+        "furnace_offset": null,
+        "furnace_near": 0.0,
+        "home_rel": -174.1416842883004
+      },
+      "safe_ticks": 96,
+      "ended": 1797064926.2008326
+    },
+    "alignment": "passed",
+    "training_origin": "controlled_fixture_separate_provenance",
+    "corrections": [],
+    "expert_log_gain": 0.0,
+    "expert_min_life": 17.0,
+    "target_track": [
+      {
+        "tick": 0,
+        "life": 20.0,
+        "nearest": 3.8078865529319543
+      },
+      {
+        "tick": 8,
+        "life": 20.0,
+        "nearest": 3.8078865529319543
+      },
+      {
+        "tick": 16,
+        "life": 20.0,
+        "nearest": 3.752444500171449
+      },
+      {
+        "tick": 24,
+        "life": 20.0,
+        "nearest": 2.9868714112478663
+      },
+      {
+        "tick": 32,
+        "life": 20.0,
+        "nearest": 3.483207188117537
+      },
+      {
+        "tick": 40,
+        "life": 20.0,
+        "nearest": 4.278060471922022
+      },
+      {
+        "tick": 48,
+        "life": 20.0,
+        "nearest": 3.373418584417857
+      },
+      {
+        "tick": 56,
+        "life": 20.0,
+        "nearest": 2.460015269515599
+      },
+      {
+        "tick": 64,
+        "life": 20.0,
+        "nearest": 1.546471639464346
+      },
+      {
+        "tick": 72,
+        "life": 17.0,
+        "nearest": 0.7426409207667815
+      },
+      {
+        "tick": 80,
+        "life": 18.0,
+        "nearest": 0.7058013810316397
+      },
+      {
+        "tick": 88,
+        "life": 19.0,
+        "nearest": 0.7058013810316397
+      },
+      {
+        "tick": 96,
+        "life": 20.0,
+        "nearest": 0.7058013810316397
+      },
+      {
+        "tick": 104,
+        "life": 20.0,
+        "nearest": 0.7058013810316397
+      },
+      {
+        "tick": 112,
+        "life": 20.0,
+        "nearest": 0.7058013810316397
+      },
+      {
+        "tick": 120,
+        "life": 17.0,
+        "nearest": 1.0253380776228123
+      },
+      {
+        "tick": 128,
+        "life": 18.0,
+        "nearest": 1.475602507445606
+      },
+      {
+        "tick": 136,
+        "life": 19.0,
+        "nearest": 2.613269715658375
+      },
+      {
+        "tick": 144,
+        "life": 20.0,
+        "nearest": 3.7582954844531375
+      },
+      {
+        "tick": 152,
+        "life": 20.0,
+        "nearest": 4.771739255954582
+      },
+      {
+        "tick": 160,
+        "life": 20.0,
+        "nearest": 5.589449217086389
+      },
+      {
+        "tick": 168,
+        "life": 20.0,
+        "nearest": 6.403750224729344
+      },
+      {
+        "tick": 176,
+        "life": 20.0,
+        "nearest": 7.218333835786996
+      },
+      {
+        "tick": 184,
+        "life": 20.0,
+        "nearest": 8.033605870881399
+      },
+      {
+        "tick": 192,
+        "life": 20.0,
+        "nearest": 8.84801089445217
+      },
+      {
+        "tick": 200,
+        "life": 20.0,
+        "nearest": 9.66181143101656
+      },
+      {
+        "tick": 208,
+        "life": 20.0,
+        "nearest": 10.475350355393608
+      },
+      {
+        "tick": 216,
+        "life": 20.0,
+        "nearest": 11.289510048324692
+      },
+      {
+        "tick": 224,
+        "life": 20.0,
+        "nearest": 12.104354934067892
+      },
+      {
+        "tick": 232,
+        "life": 20.0,
+        "nearest": 12.918084252182139
+      },
+      {
+        "tick": 240,
+        "life": 20.0,
+        "nearest": 13.731905087798593
+      },
+      {
+        "tick": 248,
+        "life": 20.0,
+        "nearest": 14.546167443521767
+      },
+      {
+        "tick": 256,
+        "life": 20.0,
+        "nearest": 15.35956647552322
+      },
+      {
+        "tick": 264,
+        "life": 20.0,
+        "nearest": 16.173077363904614
+      }
+    ]
+  },
+  {
+    "folder": "controlled/09_night_obstacle",
+    "receipt": {
+      "case": "night_obstacle",
+      "source": "controlled_real_fixture_validation_only",
+      "started": 1797065050.8793416,
+      "status": "closed",
+      "macros": 36,
+      "ticks": 288,
+      "stop": "separated_and_stable",
+      "final": {
+        "alive": 1.0,
+        "life": 20.0,
+        "food": 20.0,
+        "saturation": 8.0,
+        "air": 300.0,
+        "xp": 0.0,
+        "sun": 0.0,
+        "sky_light": 0.2,
+        "light": 15.0,
+        "sky": 1.0,
+        "x": 37.222464324935785,
+        "y": 4.0,
+        "z": -3.6610453137693915,
+        "pitch": 0.0,
+        "yaw": -90.0,
+        "rain": 0.0,
+        "hand": "air",
+        "log": 0.0,
+        "planks": 0.0,
+        "stick": 0.0,
+        "crafting_table": 0.0,
+        "wooden_pickaxe": 0.0,
+        "wooden_sword": 0.0,
+        "dirt": 0.0,
+        "cobblestone": 0.0,
+        "coal": 0.0,
+        "torch": 0.0,
+        "furnace": 0.0,
+        "beef": 0.0,
+        "porkchop": 0.0,
+        "cooked_beef": 0.0,
+        "cooked_porkchop": 0.0,
+        "mutton": 0.0,
+        "chicken": 0.0,
+        "cooked_mutton": 0.0,
+        "cooked_chicken": 0.0,
+        "rabbit": 0.0,
+        "cooked_rabbit": 0.0,
+        "meat": 0.0,
+        "raw_meat": 0.0,
+        "cooked": 0.0,
+        "dy": 0.0,
+        "dist": 36.95745776158614,
+        "ticks": 288.0,
+        "sealed": 0.0,
+        "table_near": 0.0,
+        "table_offset": null,
+        "damage_recent": 0.08226152581445095,
+        "stuck": 0.0,
+        "furnace_offset": null,
+        "furnace_near": 0.0,
+        "home_rel": 173.53535260460967
+      },
+      "safe_ticks": 96,
+      "ended": 1797065112.566616
+    },
+    "alignment": "passed",
+    "training_origin": "controlled_fixture_separate_provenance",
+    "corrections": [],
+    "expert_log_gain": 0.0,
+    "expert_min_life": 17.0,
+    "target_track": [
+      {
+        "tick": 0,
+        "life": 20.0,
+        "nearest": 3.8078865529319543
+      },
+      {
+        "tick": 8,
+        "life": 20.0,
+        "nearest": 3.8078865529319543
+      },
+      {
+        "tick": 16,
+        "life": 20.0,
+        "nearest": 3.2782092654398145
+      },
+      {
+        "tick": 24,
+        "life": 20.0,
+        "nearest": 2.5375760217195853
+      },
+      {
+        "tick": 32,
+        "life": 20.0,
+        "nearest": 3.3963641493633765
+      },
+      {
+        "tick": 40,
+        "life": 20.0,
+        "nearest": 4.609111002979853
+      },
+      {
+        "tick": 48,
+        "life": 20.0,
+        "nearest": 4.247909074930644
+      },
+      {
+        "tick": 56,
+        "life": 20.0,
+        "nearest": 4.057366034136553
+      },
+      {
+        "tick": 64,
+        "life": 20.0,
+        "nearest": 3.702828249843109
+      },
+      {
+        "tick": 72,
+        "life": 20.0,
+        "nearest": 2.808956069151363
+      },
+      {
+        "tick": 80,
+        "life": 20.0,
+        "nearest": 1.8972942673264457
+      },
+      {
+        "tick": 88,
+        "life": 17.0,
+        "nearest": 1.5781328657835605
+      },
+      {
+        "tick": 96,
+        "life": 18.0,
+        "nearest": 1.1642518652759215
+      },
+      {
+        "tick": 104,
+        "life": 19.0,
+        "nearest": 0.6776374783478374
+      },
+      {
+        "tick": 112,
+        "life": 19.0,
+        "nearest": 0.6776374783478374
+      },
+      {
+        "tick": 120,
+        "life": 17.0,
+        "nearest": 1.8217384699029728
+      },
+      {
+        "tick": 128,
+        "life": 18.0,
+        "nearest": 1.3184952232190617
+      },
+      {
+        "tick": 136,
+        "life": 19.0,
+        "nearest": 0.7102679989004669
+      },
+      {
+        "tick": 144,
+        "life": 17.0,
+        "nearest": 2.710040912254851
+      },
+      {
+        "tick": 152,
+        "life": 17.0,
+        "nearest": 3.7871434047676087
+      },
+      {
+        "tick": 160,
+        "life": 18.0,
+        "nearest": 4.560804179801526
+      },
+      {
+        "tick": 168,
+        "life": 19.0,
+        "nearest": 5.3546969521295065
+      },
+      {
+        "tick": 176,
+        "life": 20.0,
+        "nearest": 6.15793729214229
+      },
+      {
+        "tick": 184,
+        "life": 20.0,
+        "nearest": 6.965246192504027
+      },
+      {
+        "tick": 192,
+        "life": 20.0,
+        "nearest": 7.775031150402784
+      },
+      {
+        "tick": 200,
+        "life": 20.0,
+        "nearest": 8.586066904598487
+      },
+      {
+        "tick": 208,
+        "life": 20.0,
+        "nearest": 9.39854710266869
+      },
+      {
+        "tick": 216,
+        "life": 20.0,
+        "nearest": 10.211234824787665
+      },
+      {
+        "tick": 224,
+        "life": 20.0,
+        "nearest": 11.02380970067507
+      },
+      {
+        "tick": 232,
+        "life": 20.0,
+        "nearest": 11.836793167788322
+      },
+      {
+        "tick": 240,
+        "life": 20.0,
+        "nearest": 12.649662506101883
+      },
+      {
+        "tick": 248,
+        "life": 20.0,
+        "nearest": 13.462621795336497
+      },
+      {
+        "tick": 256,
+        "life": 20.0,
+        "nearest": 14.275664473575235
+      },
+      {
+        "tick": 264,
+        "life": 20.0,
+        "nearest": 15.088758560768982
+      },
+      {
+        "tick": 272,
+        "life": 20.0,
+        "nearest": 15.901910493354539
+      },
+      {
+        "tick": 280,
+        "life": 20.0,
+        "nearest": 16.715097285324067
+      }
+    ]
+  },
+  {
+    "folder": "controlled/11_night_obstacle",
+    "receipt": {
+      "case": "night_obstacle",
+      "source": "controlled_real_fixture_validation_only",
+      "started": 1797065539.4332945,
+      "status": "closed",
+      "macros": 22,
+      "ticks": 176,
+      "stop": "separated_and_stable",
+      "final": {
+        "alive": 1.0,
+        "life": 20.0,
+        "food": 20.0,
+        "saturation": 5.0,
+        "air": 300.0,
+        "xp": 0.0,
+        "sun": 0.0,
+        "sky_light": 0.2,
+        "light": 15.0,
+        "sky": 1.0,
+        "x": -14.913757269030853,
+        "y": 4.0,
+        "z": -26.193469242065706,
+        "pitch": 0.0,
+        "yaw": 150.0,
+        "rain": 0.0,
+        "hand": "air",
+        "log": 0.0,
+        "planks": 0.0,
+        "stick": 0.0,
+        "crafting_table": 0.0,
+        "wooden_pickaxe": 0.0,
+        "wooden_sword": 0.0,
+        "dirt": 0.0,
+        "cobblestone": 0.0,
+        "coal": 0.0,
+        "torch": 0.0,
+        "furnace": 0.0,
+        "beef": 0.0,
+        "porkchop": 0.0,
+        "cooked_beef": 0.0,
+        "cooked_porkchop": 0.0,
+        "mutton": 0.0,
+        "chicken": 0.0,
+        "cooked_mutton": 0.0,
+        "cooked_chicken": 0.0,
+        "rabbit": 0.0,
+        "cooked_rabbit": 0.0,
+        "meat": 0.0,
+        "raw_meat": 0.0,
+        "cooked": 0.0,
+        "dy": 0.0,
+        "dist": 30.82410117628265,
+        "ticks": 176.0,
+        "sealed": 0.0,
+        "table_near": 0.0,
+        "table_offset": null,
+        "damage_recent": 0.0,
+        "stuck": 0.0,
+        "furnace_offset": null,
+        "furnace_near": 0.0,
+        "home_rel": 179.99633678911812
+      },
+      "safe_ticks": 96,
+      "ended": 1797065586.557065
+    },
+    "alignment": "passed",
+    "training_origin": "controlled_fixture_separate_provenance",
+    "corrections": [],
+    "expert_log_gain": 0.0,
+    "expert_min_life": 20.0,
+    "target_track": [
+      {
+        "tick": 0,
+        "life": 20.0,
+        "nearest": 3.8078865529319543
+      },
+      {
+        "tick": 8,
+        "life": 20.0,
+        "nearest": 3.8078865529319543
+      },
+      {
+        "tick": 16,
+        "life": 20.0,
+        "nearest": 3.8078865529319543
+      },
+      {
+        "tick": 24,
+        "life": 20.0,
+        "nearest": 3.6149613178368343
+      },
+      {
+        "tick": 32,
+        "life": 20.0,
+        "nearest": 2.759225113845104
+      },
+      {
+        "tick": 40,
+        "life": 20.0,
+        "nearest": 3.306471260039235
+      },
+      {
+        "tick": 48,
+        "life": 20.0,
+        "nearest": 4.133967082422134
+      },
+      {
+        "tick": 56,
+        "life": 20.0,
+        "nearest": 4.950725010402908
+      },
+      {
+        "tick": 64,
+        "life": 20.0,
+        "nearest": 5.765796265221661
+      },
+      {
+        "tick": 72,
+        "life": 20.0,
+        "nearest": 6.580040624975631
+      },
+      {
+        "tick": 80,
+        "life": 20.0,
+        "nearest": 7.3962271911549395
+      },
+      {
+        "tick": 88,
+        "life": 20.0,
+        "nearest": 8.357600255846155
+      },
+      {
+        "tick": 96,
+        "life": 20.0,
+        "nearest": 9.436923012330748
+      },
+      {
+        "tick": 104,
+        "life": 20.0,
+        "nearest": 10.890178466811097
+      },
+      {
+        "tick": 112,
+        "life": 20.0,
+        "nearest": 12.040365434621995
+      },
+      {
+        "tick": 120,
+        "life": 20.0,
+        "nearest": 12.958663732463686
+      },
+      {
+        "tick": 128,
+        "life": 20.0,
+        "nearest": 13.90012776008168
+      },
+      {
+        "tick": 136,
+        "life": 20.0,
+        "nearest": 14.783860874207011
+      },
+      {
+        "tick": 144,
+        "life": 20.0,
+        "nearest": 15.598684547688691
+      },
+      {
+        "tick": 152,
+        "life": 20.0,
+        "nearest": 16.412120994501286
+      },
+      {
+        "tick": 160,
+        "life": 20.0,
+        "nearest": 17.225781051205995
+      },
+      {
+        "tick": 168,
+        "life": 20.0,
+        "nearest": 18.039017984088556
+      }
+    ]
+  },
+  {
+    "folder": "controlled_student/04_night_92022001",
+    "receipt": {
+      "seed": 92022001,
+      "mode": "night",
+      "status": "closed",
+      "started": 1797064218.762514,
+      "macros": 32,
+      "ticks": 289,
+      "expert_macros": 22,
+      "candidate_opportunities": 4,
+      "folder": "evidence/agent2/phase2_completion/controlled_student/04_night_92022001",
+      "takeover_tick": 113,
+      "takeover_condition": "combat/retreat",
+      "first_failure": "visible_threat_after_actual_damage",
+      "safe_ticks": 96,
+      "stop": "separated_8_blocks_and_stable_96_ticks",
+      "final": {
+        "alive": 1.0,
+        "life": 20.0,
+        "food": 20.0,
+        "saturation": 7.0,
+        "air": 300.0,
+        "xp": 0.0,
+        "sun": 0.0,
+        "sky_light": 0.2,
+        "light": 15.0,
+        "sky": 1.0,
+        "x": -1.6123477877595616,
+        "y": 4.0,
+        "z": 47.400568122180395,
+        "pitch": 0.0,
+        "yaw": 0.0,
+        "rain": 0.0,
+        "hand": "air",
+        "log": 0.0,
+        "planks": 0.0,
+        "stick": 0.0,
+        "crafting_table": 0.0,
+        "wooden_pickaxe": 0.0,
+        "wooden_sword": 0.0,
+        "dirt": 0.0,
+        "cobblestone": 0.0,
+        "coal": 0.0,
+        "torch": 0.0,
+        "furnace": 0.0,
+        "beef": 0.0,
+        "porkchop": 0.0,
+        "cooked_beef": 0.0,
+        "cooked_porkchop": 0.0,
+        "mutton": 0.0,
+        "chicken": 0.0,
+        "cooked_mutton": 0.0,
+        "cooked_chicken": 0.0,
+        "rabbit": 0.0,
+        "cooked_rabbit": 0.0,
+        "meat": 0.0,
+        "raw_meat": 0.0,
+        "cooked": 0.0,
+        "dy": 0.0,
+        "dist": 46.948112883903406,
+        "ticks": 289.0,
+        "sealed": 0.0,
+        "table_near": 0.0,
+        "table_offset": null,
+        "damage_recent": 0.10467143756024655,
+        "stuck": 0.0,
+        "furnace_offset": null,
+        "furnace_near": 0.0,
+        "home_rel": -177.42120656617575
+      },
+      "ended": 1797064278.211326
+    },
+    "alignment": "passed",
+    "training_origin": "controlled_fixture_separate_provenance",
+    "corrections": [
+      {
+        "index": 10,
+        "tick_before": 113,
+        "condition": "combat/retreat",
+        "student_action": "turn_right",
+        "action": "turn_left_big",
+        "actual_policy_input": true,
+        "failure": "visible_threat_after_actual_damage",
+        "pre_sha256": "2cc5d73b09effddc6c0a5f25a26eebc49c5341b94b69ae23ee039ae926f6ec46",
+        "query": {
+          "action": "turn_left_big",
+          "reason": "inspect_escape_direction_without_walking",
+          "target": [
+            0.7607948184013367,
+            0.2641149997711182,
+            -1.6556316614151
+          ],
+          "kind": "retreat",
+          "roi": {
+            "box": [
+              34,
+              35,
+              46,
+              58
+            ],
+            "centre": [
+              38.35687684521734,
+              43.720294142358995,
+              1.6556316614151
+            ],
+            "point": [
+              0.7607948184013367,
+              0.2641149997711182,
+              -1.6556316614151
+            ],
+            "kind": "hostile_search_roi",
+            "manual_review_required": true,
+            "semantics_not_certified_by_geometry": true
+          },
+          "routes": [
+            {
+              "delta": 0,
+              "heading": -180.0,
+              "path_action": "forward",
+              "separation_dot": -0.9086561904443335
+            },
+            {
+              "delta": -60,
+              "heading": 120.0,
+              "path_action": "forward",
+              "separation_dot": -0.09272341373229262
+            },
+            {
+              "delta": 60,
+              "heading": -120.0,
+              "path_action": "forward",
+              "separation_dot": -0.8159327767120406
+            }
+          ],
+          "hostiles": 1,
+          "visible_hostiles": 1,
+          "entity": {
+            "name": "Zombie",
+            "dx": 0.7607948184013367,
+            "dy": -0.6358850002288818,
+            "dz": -1.6556316614151
+          },
+          "route_label_eligible": false
+        }
+      }
+    ],
+    "expert_log_gain": 0.0,
+    "expert_min_life": 14.0,
+    "target_track": [
+      {
+        "tick": 113,
+        "life": 16.0,
+        "nearest": 1.822066122287127
+      },
+      {
+        "tick": 121,
+        "life": 17.0,
+        "nearest": 2.438608691938409
+      },
+      {
+        "tick": 129,
+        "life": 18.0,
+        "nearest": 1.7799366017154943
+      },
+      {
+        "tick": 137,
+        "life": 14.0,
+        "nearest": 1.8814502323776174
+      },
+      {
+        "tick": 145,
+        "life": 15.0,
+        "nearest": 3.017965797077938
+      },
+      {
+        "tick": 153,
+        "life": 16.0,
+        "nearest": 3.8478645477471423
+      },
+      {
+        "tick": 161,
+        "life": 17.0,
+        "nearest": 4.647318313326915
+      },
+      {
+        "tick": 169,
+        "life": 18.0,
+        "nearest": 5.453225315697919
+      },
+      {
+        "tick": 177,
+        "life": 18.0,
+        "nearest": 6.2628099597043905
+      },
+      {
+        "tick": 185,
+        "life": 19.0,
+        "nearest": 7.074774418480379
+      },
+      {
+        "tick": 193,
+        "life": 20.0,
+        "nearest": 7.887214122224013
+      },
+      {
+        "tick": 201,
+        "life": 20.0,
+        "nearest": 8.700026071727022
+      },
+      {
+        "tick": 209,
+        "life": 20.0,
+        "nearest": 9.512934570265738
+      },
+      {
+        "tick": 217,
+        "life": 20.0,
+        "nearest": 10.325783365965142
+      },
+      {
+        "tick": 225,
+        "life": 20.0,
+        "nearest": 11.138745652607499
+      },
+      {
+        "tick": 233,
+        "life": 20.0,
+        "nearest": 11.95180232296193
+      },
+      {
+        "tick": 241,
+        "life": 20.0,
+        "nearest": 12.764930456335003
+      },
+      {
+        "tick": 249,
+        "life": 20.0,
+        "nearest": 13.578117866186096
+      },
+      {
+        "tick": 257,
+        "life": 20.0,
+        "nearest": 14.391340104333981
+      },
+      {
+        "tick": 265,
+        "life": 20.0,
+        "nearest": 15.204594539104109
+      },
+      {
+        "tick": 273,
+        "life": 20.0,
+        "nearest": 16.017878105035464
+      },
+      {
+        "tick": 281,
+        "life": 20.0,
+        "nearest": 16.83102467248654
+      }
+    ]
+  },
+  {
+    "folder": "controlled_student/06_pickup_92022001",
+    "receipt": {
+      "seed": 92022001,
+      "mode": "pickup",
+      "status": "closed",
+      "started": 1797064688.5593584,
+      "macros": 249,
+      "ticks": 2000,
+      "expert_macros": 0,
+      "candidate_opportunities": 3,
+      "folder": "evidence/agent2/phase2_completion/controlled_student/06_pickup_92022001",
+      "final": {
+        "alive": 1.0,
+        "life": 20.0,
+        "food": 20.0,
+        "saturation": 5.0,
+        "air": 300.0,
+        "xp": 0.0,
+        "sun": 1.0,
+        "sky_light": 1.0,
+        "light": 15.0,
+        "sky": 1.0,
+        "x": -279.76041906240596,
+        "y": 4.0,
+        "z": -271.54749511688254,
+        "pitch": 0.0,
+        "yaw": -225.0,
+        "rain": 0.0,
+        "hand": "air",
+        "log": 0.0,
+        "planks": 0.0,
+        "stick": 0.0,
+        "crafting_table": 0.0,
+        "wooden_pickaxe": 0.0,
+        "wooden_sword": 0.0,
+        "dirt": 0.0,
+        "cobblestone": 0.0,
+        "coal": 0.0,
+        "torch": 0.0,
+        "furnace": 0.0,
+        "beef": 0.0,
+        "porkchop": 0.0,
+        "cooked_beef": 0.0,
+        "cooked_porkchop": 0.0,
+        "mutton": 0.0,
+        "chicken": 0.0,
+        "cooked_mutton": 0.0,
+        "cooked_chicken": 0.0,
+        "rabbit": 0.0,
+        "cooked_rabbit": 0.0,
+        "meat": 0.0,
+        "raw_meat": 0.0,
+        "cooked": 0.0,
+        "dy": 0.0,
+        "dist": 390.58384771058525,
+        "ticks": 2000.0,
+        "sealed": 0.0,
+        "table_near": 0.0,
+        "table_offset": null,
+        "damage_recent": 0.0,
+        "stuck": 0.0,
+        "furnace_offset": null,
+        "furnace_near": 0.0,
+        "home_rel": 179.14806362933376
+      },
+      "stop": "tick_cap",
+      "ended": 1797064808.9949903
+    },
+    "alignment": "passed",
+    "training_origin": "controlled_fixture_separate_provenance",
+    "corrections": [],
+    "expert_log_gain": 0,
+    "expert_min_life": 20.0,
+    "target_track": []
+  },
+  {
+    "folder": "controlled_student/08_pickup_92022001",
+    "receipt": {
+      "seed": 92022001,
+      "mode": "pickup",
+      "fixture_case": "pickup_archived",
+      "status": "closed",
+      "started": 1797064959.782852,
+      "macros": 5,
+      "ticks": 40,
+      "expert_macros": 5,
+      "candidate_opportunities": 5,
+      "folder": "evidence/agent2/phase2_completion/controlled_student/08_pickup_92022001",
+      "takeover_tick": 0,
+      "takeover_condition": "goal:gathering",
+      "first_failure": "student_air_chop_with_current_log_drop",
+      "stop": "expert_pickup_inventory_gain",
+      "final": {
+        "alive": 1.0,
+        "life": 20.0,
+        "food": 20.0,
+        "saturation": 5.0,
+        "air": 300.0,
+        "xp": 0.0,
+        "sun": 1.0,
+        "sky_light": 1.0,
+        "light": 14.0,
+        "sky": 0.0,
+        "x": -249.36908529323136,
+        "y": 78.0,
+        "z": 196.29142123232631,
+        "pitch": 0.0,
+        "yaw": -75.0,
+        "rain": 0.0,
+        "hand": "other",
+        "log": 1.0,
+        "planks": 0.0,
+        "stick": 0.0,
+        "crafting_table": 0.0,
+        "wooden_pickaxe": 0.0,
+        "wooden_sword": 0.0,
+        "dirt": 0.0,
+        "cobblestone": 0.0,
+        "coal": 0.0,
+        "torch": 0.0,
+        "furnace": 0.0,
+        "beef": 0.0,
+        "porkchop": 0.0,
+        "cooked_beef": 0.0,
+        "cooked_porkchop": 0.0,
+        "mutton": 0.0,
+        "chicken": 0.0,
+        "cooked_mutton": 0.0,
+        "cooked_chicken": 0.0,
+        "rabbit": 0.0,
+        "cooked_rabbit": 0.0,
+        "meat": 0.0,
+        "raw_meat": 0.0,
+        "cooked": 0.0,
+        "dy": 0.0,
+        "dist": 2.764934698789541,
+        "ticks": 40.0,
+        "sealed": 0.0,
+        "table_near": 0.0,
+        "table_offset": null,
+        "damage_recent": 0.0,
+        "stuck": 0.0,
+        "furnace_offset": null,
+        "furnace_near": 0.0,
+        "home_rel": 147.39940341360432
+      },
+      "ended": 1797065013.5172105
+    },
+    "alignment": "passed",
+    "training_origin": "controlled_fixture_separate_provenance",
+    "corrections": [
+      {
+        "index": 0,
+        "tick_before": 0,
+        "condition": "goal:gathering",
+        "student_action": "chop",
+        "action": "turn_left_big",
+        "actual_policy_input": true,
+        "failure": "student_air_chop_with_current_log_drop",
+        "pre_sha256": "7f8e0e78c7b95266f64dd7584a89488bbbec87784dc13889309f096d124f0653",
+        "query": {
+          "action": "turn_left_big",
+          "reason": "current_drop_candidate",
+          "target": [
+            2.5045864582061768,
+            1.2,
+            0.3725183308124542
+          ],
+          "kind": "pickup",
+          "roi": {
+            "box": [
+              23,
+              31,
+              29,
+              38
+            ],
+            "centre": [
+              25.610043099954495,
+              34.16088783747394,
+              2.355294664187268
+            ],
+            "point": [
+              2.5045864582061768,
+              1.2,
+              0.3725183308124542
+            ],
+            "kind": "item_search_roi",
+            "manual_review_required": true,
+            "semantics_not_certified_by_geometry": true
+          },
+          "typed_drops": 1,
+          "entity": {
+            "name": "log",
+            "dx": 2.5045864582061768,
+            "dy": 1.0,
+            "dz": 0.3725183308124542
+          },
+          "route": {
+            "heading": -135.0,
+            "action": "forward",
+            "offset": -60
+          }
+        }
+      }
+    ],
+    "expert_log_gain": 1.0,
+    "expert_min_life": 20.0,
+    "target_track": [
+      {
+        "tick": 0,
+        "life": 20.0,
+        "nearest": null
+      },
+      {
+        "tick": 8,
+        "life": 20.0,
+        "nearest": null
+      },
+      {
+        "tick": 16,
+        "life": 20.0,
+        "nearest": null
+      },
+      {
+        "tick": 24,
+        "life": 20.0,
+        "nearest": null
+      },
+      {
+        "tick": 32,
+        "life": 20.0,
+        "nearest": null
+      }
+    ]
+  },
+  {
+    "folder": "controlled_student/12_night_92022001",
+    "receipt": {
+      "seed": 92022001,
+      "mode": "night",
+      "fixture_case": "night",
+      "status": "closed",
+      "started": 1797065634.3892057,
+      "macros": 83,
+      "ticks": 694,
+      "expert_macros": 21,
+      "candidate_opportunities": 14,
+      "folder": "evidence/agent2/phase2_completion/controlled_student/12_night_92022001",
+      "takeover_tick": 526,
+      "takeover_condition": "combat/retreat",
+      "first_failure": "visible_threat_after_actual_damage",
+      "safe_ticks": 96,
+      "stop": "separated_8_blocks_and_stable_96_ticks",
+      "final": {
+        "alive": 1.0,
+        "life": 2.333334,
+        "food": 17.0,
+        "saturation": 0.0,
+        "air": 300.0,
+        "xp": 0.0,
+        "sun": 0.0,
+        "sky_light": 0.2,
+        "light": 15.0,
+        "sky": 1.0,
+        "x": 59.753457999700515,
+        "y": 4.0,
+        "z": -50.556661034768275,
+        "pitch": 0.0,
+        "yaw": -116.25,
+        "rain": 0.0,
+        "hand": "air",
+        "log": 0.0,
+        "planks": 0.0,
+        "stick": 0.0,
+        "crafting_table": 0.0,
+        "wooden_pickaxe": 0.0,
+        "wooden_sword": 0.0,
+        "dirt": 0.0,
+        "cobblestone": 0.0,
+        "coal": 0.0,
+        "torch": 0.0,
+        "furnace": 0.0,
+        "beef": 0.0,
+        "porkchop": 0.0,
+        "cooked_beef": 0.0,
+        "cooked_porkchop": 0.0,
+        "mutton": 0.0,
+        "chicken": 0.0,
+        "cooked_mutton": 0.0,
+        "cooked_chicken": 0.0,
+        "rabbit": 0.0,
+        "cooked_rabbit": 0.0,
+        "meat": 0.0,
+        "raw_meat": 0.0,
+        "cooked": 0.0,
+        "dy": 0.0,
+        "dist": 78.21607840426095,
+        "ticks": 694.0,
+        "sealed": 0.0,
+        "table_near": 0.0,
+        "table_offset": null,
+        "damage_recent": 0.0553433184391162,
+        "stuck": 0.0,
+        "furnace_offset": null,
+        "furnace_near": 0.0,
+        "home_rel": 165.49965860854934
+      },
+      "ended": 1797065705.0607805
+    },
+    "alignment": "passed",
+    "training_origin": "controlled_fixture_separate_provenance",
+    "corrections": [
+      {
+        "index": 62,
+        "tick_before": 526,
+        "condition": "combat/retreat",
+        "student_action": "sprint_jump",
+        "action": "turn_left_big",
+        "actual_policy_input": true,
+        "failure": "visible_threat_after_actual_damage",
+        "pre_sha256": "7ec26ae500bc54ddb6b8d326f2f02178b1123bf97c7f447c69d217ec9494766e",
+        "query": {
+          "action": "turn_left_big",
+          "reason": "visible_threat_known_route",
+          "target": [
+            -1.5597120523452759,
+            0.2641149997711182,
+            1.2462347745895386
+          ],
+          "kind": "retreat",
+          "roi": {
+            "box": [
+              40,
+              35,
+              61,
+              63
+            ],
+            "centre": [
+              47.85559584041776,
+              46.53616130672697,
+              1.3455765391957706
+            ],
+            "point": [
+              -1.5597120523452759,
+              0.2641149997711182,
+              1.2462347745895386
+            ],
+            "kind": "hostile_search_roi",
+            "manual_review_required": true,
+            "semantics_not_certified_by_geometry": true
+          },
+          "routes": [
+            {
+              "delta": 0,
+              "heading": 3.75,
+              "path_action": "forward",
+              "separation_dot": -0.6739854210634711
+            },
+            {
+              "delta": -60,
+              "heading": -56.25,
+              "path_action": "forward",
+              "separation_dot": 0.30277891993137085
+            },
+            {
+              "delta": 60,
+              "heading": 63.75,
+              "path_action": "forward",
+              "separation_dot": -0.976764340994842
+            }
+          ],
+          "hostiles": 1,
+          "visible_hostiles": 1,
+          "entity": {
+            "name": "Zombie",
+            "dx": -1.5597120523452759,
+            "dy": -0.6358850002288818,
+            "dz": 1.2462347745895386
+          },
+          "escape_route": {
+            "delta": -60,
+            "heading": -56.25,
+            "path_action": "forward",
+            "separation_dot": 0.30277891993137085
+          }
+        }
+      }
+    ],
+    "expert_log_gain": 0.0,
+    "expert_min_life": 2.333334,
+    "target_track": [
+      {
+        "tick": 526,
+        "life": 2.333334,
+        "nearest": 1.9964475449225683
+      },
+      {
+        "tick": 534,
+        "life": 2.333334,
+        "nearest": 2.577167800632944
+      },
+      {
+        "tick": 542,
+        "life": 2.333334,
+        "nearest": 1.88667469312566
+      },
+      {
+        "tick": 550,
+        "life": 2.333334,
+        "nearest": 2.461545152977817
+      },
+      {
+        "tick": 558,
+        "life": 2.333334,
+        "nearest": 3.288118956874499
+      },
+      {
+        "tick": 566,
+        "life": 2.333334,
+        "nearest": 4.1125470603915595
+      },
+      {
+        "tick": 574,
+        "life": 2.333334,
+        "nearest": 4.933743314048435
+      },
+      {
+        "tick": 582,
+        "life": 2.333334,
+        "nearest": 5.753462593469465
+      },
+      {
+        "tick": 590,
+        "life": 2.333334,
+        "nearest": 6.571332515970315
+      },
+      {
+        "tick": 598,
+        "life": 2.333334,
+        "nearest": 7.386955294494254
+      },
+      {
+        "tick": 606,
+        "life": 2.333334,
+        "nearest": 8.202317871100684
+      },
+      {
+        "tick": 614,
+        "life": 2.333334,
+        "nearest": 9.016126093169008
+      },
+      {
+        "tick": 622,
+        "life": 2.333334,
+        "nearest": 9.829898063098353
+      },
+      {
+        "tick": 630,
+        "life": 2.333334,
+        "nearest": 10.643418181519975
+      },
+      {
+        "tick": 638,
+        "life": 2.333334,
+        "nearest": 11.457453538286584
+      },
+      {
+        "tick": 646,
+        "life": 2.333334,
+        "nearest": 12.271090762759822
+      },
+      {
+        "tick": 654,
+        "life": 2.333334,
+        "nearest": 13.085451484388264
+      },
+      {
+        "tick": 662,
+        "life": 2.333334,
+        "nearest": 13.899046813750301
+      },
+      {
+        "tick": 670,
+        "life": 2.333334,
+        "nearest": 14.712921826626909
+      },
+      {
+        "tick": 678,
+        "life": 2.333334,
+        "nearest": 15.526606954662958
+      },
+      {
+        "tick": 686,
+        "life": 2.333334,
+        "nearest": 16.340108726771735
+      }
+    ]
+  },
+  {
+    "folder": "real/05_pickup_91032003",
+    "receipt": {
+      "seed": 91032003,
+      "mode": "pickup",
+      "status": "closed",
+      "started": 1797064318.5533497,
+      "macros": 394,
+      "ticks": 6000,
+      "expert_macros": 0,
+      "candidate_opportunities": 26,
+      "folder": "evidence/agent2/phase2_completion/real/05_pickup_91032003",
+      "final": {
+        "alive": 1.0,
+        "life": 20.0,
+        "food": 20.0,
+        "saturation": 5.0,
+        "air": 300.0,
+        "xp": 0.0,
+        "sun": 1.0,
+        "sky_light": 1.0,
+        "light": 15.0,
+        "sky": 1.0,
+        "x": -254.69999998807907,
+        "y": 69.0,
+        "z": 178.5308426878162,
+        "pitch": 15.0,
+        "yaw": 60.0,
+        "rain": 0.0,
+        "hand": "other",
+        "log": 0.0,
+        "planks": 0.0,
+        "stick": 0.0,
+        "crafting_table": 0.0,
+        "wooden_pickaxe": 0.0,
+        "wooden_sword": 0.0,
+        "dirt": 14.0,
+        "cobblestone": 0.0,
+        "coal": 0.0,
+        "torch": 0.0,
+        "furnace": 0.0,
+        "beef": 0.0,
+        "porkchop": 0.0,
+        "cooked_beef": 0.0,
+        "cooked_porkchop": 0.0,
+        "mutton": 0.0,
+        "chicken": 0.0,
+        "cooked_mutton": 0.0,
+        "cooked_chicken": 0.0,
+        "rabbit": 0.0,
+        "cooked_rabbit": 0.0,
+        "meat": 0.0,
+        "raw_meat": 0.0,
+        "cooked": 0.0,
+        "dy": -8.0,
+        "dist": 11.970828156774889,
+        "ticks": 6000.0,
+        "sealed": 0.0,
+        "table_near": 0.0,
+        "table_offset": null,
+        "damage_recent": 0.0,
+        "stuck": 0.0,
+        "furnace_offset": null,
+        "furnace_near": 0.0,
+        "home_rel": -60.95730121940322
+      },
+      "stop": "tick_cap",
+      "ended": 1797064665.4848464
+    },
+    "alignment": "passed",
+    "training_origin": "natural_rollin",
+    "corrections": [],
+    "expert_log_gain": 0,
+    "expert_min_life": 20.0,
+    "target_track": []
+  },
+  {
+    "folder": "real/10_pickup_91032001",
+    "receipt": {
+      "seed": 91032001,
+      "mode": "pickup",
+      "status": "closed",
+      "started": 1797065162.6838024,
+      "macros": 360,
+      "ticks": 6000,
+      "expert_macros": 0,
+      "candidate_opportunities": 0,
+      "folder": "evidence/agent2/phase2_completion/real/10_pickup_91032001",
+      "final": {
+        "alive": 1.0,
+        "life": 20.0,
+        "food": 20.0,
+        "saturation": 20.0,
+        "air": 300.0,
+        "xp": 0.0,
+        "sun": 1.0,
+        "sky_light": 1.0,
+        "light": 0.0,
+        "sky": 0.0,
+        "x": 194.30000001192093,
+        "y": 65.0,
+        "z": 260.30000001192093,
+        "pitch": -15.0,
+        "yaw": 150.0,
+        "rain": 0.0,
+        "hand": "other",
+        "log": 0.0,
+        "planks": 0.0,
+        "stick": 0.0,
+        "crafting_table": 0.0,
+        "wooden_pickaxe": 0.0,
+        "wooden_sword": 0.0,
+        "dirt": 9.0,
+        "cobblestone": 0.0,
+        "coal": 0.0,
+        "torch": 0.0,
+        "furnace": 0.0,
+        "beef": 0.0,
+        "porkchop": 0.0,
+        "cooked_beef": 0.0,
+        "cooked_porkchop": 0.0,
+        "mutton": 0.0,
+        "chicken": 0.0,
+        "cooked_mutton": 0.0,
+        "cooked_chicken": 0.0,
+        "rabbit": 0.0,
+        "cooked_rabbit": 0.0,
+        "meat": 0.0,
+        "raw_meat": 0.0,
+        "cooked": 0.0,
+        "dy": -8.0,
+        "dist": 15.280052370442274,
+        "ticks": 6000.0,
+        "sealed": 0.0,
+        "table_near": 0.0,
+        "table_offset": null,
+        "damage_recent": 6.237000967296112e-32,
+        "stuck": 4.0,
+        "furnace_offset": null,
+        "furnace_near": 0.0,
+        "home_rel": 15.599978661029724
+      },
+      "stop": "tick_cap",
+      "ended": 1797065514.4616776
+    },
+    "alignment": "passed",
+    "training_origin": "natural_rollin",
+    "corrections": [],
+    "expert_log_gain": 0,
+    "expert_min_life": 20.0,
+    "target_track": []
+  }
+]

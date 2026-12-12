@@ -1,0 +1,22 @@
+{
+  "status": "authorized_by_user_complete_agent2_before_handoff",
+  "prior_commit": "187f57fdf6db2493b1f6f7240672cd3afb63602e",
+  "prior_spend": {
+    "starts": 10,
+    "macros": 2910,
+    "ticks": 35552
+  },
+  "project_balance_gate": "user explicitly waived earlier",
+  "limits": {
+    "starts": 6,
+    "macros": 12000,
+    "wall_seconds": 3600,
+    "concurrency": 1
+  },
+  "limits_kind": "initial experiment allocation; not a user requirement or automatic handoff criterion",
+  "controlled": "real MineRL fixtures, validation-only; never natural-rollin training data",
+  "natural": "unchanged CBC1.1+M1.2 roll-in, actual POV/vec/mask/condition and real effect required",
+  "night": "visible target initial decision must not depend on hidden enemies",
+  "entry": "evidence.agent2.phase2_completion.fixture_runtime",
+  "user_request": "所有任务基本实现后再转交Agent3"
+}

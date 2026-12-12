@@ -1,0 +1,46 @@
+{
+  "status": "authorized_by_user_complete_agent2_before_handoff",
+  "prior_commit": "187f57fdf6db2493b1f6f7240672cd3afb63602e",
+  "prior_spend": {
+    "starts": 10,
+    "macros": 2910,
+    "ticks": 35552
+  },
+  "project_balance_gate": "user explicitly waived earlier",
+  "limits": {
+    "starts": 12,
+    "macros": 12000,
+    "wall_seconds": 3600,
+    "concurrency": 1
+  },
+  "limits_kind": "initial experiment allocation; not a user requirement or automatic handoff criterion",
+  "controlled": "real MineRL fixtures, validation-only; never natural-rollin training data",
+  "natural": "unchanged CBC1.1+M1.2 roll-in, actual POV/vec/mask/condition and real effect required",
+  "night": "visible target initial decision must not depend on hidden enemies",
+  "entry": "evidence.agent2.phase2_completion.fixture_runtime",
+  "user_request": "所有任务基本实现后再转交Agent3",
+  "seeds": {
+    "pickup": [
+      91032003,
+      91032001,
+      92022001
+    ],
+    "night": [
+      91031611,
+      92022001
+    ]
+  },
+  "source_hashes": {
+    "controlled_student_runtime.py": "9ccf5b168af6467dbca151a27164fbc0b3c8e858cac4972ed910441513cdb2d4",
+    "expert.py": "fbadf46930defbe12fbdb33bc8efb52919d140e48f76fd91edec0daee06c70f1",
+    "export_corrections.py": "cacd93bfdfeb0b70f9485ad835eff229864a6d4493b45bbb2cc3ab5c23128238",
+    "fixtures.py": "22ffb6d5497376d6de47de9f51601826a1e8ee77d9d7c139cbc2927682537b4d",
+    "fixture_runtime.py": "a5ff72e5e3166db804bc0e9c251180affc743b878dc087c82e2bf186beffbdb2",
+    "natural_runtime.py": "5c83df3607618a491e9d4d697a15338e1b51dae82b08f3b257f2dc925b8a8364",
+    "package.py": "e9f31e312da11488b5cffb404e6cc8e2298bef00d110cc687add2823a429aef0",
+    "progress.py": "498ef2f55ed9c302fe349838fd466e9083318fb475dc412be69288a979c65fdf",
+    "review.py": "37d70f22bfa9624e2e880369f371e5c6ee285815016b75b3cb5eda3abaeeda5f",
+    "test_completion.py": "b731b4d59080c6524afe927eaefca0ed3215ac733d1f40be6926f42efa5f7e2a"
+  },
+  "allocation_revision": "Observed missed90degree exit in obstacle09; add matched obstacle regression and frozen-student night regression for actual lateral-corridor repair. All previous charges retained."
+}

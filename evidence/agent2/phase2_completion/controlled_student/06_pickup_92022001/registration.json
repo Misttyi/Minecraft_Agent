@@ -1,0 +1,43 @@
+{
+  "status": "authorized_by_user_complete_agent2_before_handoff",
+  "prior_commit": "187f57fdf6db2493b1f6f7240672cd3afb63602e",
+  "prior_spend": {
+    "starts": 10,
+    "macros": 2910,
+    "ticks": 35552
+  },
+  "project_balance_gate": "user explicitly waived earlier",
+  "limits": {
+    "starts": 8,
+    "macros": 12000,
+    "wall_seconds": 3600,
+    "concurrency": 1
+  },
+  "limits_kind": "initial experiment allocation; not a user requirement or automatic handoff criterion",
+  "controlled": "real MineRL fixtures, validation-only; never natural-rollin training data",
+  "natural": "unchanged CBC1.1+M1.2 roll-in, actual POV/vec/mask/condition and real effect required",
+  "night": "visible target initial decision must not depend on hidden enemies",
+  "entry": "evidence.agent2.phase2_completion.fixture_runtime",
+  "user_request": "所有任务基本实现后再转交Agent3",
+  "seeds": {
+    "pickup": [
+      91032003,
+      91032001,
+      92022001
+    ],
+    "night": [
+      91031611,
+      92022001
+    ]
+  },
+  "source_hashes": {
+    "controlled_student_runtime.py": "e79e83e77dc0bf28b6c6f9a444064710c3d03f5a139c5dd3a1f9aa296a2512e4",
+    "expert.py": "78f61a54ef14eb6475e6007bf71b8a13545696cf7a4883a16d368d6413ac69e4",
+    "fixtures.py": "4d02f5d8ff52c07be81aa543804fa9acc1356a8708431cac4455641dd5b3372a",
+    "fixture_runtime.py": "a5ff72e5e3166db804bc0e9c251180affc743b878dc087c82e2bf186beffbdb2",
+    "natural_runtime.py": "00bc8feb4c826ce25e453cf95a448d406811cb2b78f3ab688990a28448b890fd",
+    "review.py": "37d70f22bfa9624e2e880369f371e5c6ee285815016b75b3cb5eda3abaeeda5f",
+    "test_completion.py": "8e9e22e2ebe6a266b26d23c7e06a67faac18d299ff1969fca5498d3905a76f83"
+  },
+  "allocation_revision": "Add controlled student pickup and obstructed-night validation, reserve one targeted repair rerun; retain all prior charges and existing macro/time bounds."
+}

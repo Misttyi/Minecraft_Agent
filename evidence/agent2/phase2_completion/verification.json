@@ -1,0 +1,69 @@
+{
+  "status": "passed",
+  "old_published_files_unchanged": 880,
+  "frozen_dependencies_verified": 55,
+  "run_sources": [
+    {
+      "folder": "real/05_pickup_91032003",
+      "registered_source_hashes": 6,
+      "note": "Early controlled fixtures predate source_hashes; actual source snapshots included in payload."
+    },
+    {
+      "folder": "real/10_pickup_91032001",
+      "registered_source_hashes": 7,
+      "note": "Early controlled fixtures predate source_hashes; actual source snapshots included in payload."
+    },
+    {
+      "folder": "controlled/01_pickup",
+      "registered_source_hashes": 0,
+      "note": "Early controlled fixtures predate source_hashes; actual source snapshots included in payload."
+    },
+    {
+      "folder": "controlled/02_pickup",
+      "registered_source_hashes": 0,
+      "note": "Early controlled fixtures predate source_hashes; actual source snapshots included in payload."
+    },
+    {
+      "folder": "controlled/03_night",
+      "registered_source_hashes": 5,
+      "note": "Early controlled fixtures predate source_hashes; actual source snapshots included in payload."
+    },
+    {
+      "folder": "controlled/07_night_obstacle",
+      "registered_source_hashes": 7,
+      "note": "Early controlled fixtures predate source_hashes; actual source snapshots included in payload."
+    },
+    {
+      "folder": "controlled/09_night_obstacle",
+      "registered_source_hashes": 7,
+      "note": "Early controlled fixtures predate source_hashes; actual source snapshots included in payload."
+    },
+    {
+      "folder": "controlled/11_night_obstacle",
+      "registered_source_hashes": 9,
+      "note": "Early controlled fixtures predate source_hashes; actual source snapshots included in payload."
+    },
+    {
+      "folder": "controlled_student/04_night_92022001",
+      "registered_source_hashes": 6,
+      "note": "Early controlled fixtures predate source_hashes; actual source snapshots included in payload."
+    },
+    {
+      "folder": "controlled_student/06_pickup_92022001",
+      "registered_source_hashes": 7,
+      "note": "Early controlled fixtures predate source_hashes; actual source snapshots included in payload."
+    },
+    {
+      "folder": "controlled_student/08_pickup_92022001",
+      "registered_source_hashes": 7,
+      "note": "Early controlled fixtures predate source_hashes; actual source snapshots included in payload."
+    },
+    {
+      "folder": "controlled_student/12_night_92022001",
+      "registered_source_hashes": 9,
+      "note": "Early controlled fixtures predate source_hashes; actual source snapshots included in payload."
+    }
+  ],
+  "alignment": "all recorded arrays and masks passed",
+  "original_expert_and_privileged_unchanged": true
+}

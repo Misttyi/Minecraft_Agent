@@ -1,0 +1,5 @@
+{
+  "reason": "DrawItem fractional coordinates rejected by Malmo integer schema; retained malmo_startup.log",
+  "termination": "Operator sent SIGALRM to exit retry loop after diagnosis; receipt TimeoutError message names the handler default, not actual elapsed 600 seconds",
+  "elapsed_seconds": 92.4350264
+}

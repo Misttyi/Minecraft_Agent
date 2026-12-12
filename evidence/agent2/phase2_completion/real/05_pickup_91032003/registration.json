@@ -1,0 +1,40 @@
+{
+  "status": "authorized_by_user_complete_agent2_before_handoff",
+  "prior_commit": "187f57fdf6db2493b1f6f7240672cd3afb63602e",
+  "prior_spend": {
+    "starts": 10,
+    "macros": 2910,
+    "ticks": 35552
+  },
+  "project_balance_gate": "user explicitly waived earlier",
+  "limits": {
+    "starts": 6,
+    "macros": 12000,
+    "wall_seconds": 3600,
+    "concurrency": 1
+  },
+  "limits_kind": "initial experiment allocation; not a user requirement or automatic handoff criterion",
+  "controlled": "real MineRL fixtures, validation-only; never natural-rollin training data",
+  "natural": "unchanged CBC1.1+M1.2 roll-in, actual POV/vec/mask/condition and real effect required",
+  "night": "visible target initial decision must not depend on hidden enemies",
+  "entry": "evidence.agent2.phase2_completion.fixture_runtime",
+  "user_request": "所有任务基本实现后再转交Agent3",
+  "seeds": {
+    "pickup": [
+      91032003,
+      91032001
+    ],
+    "night": [
+      91031611,
+      92022001
+    ]
+  },
+  "source_hashes": {
+    "controlled_student_runtime.py": "e79e83e77dc0bf28b6c6f9a444064710c3d03f5a139c5dd3a1f9aa296a2512e4",
+    "expert.py": "78f61a54ef14eb6475e6007bf71b8a13545696cf7a4883a16d368d6413ac69e4",
+    "fixtures.py": "07b46e95b135dedd952f87bed81f45a977d02d753f900e0c254d811769d159cc",
+    "fixture_runtime.py": "7d9a0c46d3d2a5c67d97a6920b1a63d260abb90b73902b36a3afe35027b108ce",
+    "natural_runtime.py": "00bc8feb4c826ce25e453cf95a448d406811cb2b78f3ab688990a28448b890fd",
+    "test_completion.py": "8e9e22e2ebe6a266b26d23c7e06a67faac18d299ff1969fca5498d3905a76f83"
+  }
+}

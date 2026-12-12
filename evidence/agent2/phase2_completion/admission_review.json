@@ -1,0 +1,89 @@
+{
+  "accepted_boundaries": [
+    {
+      "origin": "controlled_real_student",
+      "status": "validated_controlled_student_correction",
+      "automatic_training_admission": false,
+      "world_partition": "controlled_recipe_family92022001; not an independent held-out evaluation",
+      "attempt_cap": "Current registered allocation12starts/12000macros/3600seconds/singleinstance; previous charges retained",
+      "acceptance": "Actual frozen policy POV/67vec/33mask/original condition, visible target, legal differing correction and executed progress verified",
+      "stop": "Stop after verified progress; export first student boundary only; teacher continuations excluded",
+      "id": "controlled_pickup_archived_08_0",
+      "folder": "controlled_student/08_pickup_92022001",
+      "index": 0,
+      "capability": "pickup",
+      "failure_case": "Real frozen CBC proposal chop has no ray hit at tick0; current typed log drop is visible in an approximate fixture reconstructed from prior natural failure02/index19",
+      "scene_manipulation": "Recorded collision categories rebuilt with canonical block types; item position rounded to a block coordinate; standard empty inventory. This is not exact historical state restoration or natural random spawn.",
+      "public_evidence": "Original64x64 POV has small droppedlog under trunk at ROI23,31,29,38 and open side ground; audit_0.png visually inspected",
+      "correction": "turn_left_big toward inspected side corridor; continuation turns and moves around head-height obstruction",
+      "progress": {
+        "expert_macros": 5,
+        "ticks": 40,
+        "inventory_log_before": 0,
+        "inventory_log_after": 1,
+        "life_before": 20,
+        "life_after": 20
+      },
+      "training_use": "Separate controlled-source candidate. Preserve origin tag and do not count as new natural-rollin data."
+    },
+    {
+      "origin": "controlled_real_student",
+      "status": "validated_controlled_student_correction",
+      "automatic_training_admission": false,
+      "world_partition": "controlled_recipe_family92022001; not an independent held-out evaluation",
+      "attempt_cap": "Current registered allocation12starts/12000macros/3600seconds/singleinstance; previous charges retained",
+      "acceptance": "Actual frozen policy POV/67vec/33mask/original condition, visible target, legal differing correction and executed progress verified",
+      "stop": "Stop after verified progress; export first student boundary only; teacher continuations excluded",
+      "id": "controlled_night_04_10",
+      "folder": "controlled_student/04_night_92022001",
+      "index": 10,
+      "capability": "retreat",
+      "failure_case": "Frozen student actually loses life with a visible Zombie; at tick113 conditioncombat/retreat proposes turn_right",
+      "scene_manipulation": "Flat test terrain, fixed nighttime18000, lighted initial area and explicitly placed Zombie, which moves during execution. Not historical91031611 replay.",
+      "public_evidence": "Original current POV visibly contains Zombie at ROI34,35,46,58; player life16 in standardinput. Enemy visible on right, initial left inspection is publicly interpretable.",
+      "correction": "turn_left_big followed by checked movement away; initial route inspection is not an already-certified safe corridor",
+      "progress": {
+        "takeover_tick": 113,
+        "final_tick": 289,
+        "expert_macros": 22,
+        "life_at_takeover": 16,
+        "minimum_life_after_takeover": 14,
+        "life_final": 20,
+        "stable_ticks": 96,
+        "enemy_distance_last_observed": 16.83
+      },
+      "training_use": "Diagnostic controlled-source correction. Route-selection flag remains false at first inspection; not automatically accepted as a supervised route-choice label.",
+      "limitation": "Enemy is visibly burning in part of the recording; cause not separately established. It remains present throughout final safety window, so success is not inferred from enemy disappearance."
+    },
+    {
+      "origin": "controlled_real_student",
+      "status": "validated_controlled_student_correction",
+      "automatic_training_admission": false,
+      "world_partition": "controlled_recipe_family92022001; not an independent held-out evaluation",
+      "attempt_cap": "Current registered allocation12starts/12000macros/3600seconds/singleinstance; previous charges retained",
+      "acceptance": "Actual frozen policy POV/67vec/33mask/original condition, visible target, legal differing correction and executed progress verified",
+      "stop": "Stop after verified progress; export first student boundary only; teacher continuations excluded",
+      "id": "controlled_night_final_12_62",
+      "folder": "controlled_student/12_night_92022001",
+      "index": 62,
+      "capability": "retreat",
+      "failure_case": "Actual frozen student takes damage with visible Zombie at tick526; original combat/retreat condition and actual policy input retained.",
+      "scene_manipulation": "Flat test terrain, fixed nighttime18000, lighted initial area and explicitly placed Zombie, which moves during execution. Not historical91031611 replay.",
+      "public_evidence": "Agent2 inspected original POV at index62: Zombie clearly visible on right; standard life2.333334, actual combat/retreat input, left inspection followed by legal escape. audit_0.png retains original pixels.",
+      "correction": "turn_left_big followed by final lateral-corridor expert continuation",
+      "progress": {
+        "takeover_tick": 526,
+        "final_tick": 694,
+        "expert_macros": 21,
+        "life_at_takeover": 2.333334,
+        "minimum_life_after_takeover": 2.333334,
+        "life_final": 2.333334,
+        "stable_ticks": 96
+      },
+      "training_use": "Diagnostic controlled-source correction. Route-selection flag remains false at first inspection; not automatically accepted as a supervised route-choice label.",
+      "limitation": "Controlled world; no claim of independent natural-world generalization. The enemy remains tracked during the safety window."
+    }
+  ],
+  "natural_eligible_rows": 0,
+  "review_note": "Accepted here means independently reviewed executed correction evidence; does not authorize Agent3 mixing or promote all teacher continuation actions."
+}

@@ -1,0 +1,11 @@
+{
+  "case": "pickup",
+  "source": "controlled_real_fixture_validation_only",
+  "started": 1797063893.0336034,
+  "status": "error",
+  "macros": 0,
+  "ticks": 0,
+  "error": "TimeoutError('controlled fixture 600second limit')",
+  "traceback": "Traceback (most recent call last):\n  File \"/mnt/c/Users/weixi/.codex/worktrees/agent2-phase2-audit/Minecraft_Agent/evidence/agent2/phase2_completion/fixture_runtime.py\", line 33, in run\n    env=make_fixture(case);raw=env.reset();view=AgentEnvView(env);start=snapshot(raw,mem)\n  File \"/mnt/c/Users/weixi/.codex/worktrees/agent2-phase2-audit/Minecraft_Agent/evidence/agent2/phase2_expert_repair/runtime_snapshot/survive_day/wrappers.py\", line 85, in reset\n    return self.env.reset(**kwargs)\n  File \"/home/weixi/.local/share/mc-lwy/py38/lib/python3.8/site-packages/minerl/env/_singleagent.py\", line 22, in reset\n    multi_obs = super().reset()\n  File \"/home/weixi/.local/share/mc-lwy/py38/lib/python3.8/site-packages/minerl/env/_multiagent.py\", line 465, in reset\n    self._send_mission(self.instances[0], agent_xmls[0], self._get_token(0, ep_uid))  # Master\n  File \"/home/weixi/.local/share/mc-lwy/py38/lib/python3.8/site-packages/minerl/env/_multiagent.py\", line 623, in _send_mission\n    time.sleep(1)\n  File \"/mnt/c/Users/weixi/.codex/worktrees/agent2-phase2-audit/Minecraft_Agent/evidence/agent2/phase2_completion/fixture_runtime.py\", line 30, in timeout\n    def timeout(*args):raise TimeoutError('controlled fixture 600second limit')\nTimeoutError: controlled fixture 600second limit\n",
+  "ended": 1797063985.4686298
+}

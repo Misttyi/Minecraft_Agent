@@ -1,0 +1,197 @@
+<Mission xmlns="http://ProjectMalmo.microsoft.com">
+    <About>
+        <Summary>MineRLSurviveDay-v0</Summary>
+    </About>
+
+    <ModSettings>
+        <MsPerTick>50</MsPerTick>
+    </ModSettings>
+
+    <ServerSection>
+        <ServerInitialConditions>
+            <!-- Initial Conditions -->
+
+            
+            <Time>
+                   
+                   <StartTime>1000</StartTime>
+                   
+                   <AllowPassageOfTime>false</AllowPassageOfTime>
+                </Time>
+
+            
+            <Weather>clear</Weather>
+
+            
+            <AllowSpawning>false</AllowSpawning>
+
+            
+
+        </ServerInitialConditions>
+        <ServerHandlers>
+
+            
+            <FlatWorldGenerator forceReset="true" generatorString="3;7,2*3,2;1;"/>
+
+            
+
+            
+            <DrawingDecorator>
+  <DrawCuboid x1="-24" y1="3" z1="-24" x2="24" y2="3" z2="24" type="grass"/>
+  <DrawBlock x="0" y="4" z="2" type="dirt"/>
+  <DrawBlock x="0" y="6" z="2" type="log"/>
+  <DrawItem x="0" y="5" z="2" type="log"/>
+</DrawingDecorator>
+
+            
+
+            
+            <ServerQuitFromTimeUp timeLimitMs="1200000" description="out_of_time"/>
+
+            
+            <ServerQuitWhenAnyAgentFinishes/>
+
+            
+
+
+        </ServerHandlers>
+    </ServerSection>
+
+
+    
+    <AgentSection mode="Survival">
+        <Name>MineRLAgent0</Name>
+
+        <AgentStart>
+
+            
+            <Placement x="0.5" y="4" z="0.5" yaw="0" pitch="0"/>
+
+            
+
+        </AgentStart>
+        <AgentHandlers>
+            <!-- These area  bit of boilerplate that
+             we always expect to be included ... -->
+            <FileBasedPerformanceProducer/>
+            <ObservationFromDamage/>
+            <PauseCommand/>
+
+            <!--  Observations     -->
+
+            
+            <VideoProducer want_depth="false">
+                <Width>64 </Width>
+                <Height>64</Height>
+            </VideoProducer>
+
+            
+            <ObservationFromFullInventory flat="false"/>
+
+            
+            <ObservationFromEquippedItem/>
+
+            
+            <ObservationFromFullStats/>
+
+            
+            <ObservationFromGrid>
+  <Grid name="priv_grid">
+    <min x="-10" y="-3" z="-10"/>
+    <max x="10" y="5" z="10"/>
+  </Grid>
+</ObservationFromGrid>
+
+            
+            <ObservationFromNearbyEntities>
+  <Range name="priv_entities" xrange="32" yrange="8" zrange="32"/>
+</ObservationFromNearbyEntities>
+
+            
+            <ObservationFromRay/>
+
+            
+
+            <!--  Monitors     -->
+
+            
+
+            <!--  Actions   -->
+
+            
+            <HumanLevelCommands/>
+
+            
+            <CameraCommands/>
+
+            
+            <SimpleCraftCommands/>
+
+            
+            <NearbyCraftCommands/>
+
+            
+            <NearbySmeltCommands/>
+
+            
+            <EquipCommands/>
+
+            
+            <PlaceCommands/>
+
+            
+
+            <!--  Rewards   -->
+
+            
+            <RewardForPossessingItem sparse="true" excludeLoops="true">
+                    
+                    <Item amount="1" reward="1" type="log"/>
+                    
+                    <Item amount="1" reward="2" type="planks"/>
+                    
+                    <Item amount="1" reward="4" type="stick"/>
+                    
+                    <Item amount="1" reward="4" type="crafting_table"/>
+                    
+                    <Item amount="1" reward="8" type="wooden_pickaxe"/>
+                    
+                    <Item amount="1" reward="8" type="wooden_sword"/>
+                    
+                    <Item amount="1" reward="16" type="beef"/>
+                    
+                    <Item amount="1" reward="16" type="porkchop"/>
+                    
+                    <Item amount="1" reward="16" type="mutton"/>
+                    
+                    <Item amount="1" reward="16" type="chicken"/>
+                    
+                    <Item amount="1" reward="16" type="rabbit"/>
+                    
+                    <Item amount="1" reward="16" type="coal"/>
+                    
+                    <Item amount="1" reward="32" type="torch"/>
+                    
+                    <Item amount="1" reward="64" type="cooked_beef"/>
+                    
+                    <Item amount="1" reward="64" type="cooked_porkchop"/>
+                    
+                    <Item amount="1" reward="64" type="cooked_mutton"/>
+                    
+                    <Item amount="1" reward="64" type="cooked_chicken"/>
+                    
+                    <Item amount="1" reward="64" type="cooked_rabbit"/>
+                    
+                </RewardForPossessingItem>
+
+            
+
+            <!-- Additional Agent Handlers like quitting -->
+            
+
+            <!-- Env Monitors? -->
+            
+        </AgentHandlers>
+    </AgentSection>
+    
+</Mission>
