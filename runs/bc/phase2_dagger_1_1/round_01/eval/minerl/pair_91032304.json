@@ -1,0 +1,66 @@
+{
+  "arms": {
+    "baseline": {
+      "action_counts": {
+        "chop": 118,
+        "forward": 105,
+        "forward_jump": 9,
+        "sneak": 4,
+        "turn_left": 1,
+        "turn_left_big": 7,
+        "turn_right": 1,
+        "turn_right_big": 30
+      },
+      "bc_macros": 2101,
+      "budget_limit": null,
+      "complete_craft_chain": false,
+      "completed_day": true,
+      "error": null,
+      "first_wood_evidence": null,
+      "first_wood_tick": null,
+      "game_ticks": 23800,
+      "illegal_macros": 0,
+      "life": 20.0,
+      "opportunity_tick": 0,
+      "recovery_events": [],
+      "relocate_macros": 0,
+      "sealed": true,
+      "stop": "tick_cap",
+      "wood": false
+    },
+    "candidate": {
+      "action_counts": {
+        "chop": 138,
+        "forward": 9,
+        "forward_jump": 3,
+        "look_down": 3,
+        "look_up": 1,
+        "turn_left_big": 3,
+        "turn_right": 5,
+        "turn_right_big": 5
+      },
+      "bc_macros": 398,
+      "budget_limit": null,
+      "complete_craft_chain": true,
+      "completed_day": true,
+      "error": null,
+      "first_wood_evidence": 5304,
+      "first_wood_tick": 5304,
+      "game_ticks": 23800,
+      "illegal_macros": 0,
+      "life": 20.0,
+      "opportunity_tick": 0,
+      "recovery_events": [],
+      "relocate_macros": 8,
+      "sealed": false,
+      "stop": "tick_cap",
+      "wood": true
+    }
+  },
+  "order": [
+    "candidate",
+    "baseline"
+  ],
+  "outcome": "both_failed",
+  "seed": 91032304
+}

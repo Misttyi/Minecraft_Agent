@@ -1,5 +1,5 @@
 {
-  "accepted_baseline": "CBC1.1 + M1.2",
+  "accepted_baseline": "CBC1.1 + M1.3",
   "active_training_used": {
     "decisions": 10031,
     "episodes": 4
@@ -38,7 +38,7 @@
       "source": "evidence/agent2/phase2_completion/targeted_data/controlled_night_final_12_62.npz"
     }
   ],
-  "baseline_evaluation": "runs/bc/phase1_2_joint_eval/eval/minerl/summary.json",
+  "baseline_evaluation": "round_01/eval/minerl/baseline",
   "budget": {
     "authorization": "User's corrected active-lineage accounting and DAgger1.1 live-run instruction.",
     "evaluation_accounting": "Independent clean policy evaluation is reported separately from policy training interaction.",
@@ -194,8 +194,8 @@
   },
   "decision": "keep_cbc1_1",
   "evaluation": {
-    "decisions": 5167,
-    "episodes": 3,
+    "decisions": 17476,
+    "episodes": 8,
     "launches": [
       {
         "arm": "baseline",
@@ -235,8 +235,105 @@
         "seed": 91032303,
         "status": "tick_cap",
         "wrapper_calls": 23800
+      },
+      {
+        "arm": "baseline",
+        "elapsed_seconds": 420.6448191649979,
+        "env": "minerl",
+        "error": null,
+        "game_ticks": 23800,
+        "lock_sha256": "e6c171624b1eaba1adc47f6195e1e23afa91853a30bc9e97d99de0020fabfbce",
+        "macro_decisions": 2370,
+        "real_launches": 1,
+        "seed": 91032304,
+        "status": "tick_cap",
+        "wrapper_calls": 23800
+      },
+      {
+        "arm": "candidate",
+        "elapsed_seconds": 432.37252840200017,
+        "env": "minerl",
+        "error": null,
+        "game_ticks": 23800,
+        "lock_sha256": "e6c171624b1eaba1adc47f6195e1e23afa91853a30bc9e97d99de0020fabfbce",
+        "macro_decisions": 2495,
+        "real_launches": 1,
+        "seed": 91032301,
+        "status": "tick_cap",
+        "wrapper_calls": 23800
+      },
+      {
+        "arm": "candidate",
+        "elapsed_seconds": 365.05697752500055,
+        "env": "minerl",
+        "error": null,
+        "game_ticks": 23800,
+        "lock_sha256": "e6c171624b1eaba1adc47f6195e1e23afa91853a30bc9e97d99de0020fabfbce",
+        "macro_decisions": 2807,
+        "real_launches": 1,
+        "seed": 91032302,
+        "status": "tick_cap",
+        "wrapper_calls": 23800
+      },
+      {
+        "arm": "candidate",
+        "elapsed_seconds": 362.6430715690003,
+        "env": "minerl",
+        "error": null,
+        "game_ticks": 23800,
+        "lock_sha256": "e6c171624b1eaba1adc47f6195e1e23afa91853a30bc9e97d99de0020fabfbce",
+        "macro_decisions": 2372,
+        "real_launches": 1,
+        "seed": 91032303,
+        "status": "tick_cap",
+        "wrapper_calls": 23800
+      },
+      {
+        "arm": "candidate",
+        "elapsed_seconds": 506.71869330799746,
+        "env": "minerl",
+        "error": null,
+        "game_ticks": 23800,
+        "lock_sha256": "e6c171624b1eaba1adc47f6195e1e23afa91853a30bc9e97d99de0020fabfbce",
+        "macro_decisions": 2265,
+        "real_launches": 1,
+        "seed": 91032304,
+        "status": "tick_cap",
+        "wrapper_calls": 23800
       }
     ]
+  },
+  "formal_training": {
+    "base": "aa9fae23b7e5777eb92b9e1ed6572c14d730c273",
+    "config": {
+      "batch_size": 128,
+      "dagger_per_row_cap": 2,
+      "dagger_per_world_share": 0.5,
+      "dagger_share": 0.2,
+      "lr": 3e-05,
+      "max_epochs": 3,
+      "max_updates": 96,
+      "min_primary_rows": 16,
+      "min_worlds": 2,
+      "optimizer": "Adam",
+      "optional_max_share": 0.25,
+      "optional_min_rows": 6,
+      "rows_per_epoch": 4096,
+      "seed": 3303,
+      "wall_seconds": 1800
+    },
+    "dagger_loss_weight": 6,
+    "manager": "M1.3",
+    "mixed_rollin": true,
+    "origins": {
+      "agent2_natural": 1,
+      "student_rollin": 20
+    },
+    "selection": "strict improvement with retention, else fewest failed retention groups then highest primary then earliest for pairing",
+    "sha256": {
+      "dagger.npz": "b66049da4f5da7eea0509168bcc697154bf181e0e779631e0a5115d2408d4e3e",
+      "manifest.json": "541cfb9537061ecbf37d52ba91444b50252e3b41e7d956793bcf4e3487864c7a"
+    }
   },
   "handoff": "handoff/phase2_dagger_1_1.md",
   "historical_accounting": {
@@ -641,26 +738,30 @@
     ]
   },
   "offline": {
-    "decision": "no_train_evidence",
-    "gate": {
-      "eligible": 21,
-      "harvest_or_pickup": 1,
-      "min_rows": 16,
-      "min_worlds": 2,
-      "new_primary_rows": 13,
-      "passed": false,
-      "student_only_worlds": [
-        "91032203"
-      ],
-      "worlds": [
-        "91032003",
-        "91032201",
-        "91032202",
-        "91032203"
-      ]
-    }
+    "baseline_primary": 0.07311025517573423,
+    "candidate_sha256": "ff2cbe7ded58428ec9f9d1f57fc95375bb060926d9f47078d6a55e9218add396",
+    "completed_epochs": 3,
+    "improved": true,
+    "retained": false,
+    "selected": 2,
+    "selected_primary": 0.09347616754935002,
+    "selected_updates": 64,
+    "selection": "evaluation_only",
+    "updates": 96
   },
-  "paired": null,
+  "paired": {
+    "baseline_wins": 0,
+    "candidate_wins": 1,
+    "complete_pairs": 4,
+    "decision": "keep_cbc1_1",
+    "outcomes": {
+      "both_failed": 3,
+      "candidate": 1
+    },
+    "pairs": 4,
+    "promote": false,
+    "retained": false
+  },
   "remaining_for_dapg": {
     "decisions": 89969,
     "episodes": 96

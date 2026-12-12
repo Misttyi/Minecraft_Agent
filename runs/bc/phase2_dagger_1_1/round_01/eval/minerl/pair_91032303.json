@@ -1,0 +1,346 @@
+{
+  "arms": {
+    "baseline": {
+      "action_counts": {
+        "chop": 96,
+        "forward": 101,
+        "forward_jump": 72,
+        "turn_left": 1,
+        "turn_left_big": 16,
+        "turn_right": 1,
+        "turn_right_big": 39
+      },
+      "bc_macros": 1764,
+      "budget_limit": null,
+      "complete_craft_chain": false,
+      "completed_day": true,
+      "error": null,
+      "first_wood_evidence": null,
+      "first_wood_tick": null,
+      "game_ticks": 23800,
+      "illegal_macros": 0,
+      "life": 20.0,
+      "opportunity_tick": 0,
+      "recovery_events": [
+        {
+          "kind": "air",
+          "macro": 233,
+          "source": "bc",
+          "tick": 2552
+        },
+        {
+          "kind": "air",
+          "macro": 309,
+          "source": "bc",
+          "tick": 3160
+        },
+        {
+          "kind": "air",
+          "macro": 466,
+          "source": "bc",
+          "tick": 4656
+        },
+        {
+          "kind": "air",
+          "macro": 540,
+          "source": "bc",
+          "tick": 5648
+        },
+        {
+          "kind": "air",
+          "macro": 753,
+          "source": "bc",
+          "tick": 8712
+        },
+        {
+          "kind": "air",
+          "macro": 874,
+          "source": "bc",
+          "tick": 11104
+        },
+        {
+          "kind": "air",
+          "macro": 916,
+          "source": "bc",
+          "tick": 11520
+        },
+        {
+          "kind": "air",
+          "macro": 959,
+          "source": "bc",
+          "tick": 11944
+        },
+        {
+          "kind": "air",
+          "macro": 1002,
+          "source": "bc",
+          "tick": 12368
+        },
+        {
+          "kind": "air",
+          "macro": 1045,
+          "source": "bc",
+          "tick": 12792
+        },
+        {
+          "kind": "air",
+          "macro": 1105,
+          "source": "controller",
+          "tick": 13352
+        },
+        {
+          "kind": "air",
+          "macro": 1147,
+          "source": "controller",
+          "tick": 13768
+        },
+        {
+          "kind": "air",
+          "macro": 1189,
+          "source": "controller",
+          "tick": 14184
+        },
+        {
+          "kind": "air",
+          "macro": 1231,
+          "source": "controller",
+          "tick": 14600
+        },
+        {
+          "kind": "air",
+          "macro": 1273,
+          "source": "controller",
+          "tick": 15016
+        },
+        {
+          "kind": "air",
+          "macro": 1319,
+          "source": "controller",
+          "tick": 15464
+        },
+        {
+          "kind": "air",
+          "macro": 1361,
+          "source": "controller",
+          "tick": 15880
+        },
+        {
+          "kind": "air",
+          "macro": 1391,
+          "source": "controller",
+          "tick": 16200
+        },
+        {
+          "kind": "air",
+          "macro": 1426,
+          "source": "controller",
+          "tick": 16514
+        },
+        {
+          "kind": "air",
+          "macro": 1452,
+          "source": "controller",
+          "tick": 16763
+        },
+        {
+          "kind": "air",
+          "macro": 1478,
+          "source": "controller",
+          "tick": 17012
+        },
+        {
+          "kind": "air",
+          "macro": 1504,
+          "source": "controller",
+          "tick": 17261
+        },
+        {
+          "kind": "air",
+          "macro": 1530,
+          "source": "controller",
+          "tick": 17510
+        },
+        {
+          "kind": "air",
+          "macro": 1556,
+          "source": "controller",
+          "tick": 17759
+        },
+        {
+          "kind": "air",
+          "macro": 1582,
+          "source": "controller",
+          "tick": 18008
+        },
+        {
+          "kind": "air",
+          "macro": 1608,
+          "source": "controller",
+          "tick": 18257
+        },
+        {
+          "kind": "air",
+          "macro": 1634,
+          "source": "controller",
+          "tick": 18506
+        },
+        {
+          "kind": "air",
+          "macro": 1660,
+          "source": "controller",
+          "tick": 18755
+        },
+        {
+          "kind": "air",
+          "macro": 1686,
+          "source": "controller",
+          "tick": 19004
+        },
+        {
+          "kind": "air",
+          "macro": 1712,
+          "source": "controller",
+          "tick": 19253
+        },
+        {
+          "kind": "air",
+          "macro": 1738,
+          "source": "controller",
+          "tick": 19502
+        },
+        {
+          "kind": "air",
+          "macro": 1764,
+          "source": "controller",
+          "tick": 19751
+        },
+        {
+          "kind": "air",
+          "macro": 1790,
+          "source": "controller",
+          "tick": 20000
+        },
+        {
+          "kind": "air",
+          "macro": 1816,
+          "source": "controller",
+          "tick": 20249
+        },
+        {
+          "kind": "air",
+          "macro": 1842,
+          "source": "controller",
+          "tick": 20498
+        },
+        {
+          "kind": "air",
+          "macro": 1868,
+          "source": "controller",
+          "tick": 20747
+        },
+        {
+          "kind": "air",
+          "macro": 1894,
+          "source": "controller",
+          "tick": 20996
+        },
+        {
+          "kind": "air",
+          "macro": 1920,
+          "source": "controller",
+          "tick": 21245
+        },
+        {
+          "kind": "air",
+          "macro": 1946,
+          "source": "controller",
+          "tick": 21494
+        },
+        {
+          "kind": "air",
+          "macro": 1972,
+          "source": "controller",
+          "tick": 21743
+        },
+        {
+          "kind": "air",
+          "macro": 1998,
+          "source": "controller",
+          "tick": 21992
+        },
+        {
+          "kind": "air",
+          "macro": 2024,
+          "source": "controller",
+          "tick": 22241
+        },
+        {
+          "kind": "air",
+          "macro": 2050,
+          "source": "controller",
+          "tick": 22490
+        },
+        {
+          "kind": "air",
+          "macro": 2076,
+          "source": "controller",
+          "tick": 22739
+        },
+        {
+          "kind": "air",
+          "macro": 2102,
+          "source": "controller",
+          "tick": 22988
+        },
+        {
+          "kind": "air",
+          "macro": 2106,
+          "source": "bc",
+          "tick": 23060
+        },
+        {
+          "kind": "air",
+          "macro": 2150,
+          "source": "bc",
+          "tick": 23492
+        }
+      ],
+      "relocate_macros": 0,
+      "sealed": false,
+      "stop": "tick_cap",
+      "wood": false
+    },
+    "candidate": {
+      "action_counts": {
+        "chop": 119,
+        "forward": 73,
+        "turn_left": 3,
+        "turn_left_big": 5,
+        "turn_right": 4,
+        "turn_right_big": 68
+      },
+      "bc_macros": 602,
+      "budget_limit": null,
+      "complete_craft_chain": false,
+      "completed_day": true,
+      "error": null,
+      "first_wood_evidence": null,
+      "first_wood_tick": null,
+      "game_ticks": 23800,
+      "illegal_macros": 0,
+      "life": 20.0,
+      "opportunity_tick": 0,
+      "recovery_events": [],
+      "relocate_macros": 8,
+      "sealed": false,
+      "stop": "tick_cap",
+      "wood": false
+    }
+  },
+  "order": [
+    "baseline",
+    "candidate"
+  ],
+  "outcome": "both_failed",
+  "seed": 91032303
+}

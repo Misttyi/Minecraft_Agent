@@ -276,7 +276,7 @@ def choose_candidate(history, baseline_primary):
         if qualified else None
 
 
-def train(run_dir, round_dir):
+def train(run_dir, round_dir, correction_weight=None):
     run_dir = Path(run_dir)
     round_dir = Path(round_dir)
     output = round_dir / "conditional"
@@ -315,6 +315,9 @@ def train(run_dir, round_dir):
         total_loss = 0.0
         seen = 0
         seen_sources = Counter()
+        correction_ids = Counter()
+        nll = Counter()
+        mass = 0.0
         batch = TRAIN_BUDGET["batch_size"]
         for offset in range(0, len(combined), batch):
             if updates >= TRAIN_BUDGET["max_updates"]:
@@ -324,7 +327,15 @@ def train(run_dir, round_dir):
             if not obs["mask"].gather(1, labels[:, None]).all():
                 raise ValueError("illegal sampled label under effective mask")
             optimizer.zero_grad(set_to_none=True)
-            value = F.cross_entropy(model(obs, cond), labels)
+            chunk = combined[offset:offset + batch]
+            correction_ids.update(i for kind, i, _ in chunk if kind == "dagger")
+            mask = torch.tensor([kind == "dagger" for kind, _, _ in chunk])
+            losses = F.cross_entropy(model(obs, cond), labels, reduction="none")
+            weights = 1.0 + mask.float() * ((correction_weight or 1.0) - 1.0)
+            value = (losses * weights).sum() / weights.sum()
+            mass += (weights[mask].sum() / weights.sum()).item() * len(labels)
+            nll["dagger"] += losses.detach()[mask].sum().item()
+            nll["old"] += losses.detach()[~mask].sum().item()
             if not torch.isfinite(value):
                 raise ValueError("nonfinite loss")
             value.backward()
@@ -334,11 +345,15 @@ def train(run_dir, round_dir):
             seen_sources.update(kind for kind, _, _ in combined[offset:offset + batch])
             total_loss += value.detach().item() * len(labels)
         sampling.update(consumed=dict(seen_sources),
+                        weighted_share=mass / seen,
+                        consumed_ids={manifest["rows"][i]["row_id"]: n for i, n in correction_ids.items()},
                         consumed_dagger_share=seen_sources["dagger"] / max(seen, 1))
         validation = frozen_validation(model.eval(), data, routes, names, points)
         elapsed += time.monotonic() - epoch_start
         row = dict(epoch=epoch, updates=updates, seen=seen,
-                   elapsed_seconds=elapsed, train_nll=total_loss / max(1, seen),
+                   elapsed_seconds=elapsed, train_nll=sum(nll.values()) / seen,
+                   weighted_loss=total_loss / seen,
+                   source_nll={k: nll[k] / n for k, n in seen_sources.items()},
                    primary_score=primary_score(validation),
                    retention=retention_delta(baseline, validation),
                    retained=all(v["passed"] for v in
@@ -354,15 +369,22 @@ def train(run_dir, round_dir):
               "retained", row["retained"], flush=True)
         if elapsed >= TRAIN_BUDGET["wall_seconds"]:
             break
-    select(output, history, baseline)
+    write_json(output / "baseline_validation.json", baseline)
+    write_json(output / "history.json", history)
+    select(output, history, baseline, allow_pairing=correction_weight is not None)
     return history
 
 
-def select(output, history, baseline):
+def select(output, history, baseline, allow_pairing=False):
     from mc_rl.phase2_dagger.aggregate import write_json
 
     baseline_primary = primary_score(baseline)
     chosen = choose_candidate(history, baseline_primary)
+    qualified = chosen is not None
+    if not qualified and allow_pairing and history:
+        chosen = min(history, key=lambda r: (
+            sum(not item["passed"] for item in r["retention"].values()),
+            -r["primary_score"], r["epoch"]))
     if chosen is not None:
         cp = torch.load(output / ("epoch_%02d.pt" % chosen["epoch"]),
                         map_location="cpu", weights_only=True)
@@ -373,11 +395,12 @@ def select(output, history, baseline):
         selected_updates=(chosen["updates"] if chosen else None),
         completed_epochs=len(history),
         updates=(history[-1]["updates"] if history else 0),
-        retained=bool(chosen),
+        retained=bool(chosen and chosen["retained"]),
+        candidate_sha256=file_sha(output / "bc.pt") if chosen else None,
         baseline_primary=baseline_primary,
         selected_primary=(chosen["primary_score"] if chosen else None),
         improved=(chosen["primary_score"] > baseline_primary if chosen else False),
-        selection=("qualified" if chosen else "keep_cbc1_1"),
+        selection=("qualified" if qualified else "evaluation_only" if chosen else "keep_cbc1_1"),
     )
     write_json(output / "offline_metrics.json", result)
     return result

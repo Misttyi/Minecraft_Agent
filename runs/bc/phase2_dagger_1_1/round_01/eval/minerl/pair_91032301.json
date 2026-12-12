@@ -1,0 +1,135 @@
+{
+  "arms": {
+    "baseline": {
+      "action_counts": {
+        "chop": 73,
+        "forward": 39,
+        "forward_jump": 145,
+        "look_down": 1,
+        "look_up": 1,
+        "turn_left": 3,
+        "turn_left_big": 16,
+        "turn_right": 10,
+        "turn_right_big": 52
+      },
+      "bc_macros": 2229,
+      "budget_limit": null,
+      "complete_craft_chain": false,
+      "completed_day": true,
+      "error": null,
+      "first_wood_evidence": 10976,
+      "first_wood_tick": 10976,
+      "game_ticks": 23800,
+      "illegal_macros": 0,
+      "life": 20.0,
+      "opportunity_tick": 0,
+      "recovery_events": [
+        {
+          "kind": "air",
+          "macro": 219,
+          "source": "bc",
+          "tick": 2360
+        },
+        {
+          "kind": "air",
+          "macro": 432,
+          "source": "bc",
+          "tick": 4464
+        },
+        {
+          "kind": "air",
+          "macro": 648,
+          "source": "bc",
+          "tick": 6992
+        },
+        {
+          "kind": "air",
+          "macro": 785,
+          "source": "bc",
+          "tick": 8568
+        },
+        {
+          "kind": "air",
+          "macro": 982,
+          "source": "bc",
+          "tick": 10880
+        }
+      ],
+      "relocate_macros": 0,
+      "sealed": true,
+      "stop": "tick_cap",
+      "wood": true
+    },
+    "candidate": {
+      "action_counts": {
+        "chop": 90,
+        "forward": 35,
+        "forward_jump": 74,
+        "look_up": 4,
+        "turn_left": 2,
+        "turn_left_big": 6,
+        "turn_right": 14,
+        "turn_right_big": 48
+      },
+      "bc_macros": 621,
+      "budget_limit": null,
+      "complete_craft_chain": false,
+      "completed_day": true,
+      "error": null,
+      "first_wood_evidence": 4616,
+      "first_wood_tick": 4616,
+      "game_ticks": 23800,
+      "illegal_macros": 0,
+      "life": 20.0,
+      "opportunity_tick": 0,
+      "recovery_events": [
+        {
+          "kind": "air",
+          "macro": 177,
+          "source": "bc",
+          "tick": 2064
+        },
+        {
+          "kind": "air",
+          "macro": 270,
+          "source": "bc",
+          "tick": 3048
+        },
+        {
+          "kind": "air",
+          "macro": 288,
+          "source": "bc",
+          "tick": 3192
+        },
+        {
+          "kind": "air",
+          "macro": 575,
+          "source": "controller",
+          "tick": 6048
+        },
+        {
+          "kind": "air",
+          "macro": 608,
+          "source": "controller",
+          "tick": 6345
+        },
+        {
+          "kind": "air",
+          "macro": 642,
+          "source": "controller",
+          "tick": 6649
+        }
+      ],
+      "relocate_macros": 8,
+      "sealed": false,
+      "stop": "tick_cap",
+      "wood": true
+    }
+  },
+  "order": [
+    "baseline",
+    "candidate"
+  ],
+  "outcome": "both_failed",
+  "seed": 91032301
+}

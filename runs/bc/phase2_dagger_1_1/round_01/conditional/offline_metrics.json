@@ -1,20 +1,12 @@
 {
-  "decision": "no_train_evidence",
-  "gate": {
-    "eligible": 21,
-    "harvest_or_pickup": 1,
-    "min_rows": 16,
-    "min_worlds": 2,
-    "new_primary_rows": 13,
-    "passed": false,
-    "student_only_worlds": [
-      "91032203"
-    ],
-    "worlds": [
-      "91032003",
-      "91032201",
-      "91032202",
-      "91032203"
-    ]
-  }
+  "baseline_primary": 0.07311025517573423,
+  "candidate_sha256": "ff2cbe7ded58428ec9f9d1f57fc95375bb060926d9f47078d6a55e9218add396",
+  "completed_epochs": 3,
+  "improved": true,
+  "retained": false,
+  "selected": 2,
+  "selected_primary": 0.09347616754935002,
+  "selected_updates": 64,
+  "selection": "evaluation_only",
+  "updates": 96
 }

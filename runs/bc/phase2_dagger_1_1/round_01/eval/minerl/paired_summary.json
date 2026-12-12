@@ -1,0 +1,13 @@
+{
+  "baseline_wins": 0,
+  "candidate_wins": 1,
+  "complete_pairs": 4,
+  "decision": "keep_cbc1_1",
+  "outcomes": {
+    "both_failed": 3,
+    "candidate": 1
+  },
+  "pairs": 4,
+  "promote": false,
+  "retained": false
+}

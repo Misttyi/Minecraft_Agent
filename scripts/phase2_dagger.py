@@ -299,6 +299,24 @@ def train(run, round_id):
     run = Path(run)
     round_dir = run / round_id
     gate = read_json(round_dir / "data/train_gate.json")
+    formal = run / "locks/formal.json"
+    if formal.exists():
+        import hashlib
+        from collections import Counter
+        spec = read_json(formal)
+        if (not spec["mixed_rollin"] or spec["config"] != TRAIN_BUDGET
+                or file_sha(WEIGHTS) != CHECKPOINT_SHA256):
+            raise ValueError("formal training configuration mismatch")
+        for name in ("dagger.npz", "manifest.json"):
+            raw = (round_dir / "data" / name).read_bytes()
+            if name.endswith(".json"):
+                raw = raw.replace(b"\r\n", b"\n")
+            if hashlib.sha256(raw).hexdigest() != spec["sha256"][name]:
+                raise ValueError("changed approved input: " + name)
+        rows = read_json(round_dir / "data/manifest.json")["rows"]
+        if Counter(r["origin"] for r in rows) != spec["origins"]:
+            raise ValueError("correction sources changed")
+        return run_train(run, round_dir, spec["dagger_loss_weight"])
     write_json(round_dir / "train_gate.json", gate)
     if not gate["passed"]:
         agg = read_json(round_dir / "data/aggregate_report.json")
@@ -368,8 +386,9 @@ def report(run, round_id):
         offline=saved(rnd / "conditional/offline_metrics.json"),
         paired=paired,
         m13_regression=m13_regression,
-        accepted_baseline="CBC1.1 + " + ("M1.3" if (m13_regression or {}).get("passed") else "M1.2"),
-        baseline_evaluation="runs/bc/phase1_2_joint_eval/eval/minerl/summary.json",
+        accepted_baseline="CBC1.1 + M1.3",
+        formal_training=saved(run / "locks/formal.json"),
+        baseline_evaluation="round_01/eval/minerl/baseline",
         handoff="handoff/phase2_dagger_1_1.md",
     )
     result["decision"] = "promote" if (paired or {}).get("promote") else "keep_cbc1_1"

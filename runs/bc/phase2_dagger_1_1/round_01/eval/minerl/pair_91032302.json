@@ -1,0 +1,69 @@
+{
+  "arms": {
+    "baseline": {
+      "action_counts": {
+        "chop": 91,
+        "forward": 4,
+        "forward_jump": 24,
+        "look_down": 5,
+        "look_up": 1,
+        "turn_right": 1,
+        "turn_right_big": 3
+      },
+      "bc_macros": 375,
+      "budget_limit": null,
+      "complete_craft_chain": false,
+      "completed_day": false,
+      "error": null,
+      "first_wood_evidence": null,
+      "first_wood_tick": null,
+      "game_ticks": 7149,
+      "illegal_macros": 0,
+      "life": 0.0,
+      "opportunity_tick": 0,
+      "recovery_events": [],
+      "relocate_macros": 0,
+      "sealed": false,
+      "stop": "terminal",
+      "wood": false
+    },
+    "candidate": {
+      "action_counts": {
+        "chop": 28,
+        "forward": 1,
+        "forward_jump": 3,
+        "turn_right": 9,
+        "turn_right_big": 3
+      },
+      "bc_macros": 495,
+      "budget_limit": null,
+      "complete_craft_chain": true,
+      "completed_day": true,
+      "error": null,
+      "first_wood_evidence": 168,
+      "first_wood_tick": 168,
+      "game_ticks": 23800,
+      "illegal_macros": 0,
+      "life": 20.0,
+      "opportunity_tick": 0,
+      "recovery_events": [
+        {
+          "kind": "air",
+          "macro": 1213,
+          "source": "bc",
+          "tick": 10952
+        }
+      ],
+      "relocate_macros": 8,
+      "sealed": false,
+      "stop": "tick_cap",
+      "wood": true
+    }
+  },
+  "order": [
+    "candidate",
+    "baseline"
+  ],
+  "outcome": "candidate",
+  "seed": 91032302
+}

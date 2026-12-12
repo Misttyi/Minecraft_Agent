@@ -1,0 +1,32 @@
+{
+  "base": "aa9fae23b7e5777eb92b9e1ed6572c14d730c273",
+  "manager": "M1.3",
+  "mixed_rollin": true,
+  "origins": {
+    "student_rollin": 20,
+    "agent2_natural": 1
+  },
+  "dagger_loss_weight": 6,
+  "config": {
+    "batch_size": 128,
+    "dagger_per_row_cap": 2,
+    "dagger_per_world_share": 0.5,
+    "dagger_share": 0.2,
+    "lr": 3e-05,
+    "max_epochs": 3,
+    "max_updates": 96,
+    "min_primary_rows": 16,
+    "min_worlds": 2,
+    "optimizer": "Adam",
+    "optional_max_share": 0.25,
+    "optional_min_rows": 6,
+    "rows_per_epoch": 4096,
+    "seed": 3303,
+    "wall_seconds": 1800
+  },
+  "sha256": {
+    "dagger.npz": "b66049da4f5da7eea0509168bcc697154bf181e0e779631e0a5115d2408d4e3e",
+    "manifest.json": "541cfb9537061ecbf37d52ba91444b50252e3b41e7d956793bcf4e3487864c7a"
+  },
+  "selection": "strict improvement with retention, else fewest failed retention groups then highest primary then earliest for pairing"
+}

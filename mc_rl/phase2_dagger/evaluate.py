@@ -98,7 +98,7 @@ def run_baseline_regression(run_dir, round_dir):
     require_java8()
     selection = read_json(round_dir / "conditional/offline_metrics.json")
     gate = read_json(round_dir / "data/train_gate.json")
-    if selection.get("selection") == "qualified":
+    if selection.get("selection") in ("qualified", "evaluation_only"):
         raise ValueError("use the planned paired evaluation for a qualified candidate")
     if gate["passed"] and selection.get("selection") != "keep_cbc1_1":
         raise ValueError("finish candidate selection before using baseline-only evaluation")
@@ -169,8 +169,10 @@ def run_paired(run_dir, round_dir):
     output = round_dir / "eval/minerl"
     output.mkdir(parents=True, exist_ok=True)
     candidate_weights = round_dir / "conditional/bc.pt"
-    if read_json(round_dir / "conditional/offline_metrics.json")["selection"] != "qualified":
-        raise ValueError("paired evaluation requires a qualified offline candidate")
+    metrics = read_json(round_dir / "conditional/offline_metrics.json")
+    if (metrics["selection"] not in ("qualified", "evaluation_only")
+            or metrics["candidate_sha256"] != file_sha(candidate_weights)):
+        raise ValueError("paired evaluation requires the selected checkpoint")
     lock = file_sha(run_dir / "locks/inputs.json")
     spec = EVAL_BUDGET
     spent_ticks = spent_macros = spent_starts = 0
@@ -189,7 +191,7 @@ def run_paired(run_dir, round_dir):
     signal.signal(signal.SIGALRM, _timeout)
     pairs = []
     for i, seed in enumerate(seeds):
-        if spent_starts >= spec["max_starts"] or monotonic() >= deadline:
+        if monotonic() >= deadline:
             break
         order = ("baseline", "candidate") if i % 2 == 0 else ("candidate", "baseline")
         arm_results = {}
@@ -197,6 +199,10 @@ def run_paired(run_dir, round_dir):
             arm_output = output / arm / ("seed_%s" % seed)
             receipt = arm_output / ("seed_%s.launch.json" % seed)
             if receipt.exists():
+                previous = read_json(receipt)
+                if (previous["lock_sha256"] != lock or previous["seed"] != seed
+                        or previous["env"] != "minerl"):
+                    raise ValueError("incompatible evaluation receipt")
                 arm_results[arm] = read_json(arm_output / ("seed_%s.json" % seed))
                 continue
             tick_cap = min(spec["ticks_per_world"], spec["max_ticks"] - spent_ticks)
