@@ -1,0 +1,277 @@
+[
+  {
+    "path": "mc_rl/__init__.py",
+    "sha256": "87a450e107c64a1b539ba15121202ed0755092374074387d661572f4d97e2824",
+    "bytes": 495
+  },
+  {
+    "path": "mc_rl/agents.py",
+    "sha256": "e353c00cee0a15504c5bb1b09e611ed95571ef5aff1c6ab9bb05dc975f499b3c",
+    "bytes": 6684
+  },
+  {
+    "path": "mc_rl/display.py",
+    "sha256": "ceb05f8d4c4ede2364b6b5c6b4ac486d6de708eb75ec98606439693e792ea601",
+    "bytes": 2803
+  },
+  {
+    "path": "mc_rl/evaluate.py",
+    "sha256": "bbb7efe0462a556d1e45bf60abdefba57d0c74dd6eb9521ba6b1f3e49fbe4903",
+    "bytes": 8180
+  },
+  {
+    "path": "mc_rl/expert.py",
+    "sha256": "07133c08dfbc5c3296f25291efb2de44f2ab44396641a948ea6a1974be364825",
+    "bytes": 25085
+  },
+  {
+    "path": "mc_rl/features.py",
+    "sha256": "95aff7a927aa4fd9b540a463d4d5422676595f579627e4bb6de5be6cd0952de3",
+    "bytes": 12464
+  },
+  {
+    "path": "mc_rl/imitation.py",
+    "sha256": "069db2bdaea2d2538516a6c0084e42cab540218e3636afec45b8c3feeb8ceb2e",
+    "bytes": 15426
+  },
+  {
+    "path": "mc_rl/macros.py",
+    "sha256": "4c9e6125fb665353b80bb58da59ebd983d2efbf93e7ffcf51e094b19712d7902",
+    "bytes": 9439
+  },
+  {
+    "path": "mc_rl/mock_env.py",
+    "sha256": "686ad56788909916cfd2435f5f9eb934a61fc888e4b75c9c3f8943f33ba83775",
+    "bytes": 14439
+  },
+  {
+    "path": "mc_rl/models.py",
+    "sha256": "f6f934afe5c53df3842e91eedd63388789dede3559ee3809ebb2bc15796b1394",
+    "bytes": 7265
+  },
+  {
+    "path": "mc_rl/phase0_v2_data.py",
+    "sha256": "7d4164344b5e2421d8dab44489c41ca9a65a3bff2ae304b0fbcad54f2a7befc2",
+    "bytes": 9764
+  },
+  {
+    "path": "mc_rl/phase2_dagger/__init__.py",
+    "sha256": "567c47b892cda11d8cc059fc4d8146ae647811b7602159e2c32919678c5e9b3a",
+    "bytes": 82
+  },
+  {
+    "path": "mc_rl/phase2_dagger/aggregate.py",
+    "sha256": "ad212b0c2a0aef7a1a0e22741399472d04e6ad24b60f197d83f4362074581a03",
+    "bytes": 8556
+  },
+  {
+    "path": "mc_rl/phase2_dagger/collector.py",
+    "sha256": "d9db08a846b57ecaeaadf61a475b1ea402b83b2f5412329ebd781073a4415d93",
+    "bytes": 28519
+  },
+  {
+    "path": "mc_rl/phase2_dagger/constants.py",
+    "sha256": "ebbd7ab6fc8668cfb0b624d23236692091fab342bffa9f8639cfc1d7a5c37b64",
+    "bytes": 3672
+  },
+  {
+    "path": "mc_rl/phase2_dagger/evaluate.py",
+    "sha256": "33b61140e84492090da958f58f1b94dde1b7c29c2aa3a80ffd7e02361c6efa75",
+    "bytes": 8394
+  },
+  {
+    "path": "mc_rl/phase2_dagger/ledger.py",
+    "sha256": "75cf2c935a131d5bca40e5a88b9b61537ad1b777cc5aabecd704278f36125650",
+    "bytes": 4744
+  },
+  {
+    "path": "mc_rl/phase2_dagger/report.py",
+    "sha256": "23ce53a48f82ca47124e08c212c44b0119f216e75db0976e96dfc331420d3848",
+    "bytes": 6103
+  },
+  {
+    "path": "mc_rl/phase2_dagger/teacher.py",
+    "sha256": "e538b3981b1eebdf9331619e5bd3c33727dbb039ff6c9e4dc189cade3cc44fe9",
+    "bytes": 2461
+  },
+  {
+    "path": "mc_rl/phase2_dagger/teacher_controller.py",
+    "sha256": "a545816430ecab8b65dcd9aa25b35e76b83d4488d04d0665a8de395c76265d24",
+    "bytes": 81046
+  },
+  {
+    "path": "mc_rl/phase2_dagger/train.py",
+    "sha256": "d093a0e9ace7c71dd61ee9bc266f894cd273f05f9a224fdaad84a7303fef74c9",
+    "bytes": 12061
+  },
+  {
+    "path": "mc_rl/ppo.py",
+    "sha256": "905225e2211faefd4e4dc76c1e3e44bd2690f344554db123632510ef7cc28812",
+    "bytes": 21861
+  },
+  {
+    "path": "mc_rl/privileged.py",
+    "sha256": "b035d01c7ce53b5f9df1113e053e6f9418c9ed1c00f0017c2d9dad933c4e1006",
+    "bytes": 10749
+  },
+  {
+    "path": "mc_rl/render.py",
+    "sha256": "e40440891abb82c0cb770d50276a354e404108040e53673b57388ff1dac74e00",
+    "bytes": 31425
+  },
+  {
+    "path": "mc_rl/skill_agent.py",
+    "sha256": "ad6eb7b87257b398c37232cd2ee4ba5ae8eb7267deff29dcbbe627046bcf6f04",
+    "bytes": 27155
+  },
+  {
+    "path": "mc_rl/skill_bc.py",
+    "sha256": "bde36c41b71514666bf3a664e6cef05dbb81dd56e83d1fa972cdd7040571fede",
+    "bytes": 14121
+  },
+  {
+    "path": "mc_rl/survival_manager.py",
+    "sha256": "fb49f10940ca9f47b047cf9166d840e2de4a043bfb8c18f9b94b27049b8940b4",
+    "bytes": 51427
+  },
+  {
+    "path": "mc_rl/task_env.py",
+    "sha256": "de2026bdfcc06dce48af012b6f1f996ba6fdad04eba92473394254fdf918aa8f",
+    "bytes": 9563
+  },
+  {
+    "path": "mc_rl/tasks.py",
+    "sha256": "db2f8602c262424678cf637633a49598235b4a3dd16264ef15b2bc69285f5c3a",
+    "bytes": 33612
+  },
+  {
+    "path": "mc_rl/vec_env.py",
+    "sha256": "9e8a1e29e79e729e3ba53437c6022e3bc1f01d09859fc279a3c8dafcf726a6b2",
+    "bytes": 6304
+  },
+  {
+    "path": "runs/bc/phase0_manager_v2/config.json",
+    "sha256": "a2c837933567f421e3d721949a3b1361fd8e41792f884ac400ba954bd199a882",
+    "bytes": 1392
+  },
+  {
+    "path": "runs/bc/phase0_manager_v2/dispatch.json",
+    "sha256": "5bb36236770abf8a746347a9c460cbd6d38c512c59846e714958e9336d4be5d5",
+    "bytes": 3611
+  },
+  {
+    "path": "runs/bc/phase1_1_bc/condition_map.json",
+    "sha256": "480b8bfa576a0f9675e607df978a9d796d9f1083e7b4e820641f5c059a0f5300",
+    "bytes": 24595
+  },
+  {
+    "path": "runs/bc/phase1_1_bc/conditional/bc.pt",
+    "sha256": "0f19ffd6f94b7934ae78c51531cacb10844158184dc48b57d221051af6ee53b6",
+    "bytes": 1927162
+  },
+  {
+    "path": "runs/bc/phase1_1_bc/dispatch.json",
+    "sha256": "62228b1adc173e225797a25fd2465aa1a81f5d11fc19c8fbc50fcb40850d3700",
+    "bytes": 20489
+  },
+  {
+    "path": "runs/bc/phase1_2_manager/lock.json",
+    "sha256": "c5e1354149437148f9025f3a84bc3eb092311b47e4f7d27028a0f89e9c2c9843",
+    "bytes": 1072
+  },
+  {
+    "path": "runs/bc/phase1_2_manager/routes.json",
+    "sha256": "fd2dce0e71b0f53ec6d8e6549d6013d5fdd486ec9b831b111c65476743cfd5ee",
+    "bytes": 837
+  },
+  {
+    "path": "runs/demo/phase0_v2/package_manifest.json",
+    "sha256": "9b9db5fbb0d6d2a7d53508ad3c814568259efc18c72dc1497bc154b8809c4c92",
+    "bytes": 135168
+  },
+  {
+    "path": "scripts/install_compat.py",
+    "sha256": "4f0e9862b50132e768b0efa851526e9c22a9e99cdedb4e9af0adba779b0f42a1",
+    "bytes": 1715
+  },
+  {
+    "path": "scripts/mcrl.py",
+    "sha256": "5bb8aa9823eb3ebcb6634f97bc0c05de9606aabda2ad72598e0a24460a7db6c4",
+    "bytes": 15810
+  },
+  {
+    "path": "scripts/phase0_v2.py",
+    "sha256": "00ccd0b4e549dfaec099746bc715f6e4b913eab15f1fd24aa2c9d3e1f472dc49",
+    "bytes": 47019
+  },
+  {
+    "path": "scripts/phase1_1_bc.py",
+    "sha256": "4b673faba34641f9b9e2dbc7787c965c5ae53395aa3215c6fc0ea7fa1045580c",
+    "bytes": 39910
+  },
+  {
+    "path": "scripts/phase1_1_manager.py",
+    "sha256": "755b2e9cc896245450d51f18ac74d1b1169b6d5a651cad2d03207b5fafb2e083",
+    "bytes": 22860
+  },
+  {
+    "path": "scripts/phase1_2_acceptance.py",
+    "sha256": "352e56f1b094508089c567b48bf1be58880ab9566b5c90cb7e8715b16f5ac243",
+    "bytes": 3460
+  },
+  {
+    "path": "scripts/phase1_2_joint_eval.py",
+    "sha256": "6581cc625c865f313d36f6927f38e11bfc20d6624e62914eade864abefb4c80f",
+    "bytes": 9605
+  },
+  {
+    "path": "scripts/phase1_2_manager.py",
+    "sha256": "fc74df10ebaf2446cdff95182ebb827ed4b685af52bc70a2198dbe1bb4985912",
+    "bytes": 7671
+  },
+  {
+    "path": "scripts/phase1_skill_bc.py",
+    "sha256": "a0ced04e573a49f4a13a54858afccdf0f81c3c2c867f0abbf7616a95af2656fa",
+    "bytes": 32369
+  },
+  {
+    "path": "scripts/phase2_dagger.py",
+    "sha256": "cbffce98cb6c68737f5cb3ecc1703df1b606bfa81094699bcab1912bf0ac88a5",
+    "bytes": 14797
+  },
+  {
+    "path": "scripts/sweep.py",
+    "sha256": "fd2cb757f20ba6d9a04da93a4056059b7c4a5ce90dfc0b17ff8afd67d35c24b5",
+    "bytes": 13561
+  },
+  {
+    "path": "survive_day/__init__.py",
+    "sha256": "895df17af05aa372b7d350122a3a3f0636502933a1f02484d75bf2739824f885",
+    "bytes": 626
+  },
+  {
+    "path": "survive_day/constants.py",
+    "sha256": "5709f9cd0906f3d07d917d26a9d8a81683e44fd71c457b218e71f87e2ba7dcfb",
+    "bytes": 3516
+  },
+  {
+    "path": "survive_day/eval.py",
+    "sha256": "8bcd11b8d6344e3f551235c7b704fd81a84a80b4b545886fc660769a354716b3",
+    "bytes": 4096
+  },
+  {
+    "path": "survive_day/scoring.py",
+    "sha256": "e18a9ab1eac6068bd665aa32499ecaa3f02f3ddd52e714c07488e61ed501ae37",
+    "bytes": 1820
+  },
+  {
+    "path": "survive_day/survive_specs.py",
+    "sha256": "0367c90e5551314feebbc7df87beeaf1ee698d8f70597e902d60e1a988f9ae60",
+    "bytes": 8470
+  },
+  {
+    "path": "survive_day/wrappers.py",
+    "sha256": "31d97f0b6ce098525c576128cc3a995590b7e0cb89ff8449a7eeee7a43ab9bb3",
+    "bytes": 3876
+  }
+]

@@ -1,0 +1,29 @@
+{
+  "status": "confirmed_by_user_task_and_budget_waiver",
+  "user_instruction": "我们先不管剩余额度，这次任务提示里没有提到剩余额度，我们不管这个",
+  "effect": "Project remaining-budget check waived by latest user; old expenditure retained, not reset or claimed refunded.",
+  "entrypoint": "evidence.agent2.phase2_expert_repair.runtime",
+  "batch_limits": {
+    "starts": 2,
+    "macros": 6000,
+    "wall_seconds": 3600,
+    "concurrency": 1
+  },
+  "seeds": [
+    91032003,
+    91031611
+  ],
+  "role": "diagnostic validation; existing failed seeds, never independent validation/test split",
+  "student": "CBC1.1+M1.2 unchanged",
+  "phase": "stage4",
+  "training_updates": 0,
+  "predecessor": "a73a35998fc06e2700fe9b7b42c475b94e2eda70",
+  "sample_gate": "Not training eligible until true failure prestate, visible target, legal correction and real progress are reviewed.",
+  "source_hashes": {
+    "corrections.py": "ee70f08654b29300f52208431f72b550c2abc986c09c37eea2ea11b0cfd62ab6",
+    "prepare.py": "133373c94292c2e3f4cb034a215ec30fa590252e8d734afc34d7f60429b11ccc",
+    "runtime.py": "60474c63017ab9bc8c4e9cbf818ce43fa35c18c3e5cbebd5b95da7677843dee6",
+    "test_repair.py": "6dbb9cc6e3156673776878d1b807fcd9ab4a2ab1aefe0e16622460efdf56e9e6",
+    "typed_privileged.py": "c4439030cb94ed3d62d66477978d5a5b99ce28d7307b51eaae846479d51c8786"
+  }
+}

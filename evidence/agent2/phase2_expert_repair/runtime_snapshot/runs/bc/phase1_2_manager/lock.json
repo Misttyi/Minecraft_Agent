@@ -1,0 +1,16 @@
+{
+  "base_commit": "2e25f0cf0729a2affcd96977d273723b37fb4f87",
+  "checkpoint_sha256": "0f19ffd6f94b7934ae78c51531cacb10844158184dc48b57d221051af6ee53b6",
+  "contract_version": "phase1.2.v1",
+  "files": {
+    "condition_map.json": "480b8bfa576a0f9675e607df978a9d796d9f1083e7b4e820641f5c059a0f5300",
+    "dispatch.json": "62228b1adc173e225797a25fd2465aa1a81f5d11fc19c8fbc50fcb40850d3700",
+    "mc_rl/features.py": "95aff7a927aa4fd9b540a463d4d5422676595f579627e4bb6de5be6cd0952de3",
+    "mc_rl/macros.py": "4c9e6125fb665353b80bb58da59ebd983d2efbf93e7ffcf51e094b19712d7902",
+    "mc_rl/skill_agent.py": "ad6eb7b87257b398c37232cd2ee4ba5ae8eb7267deff29dcbbe627046bcf6f04",
+    "mc_rl/skill_bc.py": "bde36c41b71514666bf3a664e6cef05dbb81dd56e83d1fa972cdd7040571fede",
+    "mc_rl/survival_manager.py": "fb49f10940ca9f47b047cf9166d840e2de4a043bfb8c18f9b94b27049b8940b4",
+    "routes.json": "fd2dce0e71b0f53ec6d8e6549d6013d5fdd486ec9b831b111c65476743cfd5ee",
+    "scripts/phase1_2_manager.py": "fc74df10ebaf2446cdff95182ebb827ed4b685af52bc70a2198dbe1bb4985912"
+  }
+}
