@@ -23,5 +23,4 @@ RECIPES={'craft_table':('make_table','crafting_table'),'craft_planks':('process_
          'craft_pickaxe':('make_tools','wooden_pickaxe'),'place_table':('place_table','crafting_table'),
          'craft_torch':('make_supplies','torch'),'place_torch':('make_supplies','torch')}
 # Manual inspection required for visual block choices. Never treat arbitrary chop as coal.
-BLOCKS={(96241706,75):'log',(96241713,7):'log',(96241723,367):'coal_ore'}
-
+BLOCKS={(96241706,75):'log',(96241713,7):'log',(96241716,191):'coal_ore',(96241723,367):'coal_ore'}

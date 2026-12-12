@@ -69,6 +69,15 @@ class Teacher(SupplementTeacher):
         self.steps+=1
         if self.home is None:
             self.home=(s['x'],s['z'])
+        if self.task.name not in ('hunt','eat','torch'):
+            # Preserve the course expert's seven basic routes. Only projected
+            # animals can affect its optional daytime herd check.
+            visible=list(targets(s,p,packet,ANIMALS))
+            other=[e for e in p.get('entities',[]) if e['name'] not in ANIMALS]
+            herd=[dict(name=t['name'],dx=t['xyz'][0]-s['x'],dy=t['xyz'][1]-s['y']-HEIGHT[t['name']],
+                       dz=t['xyz'][2]-s['z']) for t in visible]
+            bounded=dict(p,entities=other+herd)
+            return emit(Expert.act(self,s,bounded,env.mem,env.tracker),'base_'+self.task.name)
         if s['air']<290:
             return emit(self.swim_to_shore(s,np.asarray(p['grid']).reshape(9,21,21)),'air')
         if self.task.name=='torch':
@@ -94,6 +103,10 @@ class Teacher(SupplementTeacher):
         if s['wooden_sword'] and s['hand']!='wooden_sword':
             return emit('equip_sword','equip')
         return self.pursue(s,p)
+
+    def hunt(self,s,p):
+        # The inherited daylight route may request hunting once tools are ready.
+        return self.pursue(s,p)[0]
 
     def pursue(self,s,p):
         ray=p.get('ray') or {}

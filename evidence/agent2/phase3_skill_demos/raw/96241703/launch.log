@@ -1,0 +1,55 @@
+/opt/py38/lib/python3.8/site-packages/sitecustomize.py:12: FutureWarning: In the future `np.bool` will be defined as the corresponding NumPy scalar.
+  if not hasattr(_np, _name):
+/opt/py38/lib/python3.8/site-packages/sitecustomize.py:12: FutureWarning: In the future `np.object` will be defined as the corresponding NumPy scalar.
+  if not hasattr(_np, _name):
+/opt/py38/lib/python3.8/site-packages/sitecustomize.py:12: FutureWarning: In the future `np.str` will be defined as the corresponding NumPy scalar.
+  if not hasattr(_np, _name):
+/opt/py38/lib/python3.8/site-packages/gym/logger.py:30: UserWarning: [33mWARN: Box bound precision lowered by casting to float32[0m
+  warnings.warn(colorize('%s: %s'%('WARN', msg % args), 'yellow'))
+/opt/py38/lib/python3.8/site-packages/sitecustomize.py:12: FutureWarning: In the future `np.bool` will be defined as the corresponding NumPy scalar.
+  if not hasattr(_np, _name):
+/opt/py38/lib/python3.8/site-packages/sitecustomize.py:12: FutureWarning: In the future `np.object` will be defined as the corresponding NumPy scalar.
+  if not hasattr(_np, _name):
+/opt/py38/lib/python3.8/site-packages/sitecustomize.py:12: FutureWarning: In the future `np.str` will be defined as the corresponding NumPy scalar.
+  if not hasattr(_np, _name):
+/opt/py38/lib/python3.8/site-packages/gym/logger.py:30: UserWarning: [33mWARN: Box bound precision lowered by casting to float32[0m
+  warnings.warn(colorize('%s: %s'%('WARN', msg % args), 'yellow'))
+/opt/py38/lib/python3.8/runpy.py:127: RuntimeWarning: 'minerl.utils.process_watcher' found in sys.modules after import of package 'minerl.utils', but prior to execution of 'minerl.utils.process_watcher'; this may result in unpredictable behaviour
+  warn(RuntimeWarning(msg))
+Unable to acquire PID file.
+Traceback (most recent call last):
+  File "/opt/py38/lib/python3.8/runpy.py", line 194, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/opt/py38/lib/python3.8/runpy.py", line 87, in _run_code
+    exec(code, run_globals)
+  File "/project/evidence/agent2/phase3_skill_demos/collect.py", line 130, in <module>
+    run(p.parse_args())
+  File "/project/evidence/agent2/phase3_skill_demos/collect.py", line 69, in run
+    obs=env.reset(a.task,w['seed'])
+  File "/project/mc_rl/task_env.py", line 60, in reset
+    raw = self.base.reset()
+  File "/project/survive_day/wrappers.py", line 85, in reset
+    return self.env.reset(**kwargs)
+  File "/opt/py38/lib/python3.8/site-packages/minerl/env/_singleagent.py", line 22, in reset
+    multi_obs = super().reset()
+  File "/opt/py38/lib/python3.8/site-packages/minerl/env/_multiagent.py", line 455, in reset
+    self._setup_instances()
+  File "/opt/py38/lib/python3.8/site-packages/minerl/env/_multiagent.py", line 556, in _setup_instances
+    self.instances.extend([f.result() for f in instance_futures])
+  File "/opt/py38/lib/python3.8/site-packages/minerl/env/_multiagent.py", line 556, in <listcomp>
+    self.instances.extend([f.result() for f in instance_futures])
+  File "/opt/py38/lib/python3.8/concurrent/futures/_base.py", line 437, in result
+    return self.__get_result()
+  File "/opt/py38/lib/python3.8/concurrent/futures/_base.py", line 389, in __get_result
+    raise self._exception
+  File "/opt/py38/lib/python3.8/concurrent/futures/thread.py", line 57, in run
+    result = self.fn(*self.args, **self.kwargs)
+  File "/opt/py38/lib/python3.8/site-packages/minerl/env/_multiagent.py", line 807, in _get_new_instance
+    instance.launch(replaceable=self._is_fault_tolerant)
+  File "/opt/py38/lib/python3.8/site-packages/minerl/env/malmo.py", line 501, in launch
+    self.watcher_process = minerl.utils.process_watcher.launch(
+  File "/opt/py38/lib/python3.8/site-packages/minerl/utils/process_watcher.py", line 51, in launch
+    subprocess.check_call([
+  File "/opt/py38/lib/python3.8/subprocess.py", line 364, in check_call
+    raise CalledProcessError(retcode, cmd)
+subprocess.CalledProcessError: Command '['/opt/py38/bin/python', '-m', 'minerl.utils.process_watcher', '21', '102', '--child-dirs', '/tmp/tmpupl5z9lh']' returned non-zero exit status 1.

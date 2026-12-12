@@ -148,4 +148,19 @@ def check(checksums=True):
         assert item['origin'] in roster
     print('verified',checked,'course replays,',len(side),'decisions,',len(ann),'admitted,',
           sum(f['rows'] for f in files if f['additional']),'additional')
-if __name__=='__main__': check()
+def crosscheck():
+    ann=readlines(D/'annotations.jsonl')
+    keys={(r['pov_sha256'],r['vec_sha256'],r['mask_sha256']):r for r in ann}
+    count=0
+    for p in Path('runs/demo/phase0_v2/slices').glob('*.npz'):
+        with np.load(p,allow_pickle=False) as z:
+            for a,b,c,y in zip(z['pov'],z['vec'],z['mask'],z['labels']):
+                count+=1
+                r=keys.get((sha(a),sha(b),sha(c)))
+                if r:
+                    assert r['frozen_ref'] and y==r['expert_action'],(p,r['step'])
+    assert count==18286
+    print('frozen preframes checked',count)
+if __name__=='__main__':
+    check()
+    if '--frozen' in sys.argv: crosscheck()

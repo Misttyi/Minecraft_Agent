@@ -63,6 +63,27 @@ class TestRealCases(unittest.TestCase):
         self.assertEqual(t.packet['los']['type'],'iron_ore')
         self.assertEqual(t.light(s,p,SimpleNamespace())[1]['intent'],'hard_block')
 
+    def test_basic_routes_on_archived_spawn(self):
+        from mc_rl.tasks import TaskTracker
+        from mc_rl.features import EpisodeMemory
+        from mc_rl.privileged import extract
+        from mc_rl.macros import action_mask
+        m,x,pairs=world(D/'raw/96241707')
+        b=pairs[0][4]
+        s=b['state']
+        p=extract({'priv_grid':x['grid'][0],'location_stats':{k+'pos':s[k] for k in 'xyz'}})
+        p['ray']=b['ray']
+        for name in ('explore','wood','craft','tools','shelter','nightfall','survive_day'):
+            teacher=Teacher(m['seed'])
+            teacher.reset(get_task(name))
+            mem=EpisodeMemory()
+            mem.observe(s)
+            tracker=TaskTracker(get_task(name))
+            tracker.start(s,mem)
+            action,meta=teacher.decide(SimpleNamespace(state=s,priv=p,mem=mem,tracker=tracker),b['packet'])
+            self.assertEqual(meta['intent'],'base_'+name)
+            self.assertTrue(action_mask(s)[MACROS.index(action)])
+
     def test_refusal_on_validation_or_different_input(self):
         ann=readlines(D/'annotations.jsonl')
         for split in ('train','validation'):

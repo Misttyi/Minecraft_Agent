@@ -41,4 +41,3 @@ def folders():
         if m['closed'] and m['decisions']: yield p.parent
     for p in sorted((D/'reuse').glob('*/origin.json')):
         yield p.parent
-

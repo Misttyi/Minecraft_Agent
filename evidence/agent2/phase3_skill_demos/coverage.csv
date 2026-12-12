@@ -1,0 +1,39 @@
+split,condition,source,overlap,resource_route,rows,worlds,seeds
+train,crafting/make_supplies,new,0,0,8,4,96241704 96241706 96241716 96241719
+train,crafting/make_table,new,0,0,9,9,96241701 96241704 96241706 96241707 96241709 96241713 96241715 96241716 96241719
+train,crafting/make_tools,archive_v2,0,0,4,3,720107 720109 720121
+train,crafting/make_tools,new,0,0,18,9,96241701 96241704 96241706 96241707 96241709 96241713 96241715 96241716 96241719
+train,crafting/place_table,archive_v2,0,0,1,1,720109
+train,crafting/place_table,new,0,0,9,9,96241701 96241704 96241706 96241707 96241709 96241713 96241715 96241716 96241719
+train,crafting/process_materials,new,0,0,20,9,96241701 96241704 96241706 96241707 96241709 96241713 96241715 96241716 96241719
+train,food/consume,archive_v2,1,0,5,4,720104 720107 720109 720121
+train,food/equip,archive_v2,1,0,3,3,720104 720107 720121
+train,gathering/harvest,new,0,0,2,2,96241706 96241713
+train,gathering/harvest,new,0,1,1,1,96241716
+train,hunting/approach,archive_v2,0,0,2,2,720104 720121
+train,hunting/approach,archive_v2,1,0,2,1,720109
+train,hunting/approach,new,0,0,6,2,96241707 96241713
+train,hunting/pickup,archive_v2,0,0,3,3,720104 720107 720121
+train,hunting/pickup,archive_v2,1,0,1,1,720107
+train,hunting/strike,archive_v2,0,0,9,4,720104 720107 720109 720121
+train,hunting/strike,archive_v2,1,0,3,2,720107 720109
+train,hunting/strike,new,0,0,8,2,96241707 96241713
+train,hunting/track,archive_v2,0,0,3,3,720104 720107 720109
+train,hunting/track,archive_v2,1,0,2,1,720109
+train,hunting/track,new,0,0,20,2,96241707 96241713
+validation,crafting/make_supplies,new,0,0,2,1,96241723
+validation,crafting/make_table,new,0,0,4,4,96241702 96241708 96241711 96241723
+validation,crafting/make_tools,archive_v2,0,0,1,1,720117
+validation,crafting/make_tools,new,0,0,8,4,96241702 96241708 96241711 96241723
+validation,crafting/place_table,new,0,0,4,4,96241702 96241708 96241711 96241723
+validation,crafting/process_materials,new,0,0,9,4,96241702 96241708 96241711 96241723
+validation,food/consume,archive_v2,1,0,6,4,720102 720105 720108 720117
+validation,food/equip,archive_v2,1,0,4,4,720102 720105 720108 720117
+validation,gathering/harvest,new,0,1,1,1,96241723
+validation,gathering/locate,new,0,1,1,1,96241723
+validation,hunting/approach,archive_v2,0,0,12,3,720102 720105 720108
+validation,hunting/pickup,archive_v2,0,0,1,1,720117
+validation,hunting/pickup,archive_v2,1,0,1,1,720117
+validation,hunting/strike,archive_v2,0,0,11,3,720102 720105 720108
+validation,hunting/strike,archive_v2,1,0,1,1,720117
+validation,hunting/track,archive_v2,0,0,17,4,720102 720105 720108 720117

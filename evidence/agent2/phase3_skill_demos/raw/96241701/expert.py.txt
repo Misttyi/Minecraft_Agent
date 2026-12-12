@@ -1,0 +1,126 @@
+"""Teacher-side visibility checks. Only human-confirmed preframes become labels."""
+import math
+import numpy as np
+from evidence.agent2.phase0_v2_supplement.controller import (
+    SupplementTeacher, Expert, target_angles, aimed_block, block_at, sight_cells, wrap)
+from mc_rl.privileged import ANIMALS, MEAT_DROPS, observed_entity_name
+
+MEAT=dict(zip(ANIMALS,MEAT_DROPS))
+HEIGHT=dict(Cow=.75,Sheep=.65,Pig=.5,Chicken=.35,Rabbit=.24)
+
+def project(s,p,xyz,cell=None):
+    dx,dy,dz=(v-s[k] for v,k in zip(xyz,'xyz'))
+    yaw,pitch,d=target_angles(dx,dy,dz)
+    a=math.radians(wrap(yaw-s['yaw']))
+    b=math.radians(s['pitch'])
+    z=d*math.cos(a)*math.cos(b)+(1.62-dy)*math.sin(b)
+    if z<=0: return None
+    u=32+45.7*d*math.sin(a)/z
+    v=32+45.7*((1.62-dy)*math.cos(b)-d*math.cos(a)*math.sin(b))/z
+    if not (0<=u<64 and 0<=v<64): return None
+    grid=np.asarray(p['grid']).reshape(9,21,21)
+    for c,_ in sight_cells(s,yaw,pitch,math.hypot(d,1.62-dy)-.03):
+        if c==cell: break
+        if block_at(grid,s,c) not in (1,7): return None
+    return dict(u=round(u,2),v=round(v,2),yaw=yaw,pitch=pitch,d=d)
+
+def targets(s,p,packet,kinds):
+    for e in packet['entities']:
+        k=observed_entity_name(e)
+        if k not in kinds or e.get('life',1)<=0: continue
+        xyz=[e[t] for t in 'xyz']
+        xyz[1]+=HEIGHT.get(k,.12)
+        view=project(s,p,xyz)
+        if view:
+            yield dict(view,name=k,id=e.get('id'),life=e.get('life'),xyz=xyz)
+
+def emit(a,intent,target=None,**kw):
+    return a,dict(intent=intent,target=target,**kw)
+
+class Teacher(SupplementTeacher):
+    def reset(self,task):
+        super().reset(task)
+        self.focus=self.last_seen=self.expected=None
+        self.scan=0
+        self.missed=0
+        self.steps=0
+        self.mine_steps=0
+        self.drop_site=None
+        self.sweeps=0
+
+    def decide(self,env,packet):
+        s,p=env.state,env.priv
+        self.mem=env.mem
+        self.packet=packet
+        self.steps+=1
+        if s['air']<290:
+            return emit(self.swim_to_shore(s,np.asarray(p['grid']).reshape(9,21,21)),'air')
+        if self.task.name=='torch':
+            return self.light(s,p,env.tracker)
+        if s['meat']:
+            if s['food']<20:
+                return emit(self.eat(s),'meal')
+            return emit(self.run_with_meat(s,p),'retain_full')
+        if not s['wooden_sword'] and s['ticks']<1780:
+            return emit(self.get_sword(s,p,env.tracker),'wood_chain')
+        if s['wooden_sword'] and s['hand']!='wooden_sword':
+            return emit('equip_sword','equip')
+        return self.pursue(s,p)
+
+    def pursue(self,s,p):
+        ray=p.get('ray') or {}
+        visible=list(targets(s,p,self.packet,ANIMALS+MEAT_DROPS))
+        drops=[t for t in visible if t['name']==self.expected]
+        prey=[t for t in visible if t['name'] in ANIMALS]
+        on_ray=[t for t in prey if ray.get('hit')=='entity' and ray['type']==t['name']
+                and ray['distance']<=3.0 and abs(t['u']-32)<16 and abs(t['v']-32)<19]
+        locked=[t for t in prey if t['id']==self.focus]
+        if drops:
+            t=min(drops,key=lambda t:t['d'])
+            turn=self._turn_towards(s,t['yaw'])
+            return emit(turn if turn and t['d']>1 else 'forward_jump' if t['xyz'][1]>s['y']+.7 else 'forward','pickup',t)
+        if self.last_seen and not locked and self.expected and s['ticks']-self.last_seen['tick']<=56:
+            prev=self.last_seen
+            if not any(e.get('id')==self.focus and e.get('life',0)>0 for e in self.packet['entities']):
+                # No unseen bearing: check the ground at the last visible contact.
+                return emit('look_down' if s['pitch']<28 else 'forward','inspect_ground',history=prev)
+        if prey:
+            t=min(locked or on_ray or prey,key=lambda t:t['d']+abs(t['u']-32)/18)
+            recovered=bool(self.missed and self.focus==t['id'])
+            self.missed=0
+            self.focus=t['id']
+            self.last_seen=dict(t,tick=s['ticks'])
+            self.scan=0
+            if t in on_ray and t['d']<3.45:
+                self.expected=MEAT[t['name']]
+                return emit('attack','strike',t,recovered=recovered)
+            turn=self._turn_towards(s,t['yaw'])
+            aim=self._pitch_towards(s,t['pitch'],8)
+            if t['d']<.85:
+                a='back'
+            elif turn:
+                a=turn
+            elif aim and (t['d']<3.4 or abs(s['pitch']-t['pitch'])>16):
+                a=aim
+            elif t['d']<2.2:
+                a='back' if s['stuck']<3 else 'forward_jump'
+            elif s['stuck']>=2 and self.mem.last_macro in ('forward','forward_jump','sprint_jump'):
+                a=self.approach_on_land(s,p,*[v-s[k] for v,k in zip(t['xyz'],'xyz')]) or 'forward_jump'
+            elif t['d']>5 and not self._hazard_ahead(s,p):
+                a='sprint_jump'
+            else:
+                a='forward_jump' if t['xyz'][1]-s['y']>1.25 else 'forward'
+            return emit(a,'track' if a.startswith(('turn','look')) else 'approach',t,recovered=recovered)
+        self.missed+=1
+        if self.last_seen and self.missed<=5:
+            t=self.last_seen
+            dx,dy,dz=[v-s[k] for v,k in zip(t['xyz'],'xyz')]
+            yaw,pitch,dist=target_angles(dx,dy,dz)
+            a=self._turn_towards(s,yaw) or ('forward_jump' if dist>2.6 else 'back')
+            return emit(a,'lost',history=t)
+        if abs(s['pitch'])>15:
+            return emit('look_level','scan')
+        self.scan+=1
+        if (self.scan-1)%28<6:
+            return emit('turn_right_big','scan')
+        return emit(self.explore_land(s,p),'relocate')

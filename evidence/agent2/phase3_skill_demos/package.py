@@ -96,6 +96,10 @@ def evidence(m,arrays,pair,seen):
         label('gathering' if a in ('chop','dig_down') or tag=='coal_drop' else 'navigation',
               'pickup' if tag=='coal_drop' else 'harvest' if a in ('chop','dig_down') else 'approach' if tag=='align_ore' else 'search',
               resource,'dark, ambiguous or route dependent; ray alone insufficient','privileged_only',kind)
+        if tag=='align_ore' and (seed,i)==(96241723,364):
+            assert a=='turn_right' and meta['target']['u']>48
+            label('gathering','locate','coal_ore','dark flecks on right wall; turn toward exposed seam',kind='coal_ore')
+            event['face']=meta['target']
         if tag=='coal_drop':
             label('gathering','pickup','coal_drop','typed coal, small against seam; needs recent mining history','public_history','coal')
             event['drop']=meta['target']

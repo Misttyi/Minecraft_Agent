@@ -1,0 +1,1 @@
+{"cap": 440, "closed": true, "collector": "aa64eaebb00458724ead65cdb49ab871b6d61d9dff509d9c159213694eaa088f", "controlled": false, "decisions": 0, "reset_requested": 1797089489.4235935, "seed": 96241703, "source": "MineRL-0.4.4", "split": "train", "task": "torch", "ticks": 0, "started_actions": false, "reason": "watcher_pid_collision_before_world"}
