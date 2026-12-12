@@ -103,7 +103,14 @@ def run(seed,kind='minerl'):
             if not expert_mode:
                 log=agent.boundaries[-1];condition=log.get('actual_condition');student=log.get('action',agent.pending)
                 effective=np.asarray(log.get('effective_mask') or mask,dtype=bool)
-            else:condition='goal:gathering';student=None;effective=mask
+                actual_input=getattr(agent,'model_input',None)
+                # Capture before changing expert_mode. The first intervention
+                # still labels the student's ACTUAL input, never our memory.
+                student_vector=None if actual_input is None else np.asarray(actual_input['vec'],dtype=np.float32).copy()
+                if actual_input is not None:
+                    assert actual_input['condition']==condition
+                    assert np.array_equal(effective,actual_input['effective_mask'])
+            else:condition='goal:gathering';student=None;effective=mask;student_vector=None
             candidate=ex.query(s,priv,pov,effective,condition)
             # A disagreement alone is not a failure. Use a precise pre-action
             # predicate: air-chop despite visible reachable target, or a turn
@@ -127,7 +134,7 @@ def run(seed,kind='minerl'):
             if chosen is None:chosen=agent.pending
             idx=attempt['macros'];frames.append(pov.copy());frame_ticks.append(tick)
             vector=vectorize(s,agent.task_index)
-            if not expert_mode and log.get('bc_called') and getattr(agent,'model_input',None):vector=np.asarray(agent.model_input['vec'],dtype=np.float32)
+            if student_vector is not None:vector=student_vector
             np.savez_compressed(folder/('pre_%06d.npz'%idx),pov=pov,vec=vector,mask=effective)
             # Diagnostics contain full privilege and public raw fields at every
             # boundary, including rejected candidates; no missing-query repeat.
@@ -139,6 +146,7 @@ def run(seed,kind='minerl'):
                 candidate=candidate,failure_predicate=failure,legacy_action=shadow,legacy_intent=legacy.intent,
                 priv=priv,raw={k:raw.get(k) for k in ('life_stats','location_stats','inventory','equipped_items')},
                 pre_sha256=hashlib.sha256(pov.tobytes()+vector.tobytes()).hexdigest(),
+                vector_provenance='actual_frozen_policy_input' if student_vector is not None else 'diagnostic_memory_projection',
                 eligibility='diagnostic_pending_visual_and_effect_review')
             append(folder/'boundaries.jsonl',row);previous=row
             ledger['macros']+=1;attempt['macros']+=1;attempt['ticks']=tick

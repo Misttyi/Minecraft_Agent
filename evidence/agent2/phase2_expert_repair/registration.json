@@ -4,11 +4,12 @@
   "effect": "Project remaining-budget check waived by latest user; old expenditure retained, not reset or claimed refunded.",
   "entrypoint": "evidence.agent2.phase2_expert_repair.runtime",
   "batch_limits": {
-    "starts": 2,
+    "starts": 3,
     "macros": 6000,
     "wall_seconds": 3600,
     "concurrency": 1
   },
+  "extension": "One additional bounded validation of R2 clear-path fix and direct student-input capture; prior two starts retained in same cumulative ledger. No additional night-only roll-in: combat capability failed public-input audit.",
   "seeds": [
     91032003,
     91031611
@@ -21,9 +22,9 @@
   "sample_gate": "Not training eligible until true failure prestate, visible target, legal correction and real progress are reviewed.",
   "source_hashes": {
     "corrections.py": "62337746e5a4ab46f30126fde8bdfeef0139c540ed35ffd8eaffd9be73ced76d",
-    "prepare.py": "133373c94292c2e3f4cb034a215ec30fa590252e8d734afc34d7f60429b11ccc",
+    "prepare.py": "b4c4acbd8aff80f5695d2d035cb6a44b6d0b90582cf2bc167237e4707458e0a9",
     "review_runs.py": "deba11e4ddaebb93a4e87c68400c747c3dd98082520f22f28f669d8d8486a90d",
-    "runtime.py": "d1ee1849e880012968204190c8b581318a4a879b927680afb3731598d8debe45",
+    "runtime.py": "edba9a3807c064f72bc21ae449063615928116293b2600d76d9abd18e0faaef5",
     "test_repair.py": "2b234dfb091d97cf222cd753510aad7ba3289730e2799de6c4c67ac619554da7",
     "typed_privileged.py": "c4439030cb94ed3d62d66477978d5a5b99ce28d7307b51eaae846479d51c8786"
   }
