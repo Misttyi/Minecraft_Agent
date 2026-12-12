@@ -1,0 +1,744 @@
+{
+  "base": "ce8c649f10cd74a59cb5906618cfd37c443268ae",
+  "food_enter": 15,
+  "frozen_demo_rows": {
+    "all": {
+      "train": {
+        "rows": 12832,
+        "worlds": [
+          "minerl:2600",
+          "minerl:2601",
+          "minerl:2603",
+          "minerl:2604",
+          "minerl:2703",
+          "minerl:3100",
+          "minerl:3101",
+          "minerl:3110",
+          "minerl:3120",
+          "minerl:3131",
+          "minerl:3140",
+          "minerl:3160",
+          "minerl:3316",
+          "minerl:3317",
+          "minerl:3665",
+          "minerl:3670",
+          "minerl:3671",
+          "minerl:3673",
+          "minerl:3921",
+          "minerl:3922",
+          "minerl:3924",
+          "minerl:3926",
+          "minerl:3931",
+          "minerl:3950",
+          "minerl:3956",
+          "minerl:3962",
+          "minerl:3964",
+          "minerl:3970",
+          "minerl:3972",
+          "minerl:61240",
+          "minerl:61242",
+          "minerl:61246",
+          "minerl:720100",
+          "minerl:720101",
+          "minerl:720104",
+          "minerl:720106",
+          "minerl:720107",
+          "minerl:720109",
+          "minerl:720112",
+          "minerl:720113",
+          "minerl:720115",
+          "minerl:720118",
+          "minerl:720121",
+          "minerl:720122"
+        ]
+      },
+      "validation": {
+        "rows": 5454,
+        "worlds": [
+          "minerl:2602",
+          "minerl:2605",
+          "minerl:2611",
+          "minerl:2702",
+          "minerl:3102",
+          "minerl:3112",
+          "minerl:3122",
+          "minerl:3132",
+          "minerl:3142",
+          "minerl:3342",
+          "minerl:3412",
+          "minerl:3920",
+          "minerl:3923",
+          "minerl:3951",
+          "minerl:3953",
+          "minerl:3957",
+          "minerl:3965",
+          "minerl:61241",
+          "minerl:61243",
+          "minerl:61245",
+          "minerl:61247",
+          "minerl:720102",
+          "minerl:720105",
+          "minerl:720108",
+          "minerl:720114",
+          "minerl:720117",
+          "minerl:720120",
+          "minerl:720123"
+        ]
+      }
+    },
+    "crafting/make_supplies": {
+      "train": {
+        "rows": 2,
+        "worlds": [
+          "minerl:3160"
+        ]
+      },
+      "validation": {
+        "rows": 2,
+        "worlds": [
+          "minerl:3122"
+        ]
+      }
+    },
+    "food/consume": {
+      "train": {
+        "rows": 14,
+        "worlds": [
+          "minerl:2600",
+          "minerl:2603",
+          "minerl:2604",
+          "minerl:3101",
+          "minerl:3317",
+          "minerl:720104",
+          "minerl:720107",
+          "minerl:720109",
+          "minerl:720121"
+        ]
+      },
+      "validation": {
+        "rows": 12,
+        "worlds": [
+          "minerl:2611",
+          "minerl:3102",
+          "minerl:3412",
+          "minerl:720102",
+          "minerl:720105",
+          "minerl:720108",
+          "minerl:720117"
+        ]
+      }
+    },
+    "food/equip": {
+      "train": {
+        "rows": 20,
+        "worlds": [
+          "minerl:2600",
+          "minerl:2603",
+          "minerl:2604",
+          "minerl:3100",
+          "minerl:3101",
+          "minerl:3316",
+          "minerl:3317",
+          "minerl:3670",
+          "minerl:3673",
+          "minerl:720104",
+          "minerl:720107",
+          "minerl:720109",
+          "minerl:720121"
+        ]
+      },
+      "validation": {
+        "rows": 15,
+        "worlds": [
+          "minerl:2611",
+          "minerl:3102",
+          "minerl:3342",
+          "minerl:3412",
+          "minerl:720102",
+          "minerl:720105",
+          "minerl:720108",
+          "minerl:720117"
+        ]
+      }
+    },
+    "food/prepare": {
+      "train": {
+        "rows": 1736,
+        "worlds": [
+          "minerl:2600",
+          "minerl:2603",
+          "minerl:2604",
+          "minerl:3317",
+          "minerl:3673"
+        ]
+      },
+      "validation": {
+        "rows": 910,
+        "worlds": [
+          "minerl:2611",
+          "minerl:3102",
+          "minerl:3412"
+        ]
+      }
+    },
+    "hunting/approach": {
+      "train": {
+        "rows": 2,
+        "worlds": [
+          "minerl:720109"
+        ]
+      },
+      "validation": {
+        "rows": 0,
+        "worlds": []
+      }
+    },
+    "hunting/find": {
+      "train": {
+        "rows": 324,
+        "worlds": [
+          "minerl:720104",
+          "minerl:720106",
+          "minerl:720107",
+          "minerl:720109",
+          "minerl:720112",
+          "minerl:720113",
+          "minerl:720115",
+          "minerl:720118",
+          "minerl:720121",
+          "minerl:720122"
+        ]
+      },
+      "validation": {
+        "rows": 150,
+        "worlds": [
+          "minerl:720102",
+          "minerl:720105",
+          "minerl:720108",
+          "minerl:720114",
+          "minerl:720117",
+          "minerl:720120",
+          "minerl:720123"
+        ]
+      }
+    },
+    "hunting/pickup": {
+      "train": {
+        "rows": 1,
+        "worlds": [
+          "minerl:720107"
+        ]
+      },
+      "validation": {
+        "rows": 2,
+        "worlds": [
+          "minerl:720117"
+        ]
+      }
+    },
+    "hunting/strike": {
+      "train": {
+        "rows": 4,
+        "worlds": [
+          "minerl:2601",
+          "minerl:720107",
+          "minerl:720109"
+        ]
+      },
+      "validation": {
+        "rows": 2,
+        "worlds": [
+          "minerl:2605",
+          "minerl:720117"
+        ]
+      }
+    },
+    "hunting/track": {
+      "train": {
+        "rows": 2,
+        "worlds": [
+          "minerl:720109"
+        ]
+      },
+      "validation": {
+        "rows": 1,
+        "worlds": [
+          "minerl:720117"
+        ]
+      }
+    },
+    "torch/any": {
+      "train": {
+        "rows": 196,
+        "worlds": [
+          "minerl:3101",
+          "minerl:3120",
+          "minerl:3160"
+        ]
+      },
+      "validation": {
+        "rows": 262,
+        "worlds": [
+          "minerl:3102",
+          "minerl:3122"
+        ]
+      }
+    },
+    "torch/back": {
+      "train": {
+        "rows": 7,
+        "worlds": [
+          "minerl:3160"
+        ]
+      },
+      "validation": {
+        "rows": 0,
+        "worlds": []
+      }
+    },
+    "torch/chop": {
+      "train": {
+        "rows": 39,
+        "worlds": [
+          "minerl:3101",
+          "minerl:3120",
+          "minerl:3160"
+        ]
+      },
+      "validation": {
+        "rows": 44,
+        "worlds": [
+          "minerl:3102",
+          "minerl:3122"
+        ]
+      }
+    },
+    "torch/craft_pickaxe": {
+      "train": {
+        "rows": 1,
+        "worlds": [
+          "minerl:3160"
+        ]
+      },
+      "validation": {
+        "rows": 1,
+        "worlds": [
+          "minerl:3122"
+        ]
+      }
+    },
+    "torch/craft_planks": {
+      "train": {
+        "rows": 3,
+        "worlds": [
+          "minerl:3160"
+        ]
+      },
+      "validation": {
+        "rows": 4,
+        "worlds": [
+          "minerl:3122"
+        ]
+      }
+    },
+    "torch/craft_stick": {
+      "train": {
+        "rows": 1,
+        "worlds": [
+          "minerl:3160"
+        ]
+      },
+      "validation": {
+        "rows": 1,
+        "worlds": [
+          "minerl:3122"
+        ]
+      }
+    },
+    "torch/craft_sword": {
+      "train": {
+        "rows": 1,
+        "worlds": [
+          "minerl:3160"
+        ]
+      },
+      "validation": {
+        "rows": 1,
+        "worlds": [
+          "minerl:3122"
+        ]
+      }
+    },
+    "torch/craft_table": {
+      "train": {
+        "rows": 1,
+        "worlds": [
+          "minerl:3160"
+        ]
+      },
+      "validation": {
+        "rows": 1,
+        "worlds": [
+          "minerl:3122"
+        ]
+      }
+    },
+    "torch/craft_torch": {
+      "train": {
+        "rows": 1,
+        "worlds": [
+          "minerl:3160"
+        ]
+      },
+      "validation": {
+        "rows": 1,
+        "worlds": [
+          "minerl:3122"
+        ]
+      }
+    },
+    "torch/equip_pickaxe": {
+      "train": {
+        "rows": 1,
+        "worlds": [
+          "minerl:3160"
+        ]
+      },
+      "validation": {
+        "rows": 1,
+        "worlds": [
+          "minerl:3122"
+        ]
+      }
+    },
+    "torch/forward": {
+      "train": {
+        "rows": 17,
+        "worlds": [
+          "minerl:3160"
+        ]
+      },
+      "validation": {
+        "rows": 14,
+        "worlds": [
+          "minerl:3122"
+        ]
+      }
+    },
+    "torch/forward_jump": {
+      "train": {
+        "rows": 8,
+        "worlds": [
+          "minerl:3101",
+          "minerl:3120",
+          "minerl:3160"
+        ]
+      },
+      "validation": {
+        "rows": 109,
+        "worlds": [
+          "minerl:3102",
+          "minerl:3122"
+        ]
+      }
+    },
+    "torch/look_down": {
+      "train": {
+        "rows": 11,
+        "worlds": [
+          "minerl:3160"
+        ]
+      },
+      "validation": {
+        "rows": 7,
+        "worlds": [
+          "minerl:3122"
+        ]
+      }
+    },
+    "torch/look_level": {
+      "train": {
+        "rows": 3,
+        "worlds": [
+          "minerl:3101",
+          "minerl:3120",
+          "minerl:3160"
+        ]
+      },
+      "validation": {
+        "rows": 5,
+        "worlds": [
+          "minerl:3102",
+          "minerl:3122"
+        ]
+      }
+    },
+    "torch/look_up": {
+      "train": {
+        "rows": 5,
+        "worlds": [
+          "minerl:3160"
+        ]
+      },
+      "validation": {
+        "rows": 7,
+        "worlds": [
+          "minerl:3102",
+          "minerl:3122"
+        ]
+      }
+    },
+    "torch/place_table": {
+      "train": {
+        "rows": 29,
+        "worlds": [
+          "minerl:3160"
+        ]
+      },
+      "validation": {
+        "rows": 1,
+        "worlds": [
+          "minerl:3122"
+        ]
+      }
+    },
+    "torch/place_torch": {
+      "train": {
+        "rows": 1,
+        "worlds": [
+          "minerl:3160"
+        ]
+      },
+      "validation": {
+        "rows": 1,
+        "worlds": [
+          "minerl:3122"
+        ]
+      }
+    },
+    "torch/turn_left": {
+      "train": {
+        "rows": 20,
+        "worlds": [
+          "minerl:3120",
+          "minerl:3160"
+        ]
+      },
+      "validation": {
+        "rows": 13,
+        "worlds": [
+          "minerl:3102",
+          "minerl:3122"
+        ]
+      }
+    },
+    "torch/turn_left_big": {
+      "train": {
+        "rows": 9,
+        "worlds": [
+          "minerl:3120",
+          "minerl:3160"
+        ]
+      },
+      "validation": {
+        "rows": 19,
+        "worlds": [
+          "minerl:3102",
+          "minerl:3122"
+        ]
+      }
+    },
+    "torch/turn_right": {
+      "train": {
+        "rows": 11,
+        "worlds": [
+          "minerl:3160"
+        ]
+      },
+      "validation": {
+        "rows": 15,
+        "worlds": [
+          "minerl:3102",
+          "minerl:3122"
+        ]
+      }
+    },
+    "torch/turn_right_big": {
+      "train": {
+        "rows": 27,
+        "worlds": [
+          "minerl:3120",
+          "minerl:3160"
+        ]
+      },
+      "validation": {
+        "rows": 17,
+        "worlds": [
+          "minerl:3102",
+          "minerl:3122"
+        ]
+      }
+    }
+  },
+  "inherited": {
+    "decisions": 11972,
+    "episodes": 9
+  },
+  "macro_boundary_evidence": [
+    {
+      "actions": {
+        "craft_torch": 0,
+        "eat": 0,
+        "equip_meat": 0,
+        "place_torch": 0
+      },
+      "decisions": 2666,
+      "low_food_no_meat": 0,
+      "min_food": 20.0,
+      "peak": {
+        "coal": 0.0,
+        "cobblestone": 0.0,
+        "meat": 0.0,
+        "torch": 0.0,
+        "wooden_pickaxe": 0.0,
+        "wooden_sword": 0.0
+      },
+      "requested": {},
+      "seed": 91032301
+    },
+    {
+      "actions": {
+        "craft_torch": 0,
+        "eat": 0,
+        "equip_meat": 0,
+        "place_torch": 0
+      },
+      "decisions": 2490,
+      "low_food_no_meat": 0,
+      "min_food": 20.0,
+      "peak": {
+        "coal": 0.0,
+        "cobblestone": 1.0,
+        "meat": 0.0,
+        "torch": 0.0,
+        "wooden_pickaxe": 1.0,
+        "wooden_sword": 1.0
+      },
+      "requested": {},
+      "seed": 91032302
+    },
+    {
+      "actions": {
+        "craft_torch": 0,
+        "eat": 0,
+        "equip_meat": 0,
+        "place_torch": 0
+      },
+      "decisions": 2502,
+      "low_food_no_meat": 0,
+      "min_food": 20.0,
+      "peak": {
+        "coal": 0.0,
+        "cobblestone": 0.0,
+        "meat": 0.0,
+        "torch": 0.0,
+        "wooden_pickaxe": 0.0,
+        "wooden_sword": 0.0
+      },
+      "requested": {},
+      "seed": 91032303
+    },
+    {
+      "actions": {
+        "craft_torch": 0,
+        "eat": 0,
+        "equip_meat": 0,
+        "place_torch": 0
+      },
+      "decisions": 2330,
+      "low_food_no_meat": 0,
+      "min_food": 20.0,
+      "peak": {
+        "coal": 0.0,
+        "cobblestone": 0.0,
+        "meat": 0.0,
+        "torch": 0.0,
+        "wooden_pickaxe": 0.0,
+        "wooden_sword": 0.0
+      },
+      "requested": {},
+      "seed": 91032304
+    },
+    {
+      "actions": {
+        "craft_torch": 0,
+        "eat": 0,
+        "equip_meat": 0,
+        "place_torch": 0
+      },
+      "decisions": 2885,
+      "low_food_no_meat": 0,
+      "min_food": 20.0,
+      "peak": {
+        "coal": 0.0,
+        "cobblestone": 0.0,
+        "meat": 0.0,
+        "torch": 0.0,
+        "wooden_pickaxe": 1.0,
+        "wooden_sword": 1.0
+      },
+      "requested": {},
+      "seed": 91032601
+    },
+    {
+      "actions": {
+        "craft_torch": 0,
+        "eat": 0,
+        "equip_meat": 0,
+        "place_torch": 0
+      },
+      "decisions": 2536,
+      "low_food_no_meat": 0,
+      "min_food": 20.0,
+      "peak": {
+        "coal": 0.0,
+        "cobblestone": 0.0,
+        "meat": 0.0,
+        "torch": 0.0,
+        "wooden_pickaxe": 0.0,
+        "wooden_sword": 0.0
+      },
+      "requested": {},
+      "seed": 91032602
+    },
+    {
+      "actions": {
+        "craft_torch": 0,
+        "eat": 0,
+        "equip_meat": 0,
+        "place_torch": 0
+      },
+      "decisions": 2479,
+      "low_food_no_meat": 0,
+      "min_food": 20.0,
+      "peak": {
+        "coal": 0.0,
+        "cobblestone": 0.0,
+        "meat": 0.0,
+        "torch": 0.0,
+        "wooden_pickaxe": 0.0,
+        "wooden_sword": 0.0
+      },
+      "requested": {},
+      "seed": 91032603
+    }
+  ],
+  "phase3_spent": {
+    "demo_worlds": 0,
+    "evaluation_worlds": 0,
+    "optimizer_updates": 0,
+    "training_decisions": 0,
+    "training_worlds": 0
+  },
+  "weight_sha256": "89d889c815db914f914541b9573e929eac1557c9e80264c35dfb9d127dee0dd8"
+}
