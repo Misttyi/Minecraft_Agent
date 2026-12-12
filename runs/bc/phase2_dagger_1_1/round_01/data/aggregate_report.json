@@ -1,17 +1,31 @@
 {
-  "eligible": 1,
-  "eligible_after_dedup": 1,
-  "eligible_before_dedup": 1,
-  "executed": 0,
-  "filter_reasons": {},
-  "harvest_or_pickup": 0,
+  "eligible": 21,
+  "eligible_after_dedup": 21,
+  "eligible_before_dedup": 21,
+  "executed": 38,
+  "filter_reasons": {
+    "executed_no_progress": 1,
+    "not_eligible": 17
+  },
+  "harvest_or_pickup": 1,
   "min_rows": 16,
   "min_worlds": 2,
-  "new_primary_rows": 0,
+  "new_primary_rows": 13,
   "passed": false,
-  "rejections": {},
-  "student_only_worlds": [],
+  "rejections": {
+    "no_disagreement": 30,
+    "no_pixel_supported_visible_log": 1812,
+    "no_reviewable_visible_threat": 46,
+    "public_evidence_missing": 8,
+    "unsafe_to_intervene": 6
+  },
+  "student_only_worlds": [
+    "91032203"
+  ],
   "worlds": [
-    "91032003"
+    "91032003",
+    "91032201",
+    "91032202",
+    "91032203"
   ]
 }

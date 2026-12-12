@@ -1,0 +1,27 @@
+{
+  "status": "available",
+  "scope": "effective_policy_training_lineage",
+  "inherited_training": {
+    "decisions": 0,
+    "episodes": 0
+  },
+  "sources": [
+    {
+      "component": "CBC1.1",
+      "path": "handoff/phase1_1_bc.md",
+      "policy_training_decisions": 0,
+      "policy_training_episodes": 0,
+      "basis": "Offline Conditional BC from frozen demonstrations. Prior real development evaluations are recorded separately."
+    },
+    {
+      "component": "M1.3",
+      "path": "handoff/phase1_3_manager.md",
+      "policy_training_decisions": 0,
+      "policy_training_episodes": 0,
+      "basis": "Offline unit tests and historical replay, no new live MineRL launches before DAgger1.1."
+    }
+  ],
+  "historical_ledger": "locks/shared_training_budget.json",
+  "evaluation_accounting": "Independent clean policy evaluation is reported separately from policy training interaction.",
+  "authorization": "User's corrected active-lineage accounting and DAgger1.1 live-run instruction."
+}

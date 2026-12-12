@@ -91,6 +91,72 @@ def run_arm(output, seed, agent, kind, tick_cap, macro_cap, lock, deadline):
     return result
 
 
+def run_baseline_regression(run_dir, round_dir):
+    """Run the planned baseline arm on fresh worlds after the candidate gate closes."""
+    from survive_day.survive_specs import require_java8
+
+    require_java8()
+    selection = read_json(round_dir / "conditional/offline_metrics.json")
+    gate = read_json(round_dir / "data/train_gate.json")
+    if selection.get("selection") == "qualified":
+        raise ValueError("use the planned paired evaluation for a qualified candidate")
+    if gate["passed"] and selection.get("selection") != "keep_cbc1_1":
+        raise ValueError("finish candidate selection before using baseline-only evaluation")
+
+    seeds = read_json(run_dir / "locks/seed_roster.json")["evaluation"]
+    output = round_dir / "eval/minerl"
+    lock = file_sha(run_dir / "locks/inputs.json")
+    spec = EVAL_BUDGET
+    deadline = monotonic() + spec["wall_seconds"]
+
+    def timeout(signum, frame):
+        raise TimeoutError("M1.3 baseline evaluation wall deadline reached")
+
+    signal.signal(signal.SIGALRM, timeout)
+    worlds = []
+    for seed in seeds[:spec["min_complete_pairs"]]:
+        arm = output / "baseline" / f"seed_{seed}"
+        path = arm / f"seed_{seed}.json"
+        if monotonic() >= deadline:
+            break
+        if path.exists():
+            result = read_json(path)
+        else:
+            print(f"MineRL CBC1.1 + M1.3 baseline evaluation seed={seed}", flush=True)
+            result = run_arm(arm, seed, load_baseline(), "baseline", spec["ticks_per_world"],
+                             spec["max_macros_per_world"], lock, deadline)
+        trace = arm / f"seed_{seed}.macros.jsonl.gz"
+        rows = _read_macros(trace) if trace.is_file() else []
+        timeline = [(r["tick_before"], r["requested"]["reason"]) for r in rows
+                    if r["requested"]["reason"] in ("shelter_relocate", "shelter_retry_cooldown")]
+        world = {key: result.get(key) for key in (
+            "seed", "stop", "life", "first_wood_tick", "complete_craft_chain", "completed_day",
+            "recovery_evidence", "error", "budget_limit", "macro_decisions", "game_ticks")}
+        world.update(sealed="shaft_sealed" in result.get("environmental_evidence", ()),
+                     relocate_macros=sum(reason == "shelter_relocate" for _, reason in timeline),
+                     first_cooldown_tick=next((tick for tick, reason in timeline
+                                               if reason == "shelter_retry_cooldown"), None))
+        worlds.append(world)
+        print("baseline", seed, "first wood", world["first_wood_tick"], "survived", world["completed_day"],
+              "shelter", world["sealed"], "relocate", world["relocate_macros"], flush=True)
+
+    complete = all(not w["error"] and not w["budget_limit"]
+                   and (w["completed_day"] or w["life"] == 0) for w in worlds)
+    checks = dict(
+        sufficient_worlds=complete and len(worlds) >= spec["min_complete_pairs"],
+        wood=sum(w["first_wood_tick"] is not None for w in worlds) >= 2,
+        craft=sum(bool(w["complete_craft_chain"]) for w in worlds) >= 2,
+        shelter=any(w["sealed"] for w in worlds),
+        survival=sum(bool(w["completed_day"]) for w in worlds) >= 2,
+        bounded_exit=any(0 < w["relocate_macros"] <= 8 and w["first_cooldown_tick"] is not None
+                         for w in worlds) and all(w["relocate_macros"] <= 8 for w in worlds),
+    )
+    result = dict(scope="CBC1.1 + M1.3 baseline arm only", worlds=worlds, checks=checks,
+                  passed=all(checks.values()), paired=False)
+    write_json(output / "m13_regression.json", result)
+    return result
+
+
 def run_paired(run_dir, round_dir):
     from survive_day.survive_specs import require_java8
 

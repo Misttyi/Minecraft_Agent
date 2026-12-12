@@ -54,6 +54,7 @@ class DaggerCollector:
             set(target_conditions) if target_conditions is not None
             else set([*PRIMARY_CONDITIONS, *OPTIONAL_CONDITIONS]))
         self.config_sha = config_sha
+        self.approach_cap = None
         self.seed = 0
         self.episode_id = 0
         self.reset()
@@ -66,6 +67,7 @@ class DaggerCollector:
         self._pending = None
         self._cooldown = 0
         self._expert_episode = 0
+        self._approach_episode = 0
         self._expert_total = 0
         self._has_intervened = False
         self._last_intervention_id = None
@@ -285,6 +287,9 @@ class DaggerCollector:
                             proposal=proposal)
         row["priv_before"] = _priv_summary(priv)
         ok, reason = validate_current_proposal(condition, proposal, priv, row)
+        approach = proposal.get("kind") == "log_block" and expert_name != "chop"
+        if ok and approach and self.approach_cap is not None and self._approach_episode >= self.approach_cap:
+            ok, reason = False, "approach_cap"
         if not ok:
             self._rejected[reason] += 1
             row["eligibility"] = "diagnostic"
@@ -298,6 +303,7 @@ class DaggerCollector:
                    correction_kind=proposal.get("kind"))
         row["executed_action_name"] = expert_name
         self._expert_episode += 1
+        self._approach_episode += int(approach)
         self._expert_total += 1
         self._cooldown = COLLECTION_BUDGET["intervention_gap_bc_boundaries"]
         self._has_intervened = True
@@ -483,6 +489,7 @@ def collect_episode(output, seed, tick_cap, macro_cap, collector, env_kind="mine
             except Exception as exc:  # noqa: BLE001
                 receipt["cleanup_error"] = repr(exc)
     receipt.update(expert_macros=collector._expert_episode,
+                   approach_macros=collector._approach_episode, approach_cap=collector.approach_cap,
                    queries=len(collector.records),
                    rejected=dict(collector._rejected),
                    bc_boundaries=collector._bc_boundaries,

@@ -1,0 +1,17 @@
+{
+  "eligible": 21,
+  "harvest_or_pickup": 1,
+  "min_rows": 16,
+  "min_worlds": 2,
+  "new_primary_rows": 13,
+  "passed": false,
+  "student_only_worlds": [
+    "91032203"
+  ],
+  "worlds": [
+    "91032003",
+    "91032201",
+    "91032202",
+    "91032203"
+  ]
+}

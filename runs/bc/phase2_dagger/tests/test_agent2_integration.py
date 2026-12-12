@@ -1,5 +1,6 @@
 """DAgger1.1 training-only expert dispatch and budget gates."""
 
+import json
 from hashlib import sha256
 from unittest.mock import patch
 
@@ -9,15 +10,25 @@ import pytest
 from mc_rl.macros import MACRO_INDEX
 from mc_rl.phase2_dagger.aggregate import apply_pov_review, review_agent2_rows
 from mc_rl.phase2_dagger.conditions import training_slice_for, verify_current_progress
-from mc_rl.phase2_dagger.constants import RUN
 from mc_rl.phase2_dagger.teacher import TeacherSidecar
 from scripts.phase1_2_manager import material
 from scripts.phase2_dagger import require_shared_budget
 
 
-def test_shared_ledger_blocks_any_real_launch():
+def test_effective_lineage_controls_launches(tmp_path):
+    locks = tmp_path / "locks"
+    locks.mkdir()
+    (locks / "shared_training_budget.json").write_text('{"status":"exhausted"}')
+    active = locks / "training_route_budget.json"
+    with pytest.raises(ValueError, match="missing active route"):
+        require_shared_budget(tmp_path)
+    budget = dict(status="available", inherited_training={"decisions": 0, "episodes": 0})
+    active.write_text(json.dumps(budget))
+    assert require_shared_budget(tmp_path) == {"decisions": 100000, "episodes": 100}
+    budget["inherited_training"]["episodes"] = 100
+    active.write_text(json.dumps(budget))
     with pytest.raises(ValueError, match="real interaction blocked"):
-        require_shared_budget(RUN)
+        require_shared_budget(tmp_path)
 
 
 def test_agent2_archives_preserve_sources():

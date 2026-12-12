@@ -1,0 +1,224 @@
+{
+  "35dd69a2_91032201_1_1264": {
+    "accepted": false,
+    "action": "turn_right",
+    "pre_sha256": "f1f5300320461bd562d0da39c10f70327c99909a9e9a48ca0ba7743bf45a1e20",
+    "reason": "The boxed feature is hidden by foreground leaves; the original view does not distinguish the intended trunk."
+  },
+  "35dd69a2_91032201_1_1448": {
+    "accepted": false,
+    "action": "turn_right",
+    "pre_sha256": "60170493e728b578dc17afc04131bd2e9745383e7dacfe90dc7e6656783d5f7e",
+    "reason": "Bark fills the immediate corridor and already intersects the central view; the purpose of turning into it under navigation is ambiguous."
+  },
+  "35dd69a2_91032201_1_16": {
+    "accepted": false,
+    "action": "turn_right_big",
+    "pre_sha256": "0101cd27b04aa26c3d747f7b1fdf4db9d9fadf15fe22fd4efb29cd7cc61a778d",
+    "reason": "The boxed region is dominated by leaves and edge occlusion; the intended trunk is distinguishable only after the turn."
+  },
+  "35dd69a2_91032201_1_1912": {
+    "accepted": true,
+    "action": "turn_left",
+    "pre_sha256": "b9de9fff0e3ca301df4752c315fb89c3f21cd77ad7f0b256ac4c0f5cfc89154c",
+    "reason": "The trunk is clearly left of centre on the far sand margin; the left turn brings it nearer the centre before crossing."
+  },
+  "35dd69a2_91032201_1_3600": {
+    "accepted": true,
+    "action": "turn_right",
+    "pre_sha256": "cd3ae118cc63785fbab94a80128736315225c336dabe4449c1fb5b7ddba1681d",
+    "reason": "The brown trunk is clearly right of centre under the canopy; the right turn aligns to it before a jump."
+  },
+  "35dd69a2_91032201_1_4808": {
+    "accepted": true,
+    "action": "turn_left",
+    "pre_sha256": "48d466b44df5f5f8a5416725798ad9a17679ba2cf1948d2c7b3599dc4e713a4c",
+    "reason": "The exposed lower segment of the birch is distinguishable left of centre, and the small left turn aligns with it."
+  },
+  "35dd69a2_91032201_1_5088": {
+    "accepted": true,
+    "action": "turn_right",
+    "pre_sha256": "305eeb4aae5c98b1b6ec5f6de524c78d307b4fde8b643e0f59d124f875b3a73c",
+    "reason": "A clear birch trunk is just right of centre; the small right turn aligns without the student's large overshoot."
+  },
+  "35dd69a2_91032201_1_5168": {
+    "accepted": true,
+    "action": "turn_left",
+    "pre_sha256": "cf795fa13371dbdb1194ad3424711fbe58d2bf77d0f1f9a6bdbbfdedb195644c",
+    "reason": "The visible birch base sits left of centre beyond the ditch margin; the correction turns toward it, unlike the proposed large right turn."
+  },
+  "35dd69a2_91032201_1_5240": {
+    "accepted": true,
+    "action": "turn_right_big",
+    "pre_sha256": "ee33fed6919719425345fe3941ab7b525f8cb3dadf33028290fd2454de1673a5",
+    "reason": "A brown trunk and roots are visible near the right edge; the expert turns to face that trunk before movement."
+  },
+  "35dd69a2_91032201_1_5800": {
+    "accepted": false,
+    "action": "turn_left_big",
+    "pre_sha256": "0cc2f4b528ecd97f73a192cf60b1c5facf63ea1fb7e80a0f0e558cbd8c3985ff",
+    "reason": "The student chop was on reachable leaves, so clearing the visible obstruction could be useful."
+  },
+  "35dd69a2_91032201_1_6056": {
+    "accepted": false,
+    "action": "turn_right",
+    "pre_sha256": "75e8ea63dd2b9aebde9bf33b939c4d82d481f7eb01eec6458058f79616418d40",
+    "reason": "The navigation ray already hit a nearby trunk. The image does not establish that rotating further into it improves the route."
+  },
+  "35dd69a2_91032201_1_6160": {
+    "accepted": false,
+    "action": "turn_right",
+    "pre_sha256": "ed8777b36cfe77257931accd3ea0276b1450c323ea82d23deab0ade7170784ad",
+    "reason": "Close trunk is already on the navigation ray; a distinct useful navigation correction is unverified."
+  },
+  "35dd69a2_91032201_1_6352": {
+    "accepted": true,
+    "action": "turn_left",
+    "pre_sha256": "066ece736e7d3c3de6b0d9d4b135fbd478a232e73b040c3209cae7183c8a1bba",
+    "reason": "The foreground trunk is visible left of the centre and the chop points well to its right; the expert turns toward the visible trunk."
+  },
+  "35dd69a2_91032201_1_6696": {
+    "accepted": false,
+    "action": "turn_right",
+    "pre_sha256": "6c88f5e3acee8f0f96ae11d40c78e2daa9dcbd77b85e7d2a404d14cc8f820651",
+    "reason": "The birch log is already on the ray, and the current frame does not establish forward as unproductive navigation."
+  },
+  "35dd69a2_91032201_1_7008": {
+    "accepted": false,
+    "action": "turn_right_big",
+    "pre_sha256": "ae4b5628f5c97c3c7ad69f42720a2aef1093641a3359b3851f8166151c06832f",
+    "reason": "The ROI overlaps trunk and shadow and does not independently identify the item. The detour turn did not pick it up."
+  },
+  "35dd69a2_91032201_1_960": {
+    "accepted": true,
+    "action": "turn_right",
+    "pre_sha256": "d6920421a62046f9640636e75f808526dee72071523ac149825458fdab33b4f7",
+    "reason": "The pale birch trunk is immediately right of the view centre. The smaller right turn centres the same trunk before advancing."
+  },
+  "35dd69a2_91032202_2_1320": {
+    "accepted": true,
+    "action": "turn_right_big",
+    "pre_sha256": "0e326a4a81e75d16fd4d79104f5d1d0b0b9f2d229199f3d4405bcd0352d8eb03",
+    "reason": "The strongly textured foreground trunk on the right is visible beyond the obstructed straight path; the turn faces it before movement."
+  },
+  "35dd69a2_91032202_2_1928": {
+    "accepted": false,
+    "action": "turn_right",
+    "pre_sha256": "31b41529ac537c830b87b623caa571b1ea324240ab156bfcf514fee1e51d59d6",
+    "reason": "The student chop already hit a reachable log, so turning away from that hit is not a verified correction."
+  },
+  "35dd69a2_91032202_2_384": {
+    "accepted": true,
+    "action": "turn_left_big",
+    "pre_sha256": "17feda6b84a354b7a99b0b22936837502ae87a9c6ccccb3ca1649d5509633634",
+    "reason": "A bark-textured trunk is distinct at the lower left and the large left turn reveals the same trunk more centrally."
+  },
+  "35dd69a2_91032202_2_4354": {
+    "accepted": true,
+    "action": "turn_right",
+    "pre_sha256": "b2d69e939e2f0d6cf8af88aa1b259ab10443c96230f54b4b724f016c218e3608",
+    "reason": "A detached dropped block is visible to the right at the trunk base. The original chop missed and a direct 15-degree yaw aligns to the item; the observed result is alignment."
+  },
+  "35dd69a2_91032202_2_48": {
+    "accepted": false,
+    "action": "look_down",
+    "pre_sha256": "9f96a444d5fbff3cad81b1784a6c193588e48e49eed7639e58567b5f2200432a",
+    "reason": "Only a thin patch is visible through dense foreground leaves; the target is not reliably identifiable as a trunk in the original frame."
+  },
+  "35dd69a2_91032202_2_5106": {
+    "accepted": true,
+    "action": "turn_left",
+    "pre_sha256": "5ba46d5caea12d250c2b263f6f55ffc3125c9834c5eb0f695f66c1808f67df27",
+    "reason": "The broad bark face left of centre is visible at the edge of the depression. The small left turn aims away from the obstructed centre."
+  },
+  "35dd69a2_91032202_2_5538": {
+    "accepted": true,
+    "action": "turn_left_big",
+    "pre_sha256": "29f899fbddb9d1d43d2a787c5d7292ceb8ccfc78e53bcf7e680c9c03f9d802cd",
+    "reason": "The left foreground trunk is identifiable and the initial centre ray is clear between trunks. The turn aligns to the visible left target."
+  },
+  "35dd69a2_91032202_2_5706": {
+    "accepted": false,
+    "action": "turn_left_big",
+    "pre_sha256": "1fd2c333a65589eeb4e8b9c1dbfec1a06c66366cc5c68541d30fbba8c71a6001",
+    "reason": "The held log inventory shows two logs already. Turning into the immediately adjacent left trunk does not have a clear benefit for this navigation boundary."
+  },
+  "35dd69a2_91032202_2_6274": {
+    "accepted": true,
+    "action": "turn_right",
+    "pre_sha256": "3f04053a2b76d4ef6d46591627b0cc0ffd1d64ea71d3315ede56b144ce9cfca1",
+    "reason": "The tree trunk above the green terrace is distinguishable to the right of the dirt obstacle. The smaller turn centres it before moving."
+  },
+  "35dd69a2_91032202_2_6378": {
+    "accepted": false,
+    "action": "turn_left",
+    "pre_sha256": "7d5d8f872432c521ef94a3321e3ad1c1a9624707eaa8c699498c5f6dc4543728",
+    "reason": "The region used to justify the turn contains mainly dirt, background foliage, and an occluding trunk; no clear target is available in that direction."
+  },
+  "35dd69a2_91032202_2_7450": {
+    "accepted": false,
+    "action": "turn_left_big",
+    "pre_sha256": "bd7a339a24df30e6c767e7cada5ef2d0a0227fdeea59e8f3a275309da64a8370",
+    "reason": "The visible segment is under a low overhang across a depression. The first turn does not yield a clearly supported path to it in the public frames."
+  },
+  "35dd69a2_91032202_2_8898": {
+    "accepted": true,
+    "action": "turn_right",
+    "pre_sha256": "3fe74c6b4867f16e29fd366d7b60bd09ae84167efb9a3ca1d0bc6e6851cc703b",
+    "reason": "The trunk right of the dirt wall is visible, and the small right turn replaces a forward jump toward the dirt."
+  },
+  "35dd69a2_91032202_2_8970": {
+    "accepted": false,
+    "action": "turn_left_big",
+    "pre_sha256": "0f360a969d49009be125fc3e85e5458f70eb050080192a4b5ad35dc990080ba3",
+    "reason": "The box crosses background slope and the edge of the very near occluding trunk; the proposed route target is ambiguous."
+  },
+  "35dd69a2_91032202_2_9578": {
+    "accepted": true,
+    "action": "turn_left_big",
+    "pre_sha256": "7b67fcad20f00153ca2852ca04fdc05d482460f5a852522e112d36c8c1364fcf",
+    "reason": "The wide trunk at the left is visible before the turn. The proposed chop missed and the larger left adjustment faces the trunk."
+  },
+  "4a93cb74_91032203_3_0": {
+    "accepted": true,
+    "action": "look_up",
+    "pre_sha256": "dd36a7f2dbfb1a06a7eda8dd4bce42917d4e301056e8113c4724b58e0062271f",
+    "reason": "The exposed bark is above the centre in the original frame. The student's chop had no ray hit, and the upward action moves toward the same visible bark."
+  },
+  "4a93cb74_91032203_3_1008": {
+    "accepted": true,
+    "action": "turn_right",
+    "pre_sha256": "f235ebb832753338ff2ec990105f1514ffa0cf21f45fffc49c3aeff994eca8aa",
+    "reason": "A separate light birch trunk is visible to the right. The small right turn moves toward that trunk instead of lowering toward nearby foliage."
+  },
+  "4a93cb74_91032203_3_1216": {
+    "accepted": true,
+    "action": "turn_left_big",
+    "pre_sha256": "94898270233d19fffaf94245a846b9318fbebf1267f2e870ac10dcf566f40903",
+    "reason": "A clearly distinct trunk sits left of the proposed forward direction, with a depression ahead. Turning left centres the target before moving."
+  },
+  "4a93cb74_91032203_3_2464": {
+    "accepted": false,
+    "action": "turn_right_big",
+    "pre_sha256": "837fb427429851bcfa5322a0a9c08f5144a8609f795a68f6c779a5ae01e9c0ae",
+    "reason": "The original chop hits nearby leaves. The proposed target is in a partially hidden overhead canopy and the public evidence does not resolve the better action."
+  },
+  "4a93cb74_91032203_3_248": {
+    "accepted": false,
+    "action": "turn_left_big",
+    "pre_sha256": "604531ab51004303ccf6d9d64074d2a5363cf402e1a2d3e665f93f4c0980f031",
+    "reason": "The original chop hit nearby leaves. Clearing them can be a valid alternative and the intervention does not establish a student failure."
+  },
+  "4a93cb74_91032203_3_680": {
+    "accepted": true,
+    "action": "turn_left_big",
+    "pre_sha256": "ba56be72c57d0e78ab9bf7767a559a77ac99c2880de02f304b9f776490afc341",
+    "reason": "The leaning brown log at the left is visible separately from foliage. The correction turns toward it and the proposed large right turn would turn away."
+  },
+  "4a93cb74_91032203_3_784": {
+    "accepted": false,
+    "action": "turn_right_big",
+    "pre_sha256": "da3ec17b3dbe5fee775ac19af91d9df460bb867ccc0f142da91578bcb286912b",
+    "reason": "The original ray already hits a visible log. The image does not justify a large navigation turn instead of the student's camera action."
+  }
+}

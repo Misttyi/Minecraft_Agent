@@ -148,11 +148,11 @@ def preflight(run, offline=True):
 
 def budget_verify(run):
     run = Path(run)
-    lock = read_json(run / "locks/shared_training_budget.json")
-    used = lock["minimum_used"]
+    lock = read_json(run / "locks/training_route_budget.json")
+    used = lock["inherited_training"]
     remaining = {key: max(0, limit - used[key]) for key, limit in GLOBAL_TRAINING_BUDGET.items()}
-    print("shared budget upper bound", remaining, flush=True)
-    return dict(lock, remaining_upper_bound=remaining)
+    print("active route balance before DAgger1.1", remaining, flush=True)
+    return dict(lock, remaining_before_dagger=remaining)
 
 
 def load_collector(config_sha):
@@ -163,18 +163,18 @@ def load_collector(config_sha):
 
 
 def require_shared_budget(run):
-    path = Path(run) / "locks/shared_training_budget.json"
+    path = Path(run) / "locks/training_route_budget.json"
     if not path.is_file():
-        raise ValueError("missing reconciled shared training budget")
+        raise ValueError("missing active route training budget")
     budget = read_json(path)
-    used = budget["minimum_used"]
+    used = budget["inherited_training"]
     remaining = {key: max(0, limit - used[key]) for key, limit in GLOBAL_TRAINING_BUDGET.items()}
     if budget["status"] != "available" or not all(remaining.values()):
-        raise ValueError("real interaction blocked by the shared training budget: " + str(remaining))
+        raise ValueError("real interaction blocked by the active route budget: " + str(remaining))
     return remaining
 
 
-def collect(run, round_id, env_kind):
+def collect(run, round_id, env_kind, approach_cap=None):
     from mc_rl.phase2_dagger.collector import collect_episode
     from mc_rl.phase2_dagger.ledger import Ledger
 
@@ -185,12 +185,17 @@ def collect(run, round_id, env_kind):
     output.mkdir(parents=True, exist_ok=True)
     seeds = read_json(run / "locks/seed_roster.json")["collection"]
     config = read_json(run / "locks/collection_config.json")
+    if approach_cap is not None:
+        if not 1 <= approach_cap <= COLLECTION_BUDGET["max_expert_macros_per_world"]:
+            raise ValueError("approach cap exceeds the per-world expert allowance")
+        config["approach_cap"] = approach_cap
     import hashlib
 
     config_sha = hashlib.sha256(
         json.dumps(config, sort_keys=True).encode()).hexdigest()
     ledger = Ledger(run / "budget.sqlite")
     collector = load_collector(config_sha)
+    collector.approach_cap = approach_cap
     spent = ledger.totals("collect")
     remaining_worlds = []
     for seed in seeds:
@@ -221,6 +226,7 @@ def collect(run, round_id, env_kind):
                     ledger.db.execute("SELECT 1 FROM launches WHERE status = 'precharged'").fetchone()):
                 break
             launch_id = ledger.precharge("collect", seed, "collector")
+            print(f"MineRL collection launch {launch_id} seed={seed} ticks<={tick_cap} macros<={macro_cap}", flush=True)
         collector.decision_limit = macro_cap
         receipt = collect_episode(output, seed, tick_cap, macro_cap, collector,
                                   env_kind=env_kind, ledger=ledger, launch_id=launch_id,
@@ -306,17 +312,20 @@ def train(run, round_id):
     return history
 
 
-def evaluate(run, round_id):
-    from mc_rl.phase2_dagger.evaluate import run_paired
+def evaluate(run, round_id, baseline_only=False):
+    from mc_rl.phase2_dagger.evaluate import run_baseline_regression, run_paired
 
     run = Path(run)
     require_shared_budget(run)
     round_dir = run / round_id
+    if baseline_only:
+        return run_baseline_regression(run, round_dir)
     return run_paired(run, round_dir)
 
 
 def report(run, round_id):
-    from mc_rl.phase2_dagger.constants import ROOT
+    import sqlite3
+    from collections import Counter
 
     run = Path(run)
     rnd = run / round_id
@@ -324,17 +333,46 @@ def report(run, round_id):
     def saved(path):
         return read_json(path) if path.is_file() else None
 
+    collection = []
+    if (run / "budget.sqlite").is_file():
+        uri = (run / "budget.sqlite").resolve().as_uri() + "?mode=ro"
+        with sqlite3.connect(uri, uri=True) as db:
+            db.row_factory = sqlite3.Row
+            collection = [dict(x) for x in db.execute(
+                "SELECT id, seed, status, macros, ticks, wall_seconds, error "
+                "FROM launches WHERE kind = 'collect' ORDER BY id")]
+    collection_receipts = [read_json(p) for p in sorted((rnd / "collection").glob("seed_*.json"))]
+    evaluation = []
+    for p in sorted((rnd / "eval/minerl").glob("*/seed_*/seed_*.launch.json")):
+        evaluation.append(dict(read_json(p), arm=p.parent.parent.name))
+    inherited = budget_verify(run)
+    spent = dict(decisions=sum(x["macros"] for x in collection), episodes=len(collection))
+    used = {key: inherited["inherited_training"][key] + spent[key] for key in spent}
+    balance = {key: max(0, limit - used[key]) for key, limit in GLOBAL_TRAINING_BUDGET.items()}
+    paired = saved(rnd / "eval/minerl/paired_summary.json")
+    m13_regression = saved(rnd / "eval/minerl/m13_regression.json")
     result = dict(
-        budget=budget_verify(run),
+        budget=inherited,
+        active_training_used=used,
+        remaining_for_dapg=balance if all(r["status"] != "precharged" for r in collection) else None,
+        collection=dict(spent, game_ticks=sum(x["ticks"] for x in collection),
+                        launches=collection, receipts=collection_receipts,
+                        expert_macros=sum(r["expert_macros"] for r in collection_receipts),
+                        queries=sum(r["queries"] for r in collection_receipts),
+                        statuses=dict(Counter(x["status"] for x in collection))),
+        evaluation=dict(decisions=sum(x["macro_decisions"] for x in evaluation),
+                        episodes=sum(x["real_launches"] for x in evaluation), launches=evaluation),
+        historical_accounting=saved(run / "locks/shared_training_budget.json"),
         train_gate=saved(rnd / "data/train_gate.json"),
         agent2_admission=saved(rnd / "data/agent2_admission.json"),
         offline=saved(rnd / "conditional/offline_metrics.json"),
-        paired=saved(rnd / "eval/minerl/paired_summary.json"),
-        accepted_baseline="CBC1.1 + M1.2",
+        paired=paired,
+        m13_regression=m13_regression,
+        accepted_baseline="CBC1.1 + " + ("M1.3" if (m13_regression or {}).get("passed") else "M1.2"),
         baseline_evaluation="runs/bc/phase1_2_joint_eval/eval/minerl/summary.json",
-        handoff=(ROOT / "handoff/phase2_dagger_1_1.md").relative_to(ROOT).as_posix(),
+        handoff="handoff/phase2_dagger_1_1.md",
     )
-    result["decision"] = ("promote" if (result["paired"] or {}).get("promote") else "keep_cbc1_1")
+    result["decision"] = "promote" if (paired or {}).get("promote") else "keep_cbc1_1"
     write_json(run / "result.json", result)
     return result
 
@@ -348,13 +386,15 @@ def main():
     parser.add_argument("--env", choices=("mock", "minerl"), default="mock")
     parser.add_argument("--offline", action="store_true", default=True)
     parser.add_argument("--verify", action="store_true", default=False)
+    parser.add_argument("--approach-cap", type=int)
+    parser.add_argument("--baseline-only", action="store_true")
     args = parser.parse_args()
     if args.command == "preflight":
         preflight(args.run, offline=args.offline)
     elif args.command == "budget":
         budget_verify(args.run)
     elif args.command == "collect":
-        collect(args.run, args.round, args.env)
+        collect(args.run, args.round, args.env, args.approach_cap)
     elif args.command == "aggregate":
         aggregate(args.run, args.round)
     elif args.command == "train":
@@ -362,7 +402,7 @@ def main():
     elif args.command == "eval":
         if args.env != "minerl":
             parser.error("paired acceptance requires --env minerl")
-        evaluate(args.run, args.round)
+        evaluate(args.run, args.round, args.baseline_only)
     elif args.command == "report":
         report(args.run, args.round)
 

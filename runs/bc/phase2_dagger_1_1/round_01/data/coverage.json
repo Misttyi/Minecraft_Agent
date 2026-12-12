@@ -1,0 +1,49 @@
+{
+  "eligible": 20,
+  "executed": 38,
+  "rejections": {
+    "no_disagreement": 30,
+    "no_pixel_supported_visible_log": 1812,
+    "no_reviewable_visible_threat": 46,
+    "public_evidence_missing": 8,
+    "unsafe_to_intervene": 6
+  },
+  "worlds": {
+    "91032201": {
+      "attempts": 16,
+      "eligible": 8,
+      "executed_turn_left": 4,
+      "executed_turn_left_big": 1,
+      "executed_turn_right": 8,
+      "executed_turn_right_big": 3,
+      "pending_pov_review": 8,
+      "queries": 270
+    },
+    "91032202": {
+      "attempts": 14,
+      "eligible": 8,
+      "executed_look_down": 1,
+      "executed_turn_left": 2,
+      "executed_turn_left_big": 6,
+      "executed_turn_right": 4,
+      "executed_turn_right_big": 1,
+      "pending_pov_review": 6,
+      "queries": 225
+    },
+    "91032203": {
+      "attempts": 8,
+      "diagnostic": 1,
+      "eligible": 4,
+      "executed_forward_jump": 1,
+      "executed_look_up": 1,
+      "executed_turn_left_big": 3,
+      "executed_turn_right": 1,
+      "executed_turn_right_big": 2,
+      "pending_pov_review": 3,
+      "queries": 786
+    },
+    "91032204": {
+      "queries": 659
+    }
+  }
+}
