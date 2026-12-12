@@ -1,0 +1,19 @@
+{
+  "user_override": "Project remaining balance not used as a gate per latest user instruction.",
+  "ledger": "ledger.json",
+  "new_real_starts": 3,
+  "new_real_macros": 215,
+  "new_real_ticks": 3320,
+  "real_runtime_seconds": 318.4068419933319,
+  "cumulative_batch_elapsed_until_last_close": 507.0634777545929,
+  "registered_limits": {
+    "starts": 3,
+    "macros": 6000,
+    "wall_seconds": 3600,
+    "concurrency": 1
+  },
+  "instances": 1,
+  "training_updates": 0,
+  "ordinary_demo_collection": 0,
+  "eligible_new_corrections": 0
+}

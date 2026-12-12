@@ -1,0 +1,43 @@
+{
+  "schema": "agent2.phase2.targeted.v1",
+  "status": "stopped_quality_gate",
+  "eligible_rows": [],
+  "count": 0,
+  "diagnostic_candidate_manifest": "../manual_review.json",
+  "source_validation_runs": [
+    {
+      "folder": "01_91032003",
+      "source_snapshot_sha_verified": true,
+      "macros": 10,
+      "ticks": 240,
+      "expert_executed_macros": 8,
+      "stop": "expert_abstained",
+      "log_gain": 0.0,
+      "runtime_seconds": 70.34033560752869
+    },
+    {
+      "folder": "02_91031611",
+      "source_snapshot_sha_verified": true,
+      "macros": 204,
+      "ticks": 3072,
+      "expert_executed_macros": 1,
+      "stop": "expert_abstained",
+      "log_gain": 0.0,
+      "runtime_seconds": 191.0609896183014
+    },
+    {
+      "folder": "03_91032003",
+      "source_snapshot_sha_verified": true,
+      "macros": 1,
+      "ticks": 8,
+      "expert_executed_macros": 1,
+      "stop": "expert_abstained",
+      "log_gain": 0.0,
+      "runtime_seconds": 57.00551676750183
+    }
+  ],
+  "reason": "No candidate passed all actual-input, public-target and real-effect gates.",
+  "training_updates": 0,
+  "conditions_modified": false,
+  "heldout_worlds_promoted_to_training": false
+}

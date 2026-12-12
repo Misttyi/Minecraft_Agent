@@ -1,0 +1,138 @@
+{
+  "method": "Manual review of original 64x64 RGB, nearest-neighbour enlargement; no generated or enhanced scene.",
+  "candidates": [
+    {
+      "id": "01_91032003:2",
+      "seed": 91032003,
+      "index": 2,
+      "tick_before": 16,
+      "tick_after": 24,
+      "original_student_action": "turn_left_big",
+      "expert_action": "turn_left",
+      "condition": "goal:gathering",
+      "failure_predicate": "student_turn_increases_current_visible_candidate_error",
+      "target": [
+        1.0,
+        2.5,
+        5.0
+      ],
+      "angle_error_before": 11.3099324740202,
+      "angle_error_after": 3.6900675259797993,
+      "fixed_world_target_angular_progress": 7.6198649480404015,
+      "log_delta": 0.0,
+      "pre_file": "evidence/agent2/phase2_expert_repair/real/01_91032003/pre_000002.npz",
+      "pre_file_sha256": "77f05a1e5be5dd46ee1e8206e4ca9d3a67e1bf4459e3d13269af7a006c491b49",
+      "pre_sha256": "c3f1a91e852bf670646bf36e60945b16698f4ec5f732a09db1a45e6359155a84",
+      "vector_provenance": "independent_memory_projection_at_first_intervention",
+      "mask_legal": true,
+      "review_image": "review/01_91032003_0.png",
+      "visual": "近处白色树干可见，转向/砍树前后帧可核；首条候选指定的较远原木无法与画面中同类树干唯一对应。",
+      "decision": "hold",
+      "reason": "首条介入未直接保存实际模型vec，目标身份未完成逐像素匹配；几何进展不替代输入与可见性验收。"
+    },
+    {
+      "id": "02_91031611:203",
+      "seed": 91031611,
+      "index": 203,
+      "tick_before": 3064,
+      "tick_after": 3072,
+      "original_student_action": "turn_left_big",
+      "expert_action": "turn_right",
+      "condition": "goal:gathering",
+      "failure_predicate": "student_turn_increases_current_visible_candidate_error",
+      "target": [
+        8.498020308273396,
+        1.0328911458418588,
+        4.800000011920929
+      ],
+      "angle_error_before": 14.459387453278623,
+      "angle_error_after": 0.4609587552491803,
+      "fixed_world_target_angular_progress": 13.998428698029443,
+      "log_delta": 0.0,
+      "pre_file": "evidence/agent2/phase2_expert_repair/real/02_91031611/pre_000203.npz",
+      "pre_file_sha256": "d5525f233114adc8bdf5bf4f03b27c42611832c7f04cc3a609a1a1e6e42cafc7",
+      "pre_sha256": "094a5b2619946ba0c61010ec0307fe2447f250c13435d6e5190b637758d923ee",
+      "vector_provenance": "independent_memory_projection_at_first_intervention",
+      "mask_legal": true,
+      "review_image": "review/02_91031611_0.png",
+      "visual": "白天林地、水面及远处树干可见；本局并非夜间失败复现。",
+      "decision": "hold",
+      "reason": "首条介入未直接保存实际模型vec，且当前帧中具体被选树干未可靠匹配；不放行。"
+    },
+    {
+      "id": "03_91032003:0",
+      "seed": 91032003,
+      "index": 0,
+      "tick_before": 0,
+      "tick_after": 8,
+      "original_student_action": "chop",
+      "expert_action": "turn_right",
+      "condition": "goal:gathering",
+      "failure_predicate": "student_chop_without_log_hit_in_reach",
+      "target": [
+        -2.0,
+        1.5,
+        6.0
+      ],
+      "angle_error_before": 18.434948822922024,
+      "angle_error_after": 3.434948822922024,
+      "fixed_world_target_angular_progress": 15.0,
+      "log_delta": 0.0,
+      "pre_file": "evidence/agent2/phase2_expert_repair/real/03_91032003/pre_000000.npz",
+      "pre_file_sha256": "bb34820fc4fceb5ba09852ce8b718f5c33d0df556de30482d1a3c3224eb2fdab",
+      "pre_sha256": "802ede7455f9220412d4a4bee6b8e684563794b72368b663fc4583db91bbe792",
+      "vector_provenance": "actual_frozen_policy_input",
+      "mask_legal": true,
+      "review_image": "review/03_91032003_0.png",
+      "visual": "左近处白色树干、左前远处白色树干及右边棕色树干可见；不能在64×64原像素中可靠确认所选[-2,1.5,6]原木。",
+      "decision": "exclude_training",
+      "reason": "实际学生输入已保存且角度进展成立，但几何候选目标缺少明确的公开像素对应；可学习性门槛未通过。"
+    }
+  ],
+  "teacher_continuations": [
+    {
+      "id": "01_91032003:3",
+      "decision": "diagnostic_teacher_continuation_not_student_failure",
+      "source": "evidence/agent2/phase2_expert_repair/real/01_91032003",
+      "index": 3
+    },
+    {
+      "id": "01_91032003:4",
+      "decision": "diagnostic_teacher_continuation_not_student_failure",
+      "source": "evidence/agent2/phase2_expert_repair/real/01_91032003",
+      "index": 4
+    },
+    {
+      "id": "01_91032003:5",
+      "decision": "diagnostic_teacher_continuation_not_student_failure",
+      "source": "evidence/agent2/phase2_expert_repair/real/01_91032003",
+      "index": 5
+    },
+    {
+      "id": "01_91032003:6",
+      "decision": "diagnostic_teacher_continuation_not_student_failure",
+      "source": "evidence/agent2/phase2_expert_repair/real/01_91032003",
+      "index": 6
+    },
+    {
+      "id": "01_91032003:7",
+      "decision": "diagnostic_teacher_continuation_not_student_failure",
+      "source": "evidence/agent2/phase2_expert_repair/real/01_91032003",
+      "index": 7
+    },
+    {
+      "id": "01_91032003:8",
+      "decision": "diagnostic_teacher_continuation_not_student_failure",
+      "source": "evidence/agent2/phase2_expert_repair/real/01_91032003",
+      "index": 8
+    },
+    {
+      "id": "01_91032003:9",
+      "decision": "diagnostic_teacher_continuation_not_student_failure",
+      "source": "evidence/agent2/phase2_expert_repair/real/01_91032003",
+      "index": 9
+    }
+  ],
+  "training_eligible": 0,
+  "reviewer": "Agent 2"
+}

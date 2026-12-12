@@ -194,7 +194,7 @@
       },
       "ended": 1797052749.4229617
     },
-    "visual_review": "pending"
+    "visual_review": "completed; see manual_review.json; no eligible training correction"
   },
   {
     "folder": "02_91031611",
@@ -296,6 +296,104 @@
       },
       "ended": 1797053036.824821
     },
-    "visual_review": "pending"
+    "visual_review": "completed; see manual_review.json; no eligible training correction"
+  },
+  {
+    "folder": "03_91032003",
+    "macros": 1,
+    "ticks": 8,
+    "corrections": 1,
+    "alignment": "passed",
+    "failure_predicates": {
+      "student_chop_without_log_hit_in_reach": 1
+    },
+    "candidates": {
+      "current_view_geometry_candidate_not_pixel_certification": 1
+    },
+    "conditions": {
+      "goal:gathering": 1
+    },
+    "correction_rows": [
+      {
+        "index": 0,
+        "tick": 0,
+        "action": "turn_right",
+        "condition": "goal:gathering",
+        "kind": "log_block",
+        "target": [
+          -2.0,
+          1.5,
+          6.0
+        ],
+        "failure": "student_chop_without_log_hit_in_reach",
+        "log_delta": 0.0
+      }
+    ],
+    "receipt": {
+      "seed": 91032003,
+      "status": "closed",
+      "started": 1797053124.7900944,
+      "macros": 1,
+      "ticks": 8,
+      "corrections": 1,
+      "folder": "evidence/agent2/phase2_expert_repair/real/03_91032003",
+      "stop": "expert_abstained",
+      "final": {
+        "alive": 1.0,
+        "life": 20.0,
+        "food": 20.0,
+        "saturation": 5.0,
+        "air": 300.0,
+        "xp": 0.0,
+        "sun": 0.9673382,
+        "sky_light": 0.73387057,
+        "light": 12.0,
+        "sky": 0.0,
+        "x": -255.5,
+        "y": 78.0,
+        "z": 193.5,
+        "pitch": 0.0,
+        "yaw": 15.0,
+        "rain": 0.0,
+        "hand": "air",
+        "log": 0.0,
+        "planks": 0.0,
+        "stick": 0.0,
+        "crafting_table": 0.0,
+        "wooden_pickaxe": 0.0,
+        "wooden_sword": 0.0,
+        "dirt": 0.0,
+        "cobblestone": 0.0,
+        "coal": 0.0,
+        "torch": 0.0,
+        "furnace": 0.0,
+        "beef": 0.0,
+        "porkchop": 0.0,
+        "cooked_beef": 0.0,
+        "cooked_porkchop": 0.0,
+        "mutton": 0.0,
+        "chicken": 0.0,
+        "cooked_mutton": 0.0,
+        "cooked_chicken": 0.0,
+        "rabbit": 0.0,
+        "cooked_rabbit": 0.0,
+        "meat": 0.0,
+        "raw_meat": 0.0,
+        "cooked": 0.0,
+        "dy": 0.0,
+        "dist": 0.0,
+        "ticks": 8.0,
+        "sealed": 0.0,
+        "table_near": 0.0,
+        "table_offset": null,
+        "damage_recent": 0.0,
+        "stuck": 1.0,
+        "furnace_offset": null,
+        "furnace_near": 0.0,
+        "home_rel": -15.0
+      },
+      "ended": 1797053181.7956111
+    },
+    "visual_review": "completed; see manual_review.json; no eligible training correction"
   }
 ]
