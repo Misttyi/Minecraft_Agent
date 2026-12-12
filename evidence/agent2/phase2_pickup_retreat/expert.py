@@ -11,7 +11,10 @@ def pickup_route(s,priv,point):
     # collision checks. An inspected short side corridor can approach the item.
     goal=target_angles(*point)[0]
     for offset in (0,-30,30,-60,60):
-        heading=wrap(goal+offset);action=forward_path(dict(s,yaw=heading),priv)
+        # Check the heading the existing 15-degree macros can actually reach,
+        # rather than an ideal angle up to eight degrees away from execution.
+        heading=wrap(s['yaw']+15*round(wrap(goal+offset-s['yaw'])/15))
+        action=forward_path(dict(s,yaw=heading),priv)
         if action:return dict(heading=heading,action=action,offset=offset)
     return None
 
@@ -105,7 +108,7 @@ def pickup_failure(student,q,s,priv,history):
     if not q['action'] or q['action']==student:return None
     if student=='chop' and not priv.get('ray'):return 'student_air_chop_with_current_log_drop'
     turns={'turn_left':-15,'turn_right':15,'turn_left_big':-60,'turn_right_big':60}
-    if student in turns:
+    if student in turns and (q.get('route') or {}).get('offset',0)==0:
         err=wrap(target_angles(*q['target'])[0]-s['yaw'])
         if abs(wrap(err-turns[student]))>abs(err)+5:return 'student_turn_away_from_current_log_drop'
     if len(history)>=2 and all(h.get('drop_visible') and h.get('unproductive_action') and h['log_delta']==0 and h['displacement']<.15 for h in history[-2:]):

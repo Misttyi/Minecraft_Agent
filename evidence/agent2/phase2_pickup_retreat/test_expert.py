@@ -44,6 +44,13 @@ class Tests(unittest.TestCase):
         f=Path(__file__).resolve().parent/'real/02_pickup_91032003/terminal_query.json'
         q=json.loads(f.read_text());self.assertIsNone(forward_path(q['state'],q['priv']))
         route=pickup_route(q['state'],q['priv'],q['query']['target']);self.assertEqual(route['action'],'forward');self.assertEqual(route['offset'],-30)
+        self.assertEqual(route['heading'],-120)
+        self.assertEqual(forward_path(dict(q['state'],yaw=route['heading']),q['priv']),'forward')
+    def test_side_route_turn_is_not_mistaken_for_turning_away_failure(self):
+        q=dict(action='forward',target=[0,.2,2],route=dict(offset=-30))
+        self.assertIsNone(pickup_failure('turn_left',q,self.s,dict(ray=None),[]))
+        q['route']['offset']=0
+        self.assertEqual(pickup_failure('turn_left',q,self.s,dict(ray=None),[]),'student_turn_away_from_current_log_drop')
     def test_two_high_obstruction_still_rejected(self):
         self.grid[grid_index(0,0,1)]=4;self.grid[grid_index(0,2,1)]=2
         self.assertIsNone(forward_path(self.s,dict(grid=self.grid)))

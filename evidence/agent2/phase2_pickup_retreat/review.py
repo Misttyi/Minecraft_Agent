@@ -19,7 +19,10 @@ def run():
                 typed_drop_boundaries=0,night_hostile_boundaries=0,reviewable_candidates=0,actual_corrections=[],expert_chain=[]))
             continue
         rows=load(folder/'queries.jsonl.gz');completed=load(folder/'completed.jsonl.gz')
-        a=np.load(folder/'pre.npz');p=np.load(folder/'pov.npz')
+        # Materialize once: indexing NpzFile repeatedly re-inflates the entire
+        # trajectory on every row (quadratic work for a full-night recording).
+        with np.load(folder/'pre.npz') as z:a={k:z[k] for k in z.files}
+        with np.load(folder/'pov.npz') as z:p={k:z[k] for k in z.files}
         assert len(rows)==len(completed)==len(a['pov'])==receipt['macros']
         assert len(p['pov'])==len(rows)+1
         assert a['vec'].shape==(len(rows),67) and a['mask'].shape==(len(rows),33)
@@ -56,6 +59,9 @@ def run():
                 draw.multiline_text((x,y+257),label,fill='white')
             im.save(out/('%s_%s.png'%(folder.name,start//9)))
         summaries.append(dict(folder=folder.name,receipt=receipt,alignment='passed',
+            charged_macro_rows=len(rows),executed_macro_rows=sum(c['tick_after']>c['tick_before'] for c in completed),
+            interrupted_rows=[c['index'] for c in completed if c.get('interrupted')],
+            reserved_but_unexecuted_rows=[c['index'] for c in completed if c['tick_after']==c['tick_before']],
             query_reasons=dict(Counter(r['query']['reason'] for r in rows)),conditions=dict(Counter(str(r['condition']) for r in rows)),
             typed_drop_boundaries=len(itemrows),night_hostile_boundaries=len(enemyrows),reviewable_candidates=len(visible),
             student_log_gains=gains,actual_corrections=[dict(index=r['index'],tick=r['tick_before'],condition=r['condition'],

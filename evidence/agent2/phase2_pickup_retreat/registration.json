@@ -9,11 +9,12 @@
   },
   "project_remaining_balance_gate": "waived by earlier explicit user instruction",
   "limits": {
-    "starts": 4,
+    "starts": 5,
     "macros": 10000,
     "wall_seconds": 4800,
     "concurrency": 1
   },
+  "extension": "Keep failed reset01 charged; add exactly one pickup verification after night, replacing its lost opportunity. Macro/time/concurrency caps unchanged. Earlier run registrations retained.",
   "seeds": {
     "pickup": [
       91032003
@@ -43,10 +44,14 @@
   "no_world_manipulation": true,
   "training_updates": 0,
   "source_hashes": {
-    "expert.py": "12473cf014801ac2dfb2e9b0cf63e3aee097895aadfd6ea0ee5c2e1976847f79",
-    "prepare.py": "6a9ae8b9d8d1ccc9790f3c6b44246f12a1735f9053bafea9ed9b3f16262e62f3",
-    "review.py": "49ee2008856f889a170dc445d23629f882f478f47e695a428304e624ab2b0110",
-    "runtime.py": "e37a1ee2ea346d11e98deb07c5d69e4144424be6f2c10a7ff719e716aebb4737",
-    "test_expert.py": "47926acfa97b24f7817fba1598aed3d042ec5701f9e1a93331ebc1d3b520bb68"
+    "deliver.py": "7bc2fcd7119f8aff50678aa7f8d8024773ecc8a4fe284b04dd251f2694589463",
+    "expert.py": "583062455c4245f68e7882d3e40bf9cd023290c5f37f190ec713b4a24c6591bf",
+    "night_audit.py": "d97f08a70ec3bec45c33a517dab0bab00e2f61386f30bd4dc43eb23117d3553b",
+    "prepare.py": "d0c5c574a800f13ea8210cbb6f3f56bb22aba9c28e59d889e1b539e4c1f38160",
+    "rejection_audit.py": "6957452834d42bf6489e10af011fa184bc4457cd9806293a73e114ec5b440d0a",
+    "review.py": "ad22d78f0f9c30064b8663b2ee34386e4e5b8991e3c5496c766ab7fb67f9658d",
+    "runtime.py": "d888921637c1d458250e8bc5cf4c2583a695422088aedac924890909be082b3f",
+    "test_expert.py": "5b0c9fc93d64b44edbcfbbe1a0919b60c19b35615ff9a0e4824fa20d448b153f",
+    "test_recording.py": "b108f936af2de7c7cdf04031a7039b33aaf45741db92493b08fcaf32a5793d9f"
   }
 }

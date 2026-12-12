@@ -14,7 +14,14 @@ def serial(v):
     raise TypeError(type(v).__name__)
 def write(p,d):
     p=Path(p);p.parent.mkdir(parents=True,exist_ok=True);t=p.with_suffix(p.suffix+'.tmp')
-    t.write_text(json.dumps(d,default=serial,ensure_ascii=False,allow_nan=False,indent=2)+'\n',encoding='utf8');t.replace(p)
+    t.write_text(json.dumps(d,default=serial,ensure_ascii=False,allow_nan=False,indent=2)+'\n',encoding='utf8')
+    # Windows readers can briefly deny a DrvFS atomic rename. Preserve atomic
+    # writes and retry a bounded interval; persistent failures still abort.
+    for attempt in range(50):
+        try:t.replace(p);break
+        except PermissionError:
+            if attempt==49:raise
+            time.sleep(.02)
 def append(p,d):
     with gzip.open(p,'at',encoding='utf8') as f:f.write(json.dumps(d,default=serial,allow_nan=False)+'\n')
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
