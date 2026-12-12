@@ -146,8 +146,11 @@ class ManagerTests(unittest.TestCase):
         for i in range(4):
             a(raw, view, tick=max(10800, start["tick"]) + i * 8)
         self.assertEqual([row["action"] for row in a.boundaries[:2]], ["sneak"] * 2)
-        self.assertEqual(a.boundaries[2]["requested"].reason, "shelter_site_rule")
-        self.assertEqual(a.boundaries[2]["action"], "forward_jump")
+        # M1.3: repeated no-progress site waits now enter the bounded shelter
+        # relocation recovery instead of a single fixed forward_jump.
+        self.assertEqual(a.boundaries[2]["requested"].reason, "shelter_relocate")
+        self.assertEqual(a.boundaries[2]["source"], "controller")
+        self.assertEqual(a.boundaries[2]["action"], "turn_right_big")
 
     def test_shaft_seal_needs_stability_before_verify_and_hold(self):
         a, env, raw, view = self.rig(choice="sneak")

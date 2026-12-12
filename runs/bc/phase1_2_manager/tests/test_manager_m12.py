@@ -3,15 +3,17 @@ import json
 import unittest
 
 import numpy as np
+import torch
 
 from mc_rl.features import snapshot
 from mc_rl.macros import MACROS, MACRO_INDEX, action_mask
 from mc_rl.mock_env import MockSurviveEnv
+from mc_rl.models import to_tensors
 from mc_rl.skill_agent import Dispatch, SkillAgent, plain_state
-from mc_rl.skill_bc import read_json
+from mc_rl.skill_bc import ConditionalBC, read_json
 from mc_rl.survival_manager import Decision, Memory, decide
 from scripts.phase1_2_manager import (BC_RUN, CHECKPOINT, CONDITION_MAP, DISPATCH, RUN,
-                                      WEIGHTS, load_agent, material)
+                                      WEIGHTS, material)
 from survive_day.eval import AgentEnvView
 
 
@@ -188,7 +190,21 @@ class FrozenWeightTests(unittest.TestCase):
         dispatch, routes = material()
         self.assertEqual(len(dispatch.conditions), 39)
         self.assertEqual(len(MACROS), 33)
-        agent = load_agent()
+        # M1.3 supersedes the M1.2 lock binding (the Manager runtime changed), so load
+        # the frozen weights directly and re-check the unchanged 67/33/condition interface.
+        checkpoint = torch.load(WEIGHTS, map_location="cpu", weights_only=True)
+        ids = {name: cid for cid, name in checkpoint["conditions"].items()}
+        self.assertEqual(ids, {name: info["id"] for name, info in dispatch.conditions.items()})
+        model = ConditionalBC(len(ids))
+        model.load_state_dict(checkpoint["model"], strict=True)
+        model.eval()
+
+        @torch.inference_mode()
+        def policy(obs, condition):
+            batch = to_tensors({key: value[None] for key, value in obs.items()}, "cpu")
+            return model(batch, torch.tensor([ids[condition]], dtype=torch.long))[0].numpy()
+
+        agent = SkillAgent(policy, dispatch=dispatch, routes=routes)
         env = MockSurviveEnv(seed=99441, action_repeat=8, privileged=False)
         view = AgentEnvView(env)
         raw = env.reset()
