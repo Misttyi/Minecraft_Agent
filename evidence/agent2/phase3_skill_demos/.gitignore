@@ -1,0 +1,3 @@
+raw/.reserve
+raw/*/go
+raw/*/trace.jsonl

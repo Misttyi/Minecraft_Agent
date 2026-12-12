@@ -53,12 +53,9 @@ def reserve(a):
         store(folder/'receipt.json',w)
     return folder,w
 
-def run(a):
-    assert Path('/.dockerenv').exists()
-    tap()
+def collect(a,env):
     out,w=reserve(a)
     shutil.copyfile(__file__,out/'collector.py.txt')
-    env=TaskEnv(pr.make_privileged_env)
     frames=[]
     def boundary(obs):
         assert env.priv is not None and obs['pov'].shape==(64,64,3)
@@ -71,6 +68,13 @@ def run(a):
         assert not any(env.state[k] for k in ('coal','torch','meat','wooden_sword','wooden_pickaxe'))
         store(out/'spawn.json',initial)
         print('spawn',w,initial['state'],initial['packet']['entities'][:6],flush=True)
+        if a.near:
+            dist=env.priv.get('nearest_animal')
+            if dist is None or dist>a.near:
+                w.update(started_actions=False,closed=True,reason='screen',screen_radius=a.near)
+                np.savez_compressed(out/'frames.npz',**frames[0])
+                store(out/'receipt.json',w)
+                return False
         if a.wait:
             while not (out/'go').exists():
                 time.sleep(1)
@@ -119,6 +123,23 @@ def run(a):
             ended=time.time())
         store(out/'receipt.json',w)
         print('closed',w,flush=True)
+        return True
+    except Exception:
+        print('interrupted',w,flush=True)
+        raise
+
+def run(a):
+    assert Path('/.dockerenv').exists()
+    tap()
+    def factory(seed):
+        base=pr.make_privileged_env(seed)
+        base.set_seed=lambda s:pr.set_world_seed(base,s)
+        return base
+    env=TaskEnv(factory)
+    try:
+        for slot in [a.slot]+a.reserve:
+            a.slot=slot
+            if collect(a,env): break
     finally:
         env.close()
 if __name__=='__main__':
@@ -127,4 +148,6 @@ if __name__=='__main__':
     p.add_argument('task',choices=['hunt','eat','torch'])
     p.add_argument('cap',type=int)
     p.add_argument('--wait',action='store_true')
+    p.add_argument('--near',type=int)
+    p.add_argument('--reserve',nargs='*',default=[],type=int)
     run(p.parse_args())
