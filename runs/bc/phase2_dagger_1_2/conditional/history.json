@@ -1,0 +1,194 @@
+[
+  {
+    "bc_nll": 1.5646123886108398,
+    "correction_nll": 2.498950481414795,
+    "correction_share": 0.012658228166401386,
+    "correction_weight_share": 0.05324702337384224,
+    "counts": {
+      "agreement": 10,
+      "inherited": 21,
+      "intervention": 30,
+      "offline": 1,
+      "old": 4514,
+      "shadow": 6
+    },
+    "drops": {
+      "goal:gathering/harvest": -4,
+      "goal:navigation": -6
+    },
+    "epoch": 1,
+    "excess_drop": 0,
+    "loss": 1.627757767723513,
+    "primary": 0.07311025517573423,
+    "sha256": "087b39548897f435430b7ecdda51427edb8a62e0d6bb42931f20f483323ce9b1",
+    "updates": 36
+  },
+  {
+    "bc_nll": 1.5497524738311768,
+    "correction_nll": 2.4974915981292725,
+    "correction_share": 0.012658228166401386,
+    "correction_weight_share": 0.05324702337384224,
+    "counts": {
+      "agreement": 10,
+      "inherited": 21,
+      "intervention": 30,
+      "offline": 1,
+      "old": 4514,
+      "shadow": 6
+    },
+    "drops": {
+      "goal:gathering/harvest": -4,
+      "goal:navigation": -8
+    },
+    "epoch": 2,
+    "excess_drop": 0,
+    "loss": 1.6160506519465818,
+    "primary": 0.06988444872412133,
+    "sha256": "9da9a244a4abc04812d1b748dd5a366a2224c39a2086f39128e30e3af6cf7033",
+    "updates": 72
+  },
+  {
+    "bc_nll": 1.5388494729995728,
+    "correction_nll": 2.499798536300659,
+    "correction_share": 0.012658228166401386,
+    "correction_weight_share": 0.05324702337384224,
+    "counts": {
+      "agreement": 10,
+      "inherited": 21,
+      "intervention": 30,
+      "offline": 1,
+      "old": 4514,
+      "shadow": 6
+    },
+    "drops": {
+      "goal:gathering/harvest": -5,
+      "goal:navigation": -9
+    },
+    "epoch": 3,
+    "excess_drop": 0,
+    "loss": 1.608760317877774,
+    "primary": 0.06988444872412133,
+    "sha256": "b82e78bf410a192ac6e162b2f79816e55d418c2b0399cbb459735524c3747dfa",
+    "updates": 108
+  },
+  {
+    "bc_nll": 1.5316071510314941,
+    "correction_nll": 2.4904844760894775,
+    "correction_share": 0.012658228166401386,
+    "correction_weight_share": 0.05324702337384224,
+    "counts": {
+      "agreement": 10,
+      "inherited": 21,
+      "intervention": 30,
+      "offline": 1,
+      "old": 4514,
+      "shadow": 6
+    },
+    "drops": {
+      "goal:gathering/harvest": -4,
+      "goal:navigation": -8
+    },
+    "epoch": 4,
+    "excess_drop": 0,
+    "loss": 1.603165165611044,
+    "primary": 0.06988444872412133,
+    "sha256": "a76cff7c1a8e60fa2e408c7fff489eaaf80e84fde68f3ca48ed65f0b2526e5d2",
+    "updates": 144
+  },
+  {
+    "bc_nll": 1.5251926183700562,
+    "correction_nll": 2.4919164180755615,
+    "correction_share": 0.012658228166401386,
+    "correction_weight_share": 0.05324702337384224,
+    "counts": {
+      "agreement": 10,
+      "inherited": 21,
+      "intervention": 30,
+      "offline": 1,
+      "old": 4514,
+      "shadow": 6
+    },
+    "drops": {
+      "goal:gathering/harvest": -5,
+      "goal:navigation": -8
+    },
+    "epoch": 5,
+    "excess_drop": 0,
+    "loss": 1.599017371547529,
+    "primary": 0.06988444872412133,
+    "sha256": "39d2009668d96e261c0230cf0fa57e71a580d6c965ce0b97ee443e0a53ba34aa",
+    "updates": 180
+  },
+  {
+    "bc_nll": 1.5206658840179443,
+    "correction_nll": 2.490860939025879,
+    "correction_share": 0.012658228166401386,
+    "correction_weight_share": 0.05324702337384224,
+    "counts": {
+      "agreement": 10,
+      "inherited": 21,
+      "intervention": 30,
+      "offline": 1,
+      "old": 4514,
+      "shadow": 6
+    },
+    "drops": {
+      "goal:gathering/harvest": -5,
+      "goal:navigation": -8
+    },
+    "epoch": 6,
+    "excess_drop": 0,
+    "loss": 1.5980184332661522,
+    "primary": 0.06988444872412133,
+    "sha256": "658f748d661764e85aad7765ffa3b7b8b2fd99b3692ad487c39e95e9aa38b64b",
+    "updates": 216
+  },
+  {
+    "bc_nll": 1.5173465013504028,
+    "correction_nll": 2.483280658721924,
+    "correction_share": 0.012658228166401386,
+    "correction_weight_share": 0.05324702337384224,
+    "counts": {
+      "agreement": 10,
+      "inherited": 21,
+      "intervention": 30,
+      "offline": 1,
+      "old": 4514,
+      "shadow": 6
+    },
+    "drops": {
+      "goal:gathering/harvest": -3,
+      "goal:navigation": -8
+    },
+    "epoch": 7,
+    "excess_drop": 0,
+    "loss": 1.5951407639702455,
+    "primary": 0.06988444872412133,
+    "sha256": "53e2c1055572391ce16b07c70092397bd85c038b5c03ff14fa7c8ec4ac3f9e73",
+    "updates": 252
+  },
+  {
+    "bc_nll": 1.513327956199646,
+    "correction_nll": 2.4913156032562256,
+    "correction_share": 0.012658228166401386,
+    "correction_weight_share": 0.05324702337384224,
+    "counts": {
+      "agreement": 10,
+      "inherited": 21,
+      "intervention": 30,
+      "offline": 1,
+      "old": 4514,
+      "shadow": 6
+    },
+    "drops": {
+      "goal:gathering/harvest": -6,
+      "goal:navigation": -9
+    },
+    "epoch": 8,
+    "excess_drop": 0,
+    "loss": 1.5942345133310631,
+    "primary": 0.06988444872412133,
+    "sha256": "6c4877c6cba0d006cdc9046520c4d4e3854b9c1b04c8eb1e23947698094db58d",
+    "updates": 288
+  }
+]

@@ -1,0 +1,41 @@
+{
+  "active": [
+    "goal:gathering",
+    "goal:navigation"
+  ],
+  "anchor_kl": 2.0,
+  "batch": 128,
+  "counts": {
+    "agreement": 10,
+    "inherited": 21,
+    "intervention": 30,
+    "offline": 1,
+    "old": 4514,
+    "shadow": 6
+  },
+  "data_sha256": "9ba958a3f3ac148cec79491bd0a5b42725ed0a7f8cae8d57b5d783c4c25980df",
+  "epochs": 8,
+  "harvest_kl": 5.0,
+  "lr": 0.003,
+  "optimizer": "Adam",
+  "rank": "fewest excess lost hits (harvest>1, navigation>5), highest primary, lowest correction NLL, earliest",
+  "replay": "all eligible target rows once per epoch",
+  "replay_slices": {
+    "goal:gathering/approach": 179,
+    "goal:gathering/harvest": 430,
+    "goal:gathering/pickup": 184,
+    "goal:navigation": 3721
+  },
+  "sampling_order": "numpy default_rng permutation of replay then manifest each epoch",
+  "seed": 3312,
+  "teacher_kl": 1.0,
+  "train_size": 12832,
+  "weights": {
+    "agreement": 2.0,
+    "inherited": 4.0,
+    "intervention": 5.0,
+    "offline": 3.0,
+    "old": 1.0,
+    "shadow": 3.0
+  }
+}

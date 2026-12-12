@@ -1,0 +1,1677 @@
+{
+  "active": 0.46915816056195975,
+  "confusion": [
+    {
+      "condition": "food/prepare",
+      "count": 169,
+      "label": "forward",
+      "prediction": "sprint_jump"
+    },
+    {
+      "condition": "goal:navigation",
+      "count": 149,
+      "label": "turn_right_big",
+      "prediction": "forward_jump"
+    },
+    {
+      "condition": "goal:navigation",
+      "count": 115,
+      "label": "forward",
+      "prediction": "turn_right_big"
+    },
+    {
+      "condition": "goal:navigation",
+      "count": 87,
+      "label": "turn_left_big",
+      "prediction": "forward_jump"
+    },
+    {
+      "condition": "navigation/search",
+      "count": 82,
+      "label": "forward",
+      "prediction": "turn_right_big"
+    },
+    {
+      "condition": "goal:navigation",
+      "count": 76,
+      "label": "turn_left_big",
+      "prediction": "turn_right_big"
+    },
+    {
+      "condition": "goal:navigation",
+      "count": 70,
+      "label": "forward",
+      "prediction": "forward_jump"
+    },
+    {
+      "condition": "goal:hunting",
+      "count": 70,
+      "label": "look_level",
+      "prediction": "turn_right_big"
+    },
+    {
+      "condition": "goal:navigation",
+      "count": 65,
+      "label": "look_level",
+      "prediction": "forward_jump"
+    },
+    {
+      "condition": "goal:navigation",
+      "count": 65,
+      "label": "look_up",
+      "prediction": "forward_jump"
+    },
+    {
+      "condition": "goal:navigation",
+      "count": 56,
+      "label": "forward_jump",
+      "prediction": "turn_right_big"
+    },
+    {
+      "condition": "navigation/approach",
+      "count": 51,
+      "label": "forward_jump",
+      "prediction": "craft_sword"
+    },
+    {
+      "condition": "goal:navigation",
+      "count": 51,
+      "label": "forward_jump",
+      "prediction": "craft_sword"
+    },
+    {
+      "condition": "navigation/approach",
+      "count": 48,
+      "label": "forward_jump",
+      "prediction": "look_down"
+    },
+    {
+      "condition": "goal:navigation",
+      "count": 44,
+      "label": "forward_jump",
+      "prediction": "craft_table"
+    },
+    {
+      "condition": "navigation/approach",
+      "count": 43,
+      "label": "forward",
+      "prediction": "forward_jump"
+    },
+    {
+      "condition": "goal:navigation",
+      "count": 39,
+      "label": "turn_left_big",
+      "prediction": "forward"
+    },
+    {
+      "condition": "goal:navigation",
+      "count": 39,
+      "label": "forward_jump",
+      "prediction": "forward"
+    },
+    {
+      "condition": "goal:gathering",
+      "count": 39,
+      "label": "look_up",
+      "prediction": "chop"
+    },
+    {
+      "condition": "navigation/approach",
+      "count": 38,
+      "label": "forward",
+      "prediction": "turn_right_big"
+    },
+    {
+      "condition": "navigation/approach",
+      "count": 37,
+      "label": "forward_jump",
+      "prediction": "forward"
+    },
+    {
+      "condition": "goal:gathering",
+      "count": 29,
+      "label": "look_down",
+      "prediction": "chop"
+    },
+    {
+      "condition": "goal:navigation",
+      "count": 27,
+      "label": "turn_left",
+      "prediction": "forward_jump"
+    },
+    {
+      "condition": "goal:navigation",
+      "count": 26,
+      "label": "turn_right",
+      "prediction": "forward_jump"
+    },
+    {
+      "condition": "goal:gathering",
+      "count": 26,
+      "label": "chop",
+      "prediction": "look_down"
+    },
+    {
+      "condition": "goal:gathering",
+      "count": 25,
+      "label": "turn_left",
+      "prediction": "chop"
+    },
+    {
+      "condition": "goal:gathering",
+      "count": 25,
+      "label": "turn_right",
+      "prediction": "chop"
+    },
+    {
+      "condition": "goal:navigation",
+      "count": 23,
+      "label": "turn_left",
+      "prediction": "forward"
+    },
+    {
+      "condition": "goal:gathering",
+      "count": 21,
+      "label": "turn_left_big",
+      "prediction": "chop"
+    },
+    {
+      "condition": "goal:navigation",
+      "count": 20,
+      "label": "turn_left",
+      "prediction": "turn_right_big"
+    },
+    {
+      "condition": "goal:gathering",
+      "count": 19,
+      "label": "forward",
+      "prediction": "chop"
+    },
+    {
+      "condition": "goal:navigation",
+      "count": 19,
+      "label": "look_up",
+      "prediction": "turn_right_big"
+    },
+    {
+      "condition": "goal:gathering",
+      "count": 18,
+      "label": "forward_jump",
+      "prediction": "chop"
+    },
+    {
+      "condition": "goal:gathering",
+      "count": 18,
+      "label": "turn_right_big",
+      "prediction": "chop"
+    },
+    {
+      "condition": "goal:navigation",
+      "count": 17,
+      "label": "turn_right",
+      "prediction": "forward"
+    },
+    {
+      "condition": "navigation/approach",
+      "count": 17,
+      "label": "forward_jump",
+      "prediction": "turn_right_big"
+    },
+    {
+      "condition": "navigation/approach",
+      "count": 16,
+      "label": "forward",
+      "prediction": "look_down"
+    },
+    {
+      "condition": "goal:navigation",
+      "count": 16,
+      "label": "turn_right_big",
+      "prediction": "forward"
+    },
+    {
+      "condition": "navigation/approach",
+      "count": 15,
+      "label": "forward",
+      "prediction": "turn_right"
+    },
+    {
+      "condition": "navigation/approach",
+      "count": 14,
+      "label": "forward",
+      "prediction": "look_up"
+    },
+    {
+      "condition": "goal:gathering",
+      "count": 14,
+      "label": "chop",
+      "prediction": "forward"
+    },
+    {
+      "condition": "goal:gathering",
+      "count": 14,
+      "label": "chop",
+      "prediction": "forward_jump"
+    },
+    {
+      "condition": "goal:gathering",
+      "count": 13,
+      "label": "look_level",
+      "prediction": "chop"
+    },
+    {
+      "condition": "navigation/approach",
+      "count": 13,
+      "label": "forward_jump",
+      "prediction": "look_up"
+    },
+    {
+      "condition": "goal:navigation",
+      "count": 13,
+      "label": "turn_right",
+      "prediction": "turn_right_big"
+    },
+    {
+      "condition": "goal:navigation",
+      "count": 12,
+      "label": "look_down",
+      "prediction": "forward"
+    },
+    {
+      "condition": "navigation/approach",
+      "count": 10,
+      "label": "forward_jump",
+      "prediction": "turn_right"
+    },
+    {
+      "condition": "goal:navigation",
+      "count": 10,
+      "label": "look_up",
+      "prediction": "look_down"
+    },
+    {
+      "condition": "goal:gathering",
+      "count": 9,
+      "label": "chop",
+      "prediction": "craft_sword"
+    },
+    {
+      "condition": "navigation/search",
+      "count": 8,
+      "label": "forward_jump",
+      "prediction": "turn_right_big"
+    },
+    {
+      "condition": "crafting/process_materials",
+      "count": 7,
+      "label": "craft_stick",
+      "prediction": "craft_planks"
+    },
+    {
+      "condition": "goal:shelter",
+      "count": 7,
+      "label": "look_down",
+      "prediction": "turn_right_big"
+    },
+    {
+      "condition": "goal:navigation",
+      "count": 7,
+      "label": "look_level",
+      "prediction": "turn_right_big"
+    },
+    {
+      "condition": "goal:navigation",
+      "count": 7,
+      "label": "look_down",
+      "prediction": "craft_sword"
+    },
+    {
+      "condition": "goal:navigation",
+      "count": 7,
+      "label": "sprint_jump",
+      "prediction": "forward"
+    },
+    {
+      "condition": "navigation/approach",
+      "count": 7,
+      "label": "forward_jump",
+      "prediction": "turn_left_big"
+    },
+    {
+      "condition": "goal:gathering",
+      "count": 6,
+      "label": "turn_left_big",
+      "prediction": "forward_jump"
+    },
+    {
+      "condition": "goal:gathering",
+      "count": 6,
+      "label": "look_up",
+      "prediction": "look_down"
+    },
+    {
+      "condition": "crafting/make_tools",
+      "count": 6,
+      "label": "craft_pickaxe",
+      "prediction": "craft_sword"
+    },
+    {
+      "condition": "goal:navigation",
+      "count": 6,
+      "label": "look_up",
+      "prediction": "forward"
+    },
+    {
+      "condition": "goal:navigation",
+      "count": 6,
+      "label": "turn_left_big",
+      "prediction": "craft_sword"
+    },
+    {
+      "condition": "goal:navigation",
+      "count": 6,
+      "label": "turn_right",
+      "prediction": "craft_table"
+    },
+    {
+      "condition": "goal:gathering",
+      "count": 5,
+      "label": "turn_left",
+      "prediction": "forward"
+    },
+    {
+      "condition": "goal:gathering",
+      "count": 5,
+      "label": "chop",
+      "prediction": "turn_right_big"
+    },
+    {
+      "condition": "goal:navigation",
+      "count": 5,
+      "label": "back",
+      "prediction": "place_table"
+    },
+    {
+      "condition": "goal:navigation",
+      "count": 5,
+      "label": "turn_right_big",
+      "prediction": "craft_table"
+    },
+    {
+      "condition": "goal:navigation",
+      "count": 5,
+      "label": "turn_right",
+      "prediction": "craft_sword"
+    },
+    {
+      "condition": "gathering/pickup",
+      "count": 5,
+      "label": "forward_jump",
+      "prediction": "turn_right_big"
+    },
+    {
+      "condition": "gathering/pickup",
+      "count": 5,
+      "label": "forward",
+      "prediction": "turn_right_big"
+    },
+    {
+      "condition": "goal:hunting",
+      "count": 5,
+      "label": "turn_right_big",
+      "prediction": "attack"
+    },
+    {
+      "condition": "goal:gathering",
+      "count": 4,
+      "label": "forward_jump",
+      "prediction": "forward"
+    },
+    {
+      "condition": "goal:gathering",
+      "count": 4,
+      "label": "turn_left_big",
+      "prediction": "forward"
+    },
+    {
+      "condition": "goal:navigation",
+      "count": 4,
+      "label": "forward",
+      "prediction": "look_down"
+    },
+    {
+      "condition": "navigation/approach",
+      "count": 4,
+      "label": "forward_jump",
+      "prediction": "sprint_jump"
+    },
+    {
+      "condition": "shelter/dig",
+      "count": 4,
+      "label": "dig_down",
+      "prediction": "turn_right_big"
+    },
+    {
+      "condition": "goal:navigation",
+      "count": 4,
+      "label": "turn_left",
+      "prediction": "look_down"
+    },
+    {
+      "condition": "goal:navigation",
+      "count": 4,
+      "label": "turn_left",
+      "prediction": "craft_table"
+    },
+    {
+      "condition": "gathering/pickup",
+      "count": 4,
+      "label": "forward",
+      "prediction": "forward_jump"
+    },
+    {
+      "condition": "goal:gathering",
+      "count": 4,
+      "label": "forward",
+      "prediction": "forward_jump"
+    },
+    {
+      "condition": "navigation/search",
+      "count": 4,
+      "label": "forward",
+      "prediction": "forward_jump"
+    },
+    {
+      "condition": "shelter/seal",
+      "count": 3,
+      "label": "seal_above",
+      "prediction": "look_down"
+    },
+    {
+      "condition": "navigation/approach",
+      "count": 3,
+      "label": "forward",
+      "prediction": "sprint_jump"
+    },
+    {
+      "condition": "goal:navigation",
+      "count": 3,
+      "label": "look_level",
+      "prediction": "forward"
+    },
+    {
+      "condition": "shelter/site",
+      "count": 3,
+      "label": "forward",
+      "prediction": "turn_right_big"
+    },
+    {
+      "condition": "goal:navigation",
+      "count": 3,
+      "label": "turn_right_big",
+      "prediction": "place_table"
+    },
+    {
+      "condition": "goal:navigation",
+      "count": 3,
+      "label": "look_level",
+      "prediction": "craft_sword"
+    },
+    {
+      "condition": "goal:gathering",
+      "count": 3,
+      "label": "turn_right",
+      "prediction": "look_down"
+    },
+    {
+      "condition": "gathering/pickup",
+      "count": 3,
+      "label": "forward_jump",
+      "prediction": "craft_table"
+    },
+    {
+      "condition": "goal:gathering",
+      "count": 3,
+      "label": "turn_right_big",
+      "prediction": "forward"
+    },
+    {
+      "condition": "recovery/leave_water",
+      "count": 3,
+      "label": "forward_jump",
+      "prediction": "turn_right"
+    },
+    {
+      "condition": "goal:gathering",
+      "count": 3,
+      "label": "turn_left",
+      "prediction": "forward_jump"
+    },
+    {
+      "condition": "goal:navigation",
+      "count": 3,
+      "label": "look_down",
+      "prediction": "forward_jump"
+    },
+    {
+      "condition": "goal:navigation",
+      "count": 2,
+      "label": "look_down",
+      "prediction": "look_up"
+    },
+    {
+      "condition": "food/prepare",
+      "count": 2,
+      "label": "forward_jump",
+      "prediction": "sprint_jump"
+    },
+    {
+      "condition": "goal:gathering",
+      "count": 2,
+      "label": "turn_right_big",
+      "prediction": "forward_jump"
+    },
+    {
+      "condition": "goal:navigation",
+      "count": 2,
+      "label": "turn_right",
+      "prediction": "look_down"
+    },
+    {
+      "condition": "goal:navigation",
+      "count": 2,
+      "label": "equip_sword",
+      "prediction": "turn_right_big"
+    },
+    {
+      "condition": "navigation/approach",
+      "count": 2,
+      "label": "forward",
+      "prediction": "turn_left"
+    },
+    {
+      "condition": "goal:shelter",
+      "count": 2,
+      "label": "turn_right",
+      "prediction": "turn_right_big"
+    },
+    {
+      "condition": "goal:shelter",
+      "count": 2,
+      "label": "forward",
+      "prediction": "turn_right_big"
+    },
+    {
+      "condition": "crafting/make_tools",
+      "count": 2,
+      "label": "craft_sword",
+      "prediction": "craft_pickaxe"
+    },
+    {
+      "condition": "goal:navigation",
+      "count": 2,
+      "label": "turn_right_big",
+      "prediction": "look_up"
+    },
+    {
+      "condition": "goal:navigation",
+      "count": 2,
+      "label": "look_up",
+      "prediction": "craft_table"
+    },
+    {
+      "condition": "goal:navigation",
+      "count": 2,
+      "label": "turn_right",
+      "prediction": "turn_left"
+    },
+    {
+      "condition": "goal:navigation",
+      "count": 2,
+      "label": "forward_jump",
+      "prediction": "turn_left"
+    },
+    {
+      "condition": "goal:navigation",
+      "count": 2,
+      "label": "turn_right_big",
+      "prediction": "look_down"
+    },
+    {
+      "condition": "goal:navigation",
+      "count": 2,
+      "label": "forward_jump",
+      "prediction": "look_down"
+    },
+    {
+      "condition": "goal:navigation",
+      "count": 2,
+      "label": "turn_left",
+      "prediction": "craft_sword"
+    },
+    {
+      "condition": "navigation/approach",
+      "count": 2,
+      "label": "forward",
+      "prediction": "craft_sword"
+    },
+    {
+      "condition": "goal:navigation",
+      "count": 2,
+      "label": "forward",
+      "prediction": "craft_sword"
+    },
+    {
+      "condition": "goal:navigation",
+      "count": 2,
+      "label": "forward",
+      "prediction": "craft_table"
+    },
+    {
+      "condition": "goal:gathering",
+      "count": 2,
+      "label": "turn_left_big",
+      "prediction": "turn_right"
+    },
+    {
+      "condition": "goal:gathering",
+      "count": 2,
+      "label": "look_up",
+      "prediction": "forward"
+    },
+    {
+      "condition": "goal:gathering",
+      "count": 2,
+      "label": "turn_left",
+      "prediction": "look_down"
+    },
+    {
+      "condition": "goal:gathering",
+      "count": 2,
+      "label": "forward_jump",
+      "prediction": "turn_right_big"
+    },
+    {
+      "condition": "goal:gathering",
+      "count": 2,
+      "label": "back",
+      "prediction": "place_table"
+    },
+    {
+      "condition": "goal:gathering",
+      "count": 2,
+      "label": "turn_right",
+      "prediction": "forward_jump"
+    },
+    {
+      "condition": "goal:navigation",
+      "count": 2,
+      "label": "turn_left_big",
+      "prediction": "turn_right"
+    },
+    {
+      "condition": "goal:navigation",
+      "count": 2,
+      "label": "forward_jump",
+      "prediction": "turn_right"
+    },
+    {
+      "condition": "goal:navigation",
+      "count": 2,
+      "label": "look_level",
+      "prediction": "look_down"
+    },
+    {
+      "condition": "goal:navigation",
+      "count": 2,
+      "label": "sprint_jump",
+      "prediction": "turn_right_big"
+    },
+    {
+      "condition": "goal:navigation",
+      "count": 2,
+      "label": "equip_sword",
+      "prediction": "forward_jump"
+    },
+    {
+      "condition": "combat/engage",
+      "count": 2,
+      "label": "forward",
+      "prediction": "attack"
+    },
+    {
+      "condition": "goal:hunting",
+      "count": 2,
+      "label": "attack",
+      "prediction": "turn_right_big"
+    },
+    {
+      "condition": "goal:hunting",
+      "count": 2,
+      "label": "look_level",
+      "prediction": "forward"
+    },
+    {
+      "condition": "goal:hunting",
+      "count": 2,
+      "label": "turn_right_big",
+      "prediction": "forward"
+    },
+    {
+      "condition": "goal:hunting",
+      "count": 2,
+      "label": "look_level",
+      "prediction": "attack"
+    },
+    {
+      "condition": "food/prepare",
+      "count": 1,
+      "label": "forward",
+      "prediction": "turn_right"
+    },
+    {
+      "condition": "goal:shelter",
+      "count": 1,
+      "label": "look_down",
+      "prediction": "forward_jump"
+    },
+    {
+      "condition": "goal:navigation",
+      "count": 1,
+      "label": "turn_right_big",
+      "prediction": "turn_left"
+    },
+    {
+      "condition": "goal:gathering",
+      "count": 1,
+      "label": "forward_jump",
+      "prediction": "turn_left_big"
+    },
+    {
+      "condition": "recovery/unstick",
+      "count": 1,
+      "label": "forward_jump",
+      "prediction": "forward"
+    },
+    {
+      "condition": "goal:gathering",
+      "count": 1,
+      "label": "chop",
+      "prediction": "turn_left"
+    },
+    {
+      "condition": "goal:navigation",
+      "count": 1,
+      "label": "forward_jump",
+      "prediction": "sprint_jump"
+    },
+    {
+      "condition": "goal:navigation",
+      "count": 1,
+      "label": "look_level",
+      "prediction": "sprint_jump"
+    },
+    {
+      "condition": "crafting/process_materials",
+      "count": 1,
+      "label": "craft_planks",
+      "prediction": "turn_right_big"
+    },
+    {
+      "condition": "goal:shelter",
+      "count": 1,
+      "label": "look_level",
+      "prediction": "turn_right_big"
+    },
+    {
+      "condition": "goal:shelter",
+      "count": 1,
+      "label": "turn_left_big",
+      "prediction": "forward_jump"
+    },
+    {
+      "condition": "goal:shelter",
+      "count": 1,
+      "label": "turn_right_big",
+      "prediction": "forward_jump"
+    },
+    {
+      "condition": "goal:shelter",
+      "count": 1,
+      "label": "look_level",
+      "prediction": "look_down"
+    },
+    {
+      "condition": "goal:shelter",
+      "count": 1,
+      "label": "forward",
+      "prediction": "look_down"
+    },
+    {
+      "condition": "shelter/seal",
+      "count": 1,
+      "label": "seal_above",
+      "prediction": "craft_table"
+    },
+    {
+      "condition": "goal:navigation",
+      "count": 1,
+      "label": "turn_right",
+      "prediction": "look_up"
+    },
+    {
+      "condition": "crafting/return_table",
+      "count": 1,
+      "label": "forward_jump",
+      "prediction": "look_down"
+    },
+    {
+      "condition": "crafting/return_table",
+      "count": 1,
+      "label": "forward",
+      "prediction": "look_down"
+    },
+    {
+      "condition": "goal:navigation",
+      "count": 1,
+      "label": "equip_sword",
+      "prediction": "forward"
+    },
+    {
+      "condition": "goal:navigation",
+      "count": 1,
+      "label": "turn_left_big",
+      "prediction": "look_down"
+    },
+    {
+      "condition": "goal:navigation",
+      "count": 1,
+      "label": "turn_left",
+      "prediction": "look_up"
+    },
+    {
+      "condition": "goal:navigation",
+      "count": 1,
+      "label": "equip_pickaxe",
+      "prediction": "craft_sword"
+    },
+    {
+      "condition": "goal:navigation",
+      "count": 1,
+      "label": "forward",
+      "prediction": "turn_left"
+    },
+    {
+      "condition": "goal:navigation",
+      "count": 1,
+      "label": "turn_left_big",
+      "prediction": "craft_table"
+    },
+    {
+      "condition": "goal:gathering",
+      "count": 1,
+      "label": "turn_right_big",
+      "prediction": "look_down"
+    },
+    {
+      "condition": "goal:navigation",
+      "count": 1,
+      "label": "look_down",
+      "prediction": "turn_left_big"
+    },
+    {
+      "condition": "goal:gathering",
+      "count": 1,
+      "label": "forward_jump",
+      "prediction": "look_down"
+    },
+    {
+      "condition": "goal:navigation",
+      "count": 1,
+      "label": "turn_left_big",
+      "prediction": "look_up"
+    },
+    {
+      "condition": "goal:gathering",
+      "count": 1,
+      "label": "look_up",
+      "prediction": "forward_jump"
+    },
+    {
+      "condition": "recovery/leave_water",
+      "count": 1,
+      "label": "forward_jump",
+      "prediction": "turn_left"
+    },
+    {
+      "condition": "goal:gathering",
+      "count": 1,
+      "label": "turn_right",
+      "prediction": "forward"
+    },
+    {
+      "condition": "goal:gathering",
+      "count": 1,
+      "label": "forward",
+      "prediction": "turn_right"
+    },
+    {
+      "condition": "goal:gathering",
+      "count": 1,
+      "label": "look_down",
+      "prediction": "forward_jump"
+    },
+    {
+      "condition": "goal:gathering",
+      "count": 1,
+      "label": "turn_left_big",
+      "prediction": "look_down"
+    },
+    {
+      "condition": "gathering/pickup",
+      "count": 1,
+      "label": "forward",
+      "prediction": "turn_left_big"
+    },
+    {
+      "condition": "goal:gathering",
+      "count": 1,
+      "label": "turn_right_big",
+      "prediction": "turn_right"
+    },
+    {
+      "condition": "goal:gathering",
+      "count": 1,
+      "label": "chop",
+      "prediction": "turn_left_big"
+    },
+    {
+      "condition": "goal:gathering",
+      "count": 1,
+      "label": "turn_right_big",
+      "prediction": "turn_left_big"
+    },
+    {
+      "condition": "gathering/pickup",
+      "count": 1,
+      "label": "forward",
+      "prediction": "turn_right"
+    },
+    {
+      "condition": "goal:gathering",
+      "count": 1,
+      "label": "turn_right",
+      "prediction": "turn_right_big"
+    },
+    {
+      "condition": "goal:navigation",
+      "count": 1,
+      "label": "look_down",
+      "prediction": "turn_right_big"
+    },
+    {
+      "condition": "goal:navigation",
+      "count": 1,
+      "label": "turn_right_big",
+      "prediction": "turn_left_big"
+    },
+    {
+      "condition": "navigation/approach",
+      "count": 1,
+      "label": "forward",
+      "prediction": "turn_left_big"
+    },
+    {
+      "condition": "goal:gathering",
+      "count": 1,
+      "label": "chop",
+      "prediction": "sprint_jump"
+    },
+    {
+      "condition": "recovery/leave_water",
+      "count": 1,
+      "label": "forward_jump",
+      "prediction": "turn_left_big"
+    },
+    {
+      "condition": "recovery/leave_water",
+      "count": 1,
+      "label": "forward_jump",
+      "prediction": "look_down"
+    },
+    {
+      "condition": "goal:hunting",
+      "count": 1,
+      "label": "look_level",
+      "prediction": "place_table"
+    },
+    {
+      "condition": "goal:navigation",
+      "count": 1,
+      "label": "turn_right_big",
+      "prediction": "sprint_jump"
+    },
+    {
+      "condition": "goal:hunting",
+      "count": 1,
+      "label": "turn_right_big",
+      "prediction": "forward_jump"
+    },
+    {
+      "condition": "goal:hunting",
+      "count": 1,
+      "label": "turn_right_big",
+      "prediction": "sprint_jump"
+    },
+    {
+      "condition": "goal:hunting",
+      "count": 1,
+      "label": "turn_right",
+      "prediction": "turn_right_big"
+    },
+    {
+      "condition": "goal:hunting",
+      "count": 1,
+      "label": "turn_left_big",
+      "prediction": "turn_right_big"
+    },
+    {
+      "condition": "hunting/pickup",
+      "count": 1,
+      "label": "forward_jump",
+      "prediction": "turn_right_big"
+    },
+    {
+      "condition": "goal:hunting",
+      "count": 1,
+      "label": "forward_jump",
+      "prediction": "turn_right_big"
+    }
+  ],
+  "core_nll": 1.7880440977738856,
+  "group_scores": {
+    "craft": {
+      "nll": 0.4692770465785333,
+      "world_top1": 0.8449942129629631
+    },
+    "gather": {
+      "nll": 2.059835882985199,
+      "world_top1": 0.31866724215718506
+    },
+    "navigation": {
+      "nll": 1.7894281721606542,
+      "world_top1": 0.5011662361012696
+    },
+    "recovery": {
+      "nll": 2.0435999785499868,
+      "world_top1": 0.5138054538054537
+    },
+    "shelter": {
+      "nll": 2.2152290035177162,
+      "world_top1": 0.3571428571428571
+    }
+  },
+  "metrics": {
+    "coarse/all": {
+      "hits": 755,
+      "hits_top3": 1507,
+      "nll": 2.138130775775534,
+      "rows": 2368,
+      "top1": 0.3188344594594595,
+      "top3": 0.636402027027027,
+      "world_top1": 0.372668095613516,
+      "worlds": 24
+    },
+    "coarse/v1_migrated": {
+      "hits": 674,
+      "hits_top3": 1365,
+      "nll": 2.1773180285187097,
+      "rows": 2196,
+      "top1": 0.3069216757741348,
+      "top3": 0.6215846994535519,
+      "world_top1": 0.35226194926648957,
+      "worlds": 17
+    },
+    "coarse/v2_native": {
+      "hits": 81,
+      "hits_top3": 142,
+      "nll": 1.6378098047056864,
+      "rows": 172,
+      "top1": 0.47093023255813954,
+      "top3": 0.8255813953488372,
+      "world_top1": 0.4222258795991515,
+      "worlds": 7
+    },
+    "combat/engage": {
+      "hits": 2,
+      "hits_top3": 2,
+      "nll": 3.1434300541877747,
+      "rows": 7,
+      "top1": 0.2857142857142857,
+      "top3": 0.2857142857142857,
+      "world_top1": 0.2857142857142857,
+      "worlds": 1
+    },
+    "combat/retreat": {
+      "hits": 2,
+      "hits_top3": 6,
+      "nll": 2.0800386496952603,
+      "rows": 7,
+      "top1": 0.2857142857142857,
+      "top3": 0.8571428571428571,
+      "world_top1": 0.2857142857142857,
+      "worlds": 1
+    },
+    "crafting/make_supplies": {
+      "hits": 2,
+      "hits_top3": 2,
+      "nll": 0.04430726356804371,
+      "rows": 2,
+      "top1": 1.0,
+      "top3": 1.0,
+      "world_top1": 1.0,
+      "worlds": 1
+    },
+    "crafting/make_table": {
+      "hits": 15,
+      "hits_top3": 15,
+      "nll": 0.5157118113711476,
+      "rows": 16,
+      "top1": 0.9375,
+      "top3": 0.9375,
+      "world_top1": 0.9166666666666666,
+      "worlds": 12
+    },
+    "crafting/make_tools": {
+      "hits": 11,
+      "hits_top3": 19,
+      "nll": 0.7398133054375648,
+      "rows": 19,
+      "top1": 0.5789473684210527,
+      "top3": 1.0,
+      "world_top1": 0.6018518518518519,
+      "worlds": 9
+    },
+    "crafting/place_table": {
+      "hits": 32,
+      "hits_top3": 32,
+      "nll": 0.07366392499534413,
+      "rows": 32,
+      "top1": 1.0,
+      "top3": 1.0,
+      "world_top1": 1.0,
+      "worlds": 12
+    },
+    "crafting/process_materials": {
+      "hits": 57,
+      "hits_top3": 64,
+      "nll": 0.5479191445100766,
+      "rows": 65,
+      "top1": 0.8769230769230769,
+      "top3": 0.9846153846153847,
+      "world_top1": 0.8614583333333333,
+      "worlds": 12
+    },
+    "crafting/return_table": {
+      "hits": 8,
+      "hits_top3": 11,
+      "nll": 2.1347629291315875,
+      "rows": 24,
+      "top1": 0.3333333333333333,
+      "top3": 0.4583333333333333,
+      "world_top1": 0.19047619047619047,
+      "worlds": 3
+    },
+    "fine/all": {
+      "hits": 3232,
+      "hits_top3": 4184,
+      "nll": 1.2278048525715324,
+      "rows": 5454,
+      "top1": 0.5925925925925926,
+      "top3": 0.7671433810047671,
+      "world_top1": 0.5069572424205894,
+      "worlds": 28
+    },
+    "fine/v1_migrated": {
+      "hits": 3127,
+      "hits_top3": 4002,
+      "nll": 1.2306885592056287,
+      "rows": 5267,
+      "top1": 0.593696601480919,
+      "top3": 0.759825327510917,
+      "world_top1": 0.4842489731061175,
+      "worlds": 21
+    },
+    "fine/v2_native": {
+      "hits": 105,
+      "hits_top3": 182,
+      "nll": 1.1465830191930029,
+      "rows": 187,
+      "top1": 0.5614973262032086,
+      "top3": 0.9732620320855615,
+      "world_top1": 0.5750820503640054,
+      "worlds": 7
+    },
+    "food/consume": {
+      "hits": 12,
+      "hits_top3": 12,
+      "nll": 0.20915121243645748,
+      "rows": 12,
+      "top1": 1.0,
+      "top3": 1.0,
+      "world_top1": 1.0,
+      "worlds": 7
+    },
+    "food/equip": {
+      "hits": 14,
+      "hits_top3": 14,
+      "nll": 0.5721048444509507,
+      "rows": 15,
+      "top1": 0.9333333333333333,
+      "top3": 0.9333333333333333,
+      "world_top1": 0.875,
+      "worlds": 8
+    },
+    "food/prepare": {
+      "hits": 308,
+      "hits_top3": 585,
+      "nll": 1.8055874627042603,
+      "rows": 910,
+      "top1": 0.3384615384615385,
+      "top3": 0.6428571428571429,
+      "world_top1": 0.3560346463643385,
+      "worlds": 3
+    },
+    "gathering/harvest": {
+      "hits": 379,
+      "hits_top3": 388,
+      "nll": 0.25601386381601243,
+      "rows": 388,
+      "top1": 0.9768041237113402,
+      "top3": 1.0,
+      "world_top1": 0.9848412976858747,
+      "worlds": 16
+    },
+    "gathering/pickup": {
+      "hits": 17,
+      "hits_top3": 57,
+      "nll": 2.4384502387815905,
+      "rows": 155,
+      "top1": 0.10967741935483871,
+      "top3": 0.36774193548387096,
+      "world_top1": 0.09451670363648584,
+      "worlds": 4
+    },
+    "goal:gathering": {
+      "hits": 336,
+      "hits_top3": 479,
+      "nll": 1.6868584187841662,
+      "rows": 677,
+      "top1": 0.4963072378138848,
+      "top3": 0.707533234859675,
+      "world_top1": 0.5560768437075089,
+      "worlds": 16
+    },
+    "goal:gathering/approach": {
+      "hits": 17,
+      "hits_top3": 64,
+      "nll": 2.4694155650352365,
+      "rows": 134,
+      "top1": 0.12686567164179105,
+      "top3": 0.47761194029850745,
+      "world_top1": 0.15125523092357987,
+      "worlds": 9
+    },
+    "goal:gathering/harvest": {
+      "hits": 317,
+      "hits_top3": 368,
+      "nll": 1.0130351536244768,
+      "rows": 388,
+      "top1": 0.8170103092783505,
+      "top3": 0.9484536082474226,
+      "world_top1": 0.7921977626045055,
+      "worlds": 16
+    },
+    "goal:gathering/pickup": {
+      "hits": 2,
+      "hits_top3": 47,
+      "nll": 2.697056930295883,
+      "rows": 155,
+      "top1": 0.012903225806451613,
+      "top3": 0.3032258064516129,
+      "world_top1": 0.012548732943469785,
+      "worlds": 4
+    },
+    "goal:hunting": {
+      "hits": 66,
+      "hits_top3": 124,
+      "nll": 1.7159267529364555,
+      "rows": 155,
+      "top1": 0.4258064516129032,
+      "top3": 0.8,
+      "world_top1": 0.34747023809523814,
+      "worlds": 8
+    },
+    "goal:navigation": {
+      "hits": 343,
+      "hits_top3": 891,
+      "nll": 2.382578328508585,
+      "rows": 1509,
+      "top1": 0.22730284956925115,
+      "top3": 0.5904572564612326,
+      "world_top1": 0.38237864032283925,
+      "worlds": 17
+    },
+    "goal:navigation/back": {
+      "hits": 0,
+      "hits_top3": 0,
+      "nll": 6.298575019836425,
+      "rows": 5,
+      "top1": 0.0,
+      "top3": 0.0,
+      "world_top1": 0.0,
+      "worlds": 2
+    },
+    "goal:navigation/equip_pickaxe": {
+      "hits": 0,
+      "hits_top3": 0,
+      "nll": 15.296184539794922,
+      "rows": 1,
+      "top1": 0.0,
+      "top3": 0.0,
+      "world_top1": 0.0,
+      "worlds": 1
+    },
+    "goal:navigation/equip_sword": {
+      "hits": 0,
+      "hits_top3": 0,
+      "nll": 3.4793758392333984,
+      "rows": 5,
+      "top1": 0.0,
+      "top3": 0.0,
+      "world_top1": 0.0,
+      "worlds": 5
+    },
+    "goal:navigation/forward": {
+      "hits": 77,
+      "hits_top3": 153,
+      "nll": 2.1496590374800553,
+      "rows": 271,
+      "top1": 0.28413284132841327,
+      "top3": 0.5645756457564576,
+      "world_top1": 0.6091791176430675,
+      "worlds": 11
+    },
+    "goal:navigation/forward_jump": {
+      "hits": 218,
+      "hits_top3": 338,
+      "nll": 1.429197306841253,
+      "rows": 415,
+      "top1": 0.5253012048192771,
+      "top3": 0.8144578313253013,
+      "world_top1": 0.3931533545594718,
+      "worlds": 11
+    },
+    "goal:navigation/look_down": {
+      "hits": 6,
+      "hits_top3": 8,
+      "nll": 3.294479178264737,
+      "rows": 32,
+      "top1": 0.1875,
+      "top3": 0.25,
+      "world_top1": 0.19270833333333331,
+      "worlds": 8
+    },
+    "goal:navigation/look_level": {
+      "hits": 0,
+      "hits_top3": 0,
+      "nll": 4.072347034642726,
+      "rows": 81,
+      "top1": 0.0,
+      "top3": 0.0,
+      "world_top1": 0.0,
+      "worlds": 7
+    },
+    "goal:navigation/look_up": {
+      "hits": 0,
+      "hits_top3": 6,
+      "nll": 5.094206204601362,
+      "rows": 102,
+      "top1": 0.0,
+      "top3": 0.058823529411764705,
+      "world_top1": 0.0,
+      "worlds": 9
+    },
+    "goal:navigation/sprint_jump": {
+      "hits": 0,
+      "hits_top3": 0,
+      "nll": 3.7232506804996066,
+      "rows": 9,
+      "top1": 0.0,
+      "top3": 0.0,
+      "world_top1": 0.0,
+      "worlds": 3
+    },
+    "goal:navigation/turn_left": {
+      "hits": 0,
+      "hits_top3": 16,
+      "nll": 2.73672409116486,
+      "rows": 81,
+      "top1": 0.0,
+      "top3": 0.19753086419753085,
+      "world_top1": 0.0,
+      "worlds": 11
+    },
+    "goal:navigation/turn_left_big": {
+      "hits": 2,
+      "hits_top3": 150,
+      "nll": 2.573554817465849,
+      "rows": 215,
+      "top1": 0.009302325581395349,
+      "top3": 0.6976744186046512,
+      "world_top1": 0.005033499982994932,
+      "worlds": 9
+    },
+    "goal:navigation/turn_right": {
+      "hits": 4,
+      "hits_top3": 20,
+      "nll": 2.6882077330037166,
+      "rows": 76,
+      "top1": 0.05263157894736842,
+      "top3": 0.2631578947368421,
+      "world_top1": 0.027136752136752134,
+      "worlds": 10
+    },
+    "goal:navigation/turn_right_big": {
+      "hits": 36,
+      "hits_top3": 200,
+      "nll": 1.7951658334996965,
+      "rows": 216,
+      "top1": 0.16666666666666666,
+      "top3": 0.9259259259259259,
+      "world_top1": 0.5324454365079365,
+      "worlds": 15
+    },
+    "goal:shelter": {
+      "hits": 10,
+      "hits_top3": 13,
+      "nll": 2.2152290035177162,
+      "rows": 27,
+      "top1": 0.37037037037037035,
+      "top3": 0.48148148148148145,
+      "world_top1": 0.3571428571428571,
+      "worlds": 2
+    },
+    "hunting/find": {
+      "hits": 73,
+      "hits_top3": 149,
+      "nll": 1.2595403736829758,
+      "rows": 150,
+      "top1": 0.4866666666666667,
+      "top3": 0.9933333333333333,
+      "world_top1": 0.4829931972789116,
+      "worlds": 7
+    },
+    "hunting/pickup": {
+      "hits": 0,
+      "hits_top3": 0,
+      "nll": 2.418766498565674,
+      "rows": 2,
+      "top1": 0.0,
+      "top3": 0.0,
+      "world_top1": 0.0,
+      "worlds": 1
+    },
+    "hunting/strike": {
+      "hits": 2,
+      "hits_top3": 2,
+      "nll": 0.9691824913024902,
+      "rows": 2,
+      "top1": 1.0,
+      "top3": 1.0,
+      "world_top1": 1.0,
+      "worlds": 2
+    },
+    "hunting/track": {
+      "hits": 0,
+      "hits_top3": 0,
+      "nll": 2.2296013832092285,
+      "rows": 1,
+      "top1": 0.0,
+      "top3": 0.0,
+      "world_top1": 0.0,
+      "worlds": 1
+    },
+    "meal": {
+      "hits": 26,
+      "hits_top3": 26,
+      "nll": 0.4107921191111759,
+      "rows": 27,
+      "top1": 0.9629629629629629,
+      "top3": 0.9629629629629629,
+      "world_top1": 0.9375,
+      "worlds": 8
+    },
+    "navigation/approach": {
+      "hits": 356,
+      "hits_top3": 817,
+      "nll": 2.3472605388250405,
+      "rows": 1506,
+      "top1": 0.23638778220451528,
+      "top3": 0.5424966799468791,
+      "world_top1": 0.28409877340266276,
+      "worlds": 13
+    },
+    "navigation/search": {
+      "hits": 24,
+      "hits_top3": 67,
+      "nll": 2.5052430603626,
+      "rows": 137,
+      "top1": 0.17518248175182483,
+      "top3": 0.48905109489051096,
+      "world_top1": 0.6031972789115646,
+      "worlds": 7
+    },
+    "recovery/leave_water": {
+      "hits": 15,
+      "hits_top3": 22,
+      "nll": 1.8451124823862506,
+      "rows": 31,
+      "top1": 0.4838709677419355,
+      "top3": 0.7096774193548387,
+      "world_top1": 0.564021164021164,
+      "worlds": 3
+    },
+    "recovery/restore_air": {
+      "hits": 25,
+      "hits_top3": 33,
+      "nll": 2.2420874747137227,
+      "rows": 60,
+      "top1": 0.4166666666666667,
+      "top3": 0.55,
+      "world_top1": 0.46358974358974353,
+      "worlds": 5
+    },
+    "recovery/unstick": {
+      "hits": 1,
+      "hits_top3": 2,
+      "nll": 3.6775679190953574,
+      "rows": 6,
+      "top1": 0.16666666666666666,
+      "top3": 0.3333333333333333,
+      "world_top1": 0.08333333333333333,
+      "worlds": 3
+    },
+    "shelter/dig": {
+      "hits": 3,
+      "hits_top3": 3,
+      "nll": 2.721714334828513,
+      "rows": 7,
+      "top1": 0.42857142857142855,
+      "top3": 0.42857142857142855,
+      "world_top1": 0.6,
+      "worlds": 2
+    },
+    "shelter/seal": {
+      "hits": 0,
+      "hits_top3": 1,
+      "nll": 2.5072980523109436,
+      "rows": 4,
+      "top1": 0.0,
+      "top3": 0.25,
+      "world_top1": 0.0,
+      "worlds": 2
+    },
+    "shelter/site": {
+      "hits": 5,
+      "hits_top3": 12,
+      "nll": 2.4732277746553772,
+      "rows": 27,
+      "top1": 0.18518518518518517,
+      "top3": 0.4444444444444444,
+      "world_top1": 0.23809523809523808,
+      "worlds": 2
+    },
+    "shelter/verify": {
+      "hits": 556,
+      "hits_top3": 556,
+      "nll": 0.022902681113709862,
+      "rows": 556,
+      "top1": 1.0,
+      "top3": 1.0,
+      "world_top1": 1.0,
+      "worlds": 2
+    },
+    "survival/hold_night": {
+      "hits": 1313,
+      "hits_top3": 1313,
+      "nll": 0.013938219093569388,
+      "rows": 1313,
+      "top1": 1.0,
+      "top3": 1.0,
+      "world_top1": 1.0,
+      "worlds": 1
+    }
+  },
+  "retained": true,
+  "retention": {
+    "crafting/place_table": {
+      "hits": 32,
+      "minimum": 30,
+      "passed": true,
+      "rows": 32
+    },
+    "gathering/harvest": {
+      "hits": 379,
+      "minimum": 378,
+      "passed": true,
+      "rows": 388
+    },
+    "meal": {
+      "hits": 26,
+      "minimum": 24,
+      "passed": true,
+      "rows": 27
+    }
+  }
+}

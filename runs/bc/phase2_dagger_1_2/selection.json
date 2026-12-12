@@ -1,0 +1,27 @@
+{
+  "bc_nll": 1.5362666845321655,
+  "correction_nll": 2.465369462966919,
+  "correction_share": 0.012658228166401386,
+  "correction_weight_share": 0.3283819556236267,
+  "counts": {
+    "agreement": 10,
+    "inherited": 21,
+    "intervention": 30,
+    "offline": 1,
+    "old": 4514,
+    "shadow": 6
+  },
+  "drops": {
+    "goal:gathering/harvest": 1,
+    "goal:navigation": -6
+  },
+  "epoch": 3,
+  "excess_drop": 0,
+  "lineage_updates": 144,
+  "loss": 1.7652546508454798,
+  "primary": 0.07311025517573423,
+  "sha256": "89d889c815db914f914541b9573e929eac1557c9e80264c35dfb9d127dee0dd8",
+  "stage": "focus",
+  "total_updates": 504,
+  "updates": 108
+}

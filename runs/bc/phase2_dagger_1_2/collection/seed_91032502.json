@@ -1,0 +1,20 @@
+{
+  "approach_cap": null,
+  "approach_macros": 18,
+  "bc_boundaries": 194,
+  "error": null,
+  "expert_macros": 22,
+  "in_scope_boundaries": 185,
+  "macros": 400,
+  "queries": 185,
+  "rejected": {
+    "condition_mismatch": 5,
+    "executed_no_progress": 1,
+    "no_disagreement": 7,
+    "no_pixel_supported_visible_log": 111
+  },
+  "seed": 91032502,
+  "status": "completed",
+  "ticks": 3977,
+  "wall_seconds": 119.27653149699472
+}

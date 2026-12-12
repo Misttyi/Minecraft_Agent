@@ -1,0 +1,177 @@
+[
+  {
+    "accepted": {
+      "agreement": 3,
+      "intervention": 8
+    },
+    "approach_cap": null,
+    "approach_macros": 18,
+    "bc_boundaries": 232,
+    "conditions": {
+      "goal:gathering": 7,
+      "goal:navigation": 4
+    },
+    "error": null,
+    "excluded": {
+      "condition_mismatch": 8,
+      "insufficient_or_redundant_pov_evidence": 28,
+      "no_disagreement": 8,
+      "no_pixel_supported_visible_log": 155,
+      "tools_already_present": 13
+    },
+    "expert_macros": 19,
+    "in_scope_boundaries": 223,
+    "macros": 400,
+    "queries": 223,
+    "rejected": {
+      "condition_mismatch": 8,
+      "no_disagreement": 11,
+      "no_pixel_supported_visible_log": 155
+    },
+    "seed": 91032501,
+    "status": "completed",
+    "ticks": 3817,
+    "wall_seconds": 111.51220817400463
+  },
+  {
+    "accepted": {
+      "agreement": 1,
+      "intervention": 3,
+      "shadow": 2
+    },
+    "approach_cap": null,
+    "approach_macros": 18,
+    "bc_boundaries": 194,
+    "conditions": {
+      "goal:gathering": 6
+    },
+    "error": null,
+    "excluded": {
+      "condition_mismatch": 5,
+      "executed_no_progress": 1,
+      "insufficient_or_redundant_pov_evidence": 19,
+      "no_disagreement": 6,
+      "no_pixel_supported_visible_log": 111,
+      "tools_already_present": 37
+    },
+    "expert_macros": 22,
+    "in_scope_boundaries": 185,
+    "macros": 400,
+    "queries": 185,
+    "rejected": {
+      "condition_mismatch": 5,
+      "executed_no_progress": 1,
+      "no_disagreement": 7,
+      "no_pixel_supported_visible_log": 111
+    },
+    "seed": 91032502,
+    "status": "completed",
+    "ticks": 3977,
+    "wall_seconds": 119.27653149699472
+  },
+  {
+    "accepted": {
+      "agreement": 1,
+      "intervention": 5,
+      "offline": 1,
+      "shadow": 1
+    },
+    "approach_cap": null,
+    "approach_macros": 7,
+    "bc_boundaries": 165,
+    "conditions": {
+      "goal:gathering": 4,
+      "goal:navigation": 4
+    },
+    "error": null,
+    "excluded": {
+      "insufficient_or_redundant_pov_evidence": 11,
+      "no_disagreement": 2,
+      "no_pixel_supported_visible_log": 128,
+      "no_safe_short_path": 2,
+      "tools_already_present": 4
+    },
+    "expert_macros": 10,
+    "in_scope_boundaries": 155,
+    "macros": 341,
+    "queries": 155,
+    "rejected": {
+      "no_disagreement": 3,
+      "no_pixel_supported_visible_log": 129,
+      "no_safe_short_path": 2
+    },
+    "seed": 91032503,
+    "status": "completed",
+    "ticks": 5000,
+    "wall_seconds": 137.15627150599903
+  },
+  {
+    "accepted": {
+      "agreement": 1,
+      "intervention": 2
+    },
+    "approach_cap": null,
+    "approach_macros": 3,
+    "bc_boundaries": 306,
+    "conditions": {
+      "goal:gathering": 2,
+      "goal:navigation": 1
+    },
+    "error": null,
+    "excluded": {
+      "condition_mismatch": 2,
+      "insufficient_or_redundant_pov_evidence": 3,
+      "no_disagreement": 2,
+      "no_pixel_supported_visible_log": 292
+    },
+    "expert_macros": 3,
+    "in_scope_boundaries": 302,
+    "macros": 400,
+    "queries": 302,
+    "rejected": {
+      "condition_mismatch": 2,
+      "no_disagreement": 3,
+      "no_pixel_supported_visible_log": 292
+    },
+    "seed": 91032504,
+    "status": "completed",
+    "ticks": 3393,
+    "wall_seconds": 105.32994050600246
+  },
+  {
+    "accepted": {
+      "agreement": 4,
+      "intervention": 12,
+      "shadow": 3
+    },
+    "approach_cap": null,
+    "approach_macros": 26,
+    "bc_boundaries": 161,
+    "conditions": {
+      "goal:gathering": 14,
+      "goal:navigation": 5
+    },
+    "error": null,
+    "excluded": {
+      "condition_mismatch": 6,
+      "insufficient_or_redundant_pov_evidence": 63,
+      "no_disagreement": 17,
+      "no_pixel_supported_visible_log": 40,
+      "no_safe_short_path": 2
+    },
+    "expert_macros": 31,
+    "in_scope_boundaries": 147,
+    "macros": 400,
+    "queries": 147,
+    "rejected": {
+      "condition_mismatch": 6,
+      "no_disagreement": 21,
+      "no_pixel_supported_visible_log": 40,
+      "no_safe_short_path": 2
+    },
+    "seed": 91032505,
+    "status": "completed",
+    "ticks": 4361,
+    "wall_seconds": 138.27011039100034
+  }
+]

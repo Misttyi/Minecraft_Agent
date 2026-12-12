@@ -1,0 +1,38 @@
+{
+  "agent2": "144db42a917aef2a197ea3ae5a48f00aa6ccdd00",
+  "base": "124bcf3630ff19df0edaa8cdc7b673a92aa679b5",
+  "collection": [
+    91032501,
+    91032502,
+    91032503,
+    91032504,
+    91032505
+  ],
+  "evaluation_macros": 3000,
+  "evaluation_ticks": 23800,
+  "gap": 3,
+  "hashes": {
+    "evidence/agent2/phase2_completion/expert.py": "fbadf46930defbe12fbdb33bc8efb52919d140e48f76fd91edec0daee06c70f1",
+    "evidence/agent2/phase2_expert_followup/corrections.py": "b65f511767ab0c07d11d08344761112069e3a31065d7933b0eb3a3d39ab1a8f0",
+    "evidence/agent2/phase2_expert_followup/typed_privileged.py": "c4439030cb94ed3d62d66477978d5a5b99ce28d7307b51eaae846479d51c8786",
+    "runs/bc/phase1_1_bc/conditional/bc.pt": "0f19ffd6f94b7934ae78c51531cacb10844158184dc48b57d221051af6ee53b6",
+    "runs/bc/phase2_dagger_1_1/round_01/conditional/bc.pt": "ff2cbe7ded58428ec9f9d1f57fc95375bb060926d9f47078d6a55e9218add396",
+    "runs/bc/phase2_dagger_1_1/round_01/data/dagger.npz": "b66049da4f5da7eea0509168bcc697154bf181e0e779631e0a5115d2408d4e3e"
+  },
+  "held_out": [
+    91032601,
+    91032602,
+    91032603
+  ],
+  "inherited": {
+    "decisions": 10031,
+    "episodes": 4
+  },
+  "macros": 400,
+  "manager": {
+    "mc_rl/skill_agent.py": "51ff2d44011029a5b28aafbebd0f6c353845304fdd77723c17d2b752dcc94c05",
+    "mc_rl/survival_manager.py": "489107b14b07a50a7a8fd1af10c5ce27e6b91202c9d3f16e8aee4897f9915967"
+  },
+  "max_interventions": 32,
+  "ticks": 5000
+}
