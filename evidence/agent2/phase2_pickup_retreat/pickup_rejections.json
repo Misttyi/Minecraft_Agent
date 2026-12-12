@@ -1,0 +1,281 @@
+{
+  "counts": {
+    "behind_camera": 10,
+    "occluded_or_unknown": 3,
+    "outside_image": 3
+  },
+  "rows": [
+    {
+      "index": 259,
+      "tick": 4032,
+      "condition": "goal:gathering",
+      "reason": "behind_camera",
+      "point": [
+        1.3136346340179443,
+        2.2,
+        -3.1277029514312744
+      ],
+      "projection": null,
+      "first_obstruction": null,
+      "pre_sha256": "f50053a89dd3db227dbaefd91685d057619a42d12d2acec50615985486fa7e92"
+    },
+    {
+      "index": 260,
+      "tick": 4080,
+      "condition": "goal:gathering",
+      "reason": "behind_camera",
+      "point": [
+        1.262374758720398,
+        2.2,
+        -3.369884729385376
+      ],
+      "projection": null,
+      "first_obstruction": null,
+      "pre_sha256": "3ba69252cdf82d7daf8d248aba355a1b31717f00d5f92b1086aee1be92ea8d80"
+    },
+    {
+      "index": 261,
+      "tick": 4128,
+      "condition": "goal:gathering",
+      "reason": "behind_camera",
+      "point": [
+        1.262374758720398,
+        2.2,
+        -3.369884729385376
+      ],
+      "projection": null,
+      "first_obstruction": null,
+      "pre_sha256": "91abece2e75a4661265589a847449049eab7574ebb3191116c26729417e9fd5d"
+    },
+    {
+      "index": 266,
+      "tick": 4208,
+      "condition": "goal:gathering",
+      "reason": "occluded_or_unknown",
+      "point": [
+        -0.574999988079071,
+        4.2,
+        -3.334179639816284
+      ],
+      "projection": [
+        15.339302800722788,
+        19.88245484812249,
+        2.552307885303571
+      ],
+      "first_obstruction": {
+        "cell": [
+          -257,
+          73,
+          175
+        ],
+        "code": 3,
+        "distance": 0.6266838583634758
+      },
+      "pre_sha256": "5c65134d6e06031e85e0f3487ac02204c92b42f2d9c00fe16afc9cadf414cf58"
+    },
+    {
+      "index": 267,
+      "tick": 4256,
+      "condition": "goal:gathering",
+      "reason": "occluded_or_unknown",
+      "point": [
+        -0.574999988079071,
+        4.2,
+        -3.334179639816284
+      ],
+      "projection": [
+        15.339302800722788,
+        19.88245484812249,
+        2.552307885303571
+      ],
+      "first_obstruction": {
+        "cell": [
+          -257,
+          73,
+          175
+        ],
+        "code": 3,
+        "distance": 0.6266838583634758
+      },
+      "pre_sha256": "b4a238c9d88d7e1e3821916da3298d2734e62a8dd1878430a9aa848740eedd01"
+    },
+    {
+      "index": 268,
+      "tick": 4304,
+      "condition": "goal:gathering",
+      "reason": "occluded_or_unknown",
+      "point": [
+        -0.574999988079071,
+        4.2,
+        -3.334179639816284
+      ],
+      "projection": [
+        15.339302800722788,
+        19.88245484812249,
+        2.552307885303571
+      ],
+      "first_obstruction": {
+        "cell": [
+          -257,
+          73,
+          175
+        ],
+        "code": 3,
+        "distance": 0.6266838583634758
+      },
+      "pre_sha256": "1392adf4f7b9345503aee1ef610ae694b494a1e8f082f41b5d1d162ccfac365a"
+    },
+    {
+      "index": 299,
+      "tick": 4592,
+      "condition": "goal:gathering",
+      "reason": "behind_camera",
+      "point": [
+        -0.574999988079071,
+        3.175575923919678,
+        -3.734179735183716
+      ],
+      "projection": null,
+      "first_obstruction": null,
+      "pre_sha256": "49285f97a9102016234ce50dde2639eb86ddc92d43d86a1fcd1540cc67cb8505"
+    },
+    {
+      "index": 300,
+      "tick": 4600,
+      "condition": "goal:gathering",
+      "reason": "behind_camera",
+      "point": [
+        -0.574999988079071,
+        4.2,
+        -3.734179735183716
+      ],
+      "projection": null,
+      "first_obstruction": null,
+      "pre_sha256": "5d1c09731b264068c9c9e32e8de7faa81043dde00d627313f454216fc1de0258"
+    },
+    {
+      "index": 301,
+      "tick": 4648,
+      "condition": "goal:gathering",
+      "reason": "behind_camera",
+      "point": [
+        -0.574999988079071,
+        4.2,
+        -3.734179735183716
+      ],
+      "projection": null,
+      "first_obstruction": null,
+      "pre_sha256": "ffa3b0ee65f9dc2347820d7ba62f851787f89f75332a069f3e88bb69984e2d8a"
+    },
+    {
+      "index": 302,
+      "tick": 4696,
+      "condition": "goal:gathering",
+      "reason": "behind_camera",
+      "point": [
+        -0.574999988079071,
+        4.2,
+        -3.734179735183716
+      ],
+      "projection": null,
+      "first_obstruction": null,
+      "pre_sha256": "4a954ac8734d2d73f3f4972c11bf99c4c3244b953c04ca667d281646da7559d0"
+    },
+    {
+      "index": 307,
+      "tick": 4776,
+      "condition": "goal:gathering",
+      "reason": "outside_image",
+      "point": [
+        -0.17500001192092896,
+        4.2,
+        -4.353981971740723
+      ],
+      "projection": [
+        79.40365278613145,
+        1.7928817320440906,
+        1.295930487434845
+      ],
+      "first_obstruction": null,
+      "pre_sha256": "90538df1494808b3a1f50e3f8198210ed150a5fe33fa017a4838e71462b31bb2"
+    },
+    {
+      "index": 308,
+      "tick": 4824,
+      "condition": "goal:gathering",
+      "reason": "outside_image",
+      "point": [
+        -0.17500001192092896,
+        4.2,
+        -4.293261528015137
+      ],
+      "projection": [
+        79.30808072255397,
+        1.4282043557275728,
+        1.2802148801715874
+      ],
+      "first_obstruction": null,
+      "pre_sha256": "8369ec78f38f1aaf22ea3f8a3a35df2d167262229e83f5cc62a413b130b7dc5c"
+    },
+    {
+      "index": 309,
+      "tick": 4872,
+      "condition": "goal:gathering",
+      "reason": "outside_image",
+      "point": [
+        -0.17500001192092896,
+        4.2,
+        -4.293261528015137
+      ],
+      "projection": [
+        79.30808072255397,
+        1.4282043557275728,
+        1.2802148801715874
+      ],
+      "first_obstruction": null,
+      "pre_sha256": "a36aa61042171bbbb73930b8fda08b2133baa317cef2f0d5c3367e745a7fff8c"
+    },
+    {
+      "index": 314,
+      "tick": 4952,
+      "condition": "goal:gathering",
+      "reason": "behind_camera",
+      "point": [
+        -0.5551975965499878,
+        4.2,
+        -4.734179496765137
+      ],
+      "projection": null,
+      "first_obstruction": null,
+      "pre_sha256": "7a921c916b576f24f060b53ba980b2ac548b110d8f914c4099836814b1d449f4"
+    },
+    {
+      "index": 315,
+      "tick": 5000,
+      "condition": "goal:gathering",
+      "reason": "behind_camera",
+      "point": [
+        -0.615917980670929,
+        4.2,
+        -4.734179496765137
+      ],
+      "projection": null,
+      "first_obstruction": null,
+      "pre_sha256": "b6b742e21f275e4f84ac0f008b13d0caa41fcc7f7da7eb389c30a947c7b25a05"
+    },
+    {
+      "index": 316,
+      "tick": 5048,
+      "condition": "goal:gathering",
+      "reason": "behind_camera",
+      "point": [
+        -0.615917980670929,
+        4.2,
+        -4.734179496765137
+      ],
+      "projection": null,
+      "first_obstruction": null,
+      "pre_sha256": "c9f8ae41ddd0bc6512ac8aeae00ec6b0d1db819686dad74a49e76867a1cef512"
+    }
+  ]
+}

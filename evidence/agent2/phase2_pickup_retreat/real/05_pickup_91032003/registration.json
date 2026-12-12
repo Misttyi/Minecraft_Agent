@@ -1,0 +1,57 @@
+{
+  "status": "authorized_by_user_continue_with_prior_budget_waiver",
+  "user_instruction": "继续把本轮范围内能做的做完，优先完成学生真实拾取失败前态的纠正补采，以及可见威胁下的夜间撤退验证。",
+  "prior_commit": "b438fbd0077d2a8c7dd83fc338d66dd9c19bb9aa",
+  "prior_spend": {
+    "starts": 5,
+    "macros": 225,
+    "ticks": 3560
+  },
+  "project_remaining_balance_gate": "waived by earlier explicit user instruction",
+  "limits": {
+    "starts": 5,
+    "macros": 10000,
+    "wall_seconds": 4800,
+    "concurrency": 1
+  },
+  "extension": "Keep failed reset01 charged; add exactly one pickup verification after night, replacing its lost opportunity. Macro/time/concurrency caps unchanged. Earlier run registrations retained.",
+  "seeds": {
+    "pickup": [
+      91032003
+    ],
+    "night": [
+      91031611
+    ]
+  },
+  "entrypoint": "evidence.agent2.phase2_pickup_retreat.runtime",
+  "student": "CBC1.1+M1.2 unchanged",
+  "pickup": {
+    "max_ticks": 6000,
+    "max_macros": 1000,
+    "first_takeover": "visible typed log and concrete student failure; no prior tree intervention",
+    "success": "inventory log increase after actual correction",
+    "max_expert_macros": 48
+  },
+  "night": {
+    "max_ticks": 23800,
+    "max_macros": 3000,
+    "first_takeover": "night>=13000; current-view hostile plus actual damage or blocked moves",
+    "success": ">=2 block displacement; nearest hostile>=8 blocks and no further life loss for96 ticks",
+    "stop": "4 consecutive expert macros <.15 horizontal displacement, abstention,48 expert macros,death,cap"
+  },
+  "training_gate": "actual model POV/vec/mask/condition, independent pixel review, genuine failure and actual effect; teacher continuations excluded",
+  "isolation": "91031611 is historical evaluation seed: validation-only, never training;91032003 collection seed only.",
+  "no_world_manipulation": true,
+  "training_updates": 0,
+  "source_hashes": {
+    "deliver.py": "02af44f80960b4c735860bde7e81a928f93ea6fd1e4de34658bcfbda0a2d21d4",
+    "expert.py": "583062455c4245f68e7882d3e40bf9cd023290c5f37f190ec713b4a24c6591bf",
+    "night_audit.py": "88f8dfd1ea988f1e3a893c4b5be64a13618707e001359cf2ecdc268d54b067ec",
+    "prepare.py": "d0c5c574a800f13ea8210cbb6f3f56bb22aba9c28e59d889e1b539e4c1f38160",
+    "rejection_audit.py": "6957452834d42bf6489e10af011fa184bc4457cd9806293a73e114ec5b440d0a",
+    "review.py": "3602bc9a0ff1f442bf4b0382adacf266e1323044d09935499ef3114059537800",
+    "runtime.py": "d888921637c1d458250e8bc5cf4c2583a695422088aedac924890909be082b3f",
+    "test_expert.py": "5b0c9fc93d64b44edbcfbbe1a0919b60c19b35615ff9a0e4824fa20d448b153f",
+    "test_recording.py": "b108f936af2de7c7cdf04031a7039b33aaf45741db92493b08fcaf32a5793d9f"
+  }
+}

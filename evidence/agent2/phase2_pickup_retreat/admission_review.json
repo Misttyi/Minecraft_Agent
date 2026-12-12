@@ -1,0 +1,57 @@
+{
+  "schema": "agent2.explicit_admission_review.v1",
+  "reviewer": "Agent2",
+  "new_eligible_count": 0,
+  "rows": [
+    {
+      "folder": "02_pickup_91032003",
+      "index": 19,
+      "status": "hold_not_training",
+      "source_registration_sha256": "a21bd550a9e1ad5c02d2643b8247d710b02674c51c2664cbfa9b4db4c1696ca1",
+      "failure_case": "Natural frozen-student roll-in seed91032003 tick320; original chop has no ray hit while typed log is visible.",
+      "public_input": "Actual 64x64 POV,67-vector,33-effective-mask,unchanged goal:gathering.",
+      "public_evidence": "Original small brown dropped-log object at ROI[20,31,28,40], visible ledge and trunk; review/02_pickup_91032003_0.png.",
+      "correction": "Executed turn_left at320 then continuation turn_left at328; abstained at336.",
+      "progress_criterion": "Inventory log gain after takeover, not the earlier student log gain at120.",
+      "observed_progress": "No post-takeover inventory gain. Direct route obstructed by a head-height log.",
+      "acceptance": "REJECT for training: full pickup progress criterion not met. Subsequent code repair cannot retroactively certify old execution.",
+      "attempt_cap": "This batch charged5starts/10000macros/4800seconds/oneinstance.",
+      "stop": "Expert abstained; archived source and actual failure preserved."
+    }
+  ],
+  "runs": [
+    {
+      "folder": "01_pickup_91032003",
+      "status": "startup_error",
+      "reason": "MineRL reset returned None before any observation; charged start retained."
+    },
+    {
+      "folder": "02_pickup_91032003",
+      "status": "failed_pickup_validation",
+      "reason": "One genuine student failure correction and one teacher continuation; no pickup after takeover."
+    },
+    {
+      "folder": "03_pickup_91032003",
+      "status": "no_admissible_opportunity",
+      "reason": "64near-drop boundaries:48incompatiblecondition;16compatible but10behind,3offscreen,3leaf-occluded."
+    },
+    {
+      "folder": "04_night_91031611",
+      "status": "validation_incomplete_no_visible_threat",
+      "reason": "833night boundaries,27near enemies all behindcamera,0visible,0damage;ledger rename PermissionError at19656 ended run. No expert executed. All rows held-out validation-only."
+    },
+    {
+      "folder": "05_pickup_91032003",
+      "status": "no_admissible_opportunity",
+      "reason": "2near-drop boundaries at1808/1816 are controller-owned with condition null and no policy input;student gains log at288/3880,not corrections."
+    }
+  ],
+  "manual_visual_reviews": [
+    "02pickup firstfailure and terminal: item and obstructing trunk visible; do not certify pickup.",
+    "03pickup rejection examples: no defensible current-view item target.",
+    "04night start/end andnear-enemy galleries0/2: dark enclosed shelter, no discernible enemy.",
+    "05pickup gallery0: original surrounding terrain preserved;104/105 arecontroller-owned, not model input."
+  ],
+  "stopping_reason": "Registered5-start scope exhausted; no relaxation of pixel/actual-policy/progress gates, no ordinary-demo expansion.",
+  "next_owner": "Agent3 accepts prior1tree row; leaves this pickup candidate on hold and night rows validation-only. No automatic training or mapping changes."
+}

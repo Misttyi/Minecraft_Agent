@@ -1,0 +1,14 @@
+{
+  "seed": 91031611,
+  "mode": "night",
+  "status": "error",
+  "started": 1797056728.4889002,
+  "macros": 1766,
+  "ticks": 19656,
+  "expert_macros": 0,
+  "candidate_opportunities": 0,
+  "folder": "evidence/agent2/phase2_pickup_retreat/real/04_night_91031611",
+  "error": "PermissionError(13, 'Permission denied')",
+  "traceback": "Traceback (most recent call last):\n  File \"/mnt/c/Users/weixi/.codex/worktrees/agent2-phase2-audit/Minecraft_Agent/evidence/agent2/phase2_pickup_retreat/runtime.py\", line 111, in run\n    write(lp,ledger)\n  File \"/mnt/c/Users/weixi/.codex/worktrees/agent2-phase2-audit/Minecraft_Agent/evidence/agent2/phase2_pickup_retreat/runtime.py\", line 17, in write\n    t.write_text(json.dumps(d,default=serial,ensure_ascii=False,allow_nan=False,indent=2)+'\\n',encoding='utf8');t.replace(p)\n  File \"/home/weixi/.local/share/mc-lwy/py38/lib/python3.8/pathlib.py\", line 1374, in replace\n    self._accessor.replace(self, target)\nPermissionError: [Errno 13] Permission denied: '/mnt/c/Users/weixi/.codex/worktrees/agent2-phase2-audit/Minecraft_Agent/evidence/agent2/phase2_pickup_retreat/ledger.json.tmp' -> '/mnt/c/Users/weixi/.codex/worktrees/agent2-phase2-audit/Minecraft_Agent/evidence/agent2/phase2_pickup_retreat/ledger.json'\n",
+  "ended": 1797057599.263933
+}

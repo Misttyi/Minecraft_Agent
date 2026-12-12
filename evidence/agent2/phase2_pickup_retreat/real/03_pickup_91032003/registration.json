@@ -1,0 +1,52 @@
+{
+  "status": "authorized_by_user_continue_with_prior_budget_waiver",
+  "user_instruction": "继续把本轮范围内能做的做完，优先完成学生真实拾取失败前态的纠正补采，以及可见威胁下的夜间撤退验证。",
+  "prior_commit": "b438fbd0077d2a8c7dd83fc338d66dd9c19bb9aa",
+  "prior_spend": {
+    "starts": 5,
+    "macros": 225,
+    "ticks": 3560
+  },
+  "project_remaining_balance_gate": "waived by earlier explicit user instruction",
+  "limits": {
+    "starts": 4,
+    "macros": 10000,
+    "wall_seconds": 4800,
+    "concurrency": 1
+  },
+  "seeds": {
+    "pickup": [
+      91032003
+    ],
+    "night": [
+      91031611
+    ]
+  },
+  "entrypoint": "evidence.agent2.phase2_pickup_retreat.runtime",
+  "student": "CBC1.1+M1.2 unchanged",
+  "pickup": {
+    "max_ticks": 6000,
+    "max_macros": 1000,
+    "first_takeover": "visible typed log and concrete student failure; no prior tree intervention",
+    "success": "inventory log increase after actual correction",
+    "max_expert_macros": 48
+  },
+  "night": {
+    "max_ticks": 23800,
+    "max_macros": 3000,
+    "first_takeover": "night>=13000; current-view hostile plus actual damage or blocked moves",
+    "success": ">=2 block displacement; nearest hostile>=8 blocks and no further life loss for96 ticks",
+    "stop": "4 consecutive expert macros <.15 horizontal displacement, abstention,48 expert macros,death,cap"
+  },
+  "training_gate": "actual model POV/vec/mask/condition, independent pixel review, genuine failure and actual effect; teacher continuations excluded",
+  "isolation": "91031611 is historical evaluation seed: validation-only, never training;91032003 collection seed only.",
+  "no_world_manipulation": true,
+  "training_updates": 0,
+  "source_hashes": {
+    "expert.py": "12473cf014801ac2dfb2e9b0cf63e3aee097895aadfd6ea0ee5c2e1976847f79",
+    "prepare.py": "6a9ae8b9d8d1ccc9790f3c6b44246f12a1735f9053bafea9ed9b3f16262e62f3",
+    "review.py": "49ee2008856f889a170dc445d23629f882f478f47e695a428304e624ab2b0110",
+    "runtime.py": "e37a1ee2ea346d11e98deb07c5d69e4144424be6f2c10a7ff719e716aebb4737",
+    "test_expert.py": "47926acfa97b24f7817fba1598aed3d042ec5701f9e1a93331ebc1d3b520bb68"
+  }
+}

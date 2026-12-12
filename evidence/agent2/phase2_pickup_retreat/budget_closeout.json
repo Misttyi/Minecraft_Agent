@@ -1,0 +1,27 @@
+{
+  "new_starts": 5,
+  "new_macros": 2685,
+  "new_ticks": 31992,
+  "real_runtime_seconds": 1609.982840538025,
+  "batch_elapsed_seconds": 2098.349638223648,
+  "registered_limits": {
+    "starts": 5,
+    "macros": 10000,
+    "wall_seconds": 4800,
+    "concurrency": 1
+  },
+  "within_limits": true,
+  "prior_starts": 5,
+  "prior_macros": 225,
+  "prior_ticks": 3560,
+  "phase2_total_starts": 10,
+  "phase2_total_macros": 2910,
+  "phase2_total_ticks": 35552,
+  "new_executed_macro_rows": 2684,
+  "new_reserved_but_unexecuted_rows": 1,
+  "concurrency": 1,
+  "training_updates": 0,
+  "new_eligible_pickup_rows": 0,
+  "prior_eligible_tree_rows": 1,
+  "project_balance": "Not claimed: user explicitly waived remaining-balance gate; cumulative Phase2 spending retained."
+}

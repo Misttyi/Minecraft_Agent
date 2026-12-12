@@ -69,7 +69,7 @@ def run():
                 pre_sha256=r['pre_sha256'],query=r['query']) for r in corrections],
             expert_chain=[dict(index=c['index'],tick=c['tick_before'],action=c['action'],displacement=c['displacement'],
                 log_delta=c['log_delta'],life_delta=c['life_delta'],query_reason=c['query']['reason']) for c in completed if c['source']=='expert'],
-            visual_review='pending',gallery_frames=selected))
+            visual_review='see admission_review.json; separate from automatic alignment' if (H/'admission_review.json').exists() else 'pending',gallery_frames=selected))
     write(H/'review.json',summaries)
     print(json.dumps([dict(folder=s['folder'],stop=s['receipt'].get('stop',s['receipt']['status']),macros=s['receipt']['macros'],ticks=s['receipt']['ticks'],
         drops=s['typed_drop_boundaries'],night_hostiles=s['night_hostile_boundaries'],visible=s['reviewable_candidates'],
