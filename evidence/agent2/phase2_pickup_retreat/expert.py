@@ -6,25 +6,14 @@ from evidence.agent2.phase0_v2_supplement.controller import target_angles,wrap,s
 from mc_rl.macros import MACRO_INDEX
 HOSTILES=('Skeleton','Zombie','Creeper','Spider')
 
-def pickup_path(s,priv):
-    action=forward_path(s,priv)
-    if action:return action
-    # One-block step requires the two cells above its top to be air. A solid
-    # ceiling in the THIRD cell limits jump apex but still leaves 2m standing
-    # headroom for the 1.8m player. Real02 terminal was rejected only here.
-    grid=np.asarray(priv['grid']).reshape(9,21,21);yaw=math.radians(s['yaw']);feet=math.floor(s['y']+.01)
-    solid=(2,4,5,6,9);jump=False
-    for distance in (.3,.6,.9,1.2,1.5):
-        for side in (-.28,0,.28):
-            x=math.floor(s['x']-math.sin(yaw)*distance+math.cos(yaw)*side);z=math.floor(s['z']+math.cos(yaw)*distance+math.sin(yaw)*side)
-            c={y:block_at(grid,s,(x,y,z)) for y in range(feet-2,feet+4)}
-            if c[feet] in solid:
-                if c[feet+1]!=1 or c[feet+2]!=1 or c[feet+3] not in (1,)+solid:return None
-                jump=True
-            elif c[feet]==1 and c[feet+1]==1:
-                if c[feet-1] not in solid and not(c[feet-1]==1 and c[feet-2] in solid):return None
-            else:return None
-    return 'forward_jump' if jump else 'forward'
+def pickup_route(s,priv,point):
+    # Real02 has a TRUE head-height log above the direct step, so do not relax
+    # collision checks. An inspected short side corridor can approach the item.
+    goal=target_angles(*point)[0]
+    for offset in (0,-30,30,-60,60):
+        heading=wrap(goal+offset);action=forward_path(dict(s,yaw=heading),priv)
+        if action:return dict(heading=heading,action=action,offset=offset)
+    return None
 
 def entity_roi(s,priv,pov,e,item=False):
     point=[e['dx'],e['dy']+(.2 if item else .9),e['dz']]
@@ -63,9 +52,9 @@ def pickup(s,priv,pov,mask,condition,continuation=False):
     if not candidates:out['reason']='drop_not_pixel_reviewable';return out
     _,e,roi=min(candidates,key=lambda x:x[0]);point=[e['dx'],e['dy']+.2,e['dz']]
     out.update(target=point,roi=roi,entity=e)
-    yaw,pitch,dist=target_angles(*point);action=Expert._turn_towards(None,s,yaw)
-    if action is None:action=pickup_path(s,priv)
-    if action is None:out['reason']='no_safe_pickup_corridor';return out
+    route=pickup_route(s,priv,point);out['route']=route
+    if route is None:out['reason']='no_safe_pickup_corridor';return out
+    action=Expert._turn_towards(None,s,route['heading']) or route['action']
     if not mask[MACRO_INDEX[action]]:out['reason']='masked_pickup_action';return out
     out.update(action=action,reason='current_drop_candidate' if roi else 'continuation_hidden_item_diagnostic_only')
     return out
