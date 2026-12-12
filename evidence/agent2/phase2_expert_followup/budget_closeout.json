@@ -1,0 +1,18 @@
+{
+  "new_starts": 2,
+  "new_macros": 10,
+  "new_ticks": 240,
+  "real_runtime_seconds": 129.15837860107422,
+  "previous_starts": 3,
+  "previous_macros": 215,
+  "previous_ticks": 3320,
+  "phase2_total_starts": 5,
+  "phase2_total_macros": 225,
+  "phase2_total_ticks": 3560,
+  "concurrency": 1,
+  "training_updates": 0,
+  "eligible_new_corrections": 1,
+  "ordinary_demo_campaigns": 0,
+  "both_runs_log_gain": 1,
+  "typed_drop_movement_verified_run": "02_91032003"
+}

@@ -1,0 +1,14 @@
+{
+  "status": "passed",
+  "new_macro_rows_aligned": 10,
+  "old_published_files_unchanged": 634,
+  "runtime_source_snapshots_verified": true,
+  "original_expert_files_unchanged": true,
+  "tests": 7,
+  "eligible_agent2_rows": 1,
+  "teacher_continuations": 8,
+  "ambiguous_failure_rows_excluded": 1,
+  "physical_pickup": "typed log -> forward -> one-step jump -> heading adjustment -> forward -> inventory +1",
+  "expert_pickup_learning_labels": 0,
+  "reason": "Those actions followed expert takeover; not student failure prestates."
+}

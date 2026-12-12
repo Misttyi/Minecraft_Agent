@@ -1,0 +1,406 @@
+[
+  {
+    "folder": "01_91032003",
+    "receipt": {
+      "seed": 91032003,
+      "status": "closed",
+      "started": 1797054785.1281261,
+      "macros": 3,
+      "ticks": 104,
+      "corrections": 3,
+      "folder": "evidence/agent2/phase2_expert_followup/real/01_91032003",
+      "stop": "expert_log_gain",
+      "final": {
+        "alive": 1.0,
+        "life": 20.0,
+        "food": 20.0,
+        "saturation": 5.0,
+        "air": 300.0,
+        "xp": 0.0,
+        "sun": 1.0,
+        "sky_light": 0.77904737,
+        "light": 13.0,
+        "sky": 0.0,
+        "x": -253.5,
+        "y": 78.0,
+        "z": 192.70990966610904,
+        "pitch": 0.0,
+        "yaw": 0.0,
+        "rain": 0.0,
+        "hand": "other",
+        "log": 1.0,
+        "planks": 0.0,
+        "stick": 0.0,
+        "crafting_table": 0.0,
+        "wooden_pickaxe": 0.0,
+        "wooden_sword": 0.0,
+        "dirt": 0.0,
+        "cobblestone": 0.0,
+        "coal": 0.0,
+        "torch": 0.0,
+        "furnace": 0.0,
+        "beef": 0.0,
+        "porkchop": 0.0,
+        "cooked_beef": 0.0,
+        "cooked_porkchop": 0.0,
+        "mutton": 0.0,
+        "chicken": 0.0,
+        "cooked_mutton": 0.0,
+        "cooked_chicken": 0.0,
+        "rabbit": 0.0,
+        "cooked_rabbit": 0.0,
+        "meat": 0.0,
+        "raw_meat": 0.0,
+        "cooked": 0.0,
+        "dy": 1.0,
+        "dist": 1.2099096661090414,
+        "ticks": 104.0,
+        "sealed": 0.0,
+        "table_near": 0.0,
+        "table_offset": null,
+        "damage_recent": 0.0,
+        "stuck": 0.0,
+        "furnace_offset": null,
+        "furnace_near": 0.0,
+        "home_rel": -180.0
+      },
+      "ended": 1797054847.9912858
+    },
+    "alignment": "passed",
+    "candidate_corrections": [
+      {
+        "index": 0,
+        "tick": 0,
+        "condition": "goal:gathering",
+        "student": "chop",
+        "expert": "forward_jump",
+        "failure": "student_chop_without_log_hit_in_reach",
+        "vector_provenance": "actual_frozen_policy_input",
+        "pixel_evidence": {
+          "cell": [
+            -254,
+            78,
+            194
+          ],
+          "box": [
+            28,
+            29,
+            35,
+            36
+          ],
+          "visible_pixels": 36,
+          "bark_pixels": 18,
+          "projection": [
+            31.5,
+            32.096873802438395,
+            3.0
+          ],
+          "fov": 130.0,
+          "manual_review_required": true
+        },
+        "yaw_error_before": 0.0,
+        "yaw_error_after": 0.0,
+        "pre_sha256": "d0966436eda618b153cb563a0694501ad8cf441ee26fd6007eb8f0496550deb3"
+      }
+    ],
+    "actions": [
+      {
+        "index": 0,
+        "tick": 0,
+        "action": "forward_jump",
+        "kind": "log_block",
+        "log_delta": 0.0,
+        "before_log": 0.0,
+        "after_log": 0.0,
+        "pos_before": [
+          -253.5,
+          77.0,
+          191.5
+        ],
+        "pos_after": [
+          -253.5,
+          78.02442408821369,
+          192.34566586702206
+        ]
+      },
+      {
+        "index": 1,
+        "tick": 8,
+        "action": "chop",
+        "kind": "log_block",
+        "log_delta": 0.0,
+        "before_log": 0.0,
+        "after_log": 0.0,
+        "pos_before": [
+          -253.5,
+          78.02442408821369,
+          192.34566586702206
+        ],
+        "pos_after": [
+          -253.5,
+          78.0,
+          192.70990966610904
+        ]
+      },
+      {
+        "index": 2,
+        "tick": 56,
+        "action": "chop",
+        "kind": "log_block",
+        "log_delta": 1.0,
+        "before_log": 0.0,
+        "after_log": 1.0,
+        "pos_before": [
+          -253.5,
+          78.0,
+          192.70990966610904
+        ],
+        "pos_after": [
+          -253.5,
+          78.0,
+          192.70990966610904
+        ]
+      }
+    ]
+  },
+  {
+    "folder": "02_91032003",
+    "receipt": {
+      "seed": 91032003,
+      "status": "closed",
+      "started": 1797054944.1672344,
+      "macros": 7,
+      "ticks": 136,
+      "corrections": 7,
+      "folder": "evidence/agent2/phase2_expert_followup/real/02_91032003",
+      "stop": "expert_log_gain",
+      "final": {
+        "alive": 1.0,
+        "life": 20.0,
+        "food": 20.0,
+        "saturation": 5.0,
+        "air": 300.0,
+        "xp": 0.0,
+        "sun": 1.0,
+        "sky_light": 0.7843744,
+        "light": 12.0,
+        "sky": 0.0,
+        "x": -258.24431799751164,
+        "y": 79.0,
+        "z": 193.69999998807907,
+        "pitch": 0.0,
+        "yaw": 0.0,
+        "rain": 0.0,
+        "hand": "other",
+        "log": 1.0,
+        "planks": 0.0,
+        "stick": 0.0,
+        "crafting_table": 0.0,
+        "wooden_pickaxe": 0.0,
+        "wooden_sword": 0.0,
+        "dirt": 0.0,
+        "cobblestone": 0.0,
+        "coal": 0.0,
+        "torch": 0.0,
+        "furnace": 0.0,
+        "beef": 0.0,
+        "porkchop": 0.0,
+        "cooked_beef": 0.0,
+        "cooked_porkchop": 0.0,
+        "mutton": 0.0,
+        "chicken": 0.0,
+        "cooked_mutton": 0.0,
+        "cooked_chicken": 0.0,
+        "rabbit": 0.0,
+        "cooked_rabbit": 0.0,
+        "meat": 0.0,
+        "raw_meat": 0.0,
+        "cooked": 0.0,
+        "dy": 1.0,
+        "dist": 3.285423748183147,
+        "ticks": 136.0,
+        "sealed": 0.0,
+        "table_near": 0.0,
+        "table_offset": null,
+        "damage_recent": 0.0,
+        "stuck": 0.0,
+        "furnace_offset": null,
+        "furnace_near": 0.0,
+        "home_rel": -166.90586555516512
+      },
+      "ended": 1797055010.4624534
+    },
+    "alignment": "passed",
+    "candidate_corrections": [
+      {
+        "index": 0,
+        "tick": 0,
+        "condition": "goal:gathering",
+        "student": "chop",
+        "expert": "turn_right",
+        "failure": "student_chop_without_log_hit_in_reach",
+        "vector_provenance": "actual_frozen_policy_input",
+        "pixel_evidence": {
+          "cell": [
+            -259,
+            79,
+            194
+          ],
+          "box": [
+            33,
+            29,
+            38,
+            35
+          ],
+          "visible_pixels": 20,
+          "bark_pixels": 19,
+          "projection": [
+            35.23046126523999,
+            31.9476553518288,
+            4.0
+          ],
+          "fov": 130.0,
+          "manual_review_required": true
+        },
+        "yaw_error_before": 14.036243467926482,
+        "yaw_error_after": 0.9637565320735177,
+        "pre_sha256": "1014a65aa3486a1685eacc317ec0a9895515b62a3163624bdcd280ebcdfcf324"
+      }
+    ],
+    "actions": [
+      {
+        "index": 0,
+        "tick": 0,
+        "action": "turn_right",
+        "kind": "log_block",
+        "log_delta": 0.0,
+        "before_log": 0.0,
+        "after_log": 0.0,
+        "pos_before": [
+          -257.5,
+          78.0,
+          190.5
+        ],
+        "pos_after": [
+          -257.5,
+          78.0,
+          190.5
+        ]
+      },
+      {
+        "index": 1,
+        "tick": 8,
+        "action": "chop",
+        "kind": "log_block",
+        "log_delta": 0.0,
+        "before_log": 0.0,
+        "after_log": 0.0,
+        "pos_before": [
+          -257.5,
+          78.0,
+          190.5
+        ],
+        "pos_after": [
+          -257.5,
+          78.0,
+          190.5
+        ]
+      },
+      {
+        "index": 2,
+        "tick": 56,
+        "action": "chop",
+        "kind": "log_block",
+        "log_delta": 0.0,
+        "before_log": 0.0,
+        "after_log": 0.0,
+        "pos_before": [
+          -257.5,
+          78.0,
+          190.5
+        ],
+        "pos_after": [
+          -257.5,
+          78.0,
+          190.5
+        ]
+      },
+      {
+        "index": 3,
+        "tick": 104,
+        "action": "forward",
+        "kind": "log_drop",
+        "log_delta": 0.0,
+        "before_log": 0.0,
+        "after_log": 0.0,
+        "pos_before": [
+          -257.5,
+          78.0,
+          190.5
+        ],
+        "pos_after": [
+          -257.81132548198775,
+          78.0,
+          191.69999998807907
+        ]
+      },
+      {
+        "index": 4,
+        "tick": 112,
+        "action": "forward_jump",
+        "kind": "log_drop",
+        "log_delta": 0.0,
+        "before_log": 0.0,
+        "after_log": 0.0,
+        "pos_before": [
+          -257.81132548198775,
+          78.0,
+          191.69999998807907
+        ],
+        "pos_after": [
+          -258.1305339890403,
+          79.02442408821369,
+          192.04303071251303
+        ]
+      },
+      {
+        "index": 5,
+        "tick": 120,
+        "action": "turn_left",
+        "kind": "log_drop",
+        "log_delta": 0.0,
+        "before_log": 0.0,
+        "after_log": 0.0,
+        "pos_before": [
+          -258.1305339890403,
+          79.02442408821369,
+          192.04303071251303
+        ],
+        "pos_after": [
+          -258.24431799751164,
+          79.0,
+          192.28716834533424
+        ]
+      },
+      {
+        "index": 6,
+        "tick": 128,
+        "action": "forward",
+        "kind": "log_drop",
+        "log_delta": 1.0,
+        "before_log": 0.0,
+        "after_log": 1.0,
+        "pos_before": [
+          -258.24431799751164,
+          79.0,
+          192.28716834533424
+        ],
+        "pos_after": [
+          -258.24431799751164,
+          79.0,
+          193.69999998807907
+        ]
+      }
+    ]
+  }
+]

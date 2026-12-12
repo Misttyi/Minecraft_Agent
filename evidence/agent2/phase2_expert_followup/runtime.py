@@ -119,7 +119,10 @@ def run(seed,kind='minerl'):
             failure=None
             if candidate['action'] and student and candidate['action']!=student:
                 ray=(priv or {}).get('ray') or {}
-                if student=='chop' and not(ray.get('type')=='log' and ray.get('distance',99)<=4):failure='student_chop_without_log_hit_in_reach'
+                # Encoded "air" can be a HIT on tallgrass/flowers. Chopping may
+                # clear those and then reach wood during the same 48-tick macro.
+                # Only absence of a ray hit proves stationary air chopping here.
+                if student=='chop' and not ray:failure='student_chop_no_ray_hit'
                 turns={'turn_left':-15,'turn_right':15,'turn_left_big':-60,'turn_right_big':60}
                 if student in turns:
                     from evidence.agent2.phase0_v2_supplement.controller import target_angles,wrap

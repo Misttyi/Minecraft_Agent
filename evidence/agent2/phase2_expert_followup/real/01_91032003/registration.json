@@ -1,0 +1,52 @@
+{
+  "status": "confirmed_by_user_task_and_budget_waiver",
+  "user_instruction": "为什么补采后还是0条合格数据？请明确说明现在到底卡在哪里，怎样才能解决原木拾取和目标辨认问题，哪些能在本轮范围内继续修复，不要只停在报告上。",
+  "budget_override": "Prior user instruction waiving project remaining balance still applies; no reset of earlier expenditure.",
+  "prior_published_commit": "7bfe0b7087e044d23e349c0c041baa442f773cbe",
+  "prior_spend": {
+    "user_override": "Project remaining balance not used as a gate per latest user instruction.",
+    "ledger": "ledger.json",
+    "new_real_starts": 3,
+    "new_real_macros": 215,
+    "new_real_ticks": 3320,
+    "real_runtime_seconds": 318.4068419933319,
+    "cumulative_batch_elapsed_until_last_close": 507.0634777545929,
+    "registered_limits": {
+      "starts": 3,
+      "macros": 6000,
+      "wall_seconds": 3600,
+      "concurrency": 1
+    },
+    "instances": 1,
+    "training_updates": 0,
+    "ordinary_demo_collection": 0,
+    "eligible_new_corrections": 0
+  },
+  "entrypoint": "evidence.agent2.phase2_expert_followup.runtime",
+  "batch_limits": {
+    "starts": 2,
+    "macros": 1200,
+    "wall_seconds": 1800,
+    "concurrency": 1
+  },
+  "seeds": [
+    91032003
+  ],
+  "purpose": "Validate calibrated visible-tree correction and bounded typed-log pickup; stop on first inventory gain or abstention, at most 48 expert macros.",
+  "training_gate": "Only first takeover row is a real student candidate; actual policy input, visible pixel ROI, legal action and actual effect all required. Every continuation is diagnostic only.",
+  "student": "CBC1.1+M1.2 unchanged",
+  "frozen_dependencies": "../phase2_expert_repair/runtime_snapshot",
+  "camera": {
+    "options_fov": 1.5,
+    "vertical_fov_degrees": 130,
+    "bobView": false,
+    "source": "camera_source.txt"
+  },
+  "source_hashes": {
+    "corrections.py": "b65f511767ab0c07d11d08344761112069e3a31065d7933b0eb3a3d39ab1a8f0",
+    "offline.py": "0202730702e8bcb593967996595275bfafc943ffecfacc562b62a7016507e7a2",
+    "prepare.py": "f4bb5fcaffdac00b16f027c7686c6f2a9cd259b2f5b655bbd178f04956a7eb2e",
+    "runtime.py": "65f74530fad72c5ccab9828886fc7398810c3fb69a4c20a527657ed63f249447",
+    "typed_privileged.py": "c4439030cb94ed3d62d66477978d5a5b99ce28d7307b51eaae846479d51c8786"
+  }
+}

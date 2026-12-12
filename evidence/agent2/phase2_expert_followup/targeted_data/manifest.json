@@ -1,0 +1,78 @@
+{
+  "schema": "agent2.phase2.targeted.v2",
+  "count": 1,
+  "eligible_rows": [
+    {
+      "id": "agent2_followup_02_91032003_0",
+      "world": "agent2_followup_02_91032003",
+      "seed": 91032003,
+      "tick": 0,
+      "index": 0,
+      "split": "train_candidate_pending_agent3_acceptance",
+      "status": "eligible_agent2_reviewed",
+      "condition": "goal:gathering",
+      "condition_id": 36,
+      "action": "turn_right",
+      "action_index": 5,
+      "original_student_action": "chop",
+      "pre_sha256": "1014a65aa3486a1685eacc317ec0a9895515b62a3163624bdcd280ebcdfcf324",
+      "pre_file_sha256": "8c1a05a0ad691a5acb7387862ce64c275669acabd549b7e0c3ecba983472a1df",
+      "source": "real/02_91032003",
+      "source_registration_sha256": "209a191485cbb07c2eafc8f982f9d9a151901ad19b8d349b9ea6853f2f97e119",
+      "pixel_evidence": {
+        "cell": [
+          -259,
+          79,
+          194
+        ],
+        "box": [
+          33,
+          29,
+          38,
+          35
+        ],
+        "visible_pixels": 20,
+        "bark_pixels": 19,
+        "projection": [
+          35.23046126523999,
+          31.9476553518288,
+          4.0
+        ],
+        "fov": 130.0,
+        "manual_review_required": true
+      },
+      "visual_review": "Agent 2 inspected original 64x64 POV and calibrated ROI: brown trunk right of centre is visible under canopy; after right turn it centres and ray hits log. Original unmodified arrays retained.",
+      "failure_case": "Stationary student chop has no ray hit; unlike hit=block/type=air plants, this is empty-space chopping.",
+      "public_input": "Actual frozen CBC1.1 POV, 67-vector, effective 33-mask and original goal:gathering; no hidden fields in exported model input.",
+      "expert_public_basis": "Visible brown trunk to the right of the view centre; existing privileged geometry only proposes and verifies the reviewed target.",
+      "correction": "turn_right (15 degrees)",
+      "progress": {
+        "yaw_error_before": 14.036243467926482,
+        "yaw_error_after": 0.9637565320735177,
+        "macro_ticks": 8,
+        "subsequent_chain_log_gain": 1,
+        "full_chain_ticks": 136,
+        "life_before": 20,
+        "life_after": 20
+      },
+      "acceptance": "Actual student input + genuine no-hit prestate + visible target + legal mask + same-target angle improvement all passed.",
+      "attempt_cap": "This follow-up at most 2 starts,1200 macros,1800 seconds,one instance; no further starts.",
+      "stop": "One verified correction and one typed-drop locomotion-to-inventory chain obtained; stop without collecting duplicates.",
+      "limitation": "Only this first row is student correction. Subsequent pickup actions use typed geometry and are diagnostic teacher continuation, not training labels."
+    }
+  ],
+  "dataset_file": "corrections.npz",
+  "dataset_sha256": "d5e46e2a1435944233d0dcbc0e5c4be602e3ba191bd31fbf66656fbe1564e33e",
+  "training_updates": 0,
+  "world_isolation": "Seed91032003 was a DAgger collection world, not a held-out evaluation world; this package must never be counted as independent validation.",
+  "excluded": [
+    {
+      "id": "01_91032003:0",
+      "reason": "Physical chain succeeded but ray hit block with encoded air: plant clearing can be a valid chop, so student failure is ambiguous."
+    },
+    {
+      "id": "remaining_8_expert_macros",
+      "reason": "Teacher continuation after takeover, not actual student failure prestates."
+    }
+  ]
+}
