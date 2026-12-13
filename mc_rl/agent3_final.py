@@ -68,6 +68,9 @@ class Shelter:
     """Local shaft origin and a per-site retry budget spanning seal and verify."""
     def __init__(self):
         self.m = Memory("agent3", "measured")
+        self.last_dig_start = None
+        self.local_rechecks = 0
+        self.local_candidate = None
         self.digs = self.attempts = 0
         self.verified = False
         self.finished = False
@@ -79,10 +82,13 @@ class Shelter:
         if self.m.shaft and depth(self.m,s) is None:
             self.m.shaft = None
             self.sealed_at = None
+        self.local_candidate = self.last_dig_start if pending=="dig_down" else None
+        self.last_dig_start = None
         if pending=="seal_above" and consumed and count and not s["sky"] and three_deep(self.m,s):
             self.sealed_at = s["pos"]
 
     def digging(self, s):
+        self.last_dig_start = tuple(s["pos"])
         if self.m.shaft is None or depth(self.m,s) is None:
             self.m.shaft = tuple(s["pos"])
 
@@ -105,6 +111,18 @@ class Shelter:
 
     def choose(self,s,can_seal,tick,limits):
         self.m.tick = tick
+        # A second dig can cross the upper depth bound from the original
+        # mouth but be exactly three blocks from the final local dig.
+        if self.local_candidate is not None:
+            total = depth(self.m,s)
+            if total is not None and total>CONFIG["depth_max"]:
+                original = self.m.shaft
+                self.m.shaft = self.local_candidate
+                if three_deep(self.m,s):
+                    self.local_rechecks += 1
+                else:
+                    self.m.shaft = original
+        self.local_candidate = None
         if self.finished or (self.sealed_at is not None and not s["sky"] and
                              math.dist(self.sealed_at,s["pos"]) <= CONFIG["shaft_radius"]):
             return "sneak","survival/hold_night"

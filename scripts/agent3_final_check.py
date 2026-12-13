@@ -75,6 +75,17 @@ def replay(limits):
     h.m.shaft=(x,y+3,z)
     h.observe(end,"seal_above",True,1)
     assert h.choose(end,True,0,limits)[1]=="survival/hold_night"
+    # Earlier candidate wrongly skipped a valid local shaft after a second dig.
+    h=Shelter()
+    h.digging(dict(end,pos=(0.,64.177,0.)))
+    local=dict(end,pos=(.5,63.,0.))
+    h.observe(local,"dig_down",False,0)
+    h.digging(local)
+    bottom=dict(end,pos=(.25,60.,0.))
+    h.observe(bottom,"dig_down",False,0)
+    assert h.choose(bottom,True,288,limits)[0]=="seal_above" and h.local_rechecks==1
+    h.observe(dict(end,pos=(32.,60.,0.)),"forward",False,0)
+    assert h.m.shaft is None
     t=Target()
     p=np.full((64,64,3),80,np.uint8)
     sample=dict(end,yaw=0)

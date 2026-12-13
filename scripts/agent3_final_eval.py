@@ -11,20 +11,22 @@ from survive_day.constants import EVAL_SEEDS
 
 SCHEDULE = ROSTER[:10] + [NEW[0], ROSTER[-1]]
 ARM = "agent3"
+FIXED = "local_shaft"
 assert not set(EVAL_SEEDS).intersection(s for t,s in SCHEDULE)
 assert len(set(SCHEDULE))==12
 
 
-def run(shard):
+def run(shard,retake=False):
     assert shard in (0,1)
     assert file_sha(ROOT/"bc.pt")==file_sha(ROOT14/"bc.pt")==SHA
-    for task,seed in SCHEDULE[shard::2]:
-        d=ROOT/"eval"/ARM/f"{task}_{seed}"
+    arm=FIXED if retake else ARM
+    for task,seed in ([SCHEDULE[6]] if retake else SCHEDULE[shard::2]):
+        d=ROOT/"eval"/arm/f"{task}_{seed}"
         if (d/"controller.json").exists():
             continue
         assert not d.exists()
         agent=load_agent(task)
-        r=episode(ARM,task,seed,dest=ROOT,factory=lambda name:agent)
+        r=episode(arm,task,seed,dest=ROOT,factory=lambda name:agent)
         assert r["illegal"]==0 and len(agent.boundaries)==r["decisions"]
         entries=agent.boundaries
         assert all(b["behavior_logp"]==0 and not b["actor_eligible"] and
@@ -38,8 +40,11 @@ def run(shard):
                      if b.get("grid") and (b.get("veto") or b["stage"]=="contact")],
             exits=agent.aborts,reopened=agent.guard.reopened,
             shelter_recoveries=agent.hut.m.diagnostics,hold=agent.hut.finished,
-            temporal=agent.visits,deterministic_verified=len(entries)))
+            local_rechecks=agent.hut.local_rechecks,temporal=agent.visits,deterministic_verified=len(entries)))
 
 
 if __name__=="__main__":
-    run(int(sys.argv[1]))
+    if sys.argv[1]=="shelter":
+        run(0,True)
+    else:
+        run(int(sys.argv[1]))
