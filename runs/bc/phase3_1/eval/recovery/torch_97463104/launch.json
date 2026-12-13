@@ -1,0 +1,11 @@
+{
+  "arm": "recovery",
+  "decisions": 639,
+  "horizon": 12000,
+  "launches": 1,
+  "repeat": 8,
+  "seed": 97463104,
+  "task": "torch",
+  "ticks": 7936,
+  "weights": "ecc3f8aa913445971c7c5fbb7e0794c32590179cfd9d3dcbd50ecf9861ccfaf6"
+}

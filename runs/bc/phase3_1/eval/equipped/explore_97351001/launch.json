@@ -1,0 +1,11 @@
+{
+  "arm": "equipped",
+  "decisions": 7,
+  "horizon": 1600,
+  "launches": 1,
+  "repeat": 8,
+  "seed": 97351001,
+  "task": "explore",
+  "ticks": 112,
+  "weights": "ecc3f8aa913445971c7c5fbb7e0794c32590179cfd9d3dcbd50ecf9861ccfaf6"
+}

@@ -254,12 +254,120 @@ def get_hunt_limit(task):
     return 4300 if task=="hunt" else 5050
 
 
-def load_phase31(task="survive_day"):
+class Relocate(Equipped):
+    """Keep a movement deadline across short gaps in the RGB response."""
+    def reset(self):
+        super().reset()
+        self.patch=None
+        self.steps_here=0
+        self.breakout=[]
+        self.bank=None
+        self.last_air_tick=-200
+        self.contact_left=0
+
+    def _choose_phase1(self,d,obs,s,log):
+        if s["air"]<300:
+            self.last_air_tick=self.mem.ticks
+        if (self.mem.ticks-self.last_air_tick>=136 and s["y"]>=63 and
+                abs(s["y"]-round(s["y"]))<.01 and s["sky"]):
+            self.bank=(s["x"],s["z"],self.mem.ticks)
+        return super()._choose_phase1(d,obs,s,log)
+
+    def schedule(self,s,obs,log):
+        if (self.bank and self.mem.ticks<self.dry and s["air"]>=290 and
+                0<self.mem.ticks-self.bank[2]<600 and not self.site and
+                self.task not in ("shelter","explore") and not s["meat"]):
+            dx,dz=self.bank[0]-s["x"],self.bank[1]-s["z"]
+            if math.hypot(dx,dz)>2:
+                yaw=(math.degrees(math.atan2(-dx,dz))-s["yaw"]+180)%360-180
+                if abs(yaw)>35:
+                    return ("turn_right_big" if yaw>0 else "turn_left_big"),"recovery/leave_water"
+                return "forward_jump","recovery/leave_water"
+        if self.task in ("hunt","eat") and not s["wooden_sword"] and not s["meat"]:
+            # Continue working on the second log, only divert for strong
+            # frame evidence late in the episode.
+            if self.wood_count<2 and self.mem.ticks>get_hunt_limit(self.task):
+                if self.mem.ticks<self.dry:
+                    return self.move(),"recovery/leave_water"
+                peak,_,_,_,_=self.infer(obs,log,1)
+                if peak>4.0 or self.mem.ticks-self.last_contact<40:
+                    return self.hunt(s,obs,log)
+                return self.wood(s,obs,log)
+        return super().schedule(s,obs,log)
+
+    def wood(self,s,obs,log):
+        if self.last_reward==self.mem.ticks:
+            self.breakout.clear()
+            self.patch=None
+            self.contact_left=5
+        if self.breakout:
+            return self.breakout.pop(0),"goal:navigation"
+        if not self.patch or math.hypot(s["x"]-self.patch[0],s["z"]-self.patch[1])>=2:
+            self.patch=(s["x"],s["z"])
+            self.steps_here=0
+        self.steps_here+=1
+        if self.steps_here>11:
+            self.steps_here=self.turn_count=self.swings=self.seeking=0
+            self.reorient.clear()
+            self.breakout=["turn_right_big","sprint_jump","sprint_jump"]
+            return "look_level","goal:navigation"
+        result=super().wood(s,obs,log)
+        if result[0]=="look_down" and (s.get("pitch") or 0)>=15 and not self.contact_left:
+            return "forward_jump","goal:gathering"
+        if result[0]=="chop" and self.pending=="chop" and self.last_reward!=self.mem.ticks:
+            return "forward","gathering/pickup"
+        if self.contact_left:
+            self.contact_left-=1
+            if result[0]=="sprint_jump":
+                # The last log was just picked up. Check the upper face before leaving.
+                if (s["pitch"] or 0)>-46:
+                    return "look_up","goal:gathering"
+        return result
+
+
+class Pursuit(Relocate):
+    """Last bounded experiment. Re-aim before advancing after contact."""
+    def reset(self):
+        super().reset()
+        self.last_swing=-1000
+        self.follow_steps=0
+
+    def hunt(self,s,obs,log):
+        t=self.mem.ticks
+        val,dx,dy,pred,mid=self.infer(obs,log,1)
+        recent=t-self.last_swing<=96
+        pitch=s.get("pitch") or 0
+        if val<(1.6 if recent else 3.25):
+            self.follow_steps=0
+            if self.pending=="attack":
+                return "forward","hunting/pickup"
+            if recent and t-self.last_swing<=40 and abs(pitch)<24:
+                return "look_down","hunting/pickup"
+            return self.travel(s,True),"goal:hunting"
+        self.last_contact=t
+        self.reorient.clear()
+        self.follow_steps+=1
+        if not recent and self.follow_steps>9:
+            self.follow_steps=0
+            return "forward_jump","hunting/approach"
+        if abs(dx)>1 and abs(dx)>=abs(dy)-1:
+            return ("turn_right" if dx>0 else "turn_left"),"hunting/track"
+        if abs(dy)>1 and abs(pitch)<62:
+            return ("look_down" if dy>0 else "look_up"),"hunting/track"
+        if (mid>2.2 and abs(dx)<1 and abs(dy)<1 and
+                (pred=="attack" or recent or mid>4.2)):
+            self.follow_steps=0
+            self.last_swing=t
+            return "attack","hunting/strike"
+        return ("forward_jump" if self.blocked else "forward"),"hunting/approach"
+
+
+def load_phase31(task="survive_day", *, recover=False, pursuit=False):
     root=PATHS["dagger12"].parents[1]/"phase3_1"
     if file_sha(root/"bc.pt")!=read_json(root/"training.json")["sha256"]:
         raise ValueError("Phase 3.1 checkpoint mismatch")
     base=load_dagger12()
-    agent=Equipped(base.policy,task=task,dispatch=base.dispatch,routes=base.routes)
+    agent=(Pursuit if pursuit else Relocate if recover else Equipped)(base.policy,task=task,dispatch=base.dispatch,routes=base.routes)
     agent.spatial=LocalBC()
     agent.spatial.load_state_dict(torch.load(root/"bc.pt",map_location="cpu",weights_only=True)["model"])
     agent.spatial.eval()

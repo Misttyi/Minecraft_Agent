@@ -1,0 +1,51 @@
+{
+  "eat_97462102": {
+    "aligned": 8,
+    "animal_health_drop": 1,
+    "attacks": 39,
+    "close_depth": 4,
+    "closed_depth": 2,
+    "hunt_projected": 13,
+    "hunt_route": 305,
+    "moving_with_target": 5,
+    "nearby": 496,
+    "on_prey": 1,
+    "positive": 11,
+    "projected": 31,
+    "sword": 315,
+    "sword_projected": 13
+  },
+  "eat_97464102": {
+    "nearby": 31
+  },
+  "hunt_97462101": {
+    "hunt_projected": 3,
+    "hunt_route": 83,
+    "moving_with_target": 1,
+    "nearby": 36,
+    "projected": 3
+  },
+  "hunt_97462104": {
+    "aligned": 13,
+    "attacks": 10,
+    "close_depth": 30,
+    "closed_depth": 13,
+    "hunt_projected": 55,
+    "hunt_route": 548,
+    "moving_with_target": 17,
+    "nearby": 438,
+    "positive": 44,
+    "projected": 55,
+    "sword": 548,
+    "sword_projected": 55
+  },
+  "hunt_97464101": {
+    "exposed_ore": 1,
+    "nearby": 26
+  },
+  "torch_97462103": {
+    "exposed_ore": 118,
+    "nearby": 44,
+    "ray_ore": 1
+  }
+}

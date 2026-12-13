@@ -9,6 +9,12 @@ OUT=Path("runs/bc/phase3_1")
 FRESH=[("hunt",97462101),("eat",97462102),("torch",97462103),("hunt",97462104)]
 
 
+PROBE=[("wood",97463101),("hunt",97463102),("eat",97463103),("torch",97463104)]
+
+
+CONTACT=[("hunt",97464101),("eat",97464102)]
+
+
 class Monitor:
     def __init__(self):
         from mc_rl import privileged as pr
@@ -50,17 +56,19 @@ def main(index):
     from survive_day.survive_specs import require_java8
     require_java8()
     training={int(d.name) for d in (OUT/"collection").iterdir()}
-    assert not {s for _,s in ROSTER+FRESH}.intersection(training|set(EVAL_SEEDS))
-    assert len(set(s for _,s in ROSTER+FRESH+PILOT))==len(ROSTER+FRESH+PILOT)
-    diag=index==2
+    assert not {s for _,s in ROSTER+FRESH+PROBE+CONTACT}.intersection(training|set(EVAL_SEEDS))
+    assert len(set(s for _,s in ROSTER+FRESH+PILOT+PROBE+CONTACT))==len(ROSTER+FRESH+PILOT+PROBE+CONTACT)
+    assert index in range(5)
+    diag=index in (2,4)
+    recovery=index==3
     if diag:
         from scripts.p31_collect import tap
         tap()
     # Two disjoint shards for the main evaluation, no duplicate launches.
-    for task,seed in (FRESH if diag else ROSTER[index::2]):
+    for task,seed in (CONTACT if index==4 else FRESH if diag else PROBE if recovery else ROSTER[index::2]):
         monitor=Monitor() if diag else None
-        arm="diagnostic" if diag else "equipped"
-        result=episode(arm,task,seed,dest=OUT,factory=load_phase31,diagnostics=monitor)
+        arm="contact" if index==4 else "diagnostic" if diag else "recovery" if recovery else "equipped"
+        result=episode(arm,task,seed,dest=OUT,factory=lambda t:load_phase31(t,recover=recovery,pursuit=index==4),diagnostics=monitor)
         if diag and monitor.rows:
             assert len(monitor.rows)==result["decisions"]
             write_json(OUT/"eval"/arm/("%s_%d"%(task,seed))/"monitor.json",monitor.rows)

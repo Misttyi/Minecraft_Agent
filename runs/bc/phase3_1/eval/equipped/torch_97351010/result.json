@@ -1,0 +1,62 @@
+{
+  "achievements": {},
+  "actions": {
+    "back": 1,
+    "chop": 5,
+    "forward": 20,
+    "forward_jump": 20,
+    "look_level": 12,
+    "look_up": 34,
+    "sprint_jump": 43,
+    "turn_left": 14,
+    "turn_left_big": 3,
+    "turn_right": 5,
+    "turn_right_big": 27
+  },
+  "alive": false,
+  "arm": "equipped",
+  "collected": {
+    "cobblestone": 1.0,
+    "dirt": 10.0,
+    "wooden_pickaxe": 0.0
+  },
+  "decisions": 184,
+  "events": {
+    "torch_placed": 0
+  },
+  "first": {},
+  "food": 17.0,
+  "horizon": 12000,
+  "illegal": 0,
+  "launches": 1,
+  "life": 0.0,
+  "max_dist": 38.036158272462536,
+  "milestones": {},
+  "phases": {
+    "gathering/harvest": 3,
+    "gathering/pickup": 2,
+    "goal:gathering": 43,
+    "goal:navigation": 57,
+    "recent_damage": 66,
+    "recovery/leave_water": 13
+  },
+  "repeat": 8,
+  "reward_parts": {
+    "achievement": 0.0,
+    "alive": 0.0,
+    "approach": 0.0,
+    "damage": -16.0,
+    "death": -20.0,
+    "hunger": 0.0,
+    "milestone": 0.0,
+    "night_exposed": 0.0,
+    "night_sheltered": 0.0
+  },
+  "score": 0,
+  "seed": 97351010,
+  "shaft_depth": 0.0,
+  "success": false,
+  "task": "torch",
+  "ticks": 2000,
+  "weights": "ecc3f8aa913445971c7c5fbb7e0794c32590179cfd9d3dcbd50ecf9861ccfaf6"
+}

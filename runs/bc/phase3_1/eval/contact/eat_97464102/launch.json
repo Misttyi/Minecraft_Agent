@@ -1,0 +1,11 @@
+{
+  "arm": "contact",
+  "decisions": 677,
+  "horizon": 7200,
+  "launches": 1,
+  "repeat": 8,
+  "seed": 97464102,
+  "task": "eat",
+  "ticks": 7208,
+  "weights": "ecc3f8aa913445971c7c5fbb7e0794c32590179cfd9d3dcbd50ecf9861ccfaf6"
+}

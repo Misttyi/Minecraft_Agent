@@ -1,0 +1,136 @@
+{
+  "97461101": {
+    "cap": 600,
+    "closed": false,
+    "decisions": 0,
+    "error": "missing tracker.events at first query, before env.step",
+    "interventions": 0,
+    "queries": 0,
+    "resets": 1,
+    "seed": 97461101,
+    "task": "hunt",
+    "teacher": "e56806cad4c8ab1a93a0ec8b2df8aef5331351d02afdce837a64cb72a7f1f19e",
+    "ticks": 0
+  },
+  "97461102": {
+    "cap": 600,
+    "closed": true,
+    "decisions": 600,
+    "executed_mix": {
+      "exposed_ore": 8,
+      "nearby": 120
+    },
+    "gains": {
+      "coal": 0,
+      "cobblestone": 69.0,
+      "log": 4.0,
+      "meat": 0,
+      "torch": 0,
+      "wooden_pickaxe": 2.0,
+      "wooden_sword": 0
+    },
+    "interventions": 258,
+    "labels": {
+      "agreement": 1,
+      "changed": 28,
+      "labeled": 29,
+      "unique": 105,
+      "wood": 29
+    },
+    "queries": 600,
+    "resets": 1,
+    "seed": 97461102,
+    "task": "torch",
+    "teacher": "e56806cad4c8ab1a93a0ec8b2df8aef5331351d02afdce837a64cb72a7f1f19e",
+    "ticks": 10448,
+    "visible": 0
+  },
+  "97461103": {
+    "cap": 600,
+    "closed": true,
+    "decisions": 512,
+    "executed_mix": {
+      "attacks": 2,
+      "close_depth": 3,
+      "closed_depth": 2,
+      "hunt_projected": 8,
+      "hunt_route": 288,
+      "moving_with_target": 5,
+      "nearby": 306,
+      "projected": 24,
+      "sword": 457,
+      "sword_projected": 8
+    },
+    "gains": {
+      "coal": 0,
+      "cobblestone": 0,
+      "log": 10.0,
+      "meat": 0,
+      "torch": 0,
+      "wooden_pickaxe": 0,
+      "wooden_sword": 1.0
+    },
+    "interventions": 89,
+    "labels": {
+      "agreement": 5,
+      "changed": 15,
+      "hunt": 2,
+      "labeled": 20,
+      "unique": 152,
+      "wood": 18
+    },
+    "queries": 512,
+    "resets": 1,
+    "seed": 97461103,
+    "task": "eat",
+    "teacher": "e56806cad4c8ab1a93a0ec8b2df8aef5331351d02afdce837a64cb72a7f1f19e",
+    "ticks": 7200,
+    "visible": 19
+  },
+  "97461104": {
+    "cap": 600,
+    "closed": true,
+    "decisions": 447,
+    "executed_mix": {
+      "animal_health_drop": 1,
+      "attacks": 16,
+      "close_depth": 10,
+      "closed_depth": 6,
+      "exposed_ore": 7,
+      "hunt_projected": 24,
+      "hunt_route": 325,
+      "moving_with_target": 11,
+      "nearby": 361,
+      "on_prey": 1,
+      "projected": 24,
+      "ray_ore": 2,
+      "sword": 395,
+      "sword_projected": 24
+    },
+    "gains": {
+      "coal": 0,
+      "cobblestone": 0,
+      "log": 3.0,
+      "meat": 0,
+      "torch": 0,
+      "wooden_pickaxe": 0,
+      "wooden_sword": 1.0
+    },
+    "interventions": 99,
+    "labels": {
+      "agreement": 3,
+      "changed": 21,
+      "hunt": 10,
+      "labeled": 24,
+      "unique": 277,
+      "wood": 14
+    },
+    "queries": 447,
+    "resets": 1,
+    "seed": 97461104,
+    "task": "hunt",
+    "teacher": "e56806cad4c8ab1a93a0ec8b2df8aef5331351d02afdce837a64cb72a7f1f19e",
+    "ticks": 6000,
+    "visible": 23
+  }
+}

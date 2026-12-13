@@ -1,0 +1,3966 @@
+[
+  {
+    "coal_delta": 0.0,
+    "grid": [
+      0.877,
+      -6.5,
+      4.5,
+      "turn_left",
+      -0.31,
+      0
+    ],
+    "hand": "air",
+    "health_drop": false,
+    "macro": "turn_left",
+    "meat_delta": 0.0,
+    "near": 0,
+    "ore_exposed": false,
+    "phase": "goal:gathering",
+    "ray": {},
+    "tick": 0,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": [
+      0.617,
+      10.5,
+      0.5,
+      "chop",
+      -1.262,
+      0
+    ],
+    "hand": "air",
+    "health_drop": false,
+    "macro": "look_up",
+    "meat_delta": 0.0,
+    "near": 0,
+    "ore_exposed": false,
+    "phase": "goal:gathering",
+    "ray": {},
+    "tick": 8,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": [
+      0.159,
+      -2.5,
+      5.5,
+      "chop",
+      -1.63,
+      0
+    ],
+    "hand": "air",
+    "health_drop": false,
+    "macro": "look_up",
+    "meat_delta": 0.0,
+    "near": 0,
+    "ore_exposed": false,
+    "phase": "goal:gathering",
+    "ray": {},
+    "tick": 16,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": [
+      0.419,
+      -4.5,
+      7.5,
+      "chop",
+      -2.773,
+      0
+    ],
+    "hand": "air",
+    "health_drop": false,
+    "macro": "look_level",
+    "meat_delta": 0.0,
+    "near": 0,
+    "ore_exposed": false,
+    "phase": "goal:navigation",
+    "ray": {},
+    "tick": 24,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": [
+      1.294,
+      11.5,
+      0.5,
+      "chop",
+      -1.285,
+      0
+    ],
+    "hand": "air",
+    "health_drop": false,
+    "macro": "turn_right",
+    "meat_delta": 0.0,
+    "near": 0,
+    "ore_exposed": false,
+    "phase": "goal:gathering",
+    "ray": {},
+    "tick": 32,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": [
+      1.173,
+      -5.5,
+      3.5,
+      "chop",
+      -1.031,
+      0
+    ],
+    "hand": "air",
+    "health_drop": false,
+    "macro": "turn_left",
+    "meat_delta": 0.0,
+    "near": 0,
+    "ore_exposed": false,
+    "phase": "goal:gathering",
+    "ray": {},
+    "tick": 40,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": [
+      1.343,
+      11.5,
+      0.5,
+      "chop",
+      -1.287,
+      0
+    ],
+    "hand": "air",
+    "health_drop": false,
+    "macro": "turn_right",
+    "meat_delta": 0.0,
+    "near": 0,
+    "ore_exposed": false,
+    "phase": "goal:gathering",
+    "ray": {},
+    "tick": 48,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": [
+      1.166,
+      -5.5,
+      3.5,
+      "chop",
+      -1.042,
+      0
+    ],
+    "hand": "air",
+    "health_drop": false,
+    "macro": "turn_left",
+    "meat_delta": 0.0,
+    "near": 0,
+    "ore_exposed": false,
+    "phase": "goal:gathering",
+    "ray": {},
+    "tick": 56,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": [
+      1.366,
+      11.5,
+      0.5,
+      "chop",
+      -1.288,
+      0
+    ],
+    "hand": "air",
+    "health_drop": false,
+    "macro": "turn_right",
+    "meat_delta": 0.0,
+    "near": 0,
+    "ore_exposed": false,
+    "phase": "goal:gathering",
+    "ray": {},
+    "tick": 64,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": [
+      1.16,
+      -5.5,
+      3.5,
+      "chop",
+      -1.045,
+      0
+    ],
+    "hand": "air",
+    "health_drop": false,
+    "macro": "sprint_jump",
+    "meat_delta": 0.0,
+    "near": 0,
+    "ore_exposed": false,
+    "phase": "goal:navigation",
+    "ray": {},
+    "tick": 72,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": [
+      1.648,
+      -10.5,
+      3.5,
+      "chop",
+      -0.603,
+      0
+    ],
+    "hand": "air",
+    "health_drop": false,
+    "macro": "turn_left",
+    "meat_delta": 0.0,
+    "near": 0,
+    "ore_exposed": false,
+    "phase": "goal:gathering",
+    "ray": {},
+    "tick": 88,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": [
+      0.834,
+      3.5,
+      3.5,
+      "chop",
+      -0.793,
+      0
+    ],
+    "hand": "air",
+    "health_drop": false,
+    "macro": "turn_right",
+    "meat_delta": 0.0,
+    "near": 0,
+    "ore_exposed": false,
+    "phase": "goal:gathering",
+    "ray": {
+      "distance": 3.273001194000244,
+      "hit": "block",
+      "type": "air"
+    },
+    "tick": 96,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": [
+      0.654,
+      1.5,
+      3.5,
+      "chop",
+      -1.042,
+      0
+    ],
+    "hand": "air",
+    "health_drop": false,
+    "macro": "look_down",
+    "meat_delta": 0.0,
+    "near": 0,
+    "ore_exposed": false,
+    "phase": "goal:gathering",
+    "ray": {},
+    "tick": 104,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": [
+      1.17,
+      -8.5,
+      2.5,
+      "chop",
+      -0.728,
+      0
+    ],
+    "hand": "air",
+    "health_drop": false,
+    "macro": "turn_left",
+    "meat_delta": 0.0,
+    "near": 0,
+    "ore_exposed": false,
+    "phase": "goal:gathering",
+    "ray": {
+      "distance": 4.201074600219727,
+      "hit": "block",
+      "type": "stone"
+    },
+    "tick": 112,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": [
+      0.573,
+      1.5,
+      3.5,
+      "chop",
+      -1.07,
+      0
+    ],
+    "hand": "air",
+    "health_drop": false,
+    "macro": "sprint_jump",
+    "meat_delta": 0.0,
+    "near": 0,
+    "ore_exposed": false,
+    "phase": "goal:navigation",
+    "ray": {
+      "distance": 3.277520179748535,
+      "hit": "block",
+      "type": "dirt"
+    },
+    "tick": 120,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": [
+      3.502,
+      13.5,
+      -5.5,
+      "chop",
+      -0.291,
+      0
+    ],
+    "hand": "air",
+    "health_drop": false,
+    "macro": "turn_right",
+    "meat_delta": 0.0,
+    "near": 0,
+    "ore_exposed": false,
+    "phase": "goal:gathering",
+    "ray": {
+      "distance": 2.062368631362915,
+      "hit": "block",
+      "type": "dirt"
+    },
+    "tick": 136,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": [
+      2.81,
+      -4.5,
+      11.5,
+      "chop",
+      -2.077,
+      0
+    ],
+    "hand": "air",
+    "health_drop": false,
+    "macro": "forward_jump",
+    "meat_delta": 0.0,
+    "near": 0,
+    "ore_exposed": false,
+    "phase": "goal:gathering",
+    "ray": {
+      "distance": 2.1425535678863525,
+      "hit": "block",
+      "type": "dirt"
+    },
+    "tick": 144,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": [
+      3.495,
+      0.5,
+      -7.5,
+      "chop",
+      -1.303,
+      0
+    ],
+    "hand": "air",
+    "health_drop": false,
+    "macro": "look_up",
+    "meat_delta": 0.0,
+    "near": 0,
+    "ore_exposed": false,
+    "phase": "goal:gathering",
+    "ray": {
+      "distance": 2.381098508834839,
+      "hit": "block",
+      "type": "log"
+    },
+    "tick": 152,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": [
+      2.453,
+      0.5,
+      -8.5,
+      "chop",
+      -2.492,
+      0
+    ],
+    "hand": "air",
+    "health_drop": false,
+    "macro": "look_up",
+    "meat_delta": 0.0,
+    "near": 0,
+    "ore_exposed": false,
+    "phase": "goal:gathering",
+    "ray": {
+      "distance": 1.2999999523162842,
+      "hit": "block",
+      "type": "dirt"
+    },
+    "tick": 160,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": [
+      0.193,
+      -1.5,
+      -2.5,
+      "look_up",
+      -2.407,
+      0
+    ],
+    "hand": "air",
+    "health_drop": false,
+    "macro": "turn_right_big",
+    "meat_delta": 0.0,
+    "near": 0,
+    "ore_exposed": false,
+    "phase": "goal:navigation",
+    "ray": {
+      "distance": 1.3458360433578491,
+      "hit": "block",
+      "type": "dirt"
+    },
+    "tick": 168,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": [
+      4.339,
+      -7.5,
+      -6.5,
+      "chop",
+      -3.532,
+      0
+    ],
+    "hand": "air",
+    "health_drop": false,
+    "macro": "turn_left",
+    "meat_delta": 0.0,
+    "near": 0,
+    "ore_exposed": false,
+    "phase": "goal:gathering",
+    "ray": {},
+    "tick": 176,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": [
+      3.025,
+      -5.5,
+      -4.5,
+      "turn_left",
+      -4.262,
+      0
+    ],
+    "hand": "air",
+    "health_drop": false,
+    "macro": "turn_left",
+    "meat_delta": 0.0,
+    "near": 0,
+    "ore_exposed": false,
+    "phase": "goal:gathering",
+    "ray": {},
+    "tick": 184,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": [
+      0.853,
+      -4.5,
+      -5.5,
+      "chop",
+      -4.394,
+      0
+    ],
+    "hand": "air",
+    "health_drop": false,
+    "macro": "look_up",
+    "meat_delta": 0.0,
+    "near": 0,
+    "ore_exposed": false,
+    "phase": "goal:gathering",
+    "ray": {},
+    "tick": 192,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": [
+      0.426,
+      -4.5,
+      -1.5,
+      "chop",
+      -3.854,
+      0
+    ],
+    "hand": "air",
+    "health_drop": false,
+    "macro": "look_level",
+    "meat_delta": 0.0,
+    "near": 0,
+    "ore_exposed": false,
+    "phase": "goal:navigation",
+    "ray": {},
+    "tick": 200,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": [
+      2.971,
+      -2.5,
+      -8.5,
+      "chop",
+      -3.75,
+      0
+    ],
+    "hand": "air",
+    "health_drop": false,
+    "macro": "look_up",
+    "meat_delta": 0.0,
+    "near": 0,
+    "ore_exposed": false,
+    "phase": "goal:gathering",
+    "ray": {
+      "distance": 2.655762195587158,
+      "hit": "block",
+      "type": "dirt"
+    },
+    "tick": 208,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": [
+      0.853,
+      -4.5,
+      -5.5,
+      "chop",
+      -4.394,
+      0
+    ],
+    "hand": "air",
+    "health_drop": false,
+    "macro": "look_up",
+    "meat_delta": 0.0,
+    "near": 0,
+    "ore_exposed": false,
+    "phase": "goal:gathering",
+    "ray": {},
+    "tick": 216,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": null,
+    "hand": "air",
+    "health_drop": false,
+    "macro": "look_level",
+    "meat_delta": 0.0,
+    "near": 0,
+    "ore_exposed": false,
+    "phase": "goal:navigation",
+    "ray": {},
+    "tick": 224,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": null,
+    "hand": "air",
+    "health_drop": false,
+    "macro": "turn_right_big",
+    "meat_delta": 0.0,
+    "near": 0,
+    "ore_exposed": false,
+    "phase": "goal:navigation",
+    "ray": {
+      "distance": 2.655762195587158,
+      "hit": "block",
+      "type": "dirt"
+    },
+    "tick": 232,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": null,
+    "hand": "air",
+    "health_drop": false,
+    "macro": "sprint_jump",
+    "meat_delta": 0.0,
+    "near": 0,
+    "ore_exposed": false,
+    "phase": "goal:navigation",
+    "ray": {},
+    "tick": 240,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": null,
+    "hand": "air",
+    "health_drop": false,
+    "macro": "sprint_jump",
+    "meat_delta": 0.0,
+    "near": 0,
+    "ore_exposed": false,
+    "phase": "goal:navigation",
+    "ray": {},
+    "tick": 256,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": [
+      1.01,
+      -2.5,
+      -14.5,
+      "look_up",
+      -1.905,
+      0
+    ],
+    "hand": "air",
+    "health_drop": false,
+    "macro": "look_up",
+    "meat_delta": 0.0,
+    "near": 0,
+    "ore_exposed": false,
+    "phase": "goal:gathering",
+    "ray": {},
+    "tick": 272,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": null,
+    "hand": "air",
+    "health_drop": false,
+    "macro": "forward_jump",
+    "meat_delta": 0.0,
+    "near": 0,
+    "ore_exposed": false,
+    "phase": null,
+    "ray": {
+      "distance": 4.324695110321045,
+      "hit": "block",
+      "type": "stone"
+    },
+    "tick": 280,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": null,
+    "hand": "air",
+    "health_drop": false,
+    "macro": "forward_jump",
+    "meat_delta": 0.0,
+    "near": 0,
+    "ore_exposed": false,
+    "phase": null,
+    "ray": {
+      "distance": 3.4492125511169434,
+      "hit": "block",
+      "type": "stone"
+    },
+    "tick": 288,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": null,
+    "hand": "air",
+    "health_drop": false,
+    "macro": "forward_jump",
+    "meat_delta": 0.0,
+    "near": 0,
+    "ore_exposed": false,
+    "phase": null,
+    "ray": {
+      "distance": 2.0417072772979736,
+      "hit": "block",
+      "type": "stone"
+    },
+    "tick": 296,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": null,
+    "hand": "air",
+    "health_drop": false,
+    "macro": "forward_jump",
+    "meat_delta": 0.0,
+    "near": 0,
+    "ore_exposed": false,
+    "phase": null,
+    "ray": {
+      "distance": 0.5687965750694275,
+      "hit": "block",
+      "type": "stone"
+    },
+    "tick": 304,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": null,
+    "hand": "air",
+    "health_drop": false,
+    "macro": "forward_jump",
+    "meat_delta": 0.0,
+    "near": 0,
+    "ore_exposed": false,
+    "phase": null,
+    "ray": {
+      "distance": 0.8266075849533081,
+      "hit": "block",
+      "type": "stone"
+    },
+    "tick": 312,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": null,
+    "hand": "air",
+    "health_drop": false,
+    "macro": "forward_jump",
+    "meat_delta": 0.0,
+    "near": 0,
+    "ore_exposed": false,
+    "phase": null,
+    "ray": {},
+    "tick": 320,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": null,
+    "hand": "air",
+    "health_drop": false,
+    "macro": "forward_jump",
+    "meat_delta": 0.0,
+    "near": 0,
+    "ore_exposed": false,
+    "phase": null,
+    "ray": {},
+    "tick": 328,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": null,
+    "hand": "air",
+    "health_drop": false,
+    "macro": "forward_jump",
+    "meat_delta": 0.0,
+    "near": 0,
+    "ore_exposed": false,
+    "phase": null,
+    "ray": {},
+    "tick": 336,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": null,
+    "hand": "air",
+    "health_drop": false,
+    "macro": "forward_jump",
+    "meat_delta": 0.0,
+    "near": 0,
+    "ore_exposed": false,
+    "phase": null,
+    "ray": {},
+    "tick": 344,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": null,
+    "hand": "air",
+    "health_drop": false,
+    "macro": "forward_jump",
+    "meat_delta": 0.0,
+    "near": 0,
+    "ore_exposed": false,
+    "phase": null,
+    "ray": {},
+    "tick": 352,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": null,
+    "hand": "air",
+    "health_drop": false,
+    "macro": "sprint_jump",
+    "meat_delta": 0.0,
+    "near": 0,
+    "ore_exposed": false,
+    "phase": "recovery/leave_water",
+    "ray": {
+      "distance": 2.796412229537964,
+      "hit": "block",
+      "type": "sand"
+    },
+    "tick": 360,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": null,
+    "hand": "air",
+    "health_drop": false,
+    "macro": "sprint_jump",
+    "meat_delta": 0.0,
+    "near": 2,
+    "ore_exposed": false,
+    "phase": "recovery/leave_water",
+    "ray": {
+      "distance": 2.0131547451019287,
+      "hit": "block",
+      "type": "sand"
+    },
+    "tick": 376,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": null,
+    "hand": "air",
+    "health_drop": false,
+    "macro": "sprint_jump",
+    "meat_delta": 0.0,
+    "near": 3,
+    "ore_exposed": false,
+    "phase": "recovery/leave_water",
+    "ray": {
+      "distance": 4.271822452545166,
+      "hit": "block",
+      "type": "dirt"
+    },
+    "tick": 392,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": null,
+    "hand": "air",
+    "health_drop": false,
+    "macro": "sprint_jump",
+    "meat_delta": 0.0,
+    "near": 3,
+    "ore_exposed": false,
+    "phase": "recovery/leave_water",
+    "ray": {
+      "distance": 3.4163529872894287,
+      "hit": "block",
+      "type": "dirt"
+    },
+    "tick": 408,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": null,
+    "hand": "air",
+    "health_drop": false,
+    "macro": "look_down",
+    "meat_delta": 0.0,
+    "near": 3,
+    "ore_exposed": false,
+    "phase": null,
+    "ray": {
+      "distance": 3.4163529872894287,
+      "hit": "block",
+      "type": "dirt"
+    },
+    "tick": 424,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": null,
+    "hand": "air",
+    "health_drop": false,
+    "macro": "look_down",
+    "meat_delta": 0.0,
+    "near": 3,
+    "ore_exposed": false,
+    "phase": null,
+    "ray": {
+      "distance": 4.4634881019592285,
+      "hit": "block",
+      "type": "stone"
+    },
+    "tick": 432,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": null,
+    "hand": "air",
+    "health_drop": false,
+    "macro": "forward_jump",
+    "meat_delta": 0.0,
+    "near": 2,
+    "ore_exposed": false,
+    "phase": null,
+    "ray": {
+      "distance": 0.609321653842926,
+      "hit": "block",
+      "type": "sand"
+    },
+    "tick": 440,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": null,
+    "hand": "air",
+    "health_drop": false,
+    "macro": "forward_jump",
+    "meat_delta": 0.0,
+    "near": 0,
+    "ore_exposed": false,
+    "phase": null,
+    "ray": {
+      "distance": 0.3105780780315399,
+      "hit": "block",
+      "type": "sand"
+    },
+    "tick": 448,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": null,
+    "hand": "air",
+    "health_drop": false,
+    "macro": "forward_jump",
+    "meat_delta": 0.0,
+    "near": 2,
+    "ore_exposed": false,
+    "phase": null,
+    "ray": {
+      "distance": 0.3105780780315399,
+      "hit": "block",
+      "type": "sand"
+    },
+    "tick": 456,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": null,
+    "hand": "air",
+    "health_drop": false,
+    "macro": "forward_jump",
+    "meat_delta": 0.0,
+    "near": 2,
+    "ore_exposed": false,
+    "phase": null,
+    "ray": {
+      "distance": 0.3105780780315399,
+      "hit": "block",
+      "type": "sand"
+    },
+    "tick": 464,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": null,
+    "hand": "air",
+    "health_drop": false,
+    "macro": "forward_jump",
+    "meat_delta": 0.0,
+    "near": 2,
+    "ore_exposed": false,
+    "phase": null,
+    "ray": {
+      "distance": 0.3105780780315399,
+      "hit": "block",
+      "type": "sand"
+    },
+    "tick": 472,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": null,
+    "hand": "air",
+    "health_drop": false,
+    "macro": "forward_jump",
+    "meat_delta": 0.0,
+    "near": 2,
+    "ore_exposed": false,
+    "phase": null,
+    "ray": {
+      "distance": 0.3105780780315399,
+      "hit": "block",
+      "type": "sand"
+    },
+    "tick": 480,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": null,
+    "hand": "air",
+    "health_drop": false,
+    "macro": "forward_jump",
+    "meat_delta": 0.0,
+    "near": 3,
+    "ore_exposed": false,
+    "phase": null,
+    "ray": {
+      "distance": 0.3105780780315399,
+      "hit": "block",
+      "type": "sand"
+    },
+    "tick": 488,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": null,
+    "hand": "air",
+    "health_drop": false,
+    "macro": "forward_jump",
+    "meat_delta": 0.0,
+    "near": 3,
+    "ore_exposed": false,
+    "phase": null,
+    "ray": {
+      "distance": 0.3105780780315399,
+      "hit": "block",
+      "type": "sand"
+    },
+    "tick": 496,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": null,
+    "hand": "air",
+    "health_drop": false,
+    "macro": "forward_jump",
+    "meat_delta": 0.0,
+    "near": 3,
+    "ore_exposed": false,
+    "phase": null,
+    "ray": {
+      "distance": 0.4093915522098541,
+      "hit": "block",
+      "type": "sand"
+    },
+    "tick": 504,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": null,
+    "hand": "air",
+    "health_drop": false,
+    "macro": "forward_jump",
+    "meat_delta": 0.0,
+    "near": 3,
+    "ore_exposed": false,
+    "phase": null,
+    "ray": {
+      "distance": 1.4730963706970215,
+      "hit": "block",
+      "type": "sand"
+    },
+    "tick": 512,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": null,
+    "hand": "air",
+    "health_drop": false,
+    "macro": "look_down",
+    "meat_delta": 0.0,
+    "near": 3,
+    "ore_exposed": false,
+    "phase": null,
+    "ray": {
+      "distance": 2.709746837615967,
+      "hit": "block",
+      "type": "sand"
+    },
+    "tick": 520,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": null,
+    "hand": "air",
+    "health_drop": false,
+    "macro": "forward_jump",
+    "meat_delta": 0.0,
+    "near": 3,
+    "ore_exposed": false,
+    "phase": null,
+    "ray": {
+      "distance": 0.5351875424385071,
+      "hit": "block",
+      "type": "sand"
+    },
+    "tick": 528,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": null,
+    "hand": "air",
+    "health_drop": false,
+    "macro": "forward_jump",
+    "meat_delta": 0.0,
+    "near": 3,
+    "ore_exposed": false,
+    "phase": null,
+    "ray": {
+      "distance": 0.34640857577323914,
+      "hit": "block",
+      "type": "sand"
+    },
+    "tick": 536,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": null,
+    "hand": "air",
+    "health_drop": false,
+    "macro": "forward_jump",
+    "meat_delta": 0.0,
+    "near": 3,
+    "ore_exposed": false,
+    "phase": null,
+    "ray": {
+      "distance": 0.34640857577323914,
+      "hit": "block",
+      "type": "sand"
+    },
+    "tick": 544,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": null,
+    "hand": "air",
+    "health_drop": false,
+    "macro": "forward_jump",
+    "meat_delta": 0.0,
+    "near": 3,
+    "ore_exposed": false,
+    "phase": null,
+    "ray": {
+      "distance": 0.532661497592926,
+      "hit": "block",
+      "type": "sand"
+    },
+    "tick": 552,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": null,
+    "hand": "air",
+    "health_drop": false,
+    "macro": "forward_jump",
+    "meat_delta": 0.0,
+    "near": 3,
+    "ore_exposed": false,
+    "phase": null,
+    "ray": {
+      "distance": 1.1666162014007568,
+      "hit": "block",
+      "type": "sand"
+    },
+    "tick": 560,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": null,
+    "hand": "air",
+    "health_drop": false,
+    "macro": "look_down",
+    "meat_delta": 0.0,
+    "near": 3,
+    "ore_exposed": false,
+    "phase": null,
+    "ray": {
+      "distance": 1.640022873878479,
+      "hit": "block",
+      "type": "sand"
+    },
+    "tick": 568,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": null,
+    "hand": "air",
+    "health_drop": false,
+    "macro": "look_down",
+    "meat_delta": 0.0,
+    "near": 3,
+    "ore_exposed": false,
+    "phase": null,
+    "ray": {
+      "distance": 0.6554712057113647,
+      "hit": "block",
+      "type": "sand"
+    },
+    "tick": 576,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": null,
+    "hand": "air",
+    "health_drop": false,
+    "macro": "sprint_jump",
+    "meat_delta": 0.0,
+    "near": 2,
+    "ore_exposed": false,
+    "phase": "recovery/leave_water",
+    "ray": {
+      "distance": 1.177153468132019,
+      "hit": "block",
+      "type": "stone"
+    },
+    "tick": 584,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": null,
+    "hand": "air",
+    "health_drop": false,
+    "macro": "turn_right_big",
+    "meat_delta": 0.0,
+    "near": 2,
+    "ore_exposed": false,
+    "phase": "recovery/leave_water",
+    "ray": {
+      "distance": 0.6000083088874817,
+      "hit": "block",
+      "type": "sand"
+    },
+    "tick": 600,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": null,
+    "hand": "air",
+    "health_drop": false,
+    "macro": "sprint_jump",
+    "meat_delta": 0.0,
+    "near": 0,
+    "ore_exposed": false,
+    "phase": "recovery/leave_water",
+    "ray": {
+      "distance": 1.1998838186264038,
+      "hit": "block",
+      "type": "stone"
+    },
+    "tick": 608,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": null,
+    "hand": "air",
+    "health_drop": false,
+    "macro": "forward_jump",
+    "meat_delta": 0.0,
+    "near": 0,
+    "ore_exposed": false,
+    "phase": null,
+    "ray": {
+      "distance": 0.7524791359901428,
+      "hit": "block",
+      "type": "sand"
+    },
+    "tick": 616,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": null,
+    "hand": "air",
+    "health_drop": false,
+    "macro": "forward_jump",
+    "meat_delta": 0.0,
+    "near": 0,
+    "ore_exposed": false,
+    "phase": null,
+    "ray": {
+      "distance": 0.9163687229156494,
+      "hit": "block",
+      "type": "sand"
+    },
+    "tick": 624,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": null,
+    "hand": "air",
+    "health_drop": false,
+    "macro": "forward_jump",
+    "meat_delta": 0.0,
+    "near": 0,
+    "ore_exposed": false,
+    "phase": null,
+    "ray": {
+      "distance": 1.1798733472824097,
+      "hit": "block",
+      "type": "sand"
+    },
+    "tick": 632,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": null,
+    "hand": "air",
+    "health_drop": false,
+    "macro": "forward_jump",
+    "meat_delta": 0.0,
+    "near": 0,
+    "ore_exposed": false,
+    "phase": null,
+    "ray": {
+      "distance": 1.1998838186264038,
+      "hit": "block",
+      "type": "sand"
+    },
+    "tick": 640,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": null,
+    "hand": "air",
+    "health_drop": false,
+    "macro": "forward_jump",
+    "meat_delta": 0.0,
+    "near": 0,
+    "ore_exposed": false,
+    "phase": null,
+    "ray": {
+      "distance": 1.1998838186264038,
+      "hit": "block",
+      "type": "sand"
+    },
+    "tick": 648,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": null,
+    "hand": "air",
+    "health_drop": false,
+    "macro": "forward_jump",
+    "meat_delta": 0.0,
+    "near": 2,
+    "ore_exposed": false,
+    "phase": null,
+    "ray": {
+      "distance": 1.1998838186264038,
+      "hit": "block",
+      "type": "sand"
+    },
+    "tick": 656,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": null,
+    "hand": "air",
+    "health_drop": false,
+    "macro": "forward_jump",
+    "meat_delta": 0.0,
+    "near": 2,
+    "ore_exposed": false,
+    "phase": null,
+    "ray": {
+      "distance": 2.3086345195770264,
+      "hit": "block",
+      "type": "sand"
+    },
+    "tick": 664,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": null,
+    "hand": "air",
+    "health_drop": false,
+    "macro": "forward_jump",
+    "meat_delta": 0.0,
+    "near": 0,
+    "ore_exposed": false,
+    "phase": null,
+    "ray": {},
+    "tick": 672,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": null,
+    "hand": "air",
+    "health_drop": false,
+    "macro": "forward_jump",
+    "meat_delta": 0.0,
+    "near": 0,
+    "ore_exposed": false,
+    "phase": null,
+    "ray": {
+      "distance": 4.44706916809082,
+      "hit": "block",
+      "type": "stone"
+    },
+    "tick": 680,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": null,
+    "hand": "air",
+    "health_drop": false,
+    "macro": "forward_jump",
+    "meat_delta": 0.0,
+    "near": 0,
+    "ore_exposed": false,
+    "phase": null,
+    "ray": {
+      "distance": 2.765479326248169,
+      "hit": "block",
+      "type": "stone"
+    },
+    "tick": 688,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": null,
+    "hand": "air",
+    "health_drop": false,
+    "macro": "forward_jump",
+    "meat_delta": 0.0,
+    "near": 0,
+    "ore_exposed": false,
+    "phase": null,
+    "ray": {
+      "distance": 1.2044053077697754,
+      "hit": "block",
+      "type": "stone"
+    },
+    "tick": 696,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": null,
+    "hand": "air",
+    "health_drop": false,
+    "macro": "forward_jump",
+    "meat_delta": 0.0,
+    "near": 0,
+    "ore_exposed": false,
+    "phase": null,
+    "ray": {
+      "distance": 0.6928555369377136,
+      "hit": "block",
+      "type": "stone"
+    },
+    "tick": 704,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": null,
+    "hand": "air",
+    "health_drop": false,
+    "macro": "forward_jump",
+    "meat_delta": 0.0,
+    "near": 0,
+    "ore_exposed": false,
+    "phase": null,
+    "ray": {
+      "distance": 0.6928555369377136,
+      "hit": "block",
+      "type": "stone"
+    },
+    "tick": 712,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": null,
+    "hand": "air",
+    "health_drop": false,
+    "macro": "forward_jump",
+    "meat_delta": 0.0,
+    "near": 0,
+    "ore_exposed": false,
+    "phase": null,
+    "ray": {
+      "distance": 0.6928555369377136,
+      "hit": "block",
+      "type": "stone"
+    },
+    "tick": 720,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": null,
+    "hand": "air",
+    "health_drop": false,
+    "macro": "forward_jump",
+    "meat_delta": 0.0,
+    "near": 0,
+    "ore_exposed": false,
+    "phase": null,
+    "ray": {
+      "distance": 0.6928555369377136,
+      "hit": "block",
+      "type": "stone"
+    },
+    "tick": 728,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": null,
+    "hand": "air",
+    "health_drop": false,
+    "macro": "forward_jump",
+    "meat_delta": 0.0,
+    "near": 0,
+    "ore_exposed": false,
+    "phase": null,
+    "ray": {
+      "distance": 0.6928555369377136,
+      "hit": "block",
+      "type": "stone"
+    },
+    "tick": 736,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": null,
+    "hand": "air",
+    "health_drop": false,
+    "macro": "forward_jump",
+    "meat_delta": 0.0,
+    "near": 0,
+    "ore_exposed": false,
+    "phase": null,
+    "ray": {
+      "distance": 0.6928555369377136,
+      "hit": "block",
+      "type": "stone"
+    },
+    "tick": 744,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": null,
+    "hand": "air",
+    "health_drop": false,
+    "macro": "forward_jump",
+    "meat_delta": 0.0,
+    "near": 0,
+    "ore_exposed": false,
+    "phase": null,
+    "ray": {
+      "distance": 0.6928555369377136,
+      "hit": "block",
+      "type": "stone"
+    },
+    "tick": 752,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": null,
+    "hand": "air",
+    "health_drop": false,
+    "macro": "forward_jump",
+    "meat_delta": 0.0,
+    "near": 0,
+    "ore_exposed": false,
+    "phase": null,
+    "ray": {
+      "distance": 0.6928555369377136,
+      "hit": "block",
+      "type": "stone"
+    },
+    "tick": 760,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": null,
+    "hand": "air",
+    "health_drop": false,
+    "macro": "forward_jump",
+    "meat_delta": 0.0,
+    "near": 0,
+    "ore_exposed": false,
+    "phase": null,
+    "ray": {
+      "distance": 0.6928555369377136,
+      "hit": "block",
+      "type": "stone"
+    },
+    "tick": 768,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": null,
+    "hand": "air",
+    "health_drop": false,
+    "macro": "forward_jump",
+    "meat_delta": 0.0,
+    "near": 0,
+    "ore_exposed": false,
+    "phase": null,
+    "ray": {
+      "distance": 0.6928555369377136,
+      "hit": "block",
+      "type": "stone"
+    },
+    "tick": 776,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": null,
+    "hand": "air",
+    "health_drop": false,
+    "macro": "forward_jump",
+    "meat_delta": 0.0,
+    "near": 0,
+    "ore_exposed": false,
+    "phase": null,
+    "ray": {
+      "distance": 0.6928555369377136,
+      "hit": "block",
+      "type": "stone"
+    },
+    "tick": 784,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": null,
+    "hand": "air",
+    "health_drop": false,
+    "macro": "forward_jump",
+    "meat_delta": 0.0,
+    "near": 0,
+    "ore_exposed": false,
+    "phase": null,
+    "ray": {
+      "distance": 0.6928555369377136,
+      "hit": "block",
+      "type": "stone"
+    },
+    "tick": 792,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": null,
+    "hand": "air",
+    "health_drop": false,
+    "macro": "forward_jump",
+    "meat_delta": 0.0,
+    "near": 0,
+    "ore_exposed": false,
+    "phase": null,
+    "ray": {
+      "distance": 0.6928555369377136,
+      "hit": "block",
+      "type": "stone"
+    },
+    "tick": 800,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": null,
+    "hand": "air",
+    "health_drop": false,
+    "macro": "forward_jump",
+    "meat_delta": 0.0,
+    "near": 0,
+    "ore_exposed": false,
+    "phase": null,
+    "ray": {
+      "distance": 0.6928555369377136,
+      "hit": "block",
+      "type": "stone"
+    },
+    "tick": 808,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": null,
+    "hand": "air",
+    "health_drop": false,
+    "macro": "forward_jump",
+    "meat_delta": 0.0,
+    "near": 0,
+    "ore_exposed": false,
+    "phase": null,
+    "ray": {
+      "distance": 0.6928555369377136,
+      "hit": "block",
+      "type": "stone"
+    },
+    "tick": 816,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": null,
+    "hand": "air",
+    "health_drop": false,
+    "macro": "forward_jump",
+    "meat_delta": 0.0,
+    "near": 0,
+    "ore_exposed": false,
+    "phase": null,
+    "ray": {
+      "distance": 0.6928555369377136,
+      "hit": "block",
+      "type": "stone"
+    },
+    "tick": 824,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": null,
+    "hand": "air",
+    "health_drop": false,
+    "macro": "forward_jump",
+    "meat_delta": 0.0,
+    "near": 0,
+    "ore_exposed": false,
+    "phase": null,
+    "ray": {
+      "distance": 0.6928555369377136,
+      "hit": "block",
+      "type": "stone"
+    },
+    "tick": 832,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": null,
+    "hand": "air",
+    "health_drop": false,
+    "macro": "forward_jump",
+    "meat_delta": 0.0,
+    "near": 0,
+    "ore_exposed": false,
+    "phase": null,
+    "ray": {
+      "distance": 0.6928555369377136,
+      "hit": "block",
+      "type": "stone"
+    },
+    "tick": 840,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": null,
+    "hand": "air",
+    "health_drop": false,
+    "macro": "sprint_jump",
+    "meat_delta": 0.0,
+    "near": 0,
+    "ore_exposed": false,
+    "phase": "recovery/leave_water",
+    "ray": {
+      "distance": 0.6928555369377136,
+      "hit": "block",
+      "type": "stone"
+    },
+    "tick": 848,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": null,
+    "hand": "air",
+    "health_drop": false,
+    "macro": "turn_right_big",
+    "meat_delta": 0.0,
+    "near": 0,
+    "ore_exposed": false,
+    "phase": "recovery/leave_water",
+    "ray": {
+      "distance": 0.6928555369377136,
+      "hit": "block",
+      "type": "stone"
+    },
+    "tick": 864,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": null,
+    "hand": "air",
+    "health_drop": false,
+    "macro": "sprint_jump",
+    "meat_delta": 0.0,
+    "near": 0,
+    "ore_exposed": false,
+    "phase": "recovery/leave_water",
+    "ray": {
+      "distance": 0.692817211151123,
+      "hit": "block",
+      "type": "stone"
+    },
+    "tick": 872,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": null,
+    "hand": "air",
+    "health_drop": false,
+    "macro": "sprint_jump",
+    "meat_delta": 0.0,
+    "near": 0,
+    "ore_exposed": false,
+    "phase": "recovery/leave_water",
+    "ray": {
+      "distance": 1.893700122833252,
+      "hit": "block",
+      "type": "stone"
+    },
+    "tick": 888,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": null,
+    "hand": "air",
+    "health_drop": false,
+    "macro": "sprint_jump",
+    "meat_delta": 0.0,
+    "near": 0,
+    "ore_exposed": false,
+    "phase": "recovery/leave_water",
+    "ray": {
+      "distance": 2.5379536151885986,
+      "hit": "block",
+      "type": "stone"
+    },
+    "tick": 904,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": null,
+    "hand": "air",
+    "health_drop": false,
+    "macro": "sprint_jump",
+    "meat_delta": 0.0,
+    "near": 0,
+    "ore_exposed": false,
+    "phase": "recovery/leave_water",
+    "ray": {
+      "distance": 2.609701633453369,
+      "hit": "block",
+      "type": "stone"
+    },
+    "tick": 920,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": null,
+    "hand": "air",
+    "health_drop": false,
+    "macro": "sprint_jump",
+    "meat_delta": 0.0,
+    "near": 0,
+    "ore_exposed": false,
+    "phase": "recovery/leave_water",
+    "ray": {
+      "distance": 1.30020272731781,
+      "hit": "block",
+      "type": "stone"
+    },
+    "tick": 936,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": null,
+    "hand": "air",
+    "health_drop": false,
+    "macro": "sprint_jump",
+    "meat_delta": 0.0,
+    "near": 0,
+    "ore_exposed": false,
+    "phase": "recovery/leave_water",
+    "ray": {
+      "distance": 0.692817211151123,
+      "hit": "block",
+      "type": "stone"
+    },
+    "tick": 952,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": [
+      -1.835,
+      -7.5,
+      15.5,
+      "sprint_jump",
+      -5.162,
+      0
+    ],
+    "hand": "air",
+    "health_drop": false,
+    "macro": "look_level",
+    "meat_delta": 0.0,
+    "near": 0,
+    "ore_exposed": false,
+    "phase": "goal:navigation",
+    "ray": {
+      "distance": 0.692817211151123,
+      "hit": "block",
+      "type": "stone"
+    },
+    "tick": 968,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": [
+      -2.835,
+      0.5,
+      -15.5,
+      "sprint_jump",
+      -4.864,
+      0
+    ],
+    "hand": "air",
+    "health_drop": false,
+    "macro": "turn_right_big",
+    "meat_delta": 0.0,
+    "near": 0,
+    "ore_exposed": false,
+    "phase": "goal:navigation",
+    "ray": {
+      "distance": 0.3464037775993347,
+      "hit": "block",
+      "type": "stone"
+    },
+    "tick": 976,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": [
+      -2.848,
+      -0.5,
+      -15.5,
+      "sprint_jump",
+      -5.02,
+      0
+    ],
+    "hand": "air",
+    "health_drop": false,
+    "macro": "sprint_jump",
+    "meat_delta": 0.0,
+    "near": 0,
+    "ore_exposed": false,
+    "phase": "goal:navigation",
+    "ray": {
+      "distance": 0.30000001192092896,
+      "hit": "block",
+      "type": "stone"
+    },
+    "tick": 984,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": [
+      -2.848,
+      -0.5,
+      -15.5,
+      "sprint_jump",
+      -5.02,
+      0
+    ],
+    "hand": "air",
+    "health_drop": false,
+    "macro": "turn_right_big",
+    "meat_delta": 0.0,
+    "near": 0,
+    "ore_exposed": false,
+    "phase": "goal:navigation",
+    "ray": {
+      "distance": 0.30000001192092896,
+      "hit": "block",
+      "type": "stone"
+    },
+    "tick": 1000,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": [
+      -2.74,
+      -0.5,
+      0.5,
+      "sprint_jump",
+      -2.796,
+      0
+    ],
+    "hand": "air",
+    "health_drop": false,
+    "macro": "sprint_jump",
+    "meat_delta": 0.0,
+    "near": 0,
+    "ore_exposed": false,
+    "phase": "goal:navigation",
+    "ray": {
+      "distance": 0.5999335646629333,
+      "hit": "block",
+      "type": "stone"
+    },
+    "tick": 1008,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": [
+      1.156,
+      1.5,
+      -12.5,
+      "look_up",
+      -3.695,
+      0
+    ],
+    "hand": "air",
+    "health_drop": false,
+    "macro": "look_up",
+    "meat_delta": 0.0,
+    "near": 0,
+    "ore_exposed": false,
+    "phase": "goal:gathering",
+    "ray": {},
+    "tick": 1024,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": [
+      1.704,
+      -0.5,
+      -1.5,
+      "turn_left",
+      0.453,
+      0
+    ],
+    "hand": "air",
+    "health_drop": false,
+    "macro": "chop",
+    "meat_delta": 0.0,
+    "near": 0,
+    "ore_exposed": false,
+    "phase": "gathering/harvest",
+    "ray": {},
+    "tick": 1032,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": [
+      0.447,
+      0.5,
+      -1.5,
+      "look_up",
+      0.05,
+      0
+    ],
+    "hand": "air",
+    "health_drop": false,
+    "macro": "forward",
+    "meat_delta": 0.0,
+    "near": 0,
+    "ore_exposed": false,
+    "phase": "gathering/pickup",
+    "ray": {},
+    "tick": 1080,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": [
+      0.512,
+      0.5,
+      -1.5,
+      "look_up",
+      0.067,
+      0
+    ],
+    "hand": "air",
+    "health_drop": false,
+    "macro": "chop",
+    "meat_delta": 0.0,
+    "near": 0,
+    "ore_exposed": false,
+    "phase": "gathering/harvest",
+    "ray": {},
+    "tick": 1088,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": [
+      0.444,
+      0.5,
+      -1.5,
+      "look_up",
+      0.045,
+      0
+    ],
+    "hand": "air",
+    "health_drop": false,
+    "macro": "forward",
+    "meat_delta": 0.0,
+    "near": 0,
+    "ore_exposed": false,
+    "phase": "gathering/pickup",
+    "ray": {},
+    "tick": 1136,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": [
+      0.501,
+      0.5,
+      -1.5,
+      "look_up",
+      0.061,
+      0
+    ],
+    "hand": "air",
+    "health_drop": false,
+    "macro": "chop",
+    "meat_delta": 0.0,
+    "near": 0,
+    "ore_exposed": false,
+    "phase": "gathering/harvest",
+    "ray": {},
+    "tick": 1144,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": [
+      0.548,
+      0.5,
+      -1.5,
+      "look_up",
+      0.146,
+      0
+    ],
+    "hand": "air",
+    "health_drop": false,
+    "macro": "turn_right_big",
+    "meat_delta": 0.0,
+    "near": 0,
+    "ore_exposed": false,
+    "phase": "goal:navigation",
+    "ray": {},
+    "tick": 1192,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": [
+      -0.046,
+      -2.5,
+      -9.5,
+      "look_up",
+      -4.952,
+      0
+    ],
+    "hand": "air",
+    "health_drop": false,
+    "macro": "sprint_jump",
+    "meat_delta": 0.0,
+    "near": 0,
+    "ore_exposed": false,
+    "phase": "goal:navigation",
+    "ray": {
+      "distance": 3.2275569438934326,
+      "hit": "block",
+      "type": "sand"
+    },
+    "tick": 1200,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": [
+      1.357,
+      1.5,
+      -15.5,
+      "look_up",
+      -4.202,
+      0
+    ],
+    "hand": "air",
+    "health_drop": false,
+    "macro": "look_up",
+    "meat_delta": 0.0,
+    "near": 0,
+    "ore_exposed": false,
+    "phase": "goal:gathering",
+    "ray": {},
+    "tick": 1216,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": [
+      0.88,
+      1.5,
+      -15.5,
+      "look_up",
+      -5.416,
+      0
+    ],
+    "hand": "air",
+    "health_drop": false,
+    "macro": "look_up",
+    "meat_delta": 0.0,
+    "near": 0,
+    "ore_exposed": false,
+    "phase": "goal:gathering",
+    "ray": {
+      "distance": 1.9264410734176636,
+      "hit": "block",
+      "type": "sand"
+    },
+    "tick": 1224,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": [
+      1.0,
+      1.5,
+      -12.5,
+      "turn_left",
+      -3.968,
+      0
+    ],
+    "hand": "air",
+    "health_drop": false,
+    "macro": "look_up",
+    "meat_delta": 0.0,
+    "near": 0,
+    "ore_exposed": false,
+    "phase": "goal:gathering",
+    "ray": {},
+    "tick": 1232,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": null,
+    "hand": "air",
+    "health_drop": false,
+    "macro": "look_level",
+    "meat_delta": 0.0,
+    "near": 0,
+    "ore_exposed": false,
+    "phase": "goal:navigation",
+    "ray": {},
+    "tick": 1240,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": null,
+    "hand": "air",
+    "health_drop": false,
+    "macro": "turn_right_big",
+    "meat_delta": 0.0,
+    "near": 0,
+    "ore_exposed": false,
+    "phase": "goal:navigation",
+    "ray": {
+      "distance": 2.8125314712524414,
+      "hit": "block",
+      "type": "sand"
+    },
+    "tick": 1248,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": null,
+    "hand": "air",
+    "health_drop": false,
+    "macro": "sprint_jump",
+    "meat_delta": 0.0,
+    "near": 0,
+    "ore_exposed": false,
+    "phase": "goal:navigation",
+    "ray": {},
+    "tick": 1256,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": null,
+    "hand": "air",
+    "health_drop": false,
+    "macro": "sprint_jump",
+    "meat_delta": 0.0,
+    "near": 0,
+    "ore_exposed": false,
+    "phase": "goal:navigation",
+    "ray": {},
+    "tick": 1272,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": [
+      -1.285,
+      2.5,
+      -0.5,
+      "forward_jump",
+      -1.979,
+      0
+    ],
+    "hand": "air",
+    "health_drop": false,
+    "macro": "sprint_jump",
+    "meat_delta": 0.0,
+    "near": 0,
+    "ore_exposed": false,
+    "phase": "goal:navigation",
+    "ray": {
+      "distance": 2.8027162551879883,
+      "hit": "block",
+      "type": "stone"
+    },
+    "tick": 1288,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": [
+      -0.434,
+      -2.5,
+      14.5,
+      "sprint_jump",
+      -4.997,
+      0
+    ],
+    "hand": "air",
+    "health_drop": false,
+    "macro": "turn_right_big",
+    "meat_delta": 0.0,
+    "near": 0,
+    "ore_exposed": false,
+    "phase": "goal:navigation",
+    "ray": {
+      "distance": 1.1037497520446777,
+      "hit": "block",
+      "type": "stone"
+    },
+    "tick": 1304,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": [
+      -1.942,
+      13.5,
+      2.5,
+      "forward_jump",
+      -4.517,
+      0
+    ],
+    "hand": "air",
+    "health_drop": false,
+    "macro": "turn_right_big",
+    "meat_delta": 0.0,
+    "near": 0,
+    "ore_exposed": false,
+    "phase": "goal:navigation",
+    "ray": {
+      "distance": 0.3464229702949524,
+      "hit": "block",
+      "type": "stone"
+    },
+    "tick": 1312,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": [
+      0.423,
+      7.5,
+      0.5,
+      "sprint_jump",
+      -3.803,
+      0
+    ],
+    "hand": "air",
+    "health_drop": false,
+    "macro": "turn_right_big",
+    "meat_delta": 0.0,
+    "near": 0,
+    "ore_exposed": false,
+    "phase": "goal:navigation",
+    "ray": {
+      "distance": 0.3464037775993347,
+      "hit": "block",
+      "type": "stone"
+    },
+    "tick": 1320,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": [
+      -0.589,
+      -1.5,
+      -0.5,
+      "forward_jump",
+      -1.481,
+      0
+    ],
+    "hand": "air",
+    "health_drop": false,
+    "macro": "turn_right_big",
+    "meat_delta": 0.0,
+    "near": 0,
+    "ore_exposed": false,
+    "phase": "goal:navigation",
+    "ray": {},
+    "tick": 1328,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": [
+      -1.735,
+      -7.5,
+      -1.5,
+      "sprint_jump",
+      -5.776,
+      0
+    ],
+    "hand": "air",
+    "health_drop": false,
+    "macro": "turn_right_big",
+    "meat_delta": 0.0,
+    "near": 0,
+    "ore_exposed": false,
+    "phase": "goal:navigation",
+    "ray": {
+      "distance": 3.1178064346313477,
+      "hit": "block",
+      "type": "sand"
+    },
+    "tick": 1336,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": [
+      -0.914,
+      2.5,
+      2.5,
+      "sprint_jump",
+      -2.632,
+      0
+    ],
+    "hand": "air",
+    "health_drop": false,
+    "macro": "turn_right_big",
+    "meat_delta": 0.0,
+    "near": 0,
+    "ore_exposed": false,
+    "phase": "goal:navigation",
+    "ray": {},
+    "tick": 1344,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": [
+      -0.563,
+      -7.5,
+      11.5,
+      "sprint_jump",
+      -5.188,
+      0
+    ],
+    "hand": "air",
+    "health_drop": false,
+    "macro": "sprint_jump",
+    "meat_delta": 0.0,
+    "near": 0,
+    "ore_exposed": false,
+    "phase": "goal:navigation",
+    "ray": {
+      "distance": 0.9482944011688232,
+      "hit": "block",
+      "type": "stone"
+    },
+    "tick": 1352,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": [
+      -1.798,
+      -14.5,
+      15.5,
+      "sprint_jump",
+      -5.055,
+      0
+    ],
+    "hand": "air",
+    "health_drop": false,
+    "macro": "sprint_jump",
+    "meat_delta": 0.0,
+    "near": 0,
+    "ore_exposed": false,
+    "phase": "goal:navigation",
+    "ray": {
+      "distance": 0.30000001192092896,
+      "hit": "block",
+      "type": "stone"
+    },
+    "tick": 1368,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": [
+      -2.748,
+      0.5,
+      -15.5,
+      "sprint_jump",
+      -4.946,
+      0
+    ],
+    "hand": "air",
+    "health_drop": false,
+    "macro": "back",
+    "meat_delta": 0.0,
+    "near": 0,
+    "ore_exposed": false,
+    "phase": "goal:navigation",
+    "ray": {
+      "distance": 0.30000001192092896,
+      "hit": "block",
+      "type": "stone"
+    },
+    "tick": 1384,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": [
+      -0.215,
+      -3.5,
+      13.5,
+      "sprint_jump",
+      -4.893,
+      0
+    ],
+    "hand": "air",
+    "health_drop": false,
+    "macro": "turn_right_big",
+    "meat_delta": 0.0,
+    "near": 0,
+    "ore_exposed": false,
+    "phase": "goal:navigation",
+    "ray": {
+      "distance": 1.6134852170944214,
+      "hit": "block",
+      "type": "stone"
+    },
+    "tick": 1392,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": [
+      0.321,
+      3.5,
+      -11.5,
+      "forward_jump",
+      -2.303,
+      0
+    ],
+    "hand": "air",
+    "health_drop": false,
+    "macro": "turn_right_big",
+    "meat_delta": 0.0,
+    "near": 0,
+    "ore_exposed": false,
+    "phase": "goal:navigation",
+    "ray": {
+      "distance": 0.3464229702949524,
+      "hit": "block",
+      "type": "stone"
+    },
+    "tick": 1400,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": null,
+    "hand": "air",
+    "health_drop": false,
+    "macro": "look_level",
+    "meat_delta": 0.0,
+    "near": 0,
+    "ore_exposed": false,
+    "phase": "goal:navigation",
+    "ray": {
+      "distance": 0.3464037775993347,
+      "hit": "block",
+      "type": "stone"
+    },
+    "tick": 1408,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": null,
+    "hand": "air",
+    "health_drop": false,
+    "macro": "turn_right_big",
+    "meat_delta": 0.0,
+    "near": 0,
+    "ore_exposed": false,
+    "phase": "goal:navigation",
+    "ray": {
+      "distance": 0.3464037775993347,
+      "hit": "block",
+      "type": "stone"
+    },
+    "tick": 1416,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": null,
+    "hand": "air",
+    "health_drop": false,
+    "macro": "sprint_jump",
+    "meat_delta": 0.0,
+    "near": 0,
+    "ore_exposed": false,
+    "phase": "goal:navigation",
+    "ray": {},
+    "tick": 1424,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": null,
+    "hand": "air",
+    "health_drop": false,
+    "macro": "sprint_jump",
+    "meat_delta": 0.0,
+    "near": 0,
+    "ore_exposed": false,
+    "phase": "goal:navigation",
+    "ray": {
+      "distance": 3.701572895050049,
+      "hit": "block",
+      "type": "stone"
+    },
+    "tick": 1440,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": [
+      -1.558,
+      4.5,
+      4.5,
+      "sprint_jump",
+      -5.015,
+      0
+    ],
+    "hand": "air",
+    "health_drop": false,
+    "macro": "sprint_jump",
+    "meat_delta": 0.0,
+    "near": 0,
+    "ore_exposed": false,
+    "phase": "goal:navigation",
+    "ray": {
+      "distance": 0.30000001192092896,
+      "hit": "block",
+      "type": "stone"
+    },
+    "tick": 1456,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": [
+      -2.643,
+      -0.5,
+      -15.5,
+      "sprint_jump",
+      -5.232,
+      0
+    ],
+    "hand": "air",
+    "health_drop": false,
+    "macro": "sprint_jump",
+    "meat_delta": 0.0,
+    "near": 0,
+    "ore_exposed": false,
+    "phase": "goal:navigation",
+    "ray": {
+      "distance": 0.30000001192092896,
+      "hit": "block",
+      "type": "stone"
+    },
+    "tick": 1472,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": [
+      -2.848,
+      -0.5,
+      15.5,
+      "sprint_jump",
+      -5.258,
+      0
+    ],
+    "hand": "air",
+    "health_drop": false,
+    "macro": "turn_right_big",
+    "meat_delta": 0.0,
+    "near": 0,
+    "ore_exposed": false,
+    "phase": "goal:navigation",
+    "ray": {
+      "distance": 0.30000001192092896,
+      "hit": "block",
+      "type": "stone"
+    },
+    "tick": 1488,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": [
+      0.478,
+      4.5,
+      -1.5,
+      "forward_jump",
+      -2.304,
+      0
+    ],
+    "hand": "air",
+    "health_drop": false,
+    "macro": "sprint_jump",
+    "meat_delta": 0.0,
+    "near": 0,
+    "ore_exposed": false,
+    "phase": "goal:navigation",
+    "ray": {
+      "distance": 0.5999335646629333,
+      "hit": "block",
+      "type": "stone"
+    },
+    "tick": 1496,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": [
+      1.44,
+      -0.5,
+      -5.5,
+      "look_up",
+      -0.894,
+      0
+    ],
+    "hand": "air",
+    "health_drop": false,
+    "macro": "look_up",
+    "meat_delta": 0.0,
+    "near": 0,
+    "ore_exposed": false,
+    "phase": "goal:gathering",
+    "ray": {
+      "distance": 4.194571018218994,
+      "hit": "block",
+      "type": "stone"
+    },
+    "tick": 1512,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": [
+      2.258,
+      -0.5,
+      -6.5,
+      "look_up",
+      -0.187,
+      0
+    ],
+    "hand": "air",
+    "health_drop": false,
+    "macro": "chop",
+    "meat_delta": 0.0,
+    "near": 0,
+    "ore_exposed": false,
+    "phase": "gathering/harvest",
+    "ray": {
+      "distance": 3.8486621379852295,
+      "hit": "block",
+      "type": "stone"
+    },
+    "tick": 1520,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": [
+      0.83,
+      0.5,
+      -7.5,
+      "look_up",
+      -3.04,
+      0
+    ],
+    "hand": "air",
+    "health_drop": false,
+    "macro": "forward",
+    "meat_delta": 0.0,
+    "near": 0,
+    "ore_exposed": false,
+    "phase": "gathering/pickup",
+    "ray": {
+      "distance": 3.115295648574829,
+      "hit": "block",
+      "type": "stone"
+    },
+    "tick": 1568,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": [
+      1.647,
+      0.5,
+      -7.5,
+      "look_up",
+      -2.997,
+      0
+    ],
+    "hand": "air",
+    "health_drop": false,
+    "macro": "look_up",
+    "meat_delta": 0.0,
+    "near": 0,
+    "ore_exposed": false,
+    "phase": "goal:gathering",
+    "ray": {
+      "distance": 2.7495524883270264,
+      "hit": "block",
+      "type": "stone"
+    },
+    "tick": 1576,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": [
+      2.482,
+      -0.5,
+      -14.5,
+      "look_up",
+      -2.143,
+      0
+    ],
+    "hand": "air",
+    "health_drop": false,
+    "macro": "look_up",
+    "meat_delta": 0.0,
+    "near": 0,
+    "ore_exposed": false,
+    "phase": "goal:gathering",
+    "ray": {
+      "distance": 4.400081157684326,
+      "hit": "block",
+      "type": "stone"
+    },
+    "tick": 1584,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": [
+      2.43,
+      1.5,
+      -3.5,
+      "look_up",
+      -0.415,
+      0
+    ],
+    "hand": "air",
+    "health_drop": false,
+    "macro": "look_up",
+    "meat_delta": 0.0,
+    "near": 0,
+    "ore_exposed": false,
+    "phase": "goal:gathering",
+    "ray": {},
+    "tick": 1592,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": [
+      1.266,
+      1.5,
+      0.5,
+      "chop",
+      -0.32,
+      0
+    ],
+    "hand": "air",
+    "health_drop": false,
+    "macro": "turn_right",
+    "meat_delta": 0.0,
+    "near": 0,
+    "ore_exposed": false,
+    "phase": "goal:gathering",
+    "ray": {},
+    "tick": 1600,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": [
+      1.98,
+      1.5,
+      -0.5,
+      "chop",
+      0.693,
+      0
+    ],
+    "hand": "air",
+    "health_drop": false,
+    "macro": "chop",
+    "meat_delta": 0.0,
+    "near": 0,
+    "ore_exposed": false,
+    "phase": "gathering/harvest",
+    "ray": {},
+    "tick": 1608,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": [
+      1.97,
+      1.5,
+      -0.5,
+      "look_up",
+      0.68,
+      0
+    ],
+    "hand": "air",
+    "health_drop": false,
+    "macro": "forward",
+    "meat_delta": 0.0,
+    "near": 0,
+    "ore_exposed": false,
+    "phase": "gathering/pickup",
+    "ray": {},
+    "tick": 1656,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": [
+      2.018,
+      1.5,
+      -0.5,
+      "chop",
+      0.733,
+      0
+    ],
+    "hand": "air",
+    "health_drop": false,
+    "macro": "chop",
+    "meat_delta": 0.0,
+    "near": 0,
+    "ore_exposed": false,
+    "phase": "gathering/harvest",
+    "ray": {},
+    "tick": 1664,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": [
+      1.99,
+      1.5,
+      -0.5,
+      "chop",
+      0.735,
+      0
+    ],
+    "hand": "air",
+    "health_drop": false,
+    "macro": "forward",
+    "meat_delta": 0.0,
+    "near": 0,
+    "ore_exposed": false,
+    "phase": "gathering/pickup",
+    "ray": {},
+    "tick": 1712,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": [
+      1.99,
+      1.5,
+      -0.5,
+      "look_up",
+      0.735,
+      0
+    ],
+    "hand": "air",
+    "health_drop": false,
+    "macro": "look_level",
+    "meat_delta": 0.0,
+    "near": 0,
+    "ore_exposed": false,
+    "phase": "goal:navigation",
+    "ray": {},
+    "tick": 1720,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": [
+      -0.712,
+      9.5,
+      -2.5,
+      "forward_jump",
+      -3.193,
+      0
+    ],
+    "hand": "air",
+    "health_drop": false,
+    "macro": "sprint_jump",
+    "meat_delta": 0.0,
+    "near": 0,
+    "ore_exposed": false,
+    "phase": "goal:navigation",
+    "ray": {
+      "distance": 1.3458706140518188,
+      "hit": "block",
+      "type": "stone"
+    },
+    "tick": 1728,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": null,
+    "hand": "air",
+    "health_drop": false,
+    "macro": "look_level",
+    "meat_delta": 0.0,
+    "near": 0,
+    "ore_exposed": false,
+    "phase": "goal:navigation",
+    "ray": {
+      "distance": 1.8424863815307617,
+      "hit": "block",
+      "type": "stone"
+    },
+    "tick": 1744,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": null,
+    "hand": "air",
+    "health_drop": false,
+    "macro": "turn_right_big",
+    "meat_delta": 0.0,
+    "near": 0,
+    "ore_exposed": false,
+    "phase": "goal:navigation",
+    "ray": {
+      "distance": 1.4938795566558838,
+      "hit": "block",
+      "type": "stone"
+    },
+    "tick": 1752,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": null,
+    "hand": "air",
+    "health_drop": false,
+    "macro": "sprint_jump",
+    "meat_delta": 0.0,
+    "near": 0,
+    "ore_exposed": false,
+    "phase": "goal:navigation",
+    "ray": {
+      "distance": 2.0406599044799805,
+      "hit": "block",
+      "type": "stone"
+    },
+    "tick": 1760,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": null,
+    "hand": "air",
+    "health_drop": false,
+    "macro": "sprint_jump",
+    "meat_delta": 0.0,
+    "near": 0,
+    "ore_exposed": false,
+    "phase": "goal:navigation",
+    "ray": {
+      "distance": 0.4242640733718872,
+      "hit": "block",
+      "type": "stone"
+    },
+    "tick": 1776,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": [
+      -0.341,
+      -8.5,
+      0.5,
+      "sprint_jump",
+      -2.537,
+      0
+    ],
+    "hand": "air",
+    "health_drop": false,
+    "macro": "sprint_jump",
+    "meat_delta": 0.0,
+    "near": 0,
+    "ore_exposed": false,
+    "phase": "goal:navigation",
+    "ray": {},
+    "tick": 1792,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": [
+      -0.105,
+      -11.5,
+      0.5,
+      "sprint_jump",
+      -2.461,
+      0
+    ],
+    "hand": "air",
+    "health_drop": false,
+    "macro": "sprint_jump",
+    "meat_delta": 0.0,
+    "near": 0,
+    "ore_exposed": false,
+    "phase": "goal:navigation",
+    "ray": {
+      "distance": 3.2526912689208984,
+      "hit": "block",
+      "type": "stone"
+    },
+    "tick": 1808,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": [
+      -1.572,
+      -13.5,
+      2.5,
+      "sprint_jump",
+      -3.938,
+      0
+    ],
+    "hand": "air",
+    "health_drop": false,
+    "macro": "turn_right_big",
+    "meat_delta": 0.0,
+    "near": 0,
+    "ore_exposed": false,
+    "phase": "goal:navigation",
+    "ray": {
+      "distance": 0.4242640733718872,
+      "hit": "block",
+      "type": "stone"
+    },
+    "tick": 1824,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": [
+      -2.072,
+      1.5,
+      13.5,
+      "sprint_jump",
+      -4.477,
+      0
+    ],
+    "hand": "air",
+    "health_drop": false,
+    "macro": "turn_right_big",
+    "meat_delta": 0.0,
+    "near": 0,
+    "ore_exposed": false,
+    "phase": "goal:navigation",
+    "ray": {
+      "distance": 4.359810829162598,
+      "hit": "block",
+      "type": "stone"
+    },
+    "tick": 1832,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": [
+      1.345,
+      7.5,
+      0.5,
+      "look_up",
+      -5.044,
+      0
+    ],
+    "hand": "air",
+    "health_drop": false,
+    "macro": "turn_right",
+    "meat_delta": 0.0,
+    "near": 0,
+    "ore_exposed": false,
+    "phase": "goal:gathering",
+    "ray": {},
+    "tick": 1840,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": [
+      -0.444,
+      3.5,
+      -0.5,
+      "forward_jump",
+      -4.535,
+      0
+    ],
+    "hand": "air",
+    "health_drop": false,
+    "macro": "sprint_jump",
+    "meat_delta": 0.0,
+    "near": 0,
+    "ore_exposed": false,
+    "phase": "goal:navigation",
+    "ray": {},
+    "tick": 1848,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": [
+      -0.093,
+      5.5,
+      -2.5,
+      "forward_jump",
+      -4.5,
+      0
+    ],
+    "hand": "air",
+    "health_drop": false,
+    "macro": "sprint_jump",
+    "meat_delta": 0.0,
+    "near": 0,
+    "ore_exposed": false,
+    "phase": "goal:navigation",
+    "ray": {
+      "distance": 1.945117712020874,
+      "hit": "block",
+      "type": "sand"
+    },
+    "tick": 1864,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": [
+      -0.459,
+      7.5,
+      -3.5,
+      "sprint_jump",
+      -5.667,
+      0
+    ],
+    "hand": "air",
+    "health_drop": false,
+    "macro": "sprint_jump",
+    "meat_delta": 0.0,
+    "near": 0,
+    "ore_exposed": false,
+    "phase": "goal:navigation",
+    "ray": {
+      "distance": 1.7505816221237183,
+      "hit": "block",
+      "type": "sand"
+    },
+    "tick": 1880,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": null,
+    "hand": "air",
+    "health_drop": false,
+    "macro": "sprint_jump",
+    "meat_delta": 0.0,
+    "near": 0,
+    "ore_exposed": false,
+    "phase": "recovery/leave_water",
+    "ray": {
+      "distance": 0.5627044439315796,
+      "hit": "block",
+      "type": "sand"
+    },
+    "tick": 1896,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": null,
+    "hand": "air",
+    "health_drop": false,
+    "macro": "turn_right_big",
+    "meat_delta": 0.0,
+    "near": 0,
+    "ore_exposed": false,
+    "phase": "recovery/leave_water",
+    "ray": {
+      "distance": 0.30000001192092896,
+      "hit": "block",
+      "type": "sand"
+    },
+    "tick": 1912,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": null,
+    "hand": "air",
+    "health_drop": false,
+    "macro": "sprint_jump",
+    "meat_delta": 0.0,
+    "near": 0,
+    "ore_exposed": false,
+    "phase": "recovery/leave_water",
+    "ray": {},
+    "tick": 1920,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": null,
+    "hand": "air",
+    "health_drop": false,
+    "macro": "sprint_jump",
+    "meat_delta": 0.0,
+    "near": 0,
+    "ore_exposed": false,
+    "phase": "recovery/leave_water",
+    "ray": {},
+    "tick": 1936,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": null,
+    "hand": "air",
+    "health_drop": false,
+    "macro": "sprint_jump",
+    "meat_delta": 0.0,
+    "near": 0,
+    "ore_exposed": false,
+    "phase": "recovery/leave_water",
+    "ray": {
+      "distance": 3.7910525798797607,
+      "hit": "block",
+      "type": "stone"
+    },
+    "tick": 1952,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": null,
+    "hand": "air",
+    "health_drop": false,
+    "macro": "sprint_jump",
+    "meat_delta": 0.0,
+    "near": 0,
+    "ore_exposed": false,
+    "phase": "recovery/leave_water",
+    "ray": {
+      "distance": 1.5011661052703857,
+      "hit": "block",
+      "type": "sand"
+    },
+    "tick": 1968,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": null,
+    "hand": "air",
+    "health_drop": false,
+    "macro": "sprint_jump",
+    "meat_delta": 0.0,
+    "near": 0,
+    "ore_exposed": false,
+    "phase": "recovery/leave_water",
+    "ray": {
+      "distance": 2.106989622116089,
+      "hit": "block",
+      "type": "dirt"
+    },
+    "tick": 1984,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": null,
+    "hand": "air",
+    "health_drop": false,
+    "macro": "sprint_jump",
+    "meat_delta": 0.0,
+    "near": 0,
+    "ore_exposed": false,
+    "phase": "recovery/leave_water",
+    "ray": {
+      "distance": 1.527342677116394,
+      "hit": "block",
+      "type": "stone"
+    },
+    "tick": 2000,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": null,
+    "hand": "air",
+    "health_drop": false,
+    "macro": "sprint_jump",
+    "meat_delta": 0.0,
+    "near": 0,
+    "ore_exposed": false,
+    "phase": "recovery/leave_water",
+    "ray": {},
+    "tick": 2016,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": null,
+    "hand": "air",
+    "health_drop": false,
+    "macro": "sprint_jump",
+    "meat_delta": 0.0,
+    "near": 0,
+    "ore_exposed": false,
+    "phase": "recovery/leave_water",
+    "ray": {},
+    "tick": 2032,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": [
+      -0.565,
+      -0.5,
+      0.5,
+      "chop",
+      -1.043,
+      0
+    ],
+    "hand": "air",
+    "health_drop": false,
+    "macro": "sprint_jump",
+    "meat_delta": 0.0,
+    "near": 0,
+    "ore_exposed": false,
+    "phase": "goal:navigation",
+    "ray": {
+      "distance": 1.2848095893859863,
+      "hit": "block",
+      "type": "dirt"
+    },
+    "tick": 2048,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": [
+      0.518,
+      -7.5,
+      -7.5,
+      "chop",
+      -1.453,
+      0
+    ],
+    "hand": "air",
+    "health_drop": false,
+    "macro": "sprint_jump",
+    "meat_delta": 0.0,
+    "near": 0,
+    "ore_exposed": false,
+    "phase": "goal:navigation",
+    "ray": {
+      "distance": 0.5999335646629333,
+      "hit": "block",
+      "type": "dirt"
+    },
+    "tick": 2064,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": [
+      -0.049,
+      -1.5,
+      -13.5,
+      "look_up",
+      -5.141,
+      0
+    ],
+    "hand": "air",
+    "health_drop": false,
+    "macro": "turn_right_big",
+    "meat_delta": 0.0,
+    "near": 0,
+    "ore_exposed": false,
+    "phase": "goal:navigation",
+    "ray": {
+      "distance": 0.3464229702949524,
+      "hit": "block",
+      "type": "stone"
+    },
+    "tick": 2080,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": [
+      -0.177,
+      2.5,
+      -4.5,
+      "forward",
+      -4.861,
+      0
+    ],
+    "hand": "air",
+    "health_drop": false,
+    "macro": "sprint_jump",
+    "meat_delta": 0.0,
+    "near": 0,
+    "ore_exposed": false,
+    "phase": "goal:navigation",
+    "ray": {
+      "distance": 0.3464037775993347,
+      "hit": "block",
+      "type": "stone"
+    },
+    "tick": 2088,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": [
+      1.572,
+      8.5,
+      -0.5,
+      "chop",
+      -0.372,
+      0
+    ],
+    "hand": "air",
+    "health_drop": false,
+    "macro": "turn_right",
+    "meat_delta": 0.0,
+    "near": 0,
+    "ore_exposed": false,
+    "phase": "goal:gathering",
+    "ray": {},
+    "tick": 2104,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": [
+      0.807,
+      7.5,
+      0.5,
+      "chop",
+      -2.753,
+      0
+    ],
+    "hand": "air",
+    "health_drop": false,
+    "macro": "turn_right",
+    "meat_delta": 0.0,
+    "near": 0,
+    "ore_exposed": false,
+    "phase": "goal:gathering",
+    "ray": {},
+    "tick": 2112,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": [
+      1.175,
+      8.5,
+      -2.5,
+      "chop",
+      -1.305,
+      0
+    ],
+    "hand": "air",
+    "health_drop": false,
+    "macro": "turn_right",
+    "meat_delta": 0.0,
+    "near": 0,
+    "ore_exposed": false,
+    "phase": "goal:gathering",
+    "ray": {},
+    "tick": 2120,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": [
+      3.089,
+      11.5,
+      -2.5,
+      "chop",
+      -0.137,
+      0
+    ],
+    "hand": "air",
+    "health_drop": false,
+    "macro": "chop",
+    "meat_delta": 0.0,
+    "near": 0,
+    "ore_exposed": false,
+    "phase": "gathering/harvest",
+    "ray": {
+      "distance": 3.8389437198638916,
+      "hit": "block",
+      "type": "stone"
+    },
+    "tick": 2128,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": [
+      3.089,
+      11.5,
+      -2.5,
+      "chop",
+      -0.178,
+      0
+    ],
+    "hand": "air",
+    "health_drop": false,
+    "macro": "forward",
+    "meat_delta": 0.0,
+    "near": 0,
+    "ore_exposed": false,
+    "phase": "gathering/pickup",
+    "ray": {
+      "distance": 3.8389437198638916,
+      "hit": "block",
+      "type": "stone"
+    },
+    "tick": 2176,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": [
+      1.929,
+      14.5,
+      -3.5,
+      "chop",
+      -0.922,
+      0
+    ],
+    "hand": "air",
+    "health_drop": false,
+    "macro": "turn_right",
+    "meat_delta": 0.0,
+    "near": 0,
+    "ore_exposed": false,
+    "phase": "goal:gathering",
+    "ray": {
+      "distance": 2.3696224689483643,
+      "hit": "block",
+      "type": "stone"
+    },
+    "tick": 2184,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": [
+      0.808,
+      0.5,
+      11.5,
+      "chop",
+      -0.81,
+      0
+    ],
+    "hand": "air",
+    "health_drop": false,
+    "macro": "look_down",
+    "meat_delta": 0.0,
+    "near": 0,
+    "ore_exposed": false,
+    "phase": "goal:gathering",
+    "ray": {
+      "distance": 2.046678066253662,
+      "hit": "block",
+      "type": "stone"
+    },
+    "tick": 2192,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": [
+      0.304,
+      5.5,
+      -6.5,
+      "chop",
+      -1.193,
+      0
+    ],
+    "hand": "air",
+    "health_drop": false,
+    "macro": "sprint_jump",
+    "meat_delta": 0.0,
+    "near": 0,
+    "ore_exposed": false,
+    "phase": "goal:navigation",
+    "ray": {
+      "distance": 2.1188442707061768,
+      "hit": "block",
+      "type": "stone"
+    },
+    "tick": 2200,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": [
+      1.571,
+      1.5,
+      13.5,
+      "chop",
+      -3.599,
+      0
+    ],
+    "hand": "air",
+    "health_drop": false,
+    "macro": "forward_jump",
+    "meat_delta": 0.0,
+    "near": 0,
+    "ore_exposed": false,
+    "phase": "goal:gathering",
+    "ray": {
+      "distance": 0.3105780780315399,
+      "hit": "block",
+      "type": "stone"
+    },
+    "tick": 2216,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": [
+      3.024,
+      0.5,
+      11.5,
+      "chop",
+      -3.061,
+      0
+    ],
+    "hand": "air",
+    "health_drop": false,
+    "macro": "forward_jump",
+    "meat_delta": 0.0,
+    "near": 0,
+    "ore_exposed": false,
+    "phase": "goal:gathering",
+    "ray": {
+      "distance": 2.9397621154785156,
+      "hit": "block",
+      "type": "stone"
+    },
+    "tick": 2224,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": [
+      1.4,
+      -6.5,
+      -11.5,
+      "look_up",
+      -3.389,
+      0
+    ],
+    "hand": "air",
+    "health_drop": false,
+    "macro": "look_up",
+    "meat_delta": 0.0,
+    "near": 0,
+    "ore_exposed": false,
+    "phase": "goal:gathering",
+    "ray": {
+      "distance": 0.7249000668525696,
+      "hit": "block",
+      "type": "stone"
+    },
+    "tick": 2232,
+    "visible": []
+  },
+  {
+    "coal_delta": 0.0,
+    "grid": [
+      0.829,
+      -6.5,
+      4.5,
+      "chop",
+      -2.556,
+      0
+    ],
+    "hand": "air",
+    "health_drop": false,
+    "macro": "turn_left",
+    "meat_delta": 0.0,
+    "near": 0,
+    "ore_exposed": true,
+    "phase": "goal:gathering",
+    "ray": {
+      "distance": 3.299999952316284,
+      "hit": "block",
+      "type": "stone"
+    },
+    "tick": 2240,
+    "visible": []
+  }
+]

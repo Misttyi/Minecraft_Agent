@@ -1,0 +1,172 @@
+{
+  "craft": {
+    "base": {
+      "mean": 90.0,
+      "n": 1,
+      "success": 1
+    },
+    "candidate": {
+      "mean": 100.0,
+      "n": 1,
+      "success": 1
+    },
+    "equipped": {
+      "mean": 100.0,
+      "n": 1,
+      "success": 1
+    }
+  },
+  "eat": {
+    "base": {
+      "mean": 0,
+      "n": 2,
+      "success": 0
+    },
+    "candidate": {
+      "mean": 0,
+      "n": 2,
+      "success": 0
+    },
+    "equipped": {
+      "mean": 0,
+      "n": 2,
+      "success": 0
+    }
+  },
+  "explore": {
+    "base": {
+      "mean": 45.0,
+      "n": 1,
+      "success": 0
+    },
+    "candidate": {
+      "mean": 100.0,
+      "n": 1,
+      "success": 1
+    },
+    "equipped": {
+      "mean": 100.0,
+      "n": 1,
+      "success": 1
+    }
+  },
+  "hunt": {
+    "base": {
+      "mean": 0,
+      "n": 2,
+      "success": 0
+    },
+    "candidate": {
+      "mean": 0,
+      "n": 2,
+      "success": 0
+    },
+    "equipped": {
+      "mean": 0,
+      "n": 2,
+      "success": 0
+    }
+  },
+  "nightfall": {
+    "base": {
+      "mean": 90.0,
+      "n": 1,
+      "success": 1
+    },
+    "candidate": {
+      "mean": 65.0,
+      "n": 1,
+      "success": 1
+    },
+    "equipped": {
+      "mean": 55.0,
+      "n": 1,
+      "success": 1
+    }
+  },
+  "shelter": {
+    "base": {
+      "mean": 0,
+      "n": 1,
+      "success": 0
+    },
+    "candidate": {
+      "mean": 100.0,
+      "n": 1,
+      "success": 1
+    },
+    "equipped": {
+      "mean": 100.0,
+      "n": 1,
+      "success": 1
+    }
+  },
+  "survive_day": {
+    "base": {
+      "mean": 100.0,
+      "n": 2,
+      "success": 2
+    },
+    "candidate": {
+      "mean": 95.0,
+      "n": 2,
+      "success": 2
+    },
+    "equipped": {
+      "mean": 100.0,
+      "n": 2,
+      "success": 2
+    }
+  },
+  "tools": {
+    "base": {
+      "mean": 0,
+      "n": 1,
+      "success": 0
+    },
+    "candidate": {
+      "mean": 0,
+      "n": 1,
+      "success": 0
+    },
+    "equipped": {
+      "mean": 0,
+      "n": 1,
+      "success": 0
+    }
+  },
+  "torch": {
+    "base": {
+      "mean": 0,
+      "n": 2,
+      "success": 0
+    },
+    "candidate": {
+      "mean": 0,
+      "n": 2,
+      "success": 0
+    },
+    "equipped": {
+      "mean": 0,
+      "n": 2,
+      "success": 0
+    }
+  },
+  "wood": {
+    "base": {
+      "mean": 0,
+      "n": 1,
+      "success": 0
+    },
+    "candidate": {
+      "mean": 0,
+      "n": 1,
+      "success": 0
+    },
+    "equipped": {
+      "mean": 0,
+      "n": 1,
+      "success": 0
+    }
+  }
+}

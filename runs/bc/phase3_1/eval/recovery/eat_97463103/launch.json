@@ -1,0 +1,11 @@
+{
+  "arm": "recovery",
+  "decisions": 224,
+  "horizon": 7200,
+  "launches": 1,
+  "repeat": 8,
+  "seed": 97463103,
+  "task": "eat",
+  "ticks": 2344,
+  "weights": "ecc3f8aa913445971c7c5fbb7e0794c32590179cfd9d3dcbd50ecf9861ccfaf6"
+}
