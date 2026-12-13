@@ -49,7 +49,7 @@ def verify(root,arm,task,seed):
         count=int(row["inventory"]["log"])
         logs.extend([row["end"]]*max(0,count-prev))
         prev=count
-    assert len(logs)==r["collected"]["log"]
+    assert len(logs)==r["collected"].get("log",0)
     return dict(task=task,seed=seed,score=r["score"],success=r["success"],
                 decisions=r["decisions"],ticks=r["ticks"],log_ticks=logs,
                 chops=r["actions"].get("chop",0),first=r["first"],alive=r["alive"],

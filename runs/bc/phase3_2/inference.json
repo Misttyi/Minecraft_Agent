@@ -1,0 +1,46 @@
+{
+  "eval_cap": 28,
+  "factory": "mc_rl.phase32_final.load_phase32",
+  "macro_limit": 4000,
+  "new_train_steps": 0,
+  "new_train_worlds": 0,
+  "reason": "validation background index error on first attempt",
+  "repeat": 8,
+  "resolution": [
+    64,
+    64
+  ],
+  "screen_started": 5,
+  "selected_step": 180,
+  "sha256": {
+    "mc_rl/macros.py": "4c9e6125fb665353b80bb58da59ebd983d2efbf93e7ffcf51e094b19712d7902",
+    "mc_rl/phase3.py": "b714cc54a3048e2056d0dc775fd10547dd77b8a1979cea8f222d4d8c68017a21",
+    "mc_rl/phase31.py": "edbddf6ce4fdf99b7aacd86dde15ebc5584b0295d4285e8e1cc18b0f851dac07",
+    "mc_rl/phase32.py": "d4b77a91116dfa79d4a654c75703076e83bd5a35ad00bfe4e3738127fa78b8eb",
+    "mc_rl/phase32_final.py": "d4d48bf543a5adc2fbd7c1f593ec2aa8aa6c314464112b7d6cb33e6593365d97",
+    "mc_rl/skill_bc.py": "bde36c41b71514666bf3a664e6cef05dbb81dd56e83d1fa972cdd7040571fede",
+    "runs/bc/phase2_dagger_1_2/bc.pt": "89d889c815db914f914541b9573e929eac1557c9e80264c35dfb9d127dee0dd8",
+    "runs/bc/phase3_2/bc.pt": "1371fd6ed8470c1f717f0d4928f2a613b6379d4a0f3cd5e4841d3ad8a8881bd4",
+    "runs/bc/phase3_2/config.json": "d4d6d9a02457c8a3af8b3389b57a0c050d4ed61a0070db7756b5f8204e2a8e21",
+    "runs/bc/phase3_2/training.json": "3c8b6a5ab0cb962110b24f5253686a1c80aa084ce4b825308fb34c1741f26b5b",
+    "scripts/dagger12_eval.py": "266ecb5e357f540149110430b65535a10817d29e1f99a4a066717176d5feb9d6",
+    "scripts/p32_check.py": "2d64d90ded681d8f039445141a186e0460c518d3ee42eb7e03800793083ec19a",
+    "scripts/p32_eval.py": "2e36d80c8926252aa70d44b26248f2569afd512f25e2de16fcadc9a0df9c29c3",
+    "scripts/p32_receipt.py": "2b2fc8007d966eae73f53782a52a50193fb070cda3c03e3baad966b0822858f8"
+  },
+  "tasks": [
+    "explore",
+    "wood",
+    "craft",
+    "tools",
+    "hunt",
+    "eat",
+    "shelter",
+    "nightfall",
+    "survive_day",
+    "torch"
+  ],
+  "teacher_calls": 0,
+  "updates": 450,
+  "updates_discarded": 90
+}

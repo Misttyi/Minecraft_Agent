@@ -1,0 +1,52 @@
+{
+  "counts": [
+    8,
+    7,
+    3,
+    5,
+    5,
+    10
+  ],
+  "groups": [
+    "wood",
+    "animal",
+    "ore",
+    "rollin_BC",
+    "contact",
+    "miss"
+  ],
+  "inherited_steps": 13531,
+  "inherited_worlds": 13,
+  "interval": 90,
+  "loss": [
+    "spatial",
+    0.12,
+    0.3
+  ],
+  "lr": [
+    0.00014,
+    0.002
+  ],
+  "new_steps": 0,
+  "new_worlds": 0,
+  "seed": 32801,
+  "selection": "wood iou + prey near + 0.5 * prey accuracy + contact F1 at logit 0",
+  "sha256": {
+    "evidence/agent2/phase3_skill_demos/SHA256SUMS": "bf26dc3854822f2e7969bb88ccd7d5d712bae6bd30a68ca995e356e0230e429e",
+    "mc_rl/phase32_bc.py": "72acc0940acd76fbb3411fa9ab68a948f1975ca12e52d7861129b80f63e9a976",
+    "runs/bc/phase3_1/bc.pt": "ecc3f8aa913445971c7c5fbb7e0794c32590179cfd9d3dcbd50ecf9861ccfaf6",
+    "runs/bc/phase3_1/collection/97461102/frames.npz": "5d928319142b44c3b9aebe4920b7be4532d91167a17bdb288ae3fbce191cc9f2",
+    "runs/bc/phase3_1/collection/97461102/steps.jsonl.gz": "5d46b54bb260d86757cf312ff4ae485208f16e00dc155db7fa71a5b2d3b8737a",
+    "runs/bc/phase3_1/collection/97461103/frames.npz": "393575384456dcbcacfc1ab49edc877649bf6945fd049832a2254a0ad6509399",
+    "runs/bc/phase3_1/collection/97461103/steps.jsonl.gz": "f79fc20861198fe0d09af3e009367630801a874a3bfb198eac5f859af46e3599",
+    "runs/bc/phase3_1/collection/97461104/frames.npz": "fe736a5018bcd5d3ebf9600f3e3e9e6d34b52747108022d3195ebfba95437181",
+    "runs/bc/phase3_1/collection/97461104/steps.jsonl.gz": "e86ba5f444f467222cb79e6897d5d8a9d1b0e6e34b19a5062ff7ad79140c9cce",
+    "runs/bc/phase3_1/config.json": "b8c6a54155789a07626074383f1b86194e09405e39e6b1dc09496cb131d438de",
+    "runs/bc/phase3_1/samples.json": "dd4e6487d58384383a581310c5322bcf7d5822c6cf162e20232433a80c55113d",
+    "runs/bc/phase3_1/samples.npz": "2101a8d883ed3567ee4a4399d03c54a1c98cd20fdd5179abd1b6301a27420b75",
+    "runs/bc/phase3_1/training.json": "a5b7beaf70928216f3edd5b42aa298d19e4c759501d3f6dccc3105adb183364e",
+    "runs/bc/phase3_2/manifest.json": "20852770234aaf04e168d598cbfcc382ec196a9064f413ddd927308e0fe8a405",
+    "scripts/p32_train.py": "a10772c1aa7e7b512231dabe5f7edbcbca04be8ecdb7f5c415a68b5a086b6393"
+  },
+  "steps": 450
+}
