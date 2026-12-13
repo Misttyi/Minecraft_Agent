@@ -1,0 +1,60 @@
+{
+  "deterministic": {
+    "boundaries": 62,
+    "different_from_proposal": 0,
+    "eligible": 0
+  },
+  "loads": [
+    "explore",
+    "wood",
+    "craft",
+    "tools",
+    "hunt",
+    "eat",
+    "shelter",
+    "nightfall",
+    "survive_day",
+    "torch"
+  ],
+  "replays": {
+    "blocked_site_seals": 4,
+    "earlier_sensing": 80,
+    "first_divergence": [
+      "dig_down",
+      "shelter/dig"
+    ],
+    "historical_exits": 112,
+    "old": {
+      "duration": 18222,
+      "end": 23966,
+      "horizontal_from_quarry": 32.02,
+      "macros": {
+        "seal_above": 536,
+        "sneak": 134
+      },
+      "quarry_y": 62.0,
+      "seal_y": 51.0,
+      "start": 5744
+    },
+    "wood_openings": {
+      "False": {
+        "chop": 1,
+        "forward": 1,
+        "look_down": 3,
+        "look_up": 8,
+        "turn_left": 3
+      },
+      "True": {
+        "chop": 2,
+        "look_down": 3,
+        "look_up": 8,
+        "turn_left": 3
+      }
+    }
+  },
+  "sampling": {
+    "boundaries": 58,
+    "different_from_proposal": 17,
+    "eligible": 56
+  }
+}
