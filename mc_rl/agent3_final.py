@@ -68,9 +68,6 @@ class Shelter:
     """Local shaft origin and a per-site retry budget spanning seal and verify."""
     def __init__(self):
         self.m = Memory("agent3", "measured")
-        self.last_dig_start = None
-        self.local_rechecks = 0
-        self.local_candidate = None
         self.digs = self.attempts = 0
         self.verified = False
         self.finished = False
@@ -82,13 +79,10 @@ class Shelter:
         if self.m.shaft and depth(self.m,s) is None:
             self.m.shaft = None
             self.sealed_at = None
-        self.local_candidate = self.last_dig_start if pending=="dig_down" else None
-        self.last_dig_start = None
         if pending=="seal_above" and consumed and count and not s["sky"] and three_deep(self.m,s):
             self.sealed_at = s["pos"]
 
     def digging(self, s):
-        self.last_dig_start = tuple(s["pos"])
         if self.m.shaft is None or depth(self.m,s) is None:
             self.m.shaft = tuple(s["pos"])
 
@@ -111,18 +105,6 @@ class Shelter:
 
     def choose(self,s,can_seal,tick,limits):
         self.m.tick = tick
-        # A second dig can cross the upper depth bound from the original
-        # mouth but be exactly three blocks from the final local dig.
-        if self.local_candidate is not None:
-            total = depth(self.m,s)
-            if total is not None and total>CONFIG["depth_max"]:
-                original = self.m.shaft
-                self.m.shaft = self.local_candidate
-                if three_deep(self.m,s):
-                    self.local_rechecks += 1
-                else:
-                    self.m.shaft = original
-        self.local_candidate = None
         if self.finished or (self.sealed_at is not None and not s["sky"] and
                              math.dist(self.sealed_at,s["pos"]) <= CONFIG["shaft_radius"]):
             return "sneak","survival/hold_night"
@@ -214,20 +196,6 @@ class Final(Agent14):
         return final,source
 
     def shelter(self,s,obs):
-        # M1.3 may temporarily back off a water recovery. Never interpret a
-        # single intervening dispatch as proof the agent can safely dig.
-        recent_water = any(
-            0 < self.mem.ticks-b["tick"] <= 120 and
-            b["requested"].phase_id in ("leave_water","restore_air")
-            for b in self.boundaries[-17:])
-        if recent_water and self.hut.sealed_at is None:
-            self.mode = "dry_site"
-            self.hut.m.shaft = None
-            self.hut.local_candidate = None
-            if self.blocked:
-                self.blocked = 0
-                return "turn_right_big","recovery/leave_water"
-            return "forward_jump","recovery/leave_water"
         # Discard any synthetic anchor constructed from remote quarry altitude.
         self.site = self.hut.m.shaft or s["pos"]
         self.mode = "shelter"

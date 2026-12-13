@@ -1,0 +1,61 @@
+{
+  "achievements": {},
+  "actions": {
+    "chop": 1,
+    "dig_down": 3,
+    "forward_jump": 122,
+    "look_up": 2,
+    "seal_above": 1,
+    "turn_left": 4,
+    "turn_left_big": 1,
+    "turn_right_big": 2
+  },
+  "alive": false,
+  "arm": "local_shaft",
+  "collected": {
+    "dirt": 2.0
+  },
+  "decisions": 136,
+  "events": {},
+  "first": {},
+  "food": 17.0,
+  "horizon": 2400,
+  "illegal": 0,
+  "launches": 1,
+  "life": 0.0,
+  "max_dist": 14.109889283269565,
+  "milestones": {
+    "dig1": 240,
+    "dig2": 240,
+    "dig3": 288,
+    "sealed": 688,
+    "stay": 1056
+  },
+  "phases": {
+    "air_critical": 54,
+    "air_escape_retry": 2,
+    "air_recover": 35,
+    "shelter/dig": 3,
+    "shelter/seal": 1,
+    "water_evidence_pending": 41
+  },
+  "repeat": 8,
+  "reward_parts": {
+    "achievement": 0.0,
+    "alive": 0.0,
+    "approach": 0.0,
+    "damage": -32.333,
+    "death": -20.0,
+    "hunger": 0.0,
+    "milestone": 29.0,
+    "night_exposed": 0.0,
+    "night_sheltered": 0.0
+  },
+  "score": 100.0,
+  "seed": 97351007,
+  "shaft_depth": 3.024424088213692,
+  "success": true,
+  "task": "shelter",
+  "ticks": 1288,
+  "weights": "10e73914fbe0de71da8afb394693df231032ec004538c1fe7346b6a4bd19228f"
+}

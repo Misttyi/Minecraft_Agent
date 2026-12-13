@@ -1,0 +1,11 @@
+{
+  "arm": "dry_site",
+  "decisions": 281,
+  "horizon": 2400,
+  "launches": 1,
+  "repeat": 8,
+  "seed": 97351007,
+  "task": "shelter",
+  "ticks": 2400,
+  "weights": "10e73914fbe0de71da8afb394693df231032ec004538c1fe7346b6a4bd19228f"
+}

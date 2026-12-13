@@ -1,0 +1,82 @@
+{
+  "confirmed": 17,
+  "deterministic_verified": 626,
+  "exits": 0,
+  "hold": false,
+  "openings": [
+    [
+      3440,
+      [
+        4.193,
+        0.5,
+        1.5,
+        "chop",
+        2.651,
+        0,
+        1.948,
+        2,
+        0
+      ],
+      "chop"
+    ],
+    [
+      3536,
+      [
+        5.849,
+        -2.5,
+        -5.5,
+        "chop",
+        -0.747,
+        0,
+        0.951,
+        4,
+        0
+      ],
+      "chop"
+    ],
+    [
+      3656,
+      [
+        4.681,
+        -2.5,
+        -2.5,
+        "chop",
+        0.007,
+        0,
+        0.11,
+        4,
+        1
+      ],
+      "chop"
+    ],
+    [
+      5072,
+      [
+        1.233,
+        -0.5,
+        0.5,
+        "chop",
+        1.153,
+        0,
+        -1.096,
+        4,
+        1
+      ],
+      "chop"
+    ]
+  ],
+  "reopened": 0,
+  "shelter_recoveries": {},
+  "stages": {
+    "align": 7,
+    "approach": 4,
+    "contact": 4,
+    "continue": 3,
+    "pickup": 1,
+    "safety": 410,
+    "schedule": 8,
+    "search": 189
+  },
+  "temporal": 201,
+  "vetoes": 0
+}

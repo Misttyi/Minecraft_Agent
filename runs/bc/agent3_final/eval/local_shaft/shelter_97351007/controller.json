@@ -1,0 +1,16 @@
+{
+  "confirmed": 0,
+  "deterministic_verified": 136,
+  "exits": 0,
+  "hold": false,
+  "local_rechecks": 0,
+  "openings": [],
+  "reopened": 0,
+  "shelter_recoveries": {},
+  "stages": {
+    "safety": 132,
+    "shelter": 4
+  },
+  "temporal": 0,
+  "vetoes": 0
+}

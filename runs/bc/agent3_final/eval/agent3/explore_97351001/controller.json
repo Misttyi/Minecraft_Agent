@@ -1,0 +1,14 @@
+{
+  "confirmed": 0,
+  "deterministic_verified": 8,
+  "exits": 0,
+  "hold": false,
+  "openings": [],
+  "reopened": 0,
+  "shelter_recoveries": {},
+  "stages": {
+    "schedule": 8
+  },
+  "temporal": 0,
+  "vetoes": 0
+}

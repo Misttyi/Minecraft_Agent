@@ -1,0 +1,18 @@
+{
+  "confirmed": 0,
+  "deterministic_verified": 586,
+  "exits": 0,
+  "hold": false,
+  "openings": [],
+  "reopened": 0,
+  "shelter_recoveries": {},
+  "stages": {
+    "align": 1,
+    "goal:hunting": 66,
+    "safety": 115,
+    "schedule": 5,
+    "search": 399
+  },
+  "temporal": 466,
+  "vetoes": 0
+}

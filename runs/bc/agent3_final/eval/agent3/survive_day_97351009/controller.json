@@ -1,0 +1,156 @@
+{
+  "confirmed": 101,
+  "deterministic_verified": 2789,
+  "exits": 5,
+  "hold": true,
+  "openings": [
+    [
+      24,
+      [
+        3.673,
+        -2.5,
+        0.5,
+        "chop",
+        1.536,
+        0,
+        -0.334,
+        4,
+        1
+      ],
+      "turn_left"
+    ],
+    [
+      32,
+      [
+        3.869,
+        -0.5,
+        0.5,
+        "chop",
+        3.558,
+        0,
+        1.737,
+        4,
+        1
+      ],
+      "chop"
+    ],
+    [
+      160,
+      [
+        4.148,
+        -10.5,
+        0.5,
+        "chop",
+        0.756,
+        0,
+        0.744,
+        4,
+        1
+      ],
+      "chop"
+    ],
+    [
+      312,
+      [
+        3.301,
+        0.5,
+        2.5,
+        "chop",
+        0.106,
+        0,
+        1.345,
+        4,
+        1
+      ],
+      "chop"
+    ],
+    [
+      416,
+      [
+        5.152,
+        0.5,
+        2.5,
+        "chop",
+        2.352,
+        0,
+        2.486,
+        4,
+        1
+      ],
+      "chop"
+    ],
+    [
+      528,
+      [
+        5.199,
+        0.5,
+        0.5,
+        "chop",
+        4.183,
+        0,
+        3.578,
+        4,
+        1
+      ],
+      "chop"
+    ],
+    [
+      624,
+      [
+        4.166,
+        2.5,
+        -6.5,
+        "chop",
+        -0.049,
+        0,
+        1.887,
+        4,
+        0
+      ],
+      "chop"
+    ],
+    [
+      776,
+      [
+        4.854,
+        0.5,
+        -2.5,
+        "chop",
+        0.629,
+        0,
+        1.793,
+        4,
+        1
+      ],
+      "chop"
+    ]
+  ],
+  "reopened": 3,
+  "shelter_recoveries": {
+    "shelter_relocate": 2,
+    "shelter_relocate_exhausted": 1
+  },
+  "stages": {
+    "align": 23,
+    "approach": 3,
+    "contact": 7,
+    "continue": 7,
+    "gathering/harvest": 9,
+    "gathering/locate": 21,
+    "gathering/pickup": 3,
+    "goal:hunting": 115,
+    "hunting/approach": 3,
+    "hunting/pickup": 5,
+    "hunting/strike": 13,
+    "hunting/track": 74,
+    "pickup": 6,
+    "relocate": 38,
+    "safety": 17,
+    "schedule": 8,
+    "search": 4,
+    "shelter": 2432,
+    "verified": 1
+  },
+  "temporal": 282,
+  "vetoes": 1
+}

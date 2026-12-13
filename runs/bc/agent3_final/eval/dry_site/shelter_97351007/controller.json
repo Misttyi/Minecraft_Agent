@@ -1,0 +1,20 @@
+{
+  "confirmed": 0,
+  "deterministic_verified": 281,
+  "exits": 0,
+  "hold": true,
+  "local_rechecks": 0,
+  "openings": [],
+  "reopened": 0,
+  "shelter_recoveries": {
+    "shelter_relocate": 2,
+    "shelter_relocate_exhausted": 1
+  },
+  "stages": {
+    "dry_site": 15,
+    "safety": 22,
+    "shelter": 244
+  },
+  "temporal": 0,
+  "vetoes": 0
+}

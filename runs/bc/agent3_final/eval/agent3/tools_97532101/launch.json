@@ -1,0 +1,11 @@
+{
+  "arm": "agent3",
+  "decisions": 121,
+  "horizon": 6000,
+  "launches": 1,
+  "repeat": 8,
+  "seed": 97532101,
+  "task": "tools",
+  "ticks": 1280,
+  "weights": "10e73914fbe0de71da8afb394693df231032ec004538c1fe7346b6a4bd19228f"
+}

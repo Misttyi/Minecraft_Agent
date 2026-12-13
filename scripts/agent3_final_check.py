@@ -75,17 +75,6 @@ def replay(limits):
     h.m.shaft=(x,y+3,z)
     h.observe(end,"seal_above",True,1)
     assert h.choose(end,True,0,limits)[1]=="survival/hold_night"
-    # Earlier candidate wrongly skipped a valid local shaft after a second dig.
-    h=Shelter()
-    h.digging(dict(end,pos=(0.,64.177,0.)))
-    local=dict(end,pos=(.5,63.,0.))
-    h.observe(local,"dig_down",False,0)
-    h.digging(local)
-    bottom=dict(end,pos=(.25,60.,0.))
-    h.observe(bottom,"dig_down",False,0)
-    assert h.choose(bottom,True,288,limits)[0]=="seal_above" and h.local_rechecks==1
-    h.observe(dict(end,pos=(32.,60.,0.)),"forward",False,0)
-    assert h.m.shaft is None
     t=Target()
     p=np.full((64,64,3),80,np.uint8)
     sample=dict(end,yaw=0)
@@ -157,13 +146,6 @@ def main():
     obs=dict(pov=np.zeros((64,64,3),np.uint8),mask=np.ones(33,bool))
     s=dict(pos=(1,64,1),pitch=0,yaw=0,x=1,y=64,z=1,log=0,coal=0,meat=0)
     assert agent.wood(s,obs,{})[0]=="chop" and not agent.finish
-    from mc_rl.survival_manager import Decision
-    agent.reset()
-    agent.mem.ticks=608
-    agent.boundaries=[dict(tick=600,requested=Decision("recovery","restore_air","air_recover"))]
-    assert agent.shelter(s,obs)==("forward_jump","recovery/leave_water")
-    agent.mem.ticks=728
-    assert agent.shelter(s,obs)[0]=="dig_down"
     checks=dict(loads=list(TASK_NAMES),replays=replay(agent.routes["manager"]),
                 deterministic=interface(False),sampling=interface(True))
     ROOT.mkdir(exist_ok=True)

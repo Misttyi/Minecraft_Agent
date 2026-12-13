@@ -1,0 +1,443 @@
+{
+  "DAgger1.3": {
+    "all_matched": {
+      "by_task": {
+        "craft": {
+          "n": 1,
+          "points": 100.0,
+          "success": 1
+        },
+        "eat": {
+          "n": 1,
+          "points": 0,
+          "success": 0
+        },
+        "explore": {
+          "n": 1,
+          "points": 100.0,
+          "success": 1
+        },
+        "hunt": {
+          "n": 1,
+          "points": 0,
+          "success": 0
+        },
+        "nightfall": {
+          "n": 1,
+          "points": 55.0,
+          "success": 1
+        },
+        "shelter": {
+          "n": 1,
+          "points": 100.0,
+          "success": 1
+        },
+        "survive_day": {
+          "n": 2,
+          "points": 100.0,
+          "success": 2
+        },
+        "tools": {
+          "n": 2,
+          "points": 50.0,
+          "success": 1
+        },
+        "torch": {
+          "n": 1,
+          "points": 40.0,
+          "success": 0
+        },
+        "wood": {
+          "n": 1,
+          "points": 0,
+          "success": 0
+        }
+      },
+      "early_2400": [
+        6,
+        6,
+        5,
+        0
+      ],
+      "eventual": [
+        6,
+        6,
+        5,
+        0
+      ],
+      "mean_by_task": 54.5,
+      "n": 12,
+      "resource_tasks": 10,
+      "success": 7,
+      "sum_points": 695.0
+    },
+    "core": {
+      "by_task": {
+        "craft": {
+          "n": 1,
+          "points": 100.0,
+          "success": 1
+        },
+        "eat": {
+          "n": 1,
+          "points": 0,
+          "success": 0
+        },
+        "explore": {
+          "n": 1,
+          "points": 100.0,
+          "success": 1
+        },
+        "hunt": {
+          "n": 1,
+          "points": 0,
+          "success": 0
+        },
+        "nightfall": {
+          "n": 1,
+          "points": 55.0,
+          "success": 1
+        },
+        "shelter": {
+          "n": 1,
+          "points": 100.0,
+          "success": 1
+        },
+        "survive_day": {
+          "n": 1,
+          "points": 100.0,
+          "success": 1
+        },
+        "tools": {
+          "n": 1,
+          "points": 0,
+          "success": 0
+        },
+        "torch": {
+          "n": 1,
+          "points": 40.0,
+          "success": 0
+        },
+        "wood": {
+          "n": 1,
+          "points": 0,
+          "success": 0
+        }
+      },
+      "early_2400": [
+        4,
+        4,
+        3,
+        0
+      ],
+      "eventual": [
+        4,
+        4,
+        3,
+        0
+      ],
+      "mean_by_task": 49.5,
+      "n": 10,
+      "resource_tasks": 8,
+      "success": 5,
+      "sum_points": 495.0
+    },
+    "finished_alive": 10,
+    "illegal": 0,
+    "seals": 32
+  },
+  "DAgger1.4": {
+    "all_matched": {
+      "by_task": {
+        "craft": {
+          "n": 1,
+          "points": 100.0,
+          "success": 1
+        },
+        "eat": {
+          "n": 1,
+          "points": 0,
+          "success": 0
+        },
+        "explore": {
+          "n": 1,
+          "points": 100.0,
+          "success": 1
+        },
+        "hunt": {
+          "n": 1,
+          "points": 0,
+          "success": 0
+        },
+        "nightfall": {
+          "n": 1,
+          "points": 55.0,
+          "success": 1
+        },
+        "shelter": {
+          "n": 1,
+          "points": 100.0,
+          "success": 1
+        },
+        "survive_day": {
+          "n": 2,
+          "points": 95.0,
+          "success": 2
+        },
+        "tools": {
+          "n": 2,
+          "points": 0,
+          "success": 0
+        },
+        "torch": {
+          "n": 1,
+          "points": 40.0,
+          "success": 0
+        },
+        "wood": {
+          "n": 1,
+          "points": 75.0,
+          "success": 1
+        }
+      },
+      "early_2400": [
+        6,
+        4,
+        3,
+        0
+      ],
+      "eventual": [
+        6,
+        6,
+        5,
+        0
+      ],
+      "mean_by_task": 56.5,
+      "n": 12,
+      "resource_tasks": 10,
+      "success": 7,
+      "sum_points": 660.0
+    },
+    "core": {
+      "by_task": {
+        "craft": {
+          "n": 1,
+          "points": 100.0,
+          "success": 1
+        },
+        "eat": {
+          "n": 1,
+          "points": 0,
+          "success": 0
+        },
+        "explore": {
+          "n": 1,
+          "points": 100.0,
+          "success": 1
+        },
+        "hunt": {
+          "n": 1,
+          "points": 0,
+          "success": 0
+        },
+        "nightfall": {
+          "n": 1,
+          "points": 55.0,
+          "success": 1
+        },
+        "shelter": {
+          "n": 1,
+          "points": 100.0,
+          "success": 1
+        },
+        "survive_day": {
+          "n": 1,
+          "points": 100.0,
+          "success": 1
+        },
+        "tools": {
+          "n": 1,
+          "points": 0,
+          "success": 0
+        },
+        "torch": {
+          "n": 1,
+          "points": 40.0,
+          "success": 0
+        },
+        "wood": {
+          "n": 1,
+          "points": 75.0,
+          "success": 1
+        }
+      },
+      "early_2400": [
+        5,
+        3,
+        2,
+        0
+      ],
+      "eventual": [
+        5,
+        5,
+        4,
+        0
+      ],
+      "mean_by_task": 57.0,
+      "n": 10,
+      "resource_tasks": 8,
+      "success": 6,
+      "sum_points": 570.0
+    },
+    "finished_alive": 12,
+    "illegal": 0,
+    "seals": 538
+  },
+  "candidate": {
+    "all_matched": {
+      "by_task": {
+        "craft": {
+          "n": 1,
+          "points": 100.0,
+          "success": 1
+        },
+        "eat": {
+          "n": 1,
+          "points": 80.0,
+          "success": 1
+        },
+        "explore": {
+          "n": 1,
+          "points": 100.0,
+          "success": 1
+        },
+        "hunt": {
+          "n": 1,
+          "points": 0,
+          "success": 0
+        },
+        "nightfall": {
+          "n": 1,
+          "points": 55.0,
+          "success": 1
+        },
+        "shelter": {
+          "n": 1,
+          "points": 50.0,
+          "success": 0
+        },
+        "survive_day": {
+          "n": 2,
+          "points": 90.0,
+          "success": 2
+        },
+        "tools": {
+          "n": 2,
+          "points": 0,
+          "success": 0
+        },
+        "torch": {
+          "n": 1,
+          "points": 100.0,
+          "success": 1
+        },
+        "wood": {
+          "n": 1,
+          "points": 0,
+          "success": 0
+        }
+      },
+      "early_2400": [
+        5,
+        5,
+        3,
+        0
+      ],
+      "eventual": [
+        6,
+        5,
+        4,
+        0
+      ],
+      "mean_by_task": 57.5,
+      "n": 12,
+      "resource_tasks": 10,
+      "success": 7,
+      "sum_points": 665.0
+    },
+    "core": {
+      "by_task": {
+        "craft": {
+          "n": 1,
+          "points": 100.0,
+          "success": 1
+        },
+        "eat": {
+          "n": 1,
+          "points": 80.0,
+          "success": 1
+        },
+        "explore": {
+          "n": 1,
+          "points": 100.0,
+          "success": 1
+        },
+        "hunt": {
+          "n": 1,
+          "points": 0,
+          "success": 0
+        },
+        "nightfall": {
+          "n": 1,
+          "points": 55.0,
+          "success": 1
+        },
+        "shelter": {
+          "n": 1,
+          "points": 50.0,
+          "success": 0
+        },
+        "survive_day": {
+          "n": 1,
+          "points": 90.0,
+          "success": 1
+        },
+        "tools": {
+          "n": 1,
+          "points": 0,
+          "success": 0
+        },
+        "torch": {
+          "n": 1,
+          "points": 100.0,
+          "success": 1
+        },
+        "wood": {
+          "n": 1,
+          "points": 0,
+          "success": 0
+        }
+      },
+      "early_2400": [
+        4,
+        4,
+        2,
+        0
+      ],
+      "eventual": [
+        5,
+        4,
+        3,
+        0
+      ],
+      "mean_by_task": 57.5,
+      "n": 10,
+      "resource_tasks": 8,
+      "success": 6,
+      "sum_points": 575.0
+    },
+    "finished_alive": 11,
+    "illegal": 0,
+    "seals": 0
+  }
+}

@@ -1,0 +1,185 @@
+{
+  "confirmed": 117,
+  "deterministic_verified": 2786,
+  "exits": 7,
+  "hold": true,
+  "openings": [
+    [
+      152,
+      [
+        2.303,
+        -2.5,
+        -1.5,
+        "chop",
+        -0.648,
+        0,
+        0.426,
+        4,
+        1
+      ],
+      "chop"
+    ],
+    [
+      272,
+      [
+        2.668,
+        -0.5,
+        -2.5,
+        "chop",
+        1.195,
+        0,
+        0.677,
+        4,
+        1
+      ],
+      "chop"
+    ],
+    [
+      376,
+      [
+        2.604,
+        -0.5,
+        -2.5,
+        "chop",
+        0.764,
+        0,
+        0.559,
+        4,
+        1
+      ],
+      "chop"
+    ],
+    [
+      568,
+      [
+        5.053,
+        -2.5,
+        -2.5,
+        "chop",
+        0.96,
+        0,
+        -0.802,
+        4,
+        1
+      ],
+      "turn_left"
+    ],
+    [
+      576,
+      [
+        5.032,
+        -0.5,
+        -2.5,
+        "chop",
+        3.947,
+        0,
+        2.297,
+        4,
+        1
+      ],
+      "chop"
+    ],
+    [
+      680,
+      [
+        4.936,
+        -0.5,
+        -4.5,
+        "chop",
+        0.899,
+        0,
+        -1.27,
+        4,
+        1
+      ],
+      "look_up"
+    ],
+    [
+      688,
+      [
+        5.425,
+        -3.5,
+        -4.5,
+        "chop",
+        1.801,
+        0,
+        1.445,
+        4,
+        0
+      ],
+      "chop"
+    ],
+    [
+      792,
+      [
+        3.939,
+        -4.5,
+        -5.5,
+        "chop",
+        2.206,
+        0,
+        0.946,
+        4,
+        1
+      ],
+      "chop"
+    ],
+    [
+      904,
+      [
+        5.384,
+        2.5,
+        4.5,
+        "chop",
+        -0.236,
+        0,
+        2.465,
+        4,
+        1
+      ],
+      "chop"
+    ],
+    [
+      1008,
+      [
+        4.455,
+        -1.5,
+        -3.5,
+        "chop",
+        1.981,
+        0,
+        2.562,
+        4,
+        1
+      ],
+      "chop"
+    ]
+  ],
+  "reopened": 7,
+  "shelter_recoveries": {
+    "shelter_relocate": 2,
+    "shelter_relocate_exhausted": 1
+  },
+  "stages": {
+    "align": 15,
+    "contact": 8,
+    "continue": 8,
+    "gathering/harvest": 8,
+    "gathering/locate": 27,
+    "gathering/pickup": 1,
+    "goal:hunting": 79,
+    "hunting/approach": 2,
+    "hunting/pickup": 11,
+    "hunting/strike": 26,
+    "hunting/track": 92,
+    "pickup": 7,
+    "relocate": 48,
+    "safety": 18,
+    "schedule": 8,
+    "search": 10,
+    "shelter": 2417,
+    "verified": 1
+  },
+  "temporal": 286,
+  "vetoes": 2
+}
