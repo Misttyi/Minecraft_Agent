@@ -1,0 +1,11 @@
+{
+  "arm": "final",
+  "decisions": 453,
+  "horizon": 6000,
+  "launches": 1,
+  "repeat": 8,
+  "seed": 97351101,
+  "task": "hunt",
+  "ticks": 6000,
+  "weights": "1371fd6ed8470c1f717f0d4928f2a613b6379d4a0f3cd5e4841d3ad8a8881bd4"
+}

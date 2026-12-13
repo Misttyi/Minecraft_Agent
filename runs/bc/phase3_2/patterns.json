@@ -1,0 +1,119 @@
+{
+  "craft_97351003": {
+    "max_consecutive_hunting_attacks": 0,
+    "pickaxe_inventory_drop_ticks": [],
+    "stationary_four_down_then_level_cycles": 0
+  },
+  "eat_97351006": {
+    "max_consecutive_hunting_attacks": 6,
+    "pickaxe_inventory_drop_ticks": [],
+    "stationary_four_down_then_level_cycles": 0
+  },
+  "eat_97351102": {
+    "max_consecutive_hunting_attacks": 8,
+    "pickaxe_inventory_drop_ticks": [],
+    "stationary_four_down_then_level_cycles": 0
+  },
+  "eat_97532103": {
+    "max_consecutive_hunting_attacks": 0,
+    "pickaxe_inventory_drop_ticks": [],
+    "stationary_four_down_then_level_cycles": 0
+  },
+  "explore_97351001": {
+    "max_consecutive_hunting_attacks": 0,
+    "pickaxe_inventory_drop_ticks": [],
+    "stationary_four_down_then_level_cycles": 0
+  },
+  "hunt_97351005": {
+    "max_consecutive_hunting_attacks": 0,
+    "pickaxe_inventory_drop_ticks": [],
+    "stationary_four_down_then_level_cycles": 0
+  },
+  "hunt_97351101": {
+    "max_consecutive_hunting_attacks": 9,
+    "pickaxe_inventory_drop_ticks": [],
+    "stationary_four_down_then_level_cycles": 0
+  },
+  "hunt_97532102": {
+    "max_consecutive_hunting_attacks": 8,
+    "pickaxe_inventory_drop_ticks": [],
+    "stationary_four_down_then_level_cycles": 0
+  },
+  "nightfall_97351008": {
+    "max_consecutive_hunting_attacks": 0,
+    "pickaxe_inventory_drop_ticks": [],
+    "stationary_four_down_then_level_cycles": 0
+  },
+  "shelter_97351007": {
+    "max_consecutive_hunting_attacks": 0,
+    "pickaxe_inventory_drop_ticks": [],
+    "stationary_four_down_then_level_cycles": 0
+  },
+  "survive_day_97351009": {
+    "max_consecutive_hunting_attacks": 9,
+    "pickaxe_inventory_drop_ticks": [],
+    "stationary_four_down_then_level_cycles": 0
+  },
+  "survive_day_97351104": {
+    "max_consecutive_hunting_attacks": 8,
+    "pickaxe_inventory_drop_ticks": [],
+    "stationary_four_down_then_level_cycles": 0
+  },
+  "tools_97351004": {
+    "max_consecutive_hunting_attacks": 0,
+    "pickaxe_inventory_drop_ticks": [],
+    "stationary_four_down_then_level_cycles": 0
+  },
+  "tools_97532101": {
+    "max_consecutive_hunting_attacks": 0,
+    "pickaxe_inventory_drop_ticks": [],
+    "stationary_four_down_then_level_cycles": 0
+  },
+  "torch_97351010": {
+    "max_consecutive_hunting_attacks": 0,
+    "pickaxe_inventory_drop_ticks": [],
+    "stationary_four_down_then_level_cycles": 196
+  },
+  "torch_97351103": {
+    "max_consecutive_hunting_attacks": 0,
+    "pickaxe_inventory_drop_ticks": [
+      6216
+    ],
+    "stationary_four_down_then_level_cycles": 0
+  },
+  "torch_97532104": {
+    "max_consecutive_hunting_attacks": 0,
+    "pickaxe_inventory_drop_ticks": [],
+    "stationary_four_down_then_level_cycles": 0
+  },
+  "wood_97351002": {
+    "max_consecutive_hunting_attacks": 0,
+    "pickaxe_inventory_drop_ticks": [],
+    "stationary_four_down_then_level_cycles": 0
+  },
+  "wood_97532001": {
+    "max_consecutive_hunting_attacks": 0,
+    "pickaxe_inventory_drop_ticks": [],
+    "stationary_four_down_then_level_cycles": 0
+  },
+  "wood_97532002": {
+    "max_consecutive_hunting_attacks": 0,
+    "pickaxe_inventory_drop_ticks": [],
+    "stationary_four_down_then_level_cycles": 0
+  },
+  "wood_97532003": {
+    "max_consecutive_hunting_attacks": 0,
+    "pickaxe_inventory_drop_ticks": [],
+    "stationary_four_down_then_level_cycles": 0
+  },
+  "wood_97532004": {
+    "max_consecutive_hunting_attacks": 0,
+    "pickaxe_inventory_drop_ticks": [],
+    "stationary_four_down_then_level_cycles": 0
+  },
+  "wood_97532005": {
+    "max_consecutive_hunting_attacks": 0,
+    "pickaxe_inventory_drop_ticks": [],
+    "stationary_four_down_then_level_cycles": 0
+  }
+}

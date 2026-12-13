@@ -1,0 +1,673 @@
+{
+  "eval_decisions": 14632,
+  "eval_starts": 23,
+  "eval_ticks": 158604,
+  "interventions": 0,
+  "new_training_steps": 0,
+  "new_training_worlds": 0,
+  "rows": [
+    {
+      "alive": true,
+      "chops": 0,
+      "decisions": 8,
+      "events": {},
+      "first": {},
+      "hunts": 0,
+      "illegal": 0,
+      "log_ticks": [],
+      "milestones": {
+        "dist16": 80,
+        "dist32": 128,
+        "dist8": 64,
+        "unhurt": 128
+      },
+      "score": 100.0,
+      "seed": 97351001,
+      "strikes": 0,
+      "success": true,
+      "task": "explore",
+      "ticks": 128
+    },
+    {
+      "alive": false,
+      "chops": 7,
+      "decisions": 100,
+      "events": {},
+      "first": {},
+      "hunts": 0,
+      "illegal": 0,
+      "log_ticks": [],
+      "milestones": {},
+      "score": 0,
+      "seed": 97351002,
+      "strikes": 0,
+      "success": false,
+      "task": "wood",
+      "ticks": 1096
+    },
+    {
+      "alive": true,
+      "chops": 10,
+      "decisions": 106,
+      "events": {
+        "table_placed": 1
+      },
+      "first": {
+        "log": 432
+      },
+      "hunts": 0,
+      "illegal": 0,
+      "log_ticks": [
+        432,
+        968,
+        1184
+      ],
+      "milestones": {
+        "log1": 432,
+        "log3": 1184,
+        "placed": 1288,
+        "planks": 1192,
+        "stick": 1216,
+        "table": 1224
+      },
+      "score": 100.0,
+      "seed": 97351003,
+      "strikes": 0,
+      "success": true,
+      "task": "craft",
+      "ticks": 1288
+    },
+    {
+      "alive": false,
+      "chops": 6,
+      "decisions": 306,
+      "events": {},
+      "first": {},
+      "hunts": 0,
+      "illegal": 0,
+      "log_ticks": [],
+      "milestones": {},
+      "score": 0,
+      "seed": 97351004,
+      "strikes": 0,
+      "success": false,
+      "task": "tools",
+      "ticks": 3176
+    },
+    {
+      "alive": true,
+      "chops": 0,
+      "decisions": 586,
+      "events": {},
+      "first": {},
+      "hunts": 64,
+      "illegal": 0,
+      "log_ticks": [],
+      "milestones": {},
+      "score": 0,
+      "seed": 97351005,
+      "strikes": 0,
+      "success": false,
+      "task": "hunt",
+      "ticks": 6000
+    },
+    {
+      "alive": true,
+      "chops": 20,
+      "decisions": 545,
+      "events": {
+        "hold_sword": 485,
+        "table_placed": 1
+      },
+      "first": {
+        "log": 624,
+        "wooden_sword": 1304
+      },
+      "hunts": 435,
+      "illegal": 0,
+      "log_ticks": [
+        624,
+        1216
+      ],
+      "milestones": {},
+      "score": 0,
+      "seed": 97351006,
+      "strikes": 8,
+      "success": false,
+      "task": "eat",
+      "ticks": 7200
+    },
+    {
+      "alive": true,
+      "chops": 0,
+      "decisions": 287,
+      "events": {},
+      "first": {},
+      "hunts": 0,
+      "illegal": 0,
+      "log_ticks": [],
+      "milestones": {
+        "dig1": 224,
+        "dig2": 272,
+        "dig3": 272,
+        "sealed": 304,
+        "stay": 672
+      },
+      "score": 100.0,
+      "seed": 97351007,
+      "strikes": 0,
+      "success": true,
+      "task": "shelter",
+      "ticks": 2400
+    },
+    {
+      "alive": true,
+      "chops": 6,
+      "decisions": 1546,
+      "events": {
+        "torch_sealed": 0
+      },
+      "first": {},
+      "hunts": 0,
+      "illegal": 0,
+      "log_ticks": [],
+      "milestones": {
+        "dusk": 13024,
+        "night": 16000
+      },
+      "score": 55.0,
+      "seed": 97351008,
+      "strikes": 0,
+      "success": true,
+      "task": "nightfall",
+      "ticks": 16000
+    },
+    {
+      "alive": true,
+      "chops": 30,
+      "decisions": 2725,
+      "events": {
+        "hold_sword": 254,
+        "table_placed": 1,
+        "torch_sealed": 0
+      },
+      "first": {
+        "log": 1240,
+        "wooden_pickaxe": 1864,
+        "wooden_sword": 1848
+      },
+      "hunts": 253,
+      "illegal": 0,
+      "log_ticks": [
+        1240,
+        1640,
+        1768,
+        1768
+      ],
+      "milestones": {
+        "fed": 23970,
+        "log1": 1240,
+        "shelter": 5152,
+        "t12000": 12000,
+        "t18000": 18000,
+        "t24000": 23800,
+        "t6000": 6000,
+        "table": 1816
+      },
+      "score": 100.0,
+      "seed": 97351009,
+      "strikes": 55,
+      "success": true,
+      "task": "survive_day",
+      "ticks": 23970
+    },
+    {
+      "alive": true,
+      "chops": 39,
+      "decisions": 1230,
+      "events": {
+        "table_placed": 1,
+        "torch_placed": 0
+      },
+      "first": {
+        "log": 1912,
+        "wooden_pickaxe": 2096
+      },
+      "hunts": 0,
+      "illegal": 0,
+      "log_ticks": [
+        1912,
+        2024,
+        2024
+      ],
+      "milestones": {
+        "cobble": 2368,
+        "pickaxe": 2096
+      },
+      "score": 40.0,
+      "seed": 97351010,
+      "strikes": 0,
+      "success": false,
+      "task": "torch",
+      "ticks": 12040
+    },
+    {
+      "alive": true,
+      "chops": 8,
+      "decisions": 453,
+      "events": {
+        "hold_sword": 304,
+        "table_placed": 1
+      },
+      "first": {
+        "log": 1248,
+        "wooden_sword": 1744
+      },
+      "hunts": 303,
+      "illegal": 0,
+      "log_ticks": [
+        1248,
+        1680
+      ],
+      "milestones": {},
+      "score": 0,
+      "seed": 97351101,
+      "strikes": 211,
+      "success": false,
+      "task": "hunt",
+      "ticks": 6000
+    },
+    {
+      "alive": true,
+      "chops": 26,
+      "decisions": 625,
+      "events": {
+        "hold_sword": 510,
+        "table_placed": 1
+      },
+      "first": {
+        "log": 192,
+        "wooden_sword": 1984
+      },
+      "hunts": 388,
+      "illegal": 0,
+      "log_ticks": [
+        192,
+        1920
+      ],
+      "milestones": {},
+      "score": 0,
+      "seed": 97351102,
+      "strikes": 18,
+      "success": false,
+      "task": "eat",
+      "ticks": 7200
+    },
+    {
+      "alive": true,
+      "chops": 84,
+      "decisions": 888,
+      "events": {
+        "table_placed": 2,
+        "torch_placed": 0
+      },
+      "first": {
+        "log": 432,
+        "wooden_pickaxe": 1784
+      },
+      "hunts": 0,
+      "illegal": 0,
+      "log_ticks": [
+        432,
+        1152,
+        1712
+      ],
+      "milestones": {
+        "cobble": 1880,
+        "pickaxe": 1784
+      },
+      "score": 40.0,
+      "seed": 97351103,
+      "strikes": 0,
+      "success": false,
+      "task": "torch",
+      "ticks": 12000
+    },
+    {
+      "alive": true,
+      "chops": 29,
+      "decisions": 2684,
+      "events": {
+        "hold_sword": 210,
+        "table_placed": 1,
+        "torch_sealed": 0
+      },
+      "first": {
+        "log": 152,
+        "wooden_pickaxe": 1752,
+        "wooden_sword": 1736
+      },
+      "hunts": 208,
+      "illegal": 0,
+      "log_ticks": [
+        152,
+        256,
+        1664
+      ],
+      "milestones": {
+        "fed": 23954,
+        "log1": 152,
+        "shelter": 5040,
+        "t12000": 12000,
+        "t18000": 18000,
+        "t24000": 23800,
+        "t6000": 6000,
+        "table": 1704
+      },
+      "score": 100.0,
+      "seed": 97351104,
+      "strikes": 142,
+      "success": true,
+      "task": "survive_day",
+      "ticks": 23954
+    },
+    {
+      "alive": true,
+      "chops": 4,
+      "decisions": 223,
+      "events": {},
+      "first": {},
+      "hunts": 0,
+      "illegal": 0,
+      "log_ticks": [],
+      "milestones": {},
+      "score": 0,
+      "seed": 97532001,
+      "strikes": 0,
+      "success": false,
+      "task": "wood",
+      "ticks": 2408
+    },
+    {
+      "alive": true,
+      "chops": 10,
+      "decisions": 232,
+      "events": {},
+      "first": {
+        "log": 1536
+      },
+      "hunts": 0,
+      "illegal": 0,
+      "log_ticks": [
+        1536,
+        1584,
+        1696
+      ],
+      "milestones": {
+        "log1": 1536,
+        "log3": 1696
+      },
+      "score": 75.0,
+      "seed": 97532002,
+      "strikes": 0,
+      "success": true,
+      "task": "wood",
+      "ticks": 2400
+    },
+    {
+      "alive": true,
+      "chops": 28,
+      "decisions": 58,
+      "events": {},
+      "first": {
+        "log": 208
+      },
+      "hunts": 0,
+      "illegal": 0,
+      "log_ticks": [
+        208,
+        864,
+        1256,
+        1584,
+        1584
+      ],
+      "milestones": {
+        "log1": 208,
+        "log3": 1256,
+        "log5": 1584
+      },
+      "score": 100.0,
+      "seed": 97532003,
+      "strikes": 0,
+      "success": true,
+      "task": "wood",
+      "ticks": 1584
+    },
+    {
+      "alive": true,
+      "chops": 12,
+      "decisions": 204,
+      "events": {},
+      "first": {},
+      "hunts": 0,
+      "illegal": 0,
+      "log_ticks": [],
+      "milestones": {},
+      "score": 0,
+      "seed": 97532004,
+      "strikes": 0,
+      "success": false,
+      "task": "wood",
+      "ticks": 2400
+    },
+    {
+      "alive": true,
+      "chops": 0,
+      "decisions": 229,
+      "events": {},
+      "first": {},
+      "hunts": 0,
+      "illegal": 0,
+      "log_ticks": [],
+      "milestones": {},
+      "score": 0,
+      "seed": 97532005,
+      "strikes": 0,
+      "success": false,
+      "task": "wood",
+      "ticks": 2408
+    },
+    {
+      "alive": true,
+      "chops": 8,
+      "decisions": 45,
+      "events": {
+        "hold_sword": 2,
+        "table_placed": 1
+      },
+      "first": {
+        "log": 448,
+        "wooden_pickaxe": 776,
+        "wooden_sword": 760
+      },
+      "hunts": 0,
+      "illegal": 0,
+      "log_ticks": [
+        448,
+        576,
+        688
+      ],
+      "milestones": {
+        "log3": 688,
+        "pickaxe": 776,
+        "placed": 744,
+        "sword": 760,
+        "table": 728,
+        "wield": 792
+      },
+      "score": 100.0,
+      "seed": 97532101,
+      "strikes": 0,
+      "success": true,
+      "task": "tools",
+      "ticks": 792
+    },
+    {
+      "alive": false,
+      "chops": 45,
+      "decisions": 329,
+      "events": {
+        "hold_sword": 147,
+        "table_placed": 1
+      },
+      "first": {
+        "log": 1704,
+        "wooden_sword": 3280
+      },
+      "hunts": 117,
+      "illegal": 0,
+      "log_ticks": [
+        1704,
+        3216
+      ],
+      "milestones": {},
+      "score": 0,
+      "seed": 97532102,
+      "strikes": 18,
+      "success": false,
+      "task": "hunt",
+      "ticks": 4952
+    },
+    {
+      "alive": true,
+      "chops": 18,
+      "decisions": 653,
+      "events": {
+        "hold_sword": 573,
+        "table_placed": 1
+      },
+      "first": {
+        "log": 1096,
+        "wooden_sword": 1384
+      },
+      "hunts": 246,
+      "illegal": 0,
+      "log_ticks": [
+        1096,
+        1320
+      ],
+      "milestones": {},
+      "score": 0,
+      "seed": 97532103,
+      "strikes": 0,
+      "success": false,
+      "task": "eat",
+      "ticks": 7208
+    },
+    {
+      "alive": true,
+      "chops": 186,
+      "decisions": 570,
+      "events": {
+        "torch_placed": 0
+      },
+      "first": {
+        "log": 392
+      },
+      "hunts": 0,
+      "illegal": 0,
+      "log_ticks": [
+        392
+      ],
+      "milestones": {},
+      "score": 0,
+      "seed": 97532104,
+      "strikes": 0,
+      "success": false,
+      "task": "torch",
+      "ticks": 12000
+    }
+  ],
+  "sha256": {
+    "mc_rl/phase31.py": "edbddf6ce4fdf99b7aacd86dde15ebc5584b0295d4285e8e1cc18b0f851dac07",
+    "mc_rl/phase32.py": "d4b77a91116dfa79d4a654c75703076e83bd5a35ad00bfe4e3738127fa78b8eb",
+    "mc_rl/tasks.py": "db2f8602c262424678cf637633a49598235b4a3dd16264ef15b2bc69285f5c3a",
+    "runs/bc/phase3_1/config.json": "b8c6a54155789a07626074383f1b86194e09405e39e6b1dc09496cb131d438de",
+    "runs/bc/phase3_1/samples.npz": "2101a8d883ed3567ee4a4399d03c54a1c98cd20fdd5179abd1b6301a27420b75",
+    "runs/bc/phase3_1/training.json": "a5b7beaf70928216f3edd5b42aa298d19e4c759501d3f6dccc3105adb183364e",
+    "runs/bc/phase3_2/bc.pt": "1371fd6ed8470c1f717f0d4928f2a613b6379d4a0f3cd5e4841d3ad8a8881bd4",
+    "runs/bc/phase3_2/eval/final/craft_97351003/launch.json": "0cd446867f4256d769dc2ee8e99550ae08b21e6f92a1f763e0e92caad6559f92",
+    "runs/bc/phase3_2/eval/final/craft_97351003/macros.jsonl.gz": "e4c20dca4acc9eed40c41858d84d28d1778e9b7b318b922a81432e4d1d16c5f6",
+    "runs/bc/phase3_2/eval/final/craft_97351003/result.json": "d8e5cb5911aea1dcda4e68e75864e0c81e02f840800cc3718d8073b4c130d5b3",
+    "runs/bc/phase3_2/eval/final/eat_97351006/launch.json": "7ea9ee5c0b8356637f6a7fa7e499994fa121a6f27f03fb42b1ad5a1dc0eba489",
+    "runs/bc/phase3_2/eval/final/eat_97351006/macros.jsonl.gz": "9fdf872350f9a1c1822d502800e88b00bbc2c304218bec2e8384c0cee5a8cdff",
+    "runs/bc/phase3_2/eval/final/eat_97351006/result.json": "aebb52791af98ddc4d538d66d535acf15ec17055037852b1efd5a169fe45cd5d",
+    "runs/bc/phase3_2/eval/final/eat_97351102/launch.json": "4b000e9f5109f4555eda7b63754f0bc43cb2d6bea5fdbba60cb631eeb7545a2c",
+    "runs/bc/phase3_2/eval/final/eat_97351102/macros.jsonl.gz": "f6b15e9639aabf7c9ef096d899816bdf2f02bb85f8a770f2dd6dab100fd88fcc",
+    "runs/bc/phase3_2/eval/final/eat_97351102/result.json": "39bd120a011b5ea3f6d4965d55900fada9e444cf793652d605755f1598877a49",
+    "runs/bc/phase3_2/eval/final/eat_97532103/launch.json": "41682b7ba228ba20a157e146d2215829b78c854b62a510e4a162cfdc73f757cd",
+    "runs/bc/phase3_2/eval/final/eat_97532103/macros.jsonl.gz": "297819598ae46e9afcd78c625c56d9b782efddcd5da999ae49bd56f87533c857",
+    "runs/bc/phase3_2/eval/final/eat_97532103/result.json": "eeb7d1e66d15ab135eacd411c0e3d75b04a48e44aabae860b09bebd184b2dd16",
+    "runs/bc/phase3_2/eval/final/explore_97351001/launch.json": "c361132a116b7bda2e7c3b4a42476a7cee0e9b3b042999aa9fff4f73648e2296",
+    "runs/bc/phase3_2/eval/final/explore_97351001/macros.jsonl.gz": "25e849cc3ffbf7643d9d9bddc6dcc1a6f39c6b4826bb9b3d46c718c09d2ab1fc",
+    "runs/bc/phase3_2/eval/final/explore_97351001/result.json": "aeac0866d356af53c5443b3bef5610018a5dda0d4f02514755d055643305f89a",
+    "runs/bc/phase3_2/eval/final/hunt_97351005/launch.json": "a0e898dbf15e9215012591d6632ad41bf4ee5716b29fcce752419b736128bd9c",
+    "runs/bc/phase3_2/eval/final/hunt_97351005/macros.jsonl.gz": "6902fb8c7c90777a0ab5f2befb19f7938b75739ca94bf92591ee9e859f99c4e7",
+    "runs/bc/phase3_2/eval/final/hunt_97351005/result.json": "54282ea0eef38b17edee778af9adb04248fb75796441aa1a743adbbf50afd120",
+    "runs/bc/phase3_2/eval/final/hunt_97351101/launch.json": "96531bfcb92a79958d48783c888a3f6dab0bd8b1a511e11f5d2ee73e187b9c41",
+    "runs/bc/phase3_2/eval/final/hunt_97351101/macros.jsonl.gz": "55e77772d17967858f8f6f5d4d5a809e5b27adefa8cc8ab491e282582c805b5a",
+    "runs/bc/phase3_2/eval/final/hunt_97351101/result.json": "93224c93ec5ba789eae62ef46e7692c71e1ffb59e523b60018d6df03bd94e579",
+    "runs/bc/phase3_2/eval/final/hunt_97532102/launch.json": "14e1a0201044c93778f2ebd0adab69acf727fdd315f8ac7d51cc1c672070df22",
+    "runs/bc/phase3_2/eval/final/hunt_97532102/macros.jsonl.gz": "5aaa986ab3ce711788d2b1fd06b80ad2f8d32138ccc9606e649bd711471443eb",
+    "runs/bc/phase3_2/eval/final/hunt_97532102/result.json": "0a13a5bec606c1d6baed72280d4e35307599c74652ba751da34ac4a131052d9a",
+    "runs/bc/phase3_2/eval/final/nightfall_97351008/launch.json": "5716bf8fc1e5beec48db3f18b923ca19d1f4deea1eff020b0055d120049ba672",
+    "runs/bc/phase3_2/eval/final/nightfall_97351008/macros.jsonl.gz": "890679cff67b52fd1fc5d2309a7dc0638c6864933c5a9d0634bc3056c49a0b7a",
+    "runs/bc/phase3_2/eval/final/nightfall_97351008/result.json": "65f36c112d18b8a41adccf53d8af14de16211e927d795024878c48d60e1ac9c6",
+    "runs/bc/phase3_2/eval/final/shelter_97351007/launch.json": "075b04ccbc65cc36a0369b78048c2b1f97aa723aade69e9d449961b2a1965b76",
+    "runs/bc/phase3_2/eval/final/shelter_97351007/macros.jsonl.gz": "6583173e0c0d35cec3fc8bfa735fad8306065c7b5644d319d2fb22f12a97ddae",
+    "runs/bc/phase3_2/eval/final/shelter_97351007/result.json": "56876f33879c7cd81b47c78e625eb2feb876b57015081e47987245809602ec08",
+    "runs/bc/phase3_2/eval/final/survive_day_97351009/launch.json": "f10dc5032e076b4e729b0f0c57eb55375065891560fa796926d355765f57d666",
+    "runs/bc/phase3_2/eval/final/survive_day_97351009/macros.jsonl.gz": "d150fa54f8de7881db8ccdd28503ebda8b919fec005971768bc7819936e9cfca",
+    "runs/bc/phase3_2/eval/final/survive_day_97351009/result.json": "6c540e074b20c86cfc1cce4c0de0f15b2ffff86407021f9916bdad928820b278",
+    "runs/bc/phase3_2/eval/final/survive_day_97351104/launch.json": "8dd71d2deeeef2cbc8d1c3557677d883efe05fd8ea4cc6538e11bbef51dfcbae",
+    "runs/bc/phase3_2/eval/final/survive_day_97351104/macros.jsonl.gz": "f26563499ece6656a60f44c1184da1890caa0d3f79d82353f4ab1acf4a2ca055",
+    "runs/bc/phase3_2/eval/final/survive_day_97351104/result.json": "92b8c7717aa54d234ee2f98311b94510ea75dd19fc874c08580bf3d03228731a",
+    "runs/bc/phase3_2/eval/final/tools_97351004/launch.json": "839dab67f48a08d35a7e947bb06c8e4af3311f18e5b451fc478ff4b44d7a26c1",
+    "runs/bc/phase3_2/eval/final/tools_97351004/macros.jsonl.gz": "0f0a982174a507c3ba4e3c2a5c9644f1c79378196be657780e5f612fcbea2a47",
+    "runs/bc/phase3_2/eval/final/tools_97351004/result.json": "e3045098cd7e4796ace40d4342360eec2f54889afc1da4f6488986a7782e04b2",
+    "runs/bc/phase3_2/eval/final/tools_97532101/launch.json": "9d647bfe2c5b3bae90ef5088ee6dcf9f5bf0decca60787a134aa7313a95bb69e",
+    "runs/bc/phase3_2/eval/final/tools_97532101/macros.jsonl.gz": "c1a32da0134bd57e7391775c133026372a28f850cbbd533e84f99af5578878b2",
+    "runs/bc/phase3_2/eval/final/tools_97532101/result.json": "043064498da559cdc6837a8eefdba72d0fa470a690894b3dd6ea6b561ef7037c",
+    "runs/bc/phase3_2/eval/final/torch_97351010/launch.json": "ea0aec2accb219fcfcf7b5962af5e9310e2507cf1c7271973af274fd01563036",
+    "runs/bc/phase3_2/eval/final/torch_97351010/macros.jsonl.gz": "1a484b243d028599c54c937a26f567c183966c177d3520948a30dcaefb4c53db",
+    "runs/bc/phase3_2/eval/final/torch_97351010/result.json": "c0d7b8ddb7a3f5880b41e12cc2b330e2c19be93a8cce2fbb479d5403bf935e83",
+    "runs/bc/phase3_2/eval/final/torch_97351103/launch.json": "ffdc69f6fb96cec049bf96d9128165c4bd89b052ac333ca4c710f06ea8586c1b",
+    "runs/bc/phase3_2/eval/final/torch_97351103/macros.jsonl.gz": "af911bbf0939cd42e818e83dc8298964708530542aee1fb44021e85e2c6b69db",
+    "runs/bc/phase3_2/eval/final/torch_97351103/result.json": "f8307899d746dd80d5f87eacb4523f8ceb60075f0691983f744f49e76a8d01b2",
+    "runs/bc/phase3_2/eval/final/torch_97532104/launch.json": "a862f4f415106bcbc0f3bf37507484d26080fbfb441bdf0294a2003e05faad0e",
+    "runs/bc/phase3_2/eval/final/torch_97532104/macros.jsonl.gz": "95d531473f6a4d46ce65be2fac91856908dce0a7f28700a9d1e8c2206641ab7a",
+    "runs/bc/phase3_2/eval/final/torch_97532104/result.json": "c7e0103c2714362a6760e0d992222f94cce1a79fc84424c85ac3a4b2d9092b16",
+    "runs/bc/phase3_2/eval/final/wood_97351002/launch.json": "04451f32603783ef10f3160e7c6d8ee4a4f9fa98d9266887f7d9c971e899beb9",
+    "runs/bc/phase3_2/eval/final/wood_97351002/macros.jsonl.gz": "62ffb7aa98b40366f7ad0389ca966bb174e560a31b40be109df8ed76e6637a02",
+    "runs/bc/phase3_2/eval/final/wood_97351002/result.json": "009ad0cd8509311f4329dac69f6ce01c58499788c62b98e1379feff203f68990",
+    "runs/bc/phase3_2/eval/final/wood_97532001/launch.json": "0c7026bfc9708a30ea306b761194574533cff451cf37350cf9e4045888054e3c",
+    "runs/bc/phase3_2/eval/final/wood_97532001/macros.jsonl.gz": "c123dbd795da7f995d8d86cf91e7499612e1db171a35435859bc829928ccaad5",
+    "runs/bc/phase3_2/eval/final/wood_97532001/result.json": "4d1bcb940667594310ad736cbdb842396f193cea49c6b745d665ace986194378",
+    "runs/bc/phase3_2/eval/final/wood_97532002/launch.json": "6f0cee913776585acb7881efac6717bf916bc9f250a3a93d60b6abbc4884fda4",
+    "runs/bc/phase3_2/eval/final/wood_97532002/macros.jsonl.gz": "b4c16a30f88a101fb46dd39c159bfb92fcfeb5de24f16791abb03fd58e46e47b",
+    "runs/bc/phase3_2/eval/final/wood_97532002/result.json": "89915bde8777714d47cba5f509c7b42c4f20bed69af04802278004a81a2bd5d2",
+    "runs/bc/phase3_2/eval/final/wood_97532003/launch.json": "8597e19ec35a67700ceb74c61f4f0d45a6c2349b2d2c545556cefc7076070e3a",
+    "runs/bc/phase3_2/eval/final/wood_97532003/macros.jsonl.gz": "5c314bb87fec7b48f96c719e38d51b3431cc7281cac98e41e58158171e90749e",
+    "runs/bc/phase3_2/eval/final/wood_97532003/result.json": "b008e2a9a862ef33ef8918949812b517bae32a585093e4b2e974c95dca9b3886",
+    "runs/bc/phase3_2/eval/final/wood_97532004/launch.json": "f05677d46b4ad5de412f803b19869d801280bf1dfd8f64d4948f3d9ee8ea2379",
+    "runs/bc/phase3_2/eval/final/wood_97532004/macros.jsonl.gz": "c725873641bd4584964906c80e98c0f2222faf1b2ce0918f7f8f3b62b79fe30f",
+    "runs/bc/phase3_2/eval/final/wood_97532004/result.json": "b3daceebdb54faa574a141b80856b712e691ef735e99e216b336df27c12fc51e",
+    "runs/bc/phase3_2/eval/final/wood_97532005/launch.json": "b3c0cd2409a3cc681b4b045d2c7032be123041c48072b8f147cd398693b51cc9",
+    "runs/bc/phase3_2/eval/final/wood_97532005/macros.jsonl.gz": "24b4e60f8850c2a8f6e701ff48efeb365298608f3e07979f953bcbe683044cbe",
+    "runs/bc/phase3_2/eval/final/wood_97532005/result.json": "d4f3bab65f326aeca12524e33ea699be0fe8d83e79e4a77965bba1b8c37d2372",
+    "scripts/p32_eval.py": "2e36d80c8926252aa70d44b26248f2569afd512f25e2de16fcadc9a0df9c29c3",
+    "scripts/p32_receipt.py": "2b2fc8007d966eae73f53782a52a50193fb070cda3c03e3baad966b0822858f8",
+    "scripts/phase3_eval.py": "9e4f2c0f6e1b749275b5b25182e53eb97b3ae09fc27fa80238476792aa58316a"
+  },
+  "teacher_calls": 0
+}

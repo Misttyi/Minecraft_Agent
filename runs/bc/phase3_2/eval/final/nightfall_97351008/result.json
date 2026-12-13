@@ -1,0 +1,79 @@
+{
+  "achievements": {},
+  "actions": {
+    "chop": 6,
+    "dig_down": 11,
+    "forward": 6,
+    "forward_jump": 1046,
+    "look_down": 1,
+    "look_level": 17,
+    "look_up": 3,
+    "seal_above": 29,
+    "sneak": 10,
+    "sprint_jump": 285,
+    "turn_left": 7,
+    "turn_left_big": 17,
+    "turn_right": 4,
+    "turn_right_big": 104
+  },
+  "alive": true,
+  "arm": "final",
+  "collected": {
+    "dirt": 7.0,
+    "log": 0.0
+  },
+  "decisions": 1546,
+  "events": {
+    "torch_sealed": 0
+  },
+  "first": {},
+  "food": 20.0,
+  "horizon": 16000,
+  "illegal": 0,
+  "launches": 1,
+  "life": 20.0,
+  "max_dist": 484.1228841037701,
+  "milestones": {
+    "dusk": 13024,
+    "night": 16000
+  },
+  "phases": {
+    "air_recover": 297,
+    "dusk_commit": 1,
+    "gathering/harvest": 6,
+    "gathering/pickup": 3,
+    "goal:gathering": 15,
+    "goal:navigation": 736,
+    "macro_loop": 1,
+    "recent_damage": 7,
+    "recovery/leave_water": 17,
+    "shaft_begin": 6,
+    "shelter/dig": 5,
+    "shelter/seal": 29,
+    "shelter_relocate": 8,
+    "shelter_retry_cooldown": 10,
+    "shelter_site": 12,
+    "water_evidence_pending": 357,
+    "water_timeout_unknown": 16,
+    "wood_needed": 20
+  },
+  "repeat": 8,
+  "reward_parts": {
+    "achievement": 0.0,
+    "alive": 0.0,
+    "approach": 0.0,
+    "damage": -2.0,
+    "death": 0.0,
+    "hunger": 0.0,
+    "milestone": 30.0,
+    "night_exposed": 0.0,
+    "night_sheltered": 0.0
+  },
+  "score": 55.0,
+  "seed": 97351008,
+  "shaft_depth": 5.244816418204664,
+  "success": true,
+  "task": "nightfall",
+  "ticks": 16000,
+  "weights": "1371fd6ed8470c1f717f0d4928f2a613b6379d4a0f3cd5e4841d3ad8a8881bd4"
+}

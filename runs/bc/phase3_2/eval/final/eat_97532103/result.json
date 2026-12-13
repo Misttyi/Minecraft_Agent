@@ -1,0 +1,83 @@
+{
+  "achievements": {},
+  "actions": {
+    "chop": 18,
+    "craft_planks": 2,
+    "craft_stick": 1,
+    "craft_sword": 1,
+    "craft_table": 1,
+    "equip_sword": 1,
+    "forward": 14,
+    "forward_jump": 334,
+    "look_level": 4,
+    "look_up": 3,
+    "place_table": 1,
+    "sprint_jump": 155,
+    "turn_left": 16,
+    "turn_left_big": 1,
+    "turn_right": 9,
+    "turn_right_big": 92
+  },
+  "alive": true,
+  "arm": "final",
+  "collected": {
+    "crafting_table": 1.0,
+    "dirt": 4.0,
+    "log": 2.0,
+    "meat": 0.0,
+    "planks": 8.0,
+    "stick": 4.0,
+    "wooden_sword": 1.0
+  },
+  "decisions": 653,
+  "events": {
+    "hold_sword": 573,
+    "table_placed": 1
+  },
+  "first": {
+    "log": 1096,
+    "wooden_sword": 1384
+  },
+  "food": 20.0,
+  "horizon": 7200,
+  "illegal": 0,
+  "launches": 1,
+  "life": 20.0,
+  "max_dist": 471.17468891698985,
+  "milestones": {},
+  "phases": {
+    "air_recover": 78,
+    "crafting/make_table": 1,
+    "crafting/make_tools": 2,
+    "crafting/place_table": 1,
+    "crafting/process_materials": 3,
+    "gathering/harvest": 18,
+    "gathering/pickup": 8,
+    "goal:gathering": 21,
+    "goal:hunting": 241,
+    "goal:navigation": 17,
+    "hunting/approach": 1,
+    "hunting/track": 4,
+    "recent_damage": 10,
+    "water_evidence_pending": 248
+  },
+  "repeat": 8,
+  "reward_parts": {
+    "achievement": 0.0,
+    "alive": 0.0,
+    "approach": 0.0,
+    "damage": -2.0,
+    "death": 0.0,
+    "hunger": 0.0,
+    "milestone": 0.0,
+    "night_exposed": 0.0,
+    "night_sheltered": 0.0
+  },
+  "score": 0,
+  "seed": 97532103,
+  "shaft_depth": 0.0,
+  "success": false,
+  "task": "eat",
+  "ticks": 7208,
+  "weights": "1371fd6ed8470c1f717f0d4928f2a613b6379d4a0f3cd5e4841d3ad8a8881bd4"
+}

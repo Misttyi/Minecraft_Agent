@@ -1,0 +1,52 @@
+{
+  "achievements": {},
+  "actions": {
+    "forward": 2,
+    "forward_jump": 134,
+    "look_level": 1,
+    "sprint_jump": 73,
+    "turn_left": 7,
+    "turn_left_big": 3,
+    "turn_right_big": 9
+  },
+  "alive": true,
+  "arm": "final",
+  "collected": {
+    "log": 0.0
+  },
+  "decisions": 229,
+  "events": {},
+  "first": {},
+  "food": 20.0,
+  "horizon": 2400,
+  "illegal": 0,
+  "launches": 1,
+  "life": 20.0,
+  "max_dist": 225.70474098066663,
+  "milestones": {},
+  "phases": {
+    "goal:gathering": 7,
+    "goal:navigation": 196,
+    "recent_damage": 10,
+    "recovery/leave_water": 16
+  },
+  "repeat": 8,
+  "reward_parts": {
+    "achievement": 0.0,
+    "alive": 0.0,
+    "approach": 0.0,
+    "damage": -1.0,
+    "death": 0.0,
+    "hunger": 0.0,
+    "milestone": 0.0,
+    "night_exposed": 0.0,
+    "night_sheltered": 0.0
+  },
+  "score": 0,
+  "seed": 97532005,
+  "shaft_depth": 0.0,
+  "success": false,
+  "task": "wood",
+  "ticks": 2408,
+  "weights": "1371fd6ed8470c1f717f0d4928f2a613b6379d4a0f3cd5e4841d3ad8a8881bd4"
+}

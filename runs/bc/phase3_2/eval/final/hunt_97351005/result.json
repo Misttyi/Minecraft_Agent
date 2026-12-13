@@ -1,0 +1,53 @@
+{
+  "achievements": {},
+  "actions": {
+    "forward_jump": 383,
+    "sprint_jump": 164,
+    "turn_left": 1,
+    "turn_left_big": 7,
+    "turn_right_big": 31
+  },
+  "alive": true,
+  "arm": "final",
+  "collected": {
+    "meat": 0.0
+  },
+  "decisions": 586,
+  "events": {},
+  "first": {},
+  "food": 20.0,
+  "horizon": 6000,
+  "illegal": 0,
+  "launches": 1,
+  "life": 20.0,
+  "max_dist": 579.1131813752472,
+  "milestones": {},
+  "phases": {
+    "air_recover": 28,
+    "goal:gathering": 1,
+    "goal:hunting": 64,
+    "goal:navigation": 397,
+    "recent_damage": 10,
+    "recovery/leave_water": 6,
+    "water_evidence_pending": 80
+  },
+  "repeat": 8,
+  "reward_parts": {
+    "achievement": 0.0,
+    "alive": 0.0,
+    "approach": 0.0,
+    "damage": -1.0,
+    "death": 0.0,
+    "hunger": 0.0,
+    "milestone": 0.0,
+    "night_exposed": 0.0,
+    "night_sheltered": 0.0
+  },
+  "score": 0,
+  "seed": 97351005,
+  "shaft_depth": 0.0,
+  "success": false,
+  "task": "hunt",
+  "ticks": 6000,
+  "weights": "1371fd6ed8470c1f717f0d4928f2a613b6379d4a0f3cd5e4841d3ad8a8881bd4"
+}
