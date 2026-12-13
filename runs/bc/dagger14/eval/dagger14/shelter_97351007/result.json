@@ -1,0 +1,60 @@
+{
+  "achievements": {
+    "quick": 304,
+    "unhurt": 2400
+  },
+  "actions": {
+    "dig_down": 2,
+    "forward_jump": 20,
+    "seal_above": 1,
+    "sneak": 262,
+    "turn_left": 2
+  },
+  "alive": true,
+  "arm": "dagger14",
+  "collected": {
+    "dirt": 3.0
+  },
+  "decisions": 287,
+  "events": {},
+  "first": {},
+  "food": 20.0,
+  "horizon": 2400,
+  "illegal": 0,
+  "launches": 1,
+  "life": 20.0,
+  "max_dist": 15.74223328511124,
+  "milestones": {
+    "dig1": 224,
+    "dig2": 272,
+    "dig3": 272,
+    "sealed": 304,
+    "stay": 672
+  },
+  "phases": {
+    "air_recover": 2,
+    "shelter/dig": 2,
+    "shelter/seal": 1,
+    "survival/hold_night": 262,
+    "water_evidence_pending": 20
+  },
+  "repeat": 8,
+  "reward_parts": {
+    "achievement": 4.0,
+    "alive": 0.0,
+    "approach": 0.0,
+    "damage": 0.0,
+    "death": 0.0,
+    "hunger": 0.0,
+    "milestone": 29.0,
+    "night_exposed": 0.0,
+    "night_sheltered": 0.0
+  },
+  "score": 100.0,
+  "seed": 97351007,
+  "shaft_depth": 4.0,
+  "success": true,
+  "task": "shelter",
+  "ticks": 2400,
+  "weights": "10e73914fbe0de71da8afb394693df231032ec004538c1fe7346b6a4bd19228f"
+}

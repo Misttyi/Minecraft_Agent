@@ -1,0 +1,86 @@
+{
+  "achievements": {},
+  "actions": {
+    "back": 8,
+    "chop": 69,
+    "craft_pickaxe": 1,
+    "craft_planks": 3,
+    "craft_stick": 1,
+    "craft_table": 1,
+    "dig_down": 10,
+    "equip_pickaxe": 1,
+    "forward": 61,
+    "forward_jump": 300,
+    "look_down": 30,
+    "look_level": 39,
+    "look_up": 8,
+    "place_table": 1,
+    "sprint_jump": 165,
+    "turn_left": 59,
+    "turn_left_big": 16,
+    "turn_right": 47,
+    "turn_right_big": 108
+  },
+  "alive": true,
+  "arm": "dagger14",
+  "collected": {
+    "coal": 0.0,
+    "cobblestone": 24.0,
+    "crafting_table": 1.0,
+    "dirt": 36.0,
+    "log": 3.0,
+    "planks": 12.0,
+    "stick": 4.0,
+    "wooden_pickaxe": 1.0
+  },
+  "decisions": 928,
+  "events": {
+    "table_placed": 1,
+    "torch_placed": 0
+  },
+  "first": {
+    "log": 1696,
+    "wooden_pickaxe": 6776
+  },
+  "food": 8.0,
+  "horizon": 12000,
+  "illegal": 0,
+  "launches": 1,
+  "life": 13.0,
+  "max_dist": 266.9935226862978,
+  "milestones": {
+    "cobble": 7608,
+    "pickaxe": 6776
+  },
+  "phases": {
+    "crafting/make_table": 1,
+    "crafting/make_tools": 2,
+    "crafting/place_table": 1,
+    "crafting/process_materials": 4,
+    "gathering/harvest": 126,
+    "gathering/locate": 67,
+    "gathering/pickup": 23,
+    "goal:gathering": 114,
+    "goal:navigation": 531,
+    "recent_damage": 59
+  },
+  "repeat": 8,
+  "reward_parts": {
+    "achievement": 0.0,
+    "alive": 0.0,
+    "approach": 0.0,
+    "damage": -8.5,
+    "death": 0.0,
+    "hunger": 0.0,
+    "milestone": 16.0,
+    "night_exposed": 0.0,
+    "night_sheltered": 0.0
+  },
+  "score": 40.0,
+  "seed": 97351103,
+  "shaft_depth": 11.0,
+  "success": false,
+  "task": "torch",
+  "ticks": 12000,
+  "weights": "10e73914fbe0de71da8afb394693df231032ec004538c1fe7346b6a4bd19228f"
+}

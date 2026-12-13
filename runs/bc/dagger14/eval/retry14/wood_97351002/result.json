@@ -1,0 +1,63 @@
+{
+  "achievements": {},
+  "actions": {
+    "back": 3,
+    "chop": 14,
+    "forward": 15,
+    "forward_jump": 45,
+    "look_level": 11,
+    "look_up": 14,
+    "sprint_jump": 20,
+    "turn_left": 54,
+    "turn_left_big": 2,
+    "turn_right": 16,
+    "turn_right_big": 17
+  },
+  "alive": true,
+  "arm": "retry14",
+  "collected": {
+    "dirt": 1.0,
+    "log": 3.0
+  },
+  "decisions": 211,
+  "events": {},
+  "first": {
+    "log": 1176
+  },
+  "food": 20.0,
+  "horizon": 2400,
+  "illegal": 0,
+  "launches": 1,
+  "life": 20.0,
+  "max_dist": 69.26910034020749,
+  "milestones": {
+    "log1": 1176,
+    "log3": 1408
+  },
+  "phases": {
+    "gathering/harvest": 14,
+    "gathering/pickup": 4,
+    "goal:gathering": 94,
+    "goal:navigation": 91,
+    "recent_damage": 8
+  },
+  "repeat": 8,
+  "reward_parts": {
+    "achievement": 0.0,
+    "alive": 0.0,
+    "approach": 0.0,
+    "damage": -1.0,
+    "death": 0.0,
+    "hunger": 0.0,
+    "milestone": 18.0,
+    "night_exposed": 0.0,
+    "night_sheltered": 0.0
+  },
+  "score": 75.0,
+  "seed": 97351002,
+  "shaft_depth": 0.0,
+  "success": true,
+  "task": "wood",
+  "ticks": 2408,
+  "weights": "10e73914fbe0de71da8afb394693df231032ec004538c1fe7346b6a4bd19228f"
+}

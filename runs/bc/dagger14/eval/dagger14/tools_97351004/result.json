@@ -1,0 +1,53 @@
+{
+  "achievements": {},
+  "actions": {
+    "back": 10,
+    "forward": 8,
+    "forward_jump": 272,
+    "look_level": 10,
+    "sprint_jump": 166,
+    "turn_left": 2,
+    "turn_left_big": 13,
+    "turn_right_big": 103
+  },
+  "alive": true,
+  "arm": "dagger14",
+  "collected": {
+    "log": 0.0
+  },
+  "decisions": 584,
+  "events": {},
+  "first": {},
+  "food": 11.0,
+  "horizon": 6000,
+  "illegal": 0,
+  "launches": 1,
+  "life": 19.999998,
+  "max_dist": 216.68078237307748,
+  "milestones": {},
+  "phases": {
+    "goal:gathering": 2,
+    "goal:navigation": 537,
+    "recent_damage": 19,
+    "recovery/leave_water": 26
+  },
+  "repeat": 8,
+  "reward_parts": {
+    "achievement": 0.0,
+    "alive": 0.0,
+    "approach": 0.0,
+    "damage": -4.5,
+    "death": 0.0,
+    "hunger": 0.0,
+    "milestone": 0.0,
+    "night_exposed": 0.0,
+    "night_sheltered": 0.0
+  },
+  "score": 0,
+  "seed": 97351004,
+  "shaft_depth": 0.0,
+  "success": false,
+  "task": "tools",
+  "ticks": 6000,
+  "weights": "10e73914fbe0de71da8afb394693df231032ec004538c1fe7346b6a4bd19228f"
+}

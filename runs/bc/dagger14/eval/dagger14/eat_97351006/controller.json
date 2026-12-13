@@ -1,0 +1,13 @@
+{
+  "exit_sequences": 5,
+  "recovery_macros": {
+    "back": 5,
+    "forward_jump": 15,
+    "look_level": 5,
+    "sprint_jump": 15,
+    "turn_left_big": 4,
+    "turn_right_big": 6
+  },
+  "reorientation_requests": 19,
+  "temporal_calls": 440
+}

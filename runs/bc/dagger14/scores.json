@@ -1,0 +1,274 @@
+{
+  "main": {
+    "DAgger1.3": {
+      "by_task": {
+        "craft": {
+          "n": 1,
+          "points": 100.0,
+          "success": 1
+        },
+        "eat": {
+          "n": 2,
+          "points": 0,
+          "success": 0
+        },
+        "explore": {
+          "n": 1,
+          "points": 100.0,
+          "success": 1
+        },
+        "hunt": {
+          "n": 2,
+          "points": 0,
+          "success": 0
+        },
+        "nightfall": {
+          "n": 1,
+          "points": 55.0,
+          "success": 1
+        },
+        "shelter": {
+          "n": 1,
+          "points": 100.0,
+          "success": 1
+        },
+        "survive_day": {
+          "n": 2,
+          "points": 100.0,
+          "success": 2
+        },
+        "tools": {
+          "n": 1,
+          "points": 0,
+          "success": 0
+        },
+        "torch": {
+          "n": 2,
+          "points": 40.0,
+          "success": 0
+        },
+        "wood": {
+          "n": 1,
+          "points": 0,
+          "success": 0
+        }
+      },
+      "early_2400": [
+        8,
+        8,
+        5,
+        0
+      ],
+      "eventual": [
+        8,
+        8,
+        5,
+        0
+      ],
+      "mean_by_task": 49.5,
+      "n": 14,
+      "resource_tasks": 12,
+      "success": 6,
+      "sum_points": 635.0
+    },
+    "DAgger1.4": {
+      "by_task": {
+        "craft": {
+          "n": 1,
+          "points": 100.0,
+          "success": 1
+        },
+        "eat": {
+          "n": 2,
+          "points": 0,
+          "success": 0
+        },
+        "explore": {
+          "n": 1,
+          "points": 100.0,
+          "success": 1
+        },
+        "hunt": {
+          "n": 2,
+          "points": 0,
+          "success": 0
+        },
+        "nightfall": {
+          "n": 1,
+          "points": 55.0,
+          "success": 1
+        },
+        "shelter": {
+          "n": 1,
+          "points": 100.0,
+          "success": 1
+        },
+        "survive_day": {
+          "n": 2,
+          "points": 95.0,
+          "success": 2
+        },
+        "tools": {
+          "n": 1,
+          "points": 0,
+          "success": 0
+        },
+        "torch": {
+          "n": 2,
+          "points": 40.0,
+          "success": 0
+        },
+        "wood": {
+          "n": 1,
+          "points": 75.0,
+          "success": 1
+        }
+      },
+      "early_2400": [
+        8,
+        5,
+        3,
+        0
+      ],
+      "eventual": [
+        8,
+        8,
+        6,
+        0
+      ],
+      "mean_by_task": 56.5,
+      "n": 14,
+      "resource_tasks": 12,
+      "success": 7,
+      "sum_points": 700.0
+    }
+  },
+  "screen": {
+    "DAgger1.3": {
+      "by_task": {
+        "wood": {
+          "n": 4,
+          "points": 43.75,
+          "success": 2
+        }
+      },
+      "early_2400": [
+        2,
+        2,
+        2,
+        1
+      ],
+      "eventual": [
+        2,
+        2,
+        2,
+        1
+      ],
+      "mean_by_task": 43.75,
+      "n": 4,
+      "resource_tasks": 4,
+      "success": 2,
+      "sum_points": 175.0
+    },
+    "DAgger1.4": {
+      "by_task": {
+        "wood": {
+          "n": 4,
+          "points": 40.0,
+          "success": 0
+        }
+      },
+      "early_2400": [
+        4,
+        2,
+        0,
+        0
+      ],
+      "eventual": [
+        4,
+        2,
+        0,
+        0
+      ],
+      "mean_by_task": 40.0,
+      "n": 4,
+      "resource_tasks": 4,
+      "success": 0,
+      "sum_points": 160.0
+    }
+  },
+  "transfer": {
+    "DAgger1.3": {
+      "by_task": {
+        "hunt": {
+          "n": 1,
+          "points": 0,
+          "success": 0
+        },
+        "tools": {
+          "n": 1,
+          "points": 100.0,
+          "success": 1
+        },
+        "torch": {
+          "n": 1,
+          "points": 0,
+          "success": 0
+        }
+      },
+      "early_2400": [
+        3,
+        1,
+        1,
+        0
+      ],
+      "eventual": [
+        3,
+        2,
+        1,
+        0
+      ],
+      "mean_by_task": 33.333333333333336,
+      "n": 3,
+      "resource_tasks": 3,
+      "success": 1,
+      "sum_points": 100.0
+    },
+    "DAgger1.4": {
+      "by_task": {
+        "hunt": {
+          "n": 1,
+          "points": 0,
+          "success": 0
+        },
+        "tools": {
+          "n": 1,
+          "points": 0,
+          "success": 0
+        },
+        "torch": {
+          "n": 1,
+          "points": 40.0,
+          "success": 0
+        }
+      },
+      "early_2400": [
+        2,
+        2,
+        1,
+        0
+      ],
+      "eventual": [
+        2,
+        2,
+        1,
+        0
+      ],
+      "mean_by_task": 13.333333333333334,
+      "n": 3,
+      "resource_tasks": 3,
+      "success": 0,
+      "sum_points": 40.0
+    }
+  }
+}

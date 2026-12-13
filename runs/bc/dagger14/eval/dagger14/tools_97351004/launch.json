@@ -1,0 +1,11 @@
+{
+  "arm": "dagger14",
+  "decisions": 584,
+  "horizon": 6000,
+  "launches": 1,
+  "repeat": 8,
+  "seed": 97351004,
+  "task": "tools",
+  "ticks": 6000,
+  "weights": "10e73914fbe0de71da8afb394693df231032ec004538c1fe7346b6a4bd19228f"
+}
