@@ -1,0 +1,22 @@
+{
+  "cap": 600,
+  "closed": true,
+  "decisions": 512,
+  "gains": {
+    "coal": 0,
+    "cobblestone": 0,
+    "log": 10.0,
+    "meat": 0,
+    "torch": 0,
+    "wooden_pickaxe": 0,
+    "wooden_sword": 1.0
+  },
+  "interventions": 89,
+  "queries": 512,
+  "resets": 1,
+  "seed": 97461103,
+  "task": "eat",
+  "teacher": "e56806cad4c8ab1a93a0ec8b2df8aef5331351d02afdce837a64cb72a7f1f19e",
+  "ticks": 7200,
+  "visible": 19
+}

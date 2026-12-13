@@ -31,11 +31,11 @@ def player(arm, task):
     return agent
 
 
-def episode(arm, name, seed):
+def episode(arm, name, seed, *, dest=OUT, factory=None, diagnostics=None):
     from survive_day import make_env
     from survive_day.eval import AgentEnvView
 
-    directory = OUT / "eval" / arm / ("%s_%d" % (name, seed))
+    directory = dest / "eval" / arm / ("%s_%d" % (name, seed))
     directory.mkdir(parents=True, exist_ok=True)
     report = directory / "result.json"
     if report.exists():
@@ -56,12 +56,14 @@ def episode(arm, name, seed):
         write_json(report, result)
         return result
     task = get_task(name)
-    agent = player(arm, name)
-    path = PATHS["dagger12"] if arm == "base" else OUT / "bc.pt"
+    agent = player(arm, name) if factory is None else factory(name)
+    path = PATHS["dagger12"] if arm == "base" else dest / "bc.pt"
     cost = dict(arm=arm, task=name, seed=seed, repeat=8, horizon=task.horizon,
                 weights=file_sha(path), launches=1, decisions=0, ticks=0)
     write_json(launch, cost)
     print("MineRL", arm, name, seed, flush=True)
+    if diagnostics is not None:
+        make_env = diagnostics.factory
     env = make_env(seed, action_repeat=8, strip_reward=True, resolution=(64, 64))
     try:
         view = AgentEnvView(env)
@@ -78,7 +80,8 @@ def episode(arm, name, seed):
             while True:
                 before = snapshot(raw, mem)
                 if not done:
-                    action = agent(raw, view, tick=tick)
+                    public = raw if diagnostics is None else diagnostics.split(raw, tick, mem)
+                    action = agent(public, view, tick=tick)
                     if action is None:
                         raise RuntimeError("premature agent termination")
                     raw, _, done, info = env.step(action)
@@ -106,6 +109,8 @@ def episode(arm, name, seed):
                 if b["tick"] != last:
                     raise ValueError(("misaligned macro", last, b["tick"]))
                 macro = b["action"]
+                if diagnostics is not None:
+                    diagnostics.close_macro(last, tick, b, raw, mem)
                 mem.ticks = tick
                 mem.decisions += 1
                 mem.last_macro = macro

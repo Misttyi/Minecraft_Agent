@@ -1,0 +1,12 @@
+{
+  "cap": 600,
+  "closed": false,
+  "decisions": 0,
+  "interventions": 0,
+  "queries": 0,
+  "resets": 1,
+  "seed": 97461101,
+  "task": "hunt",
+  "teacher": "e56806cad4c8ab1a93a0ec8b2df8aef5331351d02afdce837a64cb72a7f1f19e",
+  "ticks": 0
+}

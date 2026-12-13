@@ -1,0 +1,28 @@
+{
+  "batch_groups": [
+    12,
+    8,
+    5,
+    5,
+    6
+  ],
+  "ce_weight": 0.18,
+  "data": "2101a8d883ed3567ee4a4399d03c54a1c98cd20fdd5179abd1b6301a27420b75",
+  "eval_every": 100,
+  "lr": 0.002,
+  "order": [
+    "wood",
+    "prey",
+    "ore",
+    "background",
+    "student_corrections"
+  ],
+  "score": "wood foreground IoU + prey center within 6 pixels + .5*prey macro accuracy",
+  "seed": 31472,
+  "spatial_pos_weights": [
+    3.0,
+    24.0,
+    6.0
+  ],
+  "updates": 1100
+}
