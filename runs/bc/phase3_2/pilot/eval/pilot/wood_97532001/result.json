@@ -1,0 +1,50 @@
+{
+  "achievements": {
+    "unhurt": 2400
+  },
+  "actions": {
+    "forward_jump": 148,
+    "sprint_jump": 66,
+    "turn_left_big": 20
+  },
+  "alive": true,
+  "arm": "pilot",
+  "collected": {
+    "log": 0.0
+  },
+  "decisions": 234,
+  "events": {},
+  "first": {},
+  "food": 20.0,
+  "horizon": 2400,
+  "illegal": 0,
+  "launches": 1,
+  "life": 20.0,
+  "max_dist": 61.454446647935555,
+  "milestones": {},
+  "phases": {
+    "air_recover": 2,
+    "goal:navigation": 188,
+    "recovery/leave_water": 24,
+    "water_evidence_pending": 20
+  },
+  "repeat": 8,
+  "reward_parts": {
+    "achievement": 2.0,
+    "alive": 0.0,
+    "approach": 0.0,
+    "damage": 0.0,
+    "death": 0.0,
+    "hunger": 0.0,
+    "milestone": 0.0,
+    "night_exposed": 0.0,
+    "night_sheltered": 0.0
+  },
+  "score": 0,
+  "seed": 97532001,
+  "shaft_depth": 0.0,
+  "success": false,
+  "task": "wood",
+  "ticks": 2400,
+  "weights": "ecc3f8aa913445971c7c5fbb7e0794c32590179cfd9d3dcbd50ecf9861ccfaf6"
+}

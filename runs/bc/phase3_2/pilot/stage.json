@@ -1,0 +1,157 @@
+{
+  "eval_decisions": 945,
+  "eval_starts": 5,
+  "eval_ticks": 11184,
+  "interventions": 0,
+  "new_training_steps": 0,
+  "new_training_worlds": 0,
+  "rows": [
+    {
+      "alive": true,
+      "chops": 0,
+      "decisions": 234,
+      "events": {},
+      "first": {},
+      "hunts": 0,
+      "illegal": 0,
+      "log_ticks": [],
+      "milestones": {},
+      "score": 0,
+      "seed": 97532001,
+      "strikes": 0,
+      "success": false,
+      "task": "wood",
+      "ticks": 2400
+    },
+    {
+      "alive": true,
+      "chops": 15,
+      "decisions": 145,
+      "events": {},
+      "first": {
+        "log": 824
+      },
+      "hunts": 0,
+      "illegal": 0,
+      "log_ticks": [
+        824,
+        928,
+        1280,
+        1384,
+        1800
+      ],
+      "milestones": {
+        "log1": 824,
+        "log3": 1280,
+        "log5": 1800
+      },
+      "score": 100.0,
+      "seed": 97532002,
+      "strikes": 0,
+      "success": true,
+      "task": "wood",
+      "ticks": 1800
+    },
+    {
+      "alive": true,
+      "chops": 37,
+      "decisions": 88,
+      "events": {},
+      "first": {
+        "log": 112
+      },
+      "hunts": 0,
+      "illegal": 0,
+      "log_ticks": [
+        112,
+        464,
+        1008,
+        1056,
+        2184,
+        2184
+      ],
+      "milestones": {
+        "log1": 112,
+        "log3": 1008,
+        "log5": 2184
+      },
+      "score": 100.0,
+      "seed": 97532003,
+      "strikes": 0,
+      "success": true,
+      "task": "wood",
+      "ticks": 2184
+    },
+    {
+      "alive": true,
+      "chops": 0,
+      "decisions": 244,
+      "events": {},
+      "first": {},
+      "hunts": 0,
+      "illegal": 0,
+      "log_ticks": [],
+      "milestones": {},
+      "score": 0,
+      "seed": 97532004,
+      "strikes": 0,
+      "success": false,
+      "task": "wood",
+      "ticks": 2400
+    },
+    {
+      "alive": true,
+      "chops": 8,
+      "decisions": 234,
+      "events": {},
+      "first": {
+        "log": 632
+      },
+      "hunts": 0,
+      "illegal": 0,
+      "log_ticks": [
+        632,
+        800,
+        920
+      ],
+      "milestones": {
+        "log1": 632,
+        "log3": 920
+      },
+      "score": 75.0,
+      "seed": 97532005,
+      "strikes": 0,
+      "success": true,
+      "task": "wood",
+      "ticks": 2400
+    }
+  ],
+  "sha256": {
+    "mc_rl/phase31.py": "edbddf6ce4fdf99b7aacd86dde15ebc5584b0295d4285e8e1cc18b0f851dac07",
+    "mc_rl/phase32.py": "d4b77a91116dfa79d4a654c75703076e83bd5a35ad00bfe4e3738127fa78b8eb",
+    "mc_rl/tasks.py": "db2f8602c262424678cf637633a49598235b4a3dd16264ef15b2bc69285f5c3a",
+    "runs/bc/phase3_1/config.json": "b8c6a54155789a07626074383f1b86194e09405e39e6b1dc09496cb131d438de",
+    "runs/bc/phase3_1/samples.npz": "2101a8d883ed3567ee4a4399d03c54a1c98cd20fdd5179abd1b6301a27420b75",
+    "runs/bc/phase3_1/training.json": "a5b7beaf70928216f3edd5b42aa298d19e4c759501d3f6dccc3105adb183364e",
+    "runs/bc/phase3_2/pilot/bc.pt": "ecc3f8aa913445971c7c5fbb7e0794c32590179cfd9d3dcbd50ecf9861ccfaf6",
+    "runs/bc/phase3_2/pilot/eval/pilot/wood_97532001/launch.json": "ef4e2560d41c0b3e5d1d55c8da80e74f60f0ecef73a2646f30ecb6794f833209",
+    "runs/bc/phase3_2/pilot/eval/pilot/wood_97532001/macros.jsonl.gz": "292652c6dbbac4961f0d738c45d1288b7889e75aedeb1d83887c4f6586818603",
+    "runs/bc/phase3_2/pilot/eval/pilot/wood_97532001/result.json": "e61de116e37ed454eec5a86a3f5ed8512ede43d729abf0d65b0653e5829caa09",
+    "runs/bc/phase3_2/pilot/eval/pilot/wood_97532002/launch.json": "a1d54287a215baf4272aae4580e8e221311b1d7a70639a16c5c9c220bef2f550",
+    "runs/bc/phase3_2/pilot/eval/pilot/wood_97532002/macros.jsonl.gz": "c44f2d0ff2484d9430a68b5cb4806a6d2ec422a99acb9825c41fef7b58458812",
+    "runs/bc/phase3_2/pilot/eval/pilot/wood_97532002/result.json": "b1b4da4cf2b0a87539832391d019d34a6911b5100f894dd638447cffd0e339ef",
+    "runs/bc/phase3_2/pilot/eval/pilot/wood_97532003/launch.json": "ac19419cb45ca46cedd339e32f07260af9e77645c6987406025fb6613f96f240",
+    "runs/bc/phase3_2/pilot/eval/pilot/wood_97532003/macros.jsonl.gz": "ff2059a1406f730e7859b34228654d3affce9ee8991ae96537b4b70fe6c5385f",
+    "runs/bc/phase3_2/pilot/eval/pilot/wood_97532003/result.json": "f564cb69bfbbe2c39290ce746dce57b49c955f9e8c74bb4aca54b23c94e870a9",
+    "runs/bc/phase3_2/pilot/eval/pilot/wood_97532004/launch.json": "40af8909aecb609d143317b08327362b8223655c716cf0992cf6d484522e5fee",
+    "runs/bc/phase3_2/pilot/eval/pilot/wood_97532004/macros.jsonl.gz": "9de9be9f45b35b2cafc978f2a7bc8e7c1e6091389b750cdbaf1138b0bc74028d",
+    "runs/bc/phase3_2/pilot/eval/pilot/wood_97532004/result.json": "145749937138fd9cbd37fb048a1319e0adc4b65f16d76fa7398ce11415c959db",
+    "runs/bc/phase3_2/pilot/eval/pilot/wood_97532005/launch.json": "809e404d47ebdf9d22bdb66654776b5bc33c5bd854cb15ea5ed49ab327c09146",
+    "runs/bc/phase3_2/pilot/eval/pilot/wood_97532005/macros.jsonl.gz": "ed9047f9e13429065e971f0e4491fd6951f784b9ff5cbc2ca768e2a8bdbe35ae",
+    "runs/bc/phase3_2/pilot/eval/pilot/wood_97532005/result.json": "09a67f910c157d698635be57014d1d1ef782ee145ed95a4a730cf7e544d51f29",
+    "scripts/p32_eval.py": "2e36d80c8926252aa70d44b26248f2569afd512f25e2de16fcadc9a0df9c29c3",
+    "scripts/p32_receipt.py": "d13e9524f8ee9b81422a9ef33afa186f0c2bd9c5fc2db3da7282ae94dc3919ee",
+    "scripts/phase3_eval.py": "9e4f2c0f6e1b749275b5b25182e53eb97b3ae09fc27fa80238476792aa58316a"
+  },
+  "teacher_calls": 0
+}

@@ -1,0 +1,11 @@
+{
+  "arm": "pilot",
+  "decisions": 234,
+  "horizon": 2400,
+  "launches": 1,
+  "repeat": 8,
+  "seed": 97532001,
+  "task": "wood",
+  "ticks": 2400,
+  "weights": "ecc3f8aa913445971c7c5fbb7e0794c32590179cfd9d3dcbd50ecf9861ccfaf6"
+}
