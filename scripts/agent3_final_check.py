@@ -157,6 +157,13 @@ def main():
     obs=dict(pov=np.zeros((64,64,3),np.uint8),mask=np.ones(33,bool))
     s=dict(pos=(1,64,1),pitch=0,yaw=0,x=1,y=64,z=1,log=0,coal=0,meat=0)
     assert agent.wood(s,obs,{})[0]=="chop" and not agent.finish
+    from mc_rl.survival_manager import Decision
+    agent.reset()
+    agent.mem.ticks=608
+    agent.boundaries=[dict(tick=600,requested=Decision("recovery","restore_air","air_recover"))]
+    assert agent.shelter(s,obs)==("forward_jump","recovery/leave_water")
+    agent.mem.ticks=728
+    assert agent.shelter(s,obs)[0]=="dig_down"
     checks=dict(loads=list(TASK_NAMES),replays=replay(agent.routes["manager"]),
                 deterministic=interface(False),sampling=interface(True))
     ROOT.mkdir(exist_ok=True)

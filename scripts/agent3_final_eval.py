@@ -11,16 +11,16 @@ from survive_day.constants import EVAL_SEEDS
 
 SCHEDULE = ROSTER[:10] + [NEW[0], ROSTER[-1]]
 ARM = "agent3"
-FIXED = "local_shaft"
+FIXED = "dry_site"
 assert not set(EVAL_SEEDS).intersection(s for t,s in SCHEDULE)
 assert len(set(SCHEDULE))==12
 
 
-def run(shard,retake=False):
+def run(shard,retake=None):
     assert shard in (0,1)
     assert file_sha(ROOT/"bc.pt")==file_sha(ROOT14/"bc.pt")==SHA
     arm=FIXED if retake else ARM
-    for task,seed in ([SCHEDULE[6]] if retake else SCHEDULE[shard::2]):
+    for task,seed in ([next(pair for pair in SCHEDULE if pair[0]==retake)] if retake else SCHEDULE[shard::2]):
         d=ROOT/"eval"/arm/f"{task}_{seed}"
         if (d/"controller.json").exists():
             continue
@@ -44,7 +44,7 @@ def run(shard,retake=False):
 
 
 if __name__=="__main__":
-    if sys.argv[1]=="shelter":
-        run(0,True)
+    if sys.argv[1] in ("shelter","nightfall"):
+        run(0,sys.argv[1])
     else:
         run(int(sys.argv[1]))

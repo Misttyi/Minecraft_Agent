@@ -214,6 +214,20 @@ class Final(Agent14):
         return final,source
 
     def shelter(self,s,obs):
+        # M1.3 may temporarily back off a water recovery. Never interpret a
+        # single intervening dispatch as proof the agent can safely dig.
+        recent_water = any(
+            0 < self.mem.ticks-b["tick"] <= 120 and
+            b["requested"].phase_id in ("leave_water","restore_air")
+            for b in self.boundaries[-17:])
+        if recent_water and self.hut.sealed_at is None:
+            self.mode = "dry_site"
+            self.hut.m.shaft = None
+            self.hut.local_candidate = None
+            if self.blocked:
+                self.blocked = 0
+                return "turn_right_big","recovery/leave_water"
+            return "forward_jump","recovery/leave_water"
         # Discard any synthetic anchor constructed from remote quarry altitude.
         self.site = self.hut.m.shaft or s["pos"]
         self.mode = "shelter"
