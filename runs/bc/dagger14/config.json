@@ -1,0 +1,42 @@
+{
+  "costs": [
+    1.0,
+    0.35,
+    0.25
+  ],
+  "every": 60,
+  "groups": [
+    10,
+    8,
+    5,
+    6,
+    7,
+    8,
+    8
+  ],
+  "history": 4,
+  "lr": 0.002,
+  "new_interactions": 0,
+  "seed": 14972,
+  "selection": "prey action accuracy + contact F1 + wood IoU + prey near",
+  "sha256": {
+    "evidence/agent2/phase3_skill_demos/SHA256SUMS": "bf26dc3854822f2e7969bb88ccd7d5d712bae6bd30a68ca995e356e0230e429e",
+    "evidence/agent2/phase3_skill_demos/annotations.jsonl": "0d2679a4ba7ae0bde96171ca6cba8a8478b40ae4215cf7a62f64fd188b3d5f32",
+    "evidence/agent2/phase3_skill_demos/data/720102_additional.npz": "de34281e84208d3b2fd5f9564c2d455289633b77df9f8c18d48b288742d4c3ed",
+    "evidence/agent2/phase3_skill_demos/data/720104_additional.npz": "c959baa4961cb8ad834ce5eff98d3f75a4f3e7ebbbd8ee02f25c543074dd6dc8",
+    "evidence/agent2/phase3_skill_demos/data/720105_additional.npz": "966875d7af732cbe01f0130df33519f61c45d4d5d2f7d85825c83fe1a12fefeb",
+    "evidence/agent2/phase3_skill_demos/data/720107_additional.npz": "7bb31904a075a5b5eabe0ad5f36a94e3b5340594904c5ee20f027e4b509170db",
+    "evidence/agent2/phase3_skill_demos/data/720108_additional.npz": "ad5ac0663364e05eb8816fef26dffb2347aa8a0a78f448cf8cacbec4820e0ef6",
+    "evidence/agent2/phase3_skill_demos/data/720109_additional.npz": "5de648dc93ecf1a9c7b5324f362ffe0e245e92e03d8b052cba371c7d9fa2a03e",
+    "evidence/agent2/phase3_skill_demos/data/720117_additional.npz": "9a3de59b2b05e48246fb8cbb72b98e045cb959c5be757b28bed3089a79518bbf",
+    "evidence/agent2/phase3_skill_demos/data/720121_additional.npz": "bd7dbe3a45f8305a03c6d023b26af49795da8b2ccbc752e4bd3d412ebd945cca",
+    "mc_rl/dagger14_memory.py": "73416933782703e1c361c48fdec564597e1ff7f2fe747de717d01626fe1a9093",
+    "runs/bc/dagger14/sequences.json": "9523903eaa9ca9d97ad52183f740a04aabbc5cd9bcdc5bc3f25ee998444930da",
+    "runs/bc/phase3_1/samples.npz": "2101a8d883ed3567ee4a4399d03c54a1c98cd20fdd5179abd1b6301a27420b75",
+    "runs/bc/phase3_2/bc.pt": "1371fd6ed8470c1f717f0d4928f2a613b6379d4a0f3cd5e4841d3ad8a8881bd4",
+    "runs/bc/phase3_2/config.json": "d4d6d9a02457c8a3af8b3389b57a0c050d4ed61a0070db7756b5f8204e2a8e21",
+    "runs/bc/phase3_2/manifest.json": "20852770234aaf04e168d598cbfcc382ec196a9064f413ddd927308e0fe8a405",
+    "scripts/dagger14_train.py": "10f73e5a6becee37c853bd1f749e18a9b7d8ec9addfec2440062fab337c26860"
+  },
+  "updates": 360
+}
