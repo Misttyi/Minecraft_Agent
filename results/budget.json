@@ -1,0 +1,117 @@
+{
+  "sha256": "3a46037b7393c65bf92bc6607447cc55ae2f2bc04df274251fb14f638ba703bc",
+  "student_runs": [
+    {
+      "phase": "bc_offline",
+      "environment": "mock",
+      "seed": null,
+      "decisions": 0,
+      "episodes": 0,
+      "pending": 0,
+      "crashes": 0
+    },
+    {
+      "phase": "dagger",
+      "environment": "mock",
+      "seed": null,
+      "decisions": 18600,
+      "episodes": 17,
+      "pending": 0,
+      "crashes": 0
+    },
+    {
+      "phase": "dapg",
+      "environment": "mock",
+      "seed": null,
+      "decisions": 64144,
+      "episodes": 75,
+      "pending": 0,
+      "crashes": 0
+    },
+    {
+      "phase": "dapg_continue",
+      "environment": "minerl",
+      "seed": 36201,
+      "decisions": 100,
+      "episodes": 1,
+      "pending": 0,
+      "crashes": 0
+    },
+    {
+      "phase": "dapg_continue",
+      "environment": "minerl",
+      "seed": 36200,
+      "decisions": 300,
+      "episodes": 1,
+      "pending": 0,
+      "crashes": 0
+    },
+    {
+      "phase": "dapg_continue",
+      "environment": "minerl",
+      "seed": 36203,
+      "decisions": 1164,
+      "episodes": 1,
+      "pending": 0,
+      "crashes": 0
+    },
+    {
+      "phase": "dapg_continue",
+      "environment": "minerl",
+      "seed": 36202,
+      "decisions": 556,
+      "episodes": 1,
+      "pending": 0,
+      "crashes": 0
+    },
+    {
+      "phase": "dapg_continue",
+      "environment": "minerl",
+      "seed": 36205,
+      "decisions": 725,
+      "episodes": 1,
+      "pending": 0,
+      "crashes": 0
+    },
+    {
+      "phase": "dapg_continue",
+      "environment": "minerl",
+      "seed": 36204,
+      "decisions": 54,
+      "episodes": 1,
+      "pending": 0,
+      "crashes": 0
+    },
+    {
+      "phase": "dapg_continue",
+      "environment": "minerl",
+      "seed": 36206,
+      "decisions": 1674,
+      "episodes": 1,
+      "pending": 0,
+      "crashes": 0
+    },
+    {
+      "phase": "dapg_continue",
+      "environment": "minerl",
+      "seed": 36207,
+      "decisions": 611,
+      "episodes": 1,
+      "pending": 0,
+      "crashes": 0
+    }
+  ],
+  "totals": [
+    87928,
+    100,
+    0
+  ],
+  "new_teacher": {
+    "episodes": 54,
+    "decisions": 15996
+  },
+  "evaluation": {
+    "core": 100,
+    "ablation": 60
+  }
+}

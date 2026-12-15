@@ -1,0 +1,1106 @@
+{
+  "time": 1797250352.1438835,
+  "sha": "a424c22a1342db83a8f27595c9375f315eb31f67071a3af6e4f9ef0b46860eaa",
+  "skill": "c70ad6e18979bc75ace714b30fbbca708c6c4b4c20a72252b3e065f498fa67a6",
+  "parent": "b810e66f4047f29fe67dc55e80fd83df290f933280e2538ee3eced73d502ea3e",
+  "account": [
+    87928,
+    100,
+    0
+  ],
+  "ledger": "3a46037b7393c65bf92bc6607447cc55ae2f2bc04df274251fb14f638ba703bc",
+  "jobs": [
+    [
+      "wood",
+      11
+    ],
+    [
+      "craft",
+      11
+    ],
+    [
+      "tools",
+      11
+    ],
+    [
+      "hunt",
+      11
+    ],
+    [
+      "eat",
+      11
+    ],
+    [
+      "torch",
+      11
+    ],
+    [
+      "policy",
+      11
+    ],
+    [
+      "explore",
+      11
+    ],
+    [
+      "shelter",
+      11
+    ],
+    [
+      "nightfall",
+      11
+    ],
+    [
+      "wood",
+      23
+    ],
+    [
+      "craft",
+      23
+    ],
+    [
+      "tools",
+      23
+    ],
+    [
+      "hunt",
+      23
+    ],
+    [
+      "eat",
+      23
+    ],
+    [
+      "torch",
+      23
+    ],
+    [
+      "policy",
+      23
+    ],
+    [
+      "explore",
+      23
+    ],
+    [
+      "shelter",
+      23
+    ],
+    [
+      "nightfall",
+      23
+    ],
+    [
+      "wood",
+      47
+    ],
+    [
+      "craft",
+      47
+    ],
+    [
+      "tools",
+      47
+    ],
+    [
+      "hunt",
+      47
+    ],
+    [
+      "eat",
+      47
+    ],
+    [
+      "torch",
+      47
+    ],
+    [
+      "policy",
+      47
+    ],
+    [
+      "explore",
+      47
+    ],
+    [
+      "shelter",
+      47
+    ],
+    [
+      "nightfall",
+      47
+    ],
+    [
+      "wood",
+      83
+    ],
+    [
+      "craft",
+      83
+    ],
+    [
+      "tools",
+      83
+    ],
+    [
+      "hunt",
+      83
+    ],
+    [
+      "eat",
+      83
+    ],
+    [
+      "torch",
+      83
+    ],
+    [
+      "policy",
+      83
+    ],
+    [
+      "explore",
+      83
+    ],
+    [
+      "shelter",
+      83
+    ],
+    [
+      "nightfall",
+      83
+    ],
+    [
+      "wood",
+      149
+    ],
+    [
+      "craft",
+      149
+    ],
+    [
+      "tools",
+      149
+    ],
+    [
+      "hunt",
+      149
+    ],
+    [
+      "eat",
+      149
+    ],
+    [
+      "torch",
+      149
+    ],
+    [
+      "policy",
+      149
+    ],
+    [
+      "explore",
+      149
+    ],
+    [
+      "shelter",
+      149
+    ],
+    [
+      "nightfall",
+      149
+    ],
+    [
+      "wood",
+      211
+    ],
+    [
+      "craft",
+      211
+    ],
+    [
+      "tools",
+      211
+    ],
+    [
+      "hunt",
+      211
+    ],
+    [
+      "eat",
+      211
+    ],
+    [
+      "torch",
+      211
+    ],
+    [
+      "policy",
+      211
+    ],
+    [
+      "explore",
+      211
+    ],
+    [
+      "shelter",
+      211
+    ],
+    [
+      "nightfall",
+      211
+    ],
+    [
+      "wood",
+      307
+    ],
+    [
+      "craft",
+      307
+    ],
+    [
+      "tools",
+      307
+    ],
+    [
+      "hunt",
+      307
+    ],
+    [
+      "eat",
+      307
+    ],
+    [
+      "torch",
+      307
+    ],
+    [
+      "policy",
+      307
+    ],
+    [
+      "explore",
+      307
+    ],
+    [
+      "shelter",
+      307
+    ],
+    [
+      "nightfall",
+      307
+    ],
+    [
+      "wood",
+      401
+    ],
+    [
+      "craft",
+      401
+    ],
+    [
+      "tools",
+      401
+    ],
+    [
+      "hunt",
+      401
+    ],
+    [
+      "eat",
+      401
+    ],
+    [
+      "torch",
+      401
+    ],
+    [
+      "policy",
+      401
+    ],
+    [
+      "explore",
+      401
+    ],
+    [
+      "shelter",
+      401
+    ],
+    [
+      "nightfall",
+      401
+    ],
+    [
+      "wood",
+      503
+    ],
+    [
+      "craft",
+      503
+    ],
+    [
+      "tools",
+      503
+    ],
+    [
+      "hunt",
+      503
+    ],
+    [
+      "eat",
+      503
+    ],
+    [
+      "torch",
+      503
+    ],
+    [
+      "policy",
+      503
+    ],
+    [
+      "explore",
+      503
+    ],
+    [
+      "shelter",
+      503
+    ],
+    [
+      "nightfall",
+      503
+    ],
+    [
+      "wood",
+      607
+    ],
+    [
+      "craft",
+      607
+    ],
+    [
+      "tools",
+      607
+    ],
+    [
+      "hunt",
+      607
+    ],
+    [
+      "eat",
+      607
+    ],
+    [
+      "torch",
+      607
+    ],
+    [
+      "policy",
+      607
+    ],
+    [
+      "explore",
+      607
+    ],
+    [
+      "shelter",
+      607
+    ],
+    [
+      "nightfall",
+      607
+    ],
+    [
+      "new_wood",
+      46100
+    ],
+    [
+      "init_wood",
+      46100
+    ],
+    [
+      "new_craft",
+      46100
+    ],
+    [
+      "init_craft",
+      46100
+    ],
+    [
+      "new_tools",
+      46100
+    ],
+    [
+      "init_tools",
+      46100
+    ],
+    [
+      "new_hunt",
+      46100
+    ],
+    [
+      "init_hunt",
+      46100
+    ],
+    [
+      "new_eat",
+      46100
+    ],
+    [
+      "init_eat",
+      46100
+    ],
+    [
+      "new_torch",
+      46100
+    ],
+    [
+      "init_torch",
+      46100
+    ],
+    [
+      "new_wood",
+      46101
+    ],
+    [
+      "init_wood",
+      46101
+    ],
+    [
+      "new_craft",
+      46101
+    ],
+    [
+      "init_craft",
+      46101
+    ],
+    [
+      "new_tools",
+      46101
+    ],
+    [
+      "init_tools",
+      46101
+    ],
+    [
+      "new_hunt",
+      46101
+    ],
+    [
+      "init_hunt",
+      46101
+    ],
+    [
+      "new_eat",
+      46101
+    ],
+    [
+      "init_eat",
+      46101
+    ],
+    [
+      "new_torch",
+      46101
+    ],
+    [
+      "init_torch",
+      46101
+    ],
+    [
+      "new_wood",
+      46102
+    ],
+    [
+      "init_wood",
+      46102
+    ],
+    [
+      "new_craft",
+      46102
+    ],
+    [
+      "init_craft",
+      46102
+    ],
+    [
+      "new_tools",
+      46102
+    ],
+    [
+      "init_tools",
+      46102
+    ],
+    [
+      "new_hunt",
+      46102
+    ],
+    [
+      "init_hunt",
+      46102
+    ],
+    [
+      "new_eat",
+      46102
+    ],
+    [
+      "init_eat",
+      46102
+    ],
+    [
+      "new_torch",
+      46102
+    ],
+    [
+      "init_torch",
+      46102
+    ],
+    [
+      "new_wood",
+      46103
+    ],
+    [
+      "init_wood",
+      46103
+    ],
+    [
+      "new_craft",
+      46103
+    ],
+    [
+      "init_craft",
+      46103
+    ],
+    [
+      "new_tools",
+      46103
+    ],
+    [
+      "init_tools",
+      46103
+    ],
+    [
+      "new_hunt",
+      46103
+    ],
+    [
+      "init_hunt",
+      46103
+    ],
+    [
+      "new_eat",
+      46103
+    ],
+    [
+      "init_eat",
+      46103
+    ],
+    [
+      "new_torch",
+      46103
+    ],
+    [
+      "init_torch",
+      46103
+    ],
+    [
+      "new_wood",
+      46104
+    ],
+    [
+      "init_wood",
+      46104
+    ],
+    [
+      "new_craft",
+      46104
+    ],
+    [
+      "init_craft",
+      46104
+    ],
+    [
+      "new_tools",
+      46104
+    ],
+    [
+      "init_tools",
+      46104
+    ],
+    [
+      "new_hunt",
+      46104
+    ],
+    [
+      "init_hunt",
+      46104
+    ],
+    [
+      "new_eat",
+      46104
+    ],
+    [
+      "init_eat",
+      46104
+    ],
+    [
+      "new_torch",
+      46104
+    ],
+    [
+      "init_torch",
+      46104
+    ]
+  ],
+  "demos": {
+    "45200": {
+      "n": 222,
+      "valid": false,
+      "split": "food",
+      "data": "bd77034f8a312ccee1214047a0bf419a2a04a6f065ff1b717b60ac70c146bf15",
+      "rows": "dfe6aadfc12feabff5a6bc2e072ef0ec171552592eb812e40438410ccebe81b6"
+    },
+    "45201": {
+      "n": 460,
+      "valid": false,
+      "split": "food",
+      "data": "a63d2c16dd6aa9093011e65e441482e5a7f7a9ed10d62bf95942696c62a5e8ab",
+      "rows": "c028f8e3f54271d1d66e4fc7ff75bb8d1b4c501e8487e4513fd6673e88097e09"
+    },
+    "45202": {
+      "n": 460,
+      "valid": false,
+      "split": "food",
+      "data": "649d5e22958fba137d0f39d956473b0053d197df1214e98af43c106ab0ed89b7",
+      "rows": "1f726d9d67a2547bbfeea1a66b0e7026f3f26fd1d2e4cd755b8ef96db7bd0ab4"
+    },
+    "45203": {
+      "n": 460,
+      "valid": false,
+      "split": "food",
+      "data": "7d52788bed671f0f321382f2f34777d100029ba1005c119fe99c838fe9533a88",
+      "rows": "cd88c0b2ede67b7e5db438c9447ef1c0b14929a3cdc1ded3e29f16c2f49cf6a5"
+    },
+    "45204": {
+      "n": 460,
+      "valid": true,
+      "split": "food",
+      "data": "6d40ada33670028b2ec15dfa3f0e4e814b7f29e327f0d9ccbfb9fdf4299dd5ff",
+      "rows": "bfbf0cd5e7f70e05bb75a938709cf7ba124ce0a95b8b520fe3545d7253a7a92e"
+    },
+    "45205": {
+      "n": 460,
+      "valid": false,
+      "split": "food",
+      "data": "18426054efd2fd4b6fd965ee63be91822d5de65b03799d4703b21dfe24f7f3ac",
+      "rows": "7b9b5ab24540ea9918708843d6ea716ae2788517d1c427fa1e0bc6fd818e21f0"
+    },
+    "45206": {
+      "n": 460,
+      "valid": false,
+      "split": "food",
+      "data": "01256007113d674af25b3bea8085b3d969075323e4ea7076cb047ecde0212c9b",
+      "rows": "bd5579e7146129cc0584b7e076d529e140346d7204d95044e3ed9cab185e3dd0"
+    },
+    "45207": {
+      "n": 133,
+      "valid": false,
+      "split": "food",
+      "data": "b9a6496a9d1b7ceba2dbd0820bdea8327d2b83926db6d6ad57945d99d4491c9f",
+      "rows": "733ae9cea5abbc2cf558f26c93f6918a671b41d9034ab2c0c33bdb83c6c05f0f"
+    },
+    "45208": {
+      "n": 460,
+      "valid": false,
+      "split": "food",
+      "data": "a33e356ee7dcf958b6b7092c5fb4cd1bca017fd756a3b01575b7231fd2c0e138",
+      "rows": "3ae6c80371d40cf37e0e6984292b7cab526824874ce4466518e54bc6dbd9fac9"
+    },
+    "45209": {
+      "n": 460,
+      "valid": true,
+      "split": "food",
+      "data": "7d6a87e2bb3f985d3139c1493e70533167fb33bd1e05effdeef5c6bcbb0e6ce6",
+      "rows": "b4b5ee82f033cd1b8e35e834b691e30539d620e3164760a8948b3ad47350d41a"
+    },
+    "45210": {
+      "n": 460,
+      "valid": false,
+      "split": "food",
+      "data": "8d6fb90d799cad571a3025f2847f79896fe8e90133b5e62b87183a10abc98cc9",
+      "rows": "8a4cc6d0445d8b2b9c7689c52244e91ff514afcac93fbf396a2cca874ca0a80c"
+    },
+    "45211": {
+      "n": 460,
+      "valid": false,
+      "split": "food",
+      "data": "cb16f9ca11911e5154d3303fe16f7dceb49946c47762541380ba53be79f5adc9",
+      "rows": "abc5a6d6004cdeef9cb9a3c3ac5a67e434d2a060a90e79f8588dd41a391f1be8"
+    },
+    "45212": {
+      "n": 460,
+      "valid": false,
+      "split": "food",
+      "data": "5070ca03c70c91927f6d460b8caa03ef25fbc268d994b6d2aa049bdb16990881",
+      "rows": "4b5f74e372f6c88049a59952047d903af47451d6829aafe9371ca28455aa71e9"
+    },
+    "45213": {
+      "n": 460,
+      "valid": false,
+      "split": "food",
+      "data": "8f984e76b24b510d5c9c9a30617e350429ae9becb9be7db43a397154eaf0289b",
+      "rows": "59de5c539392b5fc3a614a7a691fd1bddeb86c0e15e2af37399f40641cb6981b"
+    },
+    "45214": {
+      "n": 460,
+      "valid": true,
+      "split": "food",
+      "data": "b2efa5ca5d14233e464c5cffb89a1cedd3d8a4c32276236bd31bb6554c21bbfc",
+      "rows": "3e78415540b4c18a1d8a6e34eebeec0f111f51a15e994cfebd28481e335b9cbd"
+    },
+    "45215": {
+      "n": 460,
+      "valid": false,
+      "split": "food",
+      "data": "819bb93c74f2ffcf91ef886757b260e8538cbaf48f4c51892fed3c3e46773f1e",
+      "rows": "e4b96ff52988607a0ff2192cee058b3df3b9891f1b7650770c63ff93de5e9e3d"
+    },
+    "45216": {
+      "n": 460,
+      "valid": false,
+      "split": "food",
+      "data": "50c624a9328313689d502b0f61a6ec459db9915ab7117df971fdff026968d20f",
+      "rows": "6698e95627dcb70379c5203e76eecc0914c6bc7d9e9b1ee9dd459cffa8c0e1e7"
+    },
+    "45217": {
+      "n": 460,
+      "valid": false,
+      "split": "food",
+      "data": "f9137471e3991918ad96c012a9be6991f6574c4d485630790524a1735132624e",
+      "rows": "04e623c05b2b72702a0b0c80b862ec1bd970d840a92a6c1f61cf338b40e31b1a"
+    },
+    "45218": {
+      "n": 460,
+      "valid": false,
+      "split": "food",
+      "data": "b625986f966516e0a279c688d8290288c36e6f2d8fcab4a00a6e97becbdacf52",
+      "rows": "60b212d40e0fb900f0eb35e95e8011449f7b230c7c962ef93aa67b3247c8397e"
+    },
+    "45219": {
+      "n": 460,
+      "valid": true,
+      "split": "food",
+      "data": "6b8c441920dabc257e96d4293a57bd50429546d014501719ce53ddfc2b6fd271",
+      "rows": "c8a344d20ec59b17f74f812860307c7d65a15bd393b92405bf54aeec072f4680"
+    },
+    "45220": {
+      "n": 460,
+      "valid": false,
+      "split": "food",
+      "data": "6b33e044656cecfb2f78013604c082d98865c9f4204493f3cecad9bdf8938de2",
+      "rows": "477151f646e7c4ea2db0cf7ebcb5be3e03f7012c7a5faff9278bb4cc31260957"
+    },
+    "45221": {
+      "n": 460,
+      "valid": false,
+      "split": "food",
+      "data": "b9adfa527e586dfa2f0597af64a328556505a0d880ed2d4e89ecdfbfd60f92bb",
+      "rows": "b2f935bb4cf7254a1e8163639d7bf3ed8def343a2e01202ad8b5b6c247cfe1b3"
+    },
+    "45222": {
+      "n": 460,
+      "valid": false,
+      "split": "food",
+      "data": "bcb81884b2b81246c6defac00a589d832cc8fb638b7afbf74b4e62c43fd0903e",
+      "rows": "e313cd02d68ee77d4dac5d6be886e265e6c5f35d465cf9673f50809cffa47fa9"
+    },
+    "45223": {
+      "n": 460,
+      "valid": false,
+      "split": "food",
+      "data": "e9197a450149d83e2c64d21fae72c408a34b27ca6b7f8494180f09b1772d522d",
+      "rows": "568fca061e473aa464f51b438911e3efbfe6a33da738efcf2f1af32b95b6cd4f"
+    },
+    "45224": {
+      "n": 273,
+      "valid": true,
+      "split": "food",
+      "data": "995d4c56ebd0c7e2aa8f828fd93a6217c87a6954b4d2c8e810fd0e75ae29c137",
+      "rows": "e9ab6771604041010a27fdcf65381558e4bb442a5fd208bfc38a7aa26d1396e9"
+    },
+    "45225": {
+      "n": 399,
+      "valid": false,
+      "split": "food",
+      "data": "54bc31b14f148befb87a8f5353f9e81f0f9971cf3d4d7dba3f267bad1d17e81c",
+      "rows": "b2ba14bc4cf955b46b5af4d261d11f68daa361155d8202b4b31c287199a6519c"
+    },
+    "45226": {
+      "n": 460,
+      "valid": false,
+      "split": "food",
+      "data": "05a9e9459b03c85041e7152df69543b33312929e63a66e5fba635d74efaf49cf",
+      "rows": "da6213529da80694a679f793ddbe0f296440acf3057f0e2d2594eb66fe0a2b40"
+    },
+    "45227": {
+      "n": 460,
+      "valid": true,
+      "split": "food",
+      "data": "98af4f48c31c9f594eab610987ac5fa021a9ca9a3e3d72ea8cea18b4ef6e3ea7",
+      "rows": "fad6626ca7ac8623184695a910b4c0351797234325aa2a7188711fadc06fd4de"
+    },
+    "45100": {
+      "n": 167,
+      "valid": false,
+      "split": "wood",
+      "data": "9bade66eb172083bebb16fe18c8a8115d802cc8218f143d9c8411f525db65c41",
+      "rows": "7ef33b57db4a92421dbd21744c1136c1003762130aa45f82c6920bc47de7c0e7"
+    },
+    "45101": {
+      "n": 310,
+      "valid": false,
+      "split": "wood",
+      "data": "839879800edb99cae342090a652f9b55473d4c5d66ee234a48147ce1c60634b3",
+      "rows": "d90df94363bb7cba56ba2031f1cf1323e9f6de4ae30b1c9f6af8d82365494861"
+    },
+    "45102": {
+      "n": 87,
+      "valid": false,
+      "split": "wood",
+      "data": "71158b23e98b43e2e54fae7fd5aa98cdd1deedef9c72ad43c958e265327ec060",
+      "rows": "8fec3267ada422a60483197968a40ef8a53ed5d5a621575199c3b54d13413e46"
+    },
+    "45103": {
+      "n": 17,
+      "valid": false,
+      "split": "wood",
+      "data": "21f113846c607ffa87c3f6e5e6ee7d0e3f9e8fe808fc9e4fa30c7c2b6a07b563",
+      "rows": "e67aa3ce2ba3c5014609d7fcf2b473813fcb1489d8d00a8eb4e19a9760f7d667"
+    },
+    "45104": {
+      "n": 310,
+      "valid": true,
+      "split": "wood",
+      "data": "c6495108892b5f6142ec69c985f65a8af9cf209204a178fa2aad9a6857b33cde",
+      "rows": "f606b0c63eea3d6b7a00c69a5983584dbdedfe13a98c30ce0f66c0c98418ec47"
+    },
+    "45105": {
+      "n": 102,
+      "valid": false,
+      "split": "wood",
+      "data": "381a1ced812dcd432c9d4e146dd0e157da1620c748a0c40c0738346a73a0d6f7",
+      "rows": "4742be734a1d5dc2c5a57677f65914a0aef952e3804dbae9f0b258e2fe74b2b2"
+    },
+    "45106": {
+      "n": 37,
+      "valid": false,
+      "split": "wood",
+      "data": "b54dc1a0fe47943eb2234d08479d410e0434bfa36e94ea30a4d727291c027491",
+      "rows": "b0b48b3c711728fcc9b55dbd6b4a09578649e0c15c25a754f3fb25cd5b60c269"
+    },
+    "45107": {
+      "n": 82,
+      "valid": false,
+      "split": "wood",
+      "data": "7b4e76fd99bd2bf710707b4c007f7046a195fb7fb75227933fb9fc06befda413",
+      "rows": "14c567feaa9134bc4febdb9fa6025f85f0799d20c0ff8ddee5575a6cdcd77611"
+    },
+    "45108": {
+      "n": 33,
+      "valid": false,
+      "split": "wood",
+      "data": "93123a2338c2b96b3f987adc31972bea29da567bbfaadf69c630c33985147088",
+      "rows": "6df4e1bf1b1474129e84c45512679a2267ac207d6dea74022b532b02981c2f8d"
+    },
+    "45109": {
+      "n": 69,
+      "valid": true,
+      "split": "wood",
+      "data": "0a45cec9b5706634f72090889bc79b168c326796d712833e8ae91cfcec6694a5",
+      "rows": "a0796b4d7e1e6e8c030e182db912d907cac67b0b0437166b6e54285e1d9951e9"
+    },
+    "45110": {
+      "n": 52,
+      "valid": false,
+      "split": "wood",
+      "data": "535da98b3e3c32a081d6ecf1ea0b94bc19472060d8469101364653f0c6c29f23",
+      "rows": "659432c14b9752a074ebb72f0b488475d6a492e9b81a86e068d4166cd8b5d998"
+    },
+    "45111": {
+      "n": 69,
+      "valid": false,
+      "split": "wood",
+      "data": "89c9f91607feac7eb19f817d460dd4682befbb025201fe32b47ee2a5c0ac9198",
+      "rows": "b34fed1378eba705cca3ef62488bdb15b8d26dbfe1860d88a28956955b3758e8"
+    },
+    "45112": {
+      "n": 28,
+      "valid": false,
+      "split": "wood",
+      "data": "ccfe700720735611c8f6705ea25abc3dd41bcf23b94a46ee3f4ce37d52be15bb",
+      "rows": "4413e21d3468a412b13395a7703814c9316230ea6f0432db408ab603ba3c4f1d"
+    },
+    "45113": {
+      "n": 42,
+      "valid": false,
+      "split": "wood",
+      "data": "7b20a3549fa4b1a970e9eb8875e1bba631cc8f110196d2f8775bfa3c24167323",
+      "rows": "bc88939d05cc689c7eb828737320dae6c7eef93f7c3c5e7446709aff43c78421"
+    },
+    "45114": {
+      "n": 79,
+      "valid": true,
+      "split": "wood",
+      "data": "2567717445e21f0616b949d1a725facf22289bfc3b81735386453bd385d2aec8",
+      "rows": "f5619747396a251f14240596e9d029c9a51ffb9c510cefe4b82b3d42705e82a4"
+    },
+    "45115": {
+      "n": 40,
+      "valid": false,
+      "split": "wood",
+      "data": "44e26c2afc5732d1e7d8d6e570bd3f2bed276a0d8150fdf2a0def3f337e7fb95",
+      "rows": "d265f667b72336a722e44680f5880df07cdd2e51392c78561475c62485cf758c"
+    },
+    "45116": {
+      "n": 51,
+      "valid": false,
+      "split": "wood",
+      "data": "03a5234be914cdef821e8b7414a265920bf10d286ac1894da7e9c6568fa64205",
+      "rows": "bc080f680853818a6e12e6f5b4ce7577e783f5f958173bba110c1aa025e2047d"
+    },
+    "45117": {
+      "n": 79,
+      "valid": true,
+      "split": "wood",
+      "data": "469fb46cb4095161f2491a57af0c7aa01f1656a9e031e94bff647671e27a4538",
+      "rows": "bd9fa14990e502165c8507a1a284a4aa7e69e3e4316d0c1bc130b1f4222161a1"
+    },
+    "45300": {
+      "n": 149,
+      "valid": false,
+      "split": "mine",
+      "data": "20869780fa61d0a9412809fa4c4d71d33950daf53c2e6ea82b80ca500f0eba5e",
+      "rows": "46a968187ac61d87b262454d4c1951ea7687d3d352f4c2cbf92212bf037a5901"
+    },
+    "45301": {
+      "n": 460,
+      "valid": false,
+      "split": "mine",
+      "data": "683c89fb8b95bdd1ea5ebe0272a1272bf376e14a011b2800394ee11bb93e91b2",
+      "rows": "09cbde9c2798b891ec2baa910373953da23e1d78c13f11af9b4eaaf75cf9d13e"
+    },
+    "45302": {
+      "n": 460,
+      "valid": false,
+      "split": "mine",
+      "data": "7a1a457589cd718be7f59a6ecf61037e65604078f03d707f79aa783d29c4310f",
+      "rows": "c649fd246444b2505e94b669a74b81bdbe2cbdb8b5ab2d6ca67c83554e1e7f59"
+    },
+    "45303": {
+      "n": 460,
+      "valid": false,
+      "split": "mine",
+      "data": "7437205a08c89654a339c781450b07e8fe676ac10767e661d889c6d745fa527e",
+      "rows": "da1671404118f0fce48d69ab93d114d7452396cf17b2f309e5dd9771d891d2cd"
+    },
+    "45304": {
+      "n": 49,
+      "valid": true,
+      "split": "mine",
+      "data": "2c63af584443d015ef34a462b179ed5f1faf8546cafb10d3b136919c2ab648f0",
+      "rows": "8071518a523ea9fac86893764165f0dc0ee2aded3902b7b29138a374962fe8e0"
+    },
+    "45305": {
+      "n": 47,
+      "valid": false,
+      "split": "mine",
+      "data": "c2537776b8a16adb0ce92a642c7c0d892caaeb6b246249089345e2e5845aa867",
+      "rows": "78d0f18cc587e8692134e31e89bc9d521fd12e29b1b8812539e55d4d5e0252ec"
+    },
+    "45306": {
+      "n": 460,
+      "valid": false,
+      "split": "mine",
+      "data": "aee8b5367370d023e8caf1ee086869c3354db328e2312ce40bb50b2d0c21e79a",
+      "rows": "93af500135e86f2ff3f4f33fbdf50005e889efd60f58a151245a3deb44cf70b6"
+    },
+    "45307": {
+      "n": 190,
+      "valid": true,
+      "split": "mine",
+      "data": "358c0692762539140f6d2238a772f0d69271594d5995f0a359e4602fbbc90cc2",
+      "rows": "c8c78b0e81dd5f1d1408469cac1aa37ef03ee5bc288318ef2d726c9581e973f9"
+    }
+  },
+  "hash": {
+    "frozen/offline3/submission.py": "99508ecddaaf4a2c10b0c0753be01f8596981b5babe483140d6de9c58caa8cd9",
+    "frozen/offline3/code/general_student.py": "d33f0c7ad753dd918dbd2ffccf0efeede2ec563343ddceef5f50e1ecde00e3a9",
+    "frozen/offline3/code/skills.py": "f61942a3baeed73b80da5cbe35ad6ac62435eb16b090d9e014811e6e73eb5a36",
+    "frozen/offline3/code/mc_rl/agents.py": "8ab1c7a200f19de15ef6fc3324e6025ed59d65a0423c39d7f63f589631c4e555",
+    "frozen/offline3/code/mc_rl/features.py": "95aff7a927aa4fd9b540a463d4d5422676595f579627e4bb6de5be6cd0952de3",
+    "frozen/offline3/code/mc_rl/macros.py": "4c9e6125fb665353b80bb58da59ebd983d2efbf93e7ffcf51e094b19712d7902",
+    "frozen/offline3/code/mc_rl/models.py": "e5fdf839f67698e411e9975fa0c7c6a44b5174dfda953d43ac6c4ab0f45daeca",
+    "frozen/offline3/code/mc_rl/privileged.py": "b035d01c7ce53b5f9df1113e053e6f9418c9ed1c00f0017c2d9dad933c4e1006",
+    "frozen/offline3/code/mc_rl/tasks.py": "db2f8602c262424678cf637633a49598235b4a3dd16264ef15b2bc69285f5c3a",
+    "frozen/offline3/code/mc_rl/task_env.py": "621a0050715b7ce10b9489a128e693026b23f8d53b92db4feda158ba3857425a",
+    "frozen/offline3/code/mc_rl/__init__.py": "87a450e107c64a1b539ba15121202ed0755092374074387d661572f4d97e2824",
+    "frozen/offline3/weights/best.pt": "a424c22a1342db83a8f27595c9375f315eb31f67071a3af6e4f9ef0b46860eaa",
+    "frozen/offline3/weights/skill.pt": "c70ad6e18979bc75ace714b30fbbca708c6c4b4c20a72252b3e065f498fa67a6",
+    "mc_rl/__init__.py": "87a450e107c64a1b539ba15121202ed0755092374074387d661572f4d97e2824",
+    "mc_rl/agents.py": "8ab1c7a200f19de15ef6fc3324e6025ed59d65a0423c39d7f63f589631c4e555",
+    "mc_rl/close_foraging.py": "9f1ec9fdee5d4f76db0cd17ce142864ee88c325c8d214685e74c2d79f39254ab",
+    "mc_rl/continuous_resources.py": "07602c9e3f8d2c068c44cced96636b3646475e3810db301ec4fa20f35c1231e3",
+    "mc_rl/core_food.py": "a7b31c311aaa5edd8bdc7a4835065b82993f3ecbb0864fa8d6f5e7fc0a778506",
+    "mc_rl/core_skills.py": "29dd417e1968a73fd864e1ed5ccd4e997610587046e9b5ce81036680085a7fcd",
+    "mc_rl/course_coastal_shelter.py": "2d01b9f159254bc9017dfcb035034c83c9d7269e05e3e3ee94917a0293678154",
+    "mc_rl/course_exploration.py": "efd1d78c8b21c6ea380c52dbfe4c5e734395e65a56b34c8aca60649e51c23259",
+    "mc_rl/course_local_shelter.py": "2a7f2ee8983e515545ce775f3be9d8e52e7db022bdf085d492014ff385299eb4",
+    "mc_rl/course_recovery.py": "a770522297df12b77775c9d601565f7c44362e3e792db7ff091d8851e2c33b92",
+    "mc_rl/course_shelter_tools.py": "cb47b9d0f0c3aed910bc75fc0a49b2bdc7e5ff72ef8f9d0370a56bf9f6c9ceab",
+    "mc_rl/course_shore_shaft.py": "0725a22ba82991960f859e089b7adb1b721f4d2edc77c6355587a5573cb4ab47",
+    "mc_rl/course_tree_scout.py": "4de65cd0466c12616ea8b3c3fd78677eb37ede4df1f7421d219d3034ca9e537d",
+    "mc_rl/display.py": "ceb05f8d4c4ede2364b6b5c6b4ac486d6de708eb75ec98606439693e792ea601",
+    "mc_rl/evaluate.py": "bbb7efe0462a556d1e45bf60abdefba57d0c74dd6eb9521ba6b1f3e49fbe4903",
+    "mc_rl/expert.py": "1a2994ce660a0899e022b4f9a3fe900fe3ac7384e346207764ae3853e127ab23",
+    "mc_rl/features.py": "95aff7a927aa4fd9b540a463d4d5422676595f579627e4bb6de5be6cd0952de3",
+    "mc_rl/field_foraging.py": "3e4d1dd45e1f0093c51ebfdfbdfd466fd3365d0b3a7a4ef62df1116470915871",
+    "mc_rl/food_policy.py": "6c0be83fb8b94d7acb384efcf38db3eb0c3110768a18ec040c8599f798fe7a24",
+    "mc_rl/imitation.py": "51c39b8ca08b64f532a724e952a6722df5217d03c31f9907d7ca62e1f33bab09",
+    "mc_rl/macros.py": "4c9e6125fb665353b80bb58da59ebd983d2efbf93e7ffcf51e094b19712d7902",
+    "mc_rl/mock_env.py": "686ad56788909916cfd2435f5f9eb934a61fc888e4b75c9c3f8943f33ba83775",
+    "mc_rl/models.py": "e5fdf839f67698e411e9975fa0c7c6a44b5174dfda953d43ac6c4ab0f45daeca",
+    "mc_rl/outward_explorer.py": "f957ed8fea5cb216bbfc8c83e95accd475fe472c455274099442072dfe3d8ea8",
+    "mc_rl/ppo.py": "9039837cc0ef6ecc06edfec595d92168c6ed64ecb100f0b26d0fd3d54b2f693b",
+    "mc_rl/privileged.py": "b035d01c7ce53b5f9df1113e053e6f9418c9ed1c00f0017c2d9dad933c4e1006",
+    "mc_rl/real_food_policy.py": "e218b2df26757698445b34f7edc63be53cedd321c023ca4755fbc6e925c09451",
+    "mc_rl/render.py": "803f6b8663b66ffe95167f5990c07d67f941d896d119dcc00773be831ff6e8f8",
+    "mc_rl/shelter_policy.py": "a8152597d17cc0ff14b74638bc4282f8ce246825945b18926f4f4d7864d5bc52",
+    "mc_rl/task_env.py": "621a0050715b7ce10b9489a128e693026b23f8d53b92db4feda158ba3857425a",
+    "mc_rl/tasks.py": "db2f8602c262424678cf637633a49598235b4a3dd16264ef15b2bc69285f5c3a",
+    "mc_rl/tracking_foraging.py": "3e331c3900152afb0041e7c90b44b055d4e184957b0e1eecf84ca896b887b2be",
+    "mc_rl/vec_env.py": "9e8a1e29e79e729e3ba53437c6022e3bc1f01d09859fc279a3c8dafcf726a6b2",
+    "survive_day/__init__.py": "895df17af05aa372b7d350122a3a3f0636502933a1f02484d75bf2739824f885",
+    "survive_day/constants.py": "5709f9cd0906f3d07d917d26a9d8a81683e44fd71c457b218e71f87e2ba7dcfb",
+    "survive_day/eval.py": "8bcd11b8d6344e3f551235c7b704fd81a84a80b4b545886fc660769a354716b3",
+    "survive_day/scoring.py": "e18a9ab1eac6068bd665aa32499ecaa3f02f3ddd52e714c07488e61ed501ae37",
+    "survive_day/survive_specs.py": "0367c90e5551314feebbc7df87beeaf1ee698d8f70597e902d60e1a988f9ae60",
+    "survive_day/wrappers.py": "31d97f0b6ce098525c576128cc3a995590b7e0cb89ff8449a7eeee7a43ab9bb3",
+    "runs/offline3/data.py": "618fc5e82686c2295974ce2c5130f99a63b54a4461972cc42bf48c57e2ee63b9",
+    "runs/offline3/skills.py": "f61942a3baeed73b80da5cbe35ad6ac62435eb16b090d9e014811e6e73eb5a36",
+    "runs/offline3/entry.py": "99508ecddaaf4a2c10b0c0753be01f8596981b5babe483140d6de9c58caa8cd9",
+    "runs/offline3/common.py": "9ef03b7c1480dcc5dede45a71d975342de3670a1f8d1a11c204d7afdc1ebbb3e",
+    "runs/offline3/teacher.py": "7581c10cd55337b22c3413fdc51690f277109ae9b007d3c193dc3fffdf2c7287",
+    "runs/offline3/food_teacher.py": "9dc5ec6eac8c45dedb1d6db87ad0fd130d0dd99fb240e119c3afa33e153dc13a",
+    "runs/offline3/collect.py": "fa4d047a82817ee28108e96123e4fcc3b41d465c9807341f73bfa2f2461c2165",
+    "runs/offline3/train.py": "4bb223bfb1773eba73e685558cf680ff276340aceced853bf9ca55813acc4274",
+    "runs/offline3/vision.py": "77a82b32398df8fd208e813eb9d49865dd9619ad9dfafbb925ec56738e325fc1",
+    "runs/offline3/distill.py": "cf2f19f9c1bd406c9377cd05df4c8ad9d9786276e2cadc32fa1757292de6d99a",
+    "runs/offline3/freeze.py": "88db6cfcfd34b42299426aba2c254a8fa720af9ef8750e9cd8485f441c6dfeb8",
+    "runs/offline3/evaluate.py": "f3635fd38da32b201c674c70dfb42495fe5dda251849a7be33a2261a24294f0f",
+    "runs/offline3/bench.py": "798ee15e2375114f39b5c5aaadb62b3e5242b400946ba1e10347e094e03eace8",
+    "runs/offline3/actor.json": "5bec37fb7529681343df7bd0f1ea27d26c355542ba983a92a3ce86a9b61b4708",
+    "runs/offline3/vision.json": "c201f45d7fc2b666d00c80faa39f047200c5e3c7c1638db4d1291e310f9ea28d",
+    "runs/offline3/reticle.py": "80011d4577138e6b500cdfcaa17fa514a2a1f6fdf58b54205ab8129b49e82648",
+    "runs/offline3/reticle.json": "1e4ad83f385a624a78b1a82bd4cc41fc228313ecb9a7de74291cd091055dea01",
+    "runs/offline3/validation.json": "aa0d5e761738eef2e173277e4515bdc02a34f17bc30fd17692dedca7bf533a6d"
+  }
+}

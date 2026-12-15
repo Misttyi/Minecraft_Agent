@@ -12,7 +12,7 @@ from mc_rl.macros import MACROS, NUM_MACROS, action_mask, expand
 from mc_rl.privileged import extract
 from mc_rl.tasks import TASK_INDEX, TASKS, TaskTracker, classify_death, get_task
 
-RECORD_KEYS = ("life", "food", "saturation", "sun", "light", "sky", "dy", "pitch", "yaw",
+RECORD_KEYS = ("life", "food", "air", "saturation", "sun", "light", "sky", "dy", "pitch", "yaw",
                "x", "y", "z", "log", "planks", "stick", "crafting_table", "wooden_sword",
                "wooden_pickaxe", "dirt", "meat", "coal", "torch", "hand", "ticks")
 
@@ -107,24 +107,55 @@ class TaskEnv:
         invalid = not mask[action_index]
         if invalid:
             macro = "noop"
+        return self.step_macro(macro, expand(macro, self.state, self.action_repeat), invalid=invalid)
+
+    def step_tick_actions(self, macro, steps, *, stop_on_damage=False):
+        """Execute a native-tick plan while keeping regular task decisions at their configured repeat."""
+        repeat = self.base.action_repeat
+        self.base.action_repeat = 1
+        try:
+            return self.step_macro(macro, steps, stop_on_damage=stop_on_damage)
+        finally:
+            self.base.action_repeat = repeat
+
+    def step_macro(self, macro, steps, *, invalid=False, stop_on_damage=False):
+        """Run already-expanded actions and apply the normal task scoring and accounting."""
         prev = self.state
+        repeat = getattr(self.base, "action_repeat", self.action_repeat)
         ticks_before = self.mem.ticks
         raw = None
         done = False
         info = {}
-        for override in expand(macro, prev, self.action_repeat):
+        executed = 0
+        placed = set()
+        pending_site_stock = {}
+        before_step = prev
+        for override in steps:
             raw, _r, done, info = self.base.step(merge_action(self.no_op, override))
-            if done:
+            if "error" in info:
+                raise RuntimeError(f"Environment step failed at tick {ticks_before + (executed + 1) * repeat}: {info['error']}")
+            executed += 1
+            after_step = snapshot(raw, self.mem)
+            item = override.get("place")
+            if item:
+                amount = before_step.get(item, 0)
+                if after_step.get(item, 0) < amount:
+                    placed.add(item)
+                elif repeat == 1:
+                    pending_site_stock[item] = amount
+            before_step = after_step
+            if done or (stop_on_damage and after_step["life"] < prev["life"]):
                 break
-        self.mem.ticks = int(info.get("survival_steps", ticks_before + self.action_repeat))
+        self.mem.ticks = int(info.get("survival_steps", ticks_before + executed * repeat))
         self.mem.decisions += 1
         self.mem.last_macro = macro
         current = snapshot(raw, self.mem)
-        if macro == "place_table" and current["crafting_table"] < prev["crafting_table"]:
+        placed.update(item for item, amount in pending_site_stock.items() if current.get(item, 0) < amount)
+        if macro == "place_table" and "crafting_table" in placed:
             self.mem.place_table(prev)
-        if macro == "place_furnace" and current["furnace"] < prev["furnace"]:
+        if macro == "place_furnace" and "furnace" in placed:
             self.mem.place_furnace(prev)
-        if macro == "seal_above" and (current["dirt"] < prev["dirt"] or current["cobblestone"] < prev["cobblestone"]):
+        if macro == "seal_above" and placed.intersection(("dirt", "cobblestone")):
             self.mem.sealed += 1
         self.mem.observe(current)
         self.state = snapshot(raw, self.mem)
@@ -148,7 +179,7 @@ class TaskEnv:
         if invalid:
             reward -= self.task.dense.get("invalid", 0.0)
         self.episode_return += reward
-        self._record(raw, macro, reward, newly)
+        self._record(raw, macro, reward, newly, final=final)
         out = {
             "macro": macro,
             "ticks": self.mem.ticks,
@@ -166,6 +197,7 @@ class TaskEnv:
             seed=int(self.seed) if self.seed is not None else None,
             survival_steps=int(self.mem.ticks),
             decisions=int(self.mem.decisions),
+            full_chain=bool(self.tracker.complete),
             died=bool(died),
             death_cause=classify_death(list(self.history)) if died else None,
             life=float(self.state["life"]),
@@ -174,10 +206,10 @@ class TaskEnv:
         )
         return summary
 
-    def _record(self, raw, macro, reward, newly):
+    def _record(self, raw, macro, reward, newly, *, final=False):
         if not self.record or raw is None:
             return
-        if self.mem.decisions % self.record_every and not newly and macro != "reset":
+        if self.mem.decisions % self.record_every and not (newly or final or macro == "reset"):
             return
         self.frames.append(pov_array(raw, self.pov_size).copy())
         entry = {key: self.state.get(key) for key in RECORD_KEYS}
@@ -196,8 +228,9 @@ def num_actions():
     return NUM_MACROS
 
 
-def make_base_factory(kind="minerl", privileged=True, action_repeat=8, **mock_kwargs):
-    """返回 base_factory(seed)。kind = minerl | mock。"""
+def make_base_factory(kind="minerl", privileged=True, action_repeat=8,
+                      resolution=(64, 64), **mock_kwargs):
+    """返回 base_factory(seed)。kind = minerl | mock。resolution 传画面尺寸。"""
     if kind == "mock":
         from mc_rl.mock_env import MockSurviveEnv
 
@@ -210,11 +243,13 @@ def make_base_factory(kind="minerl", privileged=True, action_repeat=8, **mock_kw
         if privileged:
             from mc_rl.privileged import make_privileged_env
 
-            env = make_privileged_env(seed, action_repeat=action_repeat)
+            env = make_privileged_env(seed, action_repeat=action_repeat,
+                                      resolution=resolution)
         else:
             from survive_day import make_env
 
-            env = make_env(seed, action_repeat=action_repeat, strip_reward=False)
+            env = make_env(seed, action_repeat=action_repeat, strip_reward=False,
+                           resolution=resolution)
         from mc_rl.privileged import set_world_seed
 
         def set_seed(new_seed):

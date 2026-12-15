@@ -1,0 +1,40 @@
+{
+  "log": {
+    "hit": 75,
+    "total": 128,
+    "pred": 90,
+    "coverage": 0.5679307255897282
+  },
+  "animal": {
+    "hit": 59,
+    "total": 102,
+    "pred": 72,
+    "coverage": 0.15676321289937295
+  },
+  "wood_low": 1.0,
+  "wood_under": 1.0,
+  "wood_above": 1.0,
+  "craft_craft_planks": 1.0,
+  "craft_craft_stick": 1.0,
+  "craft_craft_table": 1.0,
+  "craft_place_table": 1.0,
+  "tools_craft_planks": 1.0,
+  "tools_craft_stick": 1.0,
+  "tools_craft_table": 1.0,
+  "tools_place_table": 1.0,
+  "torch_craft_planks": 1.0,
+  "torch_craft_stick": 1.0,
+  "torch_craft_table": 1.0,
+  "torch_place_table": 1.0,
+  "tools_craft_sword": 1.0,
+  "tools_craft_pickaxe": 1.0,
+  "tools_equip_sword": 1.0,
+  "torch_craft_pickaxe": 1.0,
+  "torch_equip_pickaxe": 1.0,
+  "torch_dig_down": 1.0,
+  "torch_craft_torch": 0.9866,
+  "torch_place_torch": 1.0,
+  "eat_equip_meat": 1.0,
+  "eat_run": 1.0,
+  "eat_eat": 1.0
+}

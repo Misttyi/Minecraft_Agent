@@ -1,0 +1,1208 @@
+{
+  "policy": [
+    {
+      "seed": 11,
+      "score": 100.0,
+      "milestones": {
+        "log1": 4124,
+        "table": 4203,
+        "shelter": 4435,
+        "t6000": 6000,
+        "t12000": 12000,
+        "t18000": 18000,
+        "t24000": 23800,
+        "fed": 23976
+      },
+      "survival_steps": 23976
+    },
+    {
+      "seed": 23,
+      "score": 90.0,
+      "milestones": {
+        "shelter": 5779,
+        "t6000": 6000,
+        "t12000": 12000,
+        "t18000": 18000,
+        "t24000": 23800,
+        "fed": 23980
+      },
+      "survival_steps": 23980
+    },
+    {
+      "seed": 47,
+      "score": 25.0,
+      "milestones": {
+        "t6000": 6000,
+        "t12000": 12000
+      },
+      "survival_steps": 16734
+    },
+    {
+      "seed": 83,
+      "score": 100.0,
+      "milestones": {
+        "log1": 164,
+        "table": 779,
+        "shelter": 931,
+        "t6000": 6000,
+        "t12000": 12000,
+        "t18000": 18000,
+        "t24000": 23800,
+        "fed": 23967
+      },
+      "survival_steps": 23967
+    },
+    {
+      "seed": 149,
+      "score": 100.0,
+      "milestones": {
+        "log1": 180,
+        "table": 267,
+        "shelter": 435,
+        "t6000": 6000,
+        "t12000": 12000,
+        "t18000": 18000,
+        "t24000": 23800,
+        "fed": 23999
+      },
+      "survival_steps": 23999
+    },
+    {
+      "seed": 211,
+      "score": 100.0,
+      "milestones": {
+        "log1": 1829,
+        "table": 1907,
+        "t6000": 6000,
+        "shelter": 6435,
+        "t12000": 12000,
+        "t18000": 18000,
+        "t24000": 23800,
+        "fed": 23965
+      },
+      "survival_steps": 23965
+    },
+    {
+      "seed": 307,
+      "score": 90.0,
+      "milestones": {
+        "shelter": 5875,
+        "t6000": 6000,
+        "t12000": 12000,
+        "t18000": 18000,
+        "t24000": 23800,
+        "fed": 23983
+      },
+      "survival_steps": 23983
+    },
+    {
+      "seed": 401,
+      "score": 90.0,
+      "milestones": {
+        "shelter": 5691,
+        "t6000": 6000,
+        "t12000": 12000,
+        "t18000": 18000,
+        "t24000": 23800,
+        "fed": 23981
+      },
+      "survival_steps": 23981
+    },
+    {
+      "seed": 503,
+      "score": 100.0,
+      "milestones": {
+        "log1": 385,
+        "table": 1435,
+        "shelter": 1603,
+        "t6000": 6000,
+        "t12000": 12000,
+        "t18000": 18000,
+        "t24000": 23800,
+        "fed": 23995
+      },
+      "survival_steps": 23995
+    },
+    {
+      "seed": 607,
+      "score": 100.0,
+      "milestones": {
+        "log1": 720,
+        "table": 899,
+        "shelter": 1019,
+        "t6000": 6000,
+        "t12000": 12000,
+        "t18000": 18000,
+        "t24000": 23800,
+        "fed": 23965
+      },
+      "survival_steps": 23965
+    }
+  ],
+  "initial": [
+    {
+      "seed": 11,
+      "score": 0,
+      "milestones": {},
+      "survival_steps": 1204
+    },
+    {
+      "seed": 23,
+      "score": 90.0,
+      "milestones": {
+        "shelter": 5539,
+        "t6000": 6000,
+        "t12000": 12000,
+        "t18000": 18000,
+        "t24000": 23800,
+        "fed": 23987
+      },
+      "survival_steps": 23987
+    },
+    {
+      "seed": 47,
+      "score": 100.0,
+      "milestones": {
+        "log1": 296,
+        "table": 1739,
+        "shelter": 2059,
+        "t6000": 6000,
+        "t12000": 12000,
+        "t18000": 18000,
+        "t24000": 23800,
+        "fed": 23988
+      },
+      "survival_steps": 23988
+    },
+    {
+      "seed": 83,
+      "score": 90.0,
+      "milestones": {
+        "shelter": 5819,
+        "t6000": 6000,
+        "t12000": 12000,
+        "t18000": 18000,
+        "t24000": 23800,
+        "fed": 23994
+      },
+      "survival_steps": 23994
+    },
+    {
+      "seed": 149,
+      "score": 100.0,
+      "milestones": {
+        "log1": 84,
+        "table": 2267,
+        "shelter": 2403,
+        "t6000": 6000,
+        "t12000": 12000,
+        "t18000": 18000,
+        "t24000": 23800,
+        "fed": 23999
+      },
+      "survival_steps": 23999
+    },
+    {
+      "seed": 211,
+      "score": 100.0,
+      "milestones": {
+        "log1": 2330,
+        "table": 2579,
+        "shelter": 2939,
+        "t6000": 6000,
+        "t12000": 12000,
+        "t18000": 18000,
+        "t24000": 23800,
+        "fed": 23972
+      },
+      "survival_steps": 23972
+    },
+    {
+      "seed": 307,
+      "score": 100.0,
+      "milestones": {
+        "log1": 742,
+        "table": 827,
+        "shelter": 963,
+        "t6000": 6000,
+        "t12000": 12000,
+        "t18000": 18000,
+        "t24000": 23800,
+        "fed": 23976
+      },
+      "survival_steps": 23976
+    },
+    {
+      "seed": 401,
+      "score": 90.0,
+      "milestones": {
+        "shelter": 5307,
+        "t6000": 6000,
+        "t12000": 12000,
+        "t18000": 18000,
+        "t24000": 23800,
+        "fed": 23971
+      },
+      "survival_steps": 23971
+    },
+    {
+      "seed": 503,
+      "score": 90.0,
+      "milestones": {
+        "shelter": 5947,
+        "t6000": 6000,
+        "t12000": 12000,
+        "t18000": 18000,
+        "t24000": 23800,
+        "fed": 23995
+      },
+      "survival_steps": 23995
+    },
+    {
+      "seed": 607,
+      "score": 100.0,
+      "milestones": {
+        "log1": 1062,
+        "table": 1091,
+        "shelter": 1259,
+        "t6000": 6000,
+        "t12000": 12000,
+        "t18000": 18000,
+        "t24000": 23800,
+        "fed": 23900
+      },
+      "survival_steps": 23900
+    }
+  ],
+  "random": [
+    {
+      "seed": 11,
+      "score": 80.0,
+      "milestones": {
+        "t6000": 6000,
+        "t12000": 12000,
+        "t18000": 18000,
+        "t24000": 23800,
+        "fed": 23989
+      },
+      "survival_steps": 23989
+    },
+    {
+      "seed": 23,
+      "score": 0,
+      "milestones": {},
+      "survival_steps": 1513
+    },
+    {
+      "seed": 47,
+      "score": 30.0,
+      "milestones": {
+        "t6000": 6000,
+        "t12000": 12000,
+        "log1": 13905
+      },
+      "survival_steps": 14249
+    },
+    {
+      "seed": 83,
+      "score": 80.0,
+      "milestones": {
+        "t6000": 6000,
+        "t12000": 12000,
+        "t18000": 18000,
+        "t24000": 23800,
+        "fed": 23971
+      },
+      "survival_steps": 23971
+    },
+    {
+      "seed": 149,
+      "score": 90.0,
+      "milestones": {
+        "t6000": 6000,
+        "log1": 6569,
+        "t12000": 12000,
+        "table": 14779,
+        "t18000": 18000,
+        "t24000": 23800,
+        "fed": 23983
+      },
+      "survival_steps": 23983
+    },
+    {
+      "seed": 211,
+      "score": 25.0,
+      "milestones": {
+        "t6000": 6000,
+        "t12000": 12000
+      },
+      "survival_steps": 17524
+    },
+    {
+      "seed": 307,
+      "score": 10.0,
+      "milestones": {
+        "t6000": 6000
+      },
+      "survival_steps": 11258
+    },
+    {
+      "seed": 401,
+      "score": 0,
+      "milestones": {},
+      "survival_steps": 2845
+    },
+    {
+      "seed": 503,
+      "score": 0,
+      "milestones": {},
+      "survival_steps": 3752
+    },
+    {
+      "seed": 607,
+      "score": 45.0,
+      "milestones": {
+        "t6000": 6000,
+        "t12000": 12000,
+        "t18000": 18000
+      },
+      "survival_steps": 22780
+    }
+  ],
+  "holdout": [
+    {
+      "seed": 36400,
+      "score": 100.0,
+      "milestones": {
+        "log1": 310,
+        "table": 563,
+        "shelter": 715,
+        "t6000": 6000,
+        "t12000": 12000,
+        "t18000": 18000,
+        "t24000": 23800,
+        "fed": 23979
+      },
+      "survival_steps": 23979
+    },
+    {
+      "seed": 36401,
+      "score": 45.0,
+      "milestones": {
+        "t6000": 6000,
+        "t12000": 12000,
+        "t18000": 18000
+      },
+      "survival_steps": 18208
+    },
+    {
+      "seed": 36402,
+      "score": 90.0,
+      "milestones": {
+        "shelter": 5691,
+        "t6000": 6000,
+        "t12000": 12000,
+        "t18000": 18000,
+        "t24000": 23800,
+        "fed": 23964
+      },
+      "survival_steps": 23964
+    },
+    {
+      "seed": 36403,
+      "score": 100.0,
+      "milestones": {
+        "log1": 1957,
+        "table": 2051,
+        "shelter": 2187,
+        "t6000": 6000,
+        "t12000": 12000,
+        "t18000": 18000,
+        "t24000": 23800,
+        "fed": 23951
+      },
+      "survival_steps": 23951
+    },
+    {
+      "seed": 36404,
+      "score": 90.0,
+      "milestones": {
+        "t6000": 6000,
+        "shelter": 6059,
+        "t12000": 12000,
+        "t18000": 18000,
+        "t24000": 23800,
+        "fed": 23963
+      },
+      "survival_steps": 23963
+    }
+  ],
+  "explore": [
+    {
+      "seed": 11,
+      "score": 100.0,
+      "milestones": {
+        "dist8": 48,
+        "dist16": 88,
+        "dist32": 160,
+        "unhurt": 160
+      },
+      "survival_steps": 160
+    },
+    {
+      "seed": 23,
+      "score": 100.0,
+      "milestones": {
+        "dist8": 48,
+        "dist16": 88,
+        "dist32": 232,
+        "unhurt": 232
+      },
+      "survival_steps": 232
+    },
+    {
+      "seed": 47,
+      "score": 100.0,
+      "milestones": {
+        "dist8": 48,
+        "dist16": 88,
+        "dist32": 608,
+        "unhurt": 608
+      },
+      "survival_steps": 608
+    },
+    {
+      "seed": 83,
+      "score": 45.0,
+      "milestones": {
+        "dist8": 112,
+        "unhurt": 1600
+      },
+      "survival_steps": 1600
+    },
+    {
+      "seed": 149,
+      "score": 100.0,
+      "milestones": {
+        "dist8": 120,
+        "dist16": 200,
+        "dist32": 288,
+        "unhurt": 288
+      },
+      "survival_steps": 288
+    },
+    {
+      "seed": 211,
+      "score": 100.0,
+      "milestones": {
+        "dist8": 120,
+        "dist16": 208,
+        "dist32": 392,
+        "unhurt": 392
+      },
+      "survival_steps": 392
+    },
+    {
+      "seed": 307,
+      "score": 100.0,
+      "milestones": {
+        "dist8": 48,
+        "dist16": 104,
+        "dist32": 200,
+        "unhurt": 200
+      },
+      "survival_steps": 200
+    },
+    {
+      "seed": 401,
+      "score": 100.0,
+      "milestones": {
+        "dist8": 48,
+        "dist16": 88,
+        "dist32": 176,
+        "unhurt": 176
+      },
+      "survival_steps": 176
+    },
+    {
+      "seed": 503,
+      "score": 100.0,
+      "milestones": {
+        "dist8": 136,
+        "dist16": 200,
+        "dist32": 272,
+        "unhurt": 272
+      },
+      "survival_steps": 272
+    },
+    {
+      "seed": 607,
+      "score": 100.0,
+      "milestones": {
+        "dist8": 96,
+        "dist16": 160,
+        "dist32": 264,
+        "unhurt": 264
+      },
+      "survival_steps": 264
+    }
+  ],
+  "wood": [
+    {
+      "seed": 11,
+      "score": 40.0,
+      "milestones": {
+        "log1": 1160
+      },
+      "survival_steps": 2440
+    },
+    {
+      "seed": 23,
+      "score": 0,
+      "milestones": {},
+      "survival_steps": 2400
+    },
+    {
+      "seed": 47,
+      "score": 40.0,
+      "milestones": {
+        "log1": 1256
+      },
+      "survival_steps": 2440
+    },
+    {
+      "seed": 83,
+      "score": 75.0,
+      "milestones": {
+        "log1": 160,
+        "log3": 408
+      },
+      "survival_steps": 2400
+    },
+    {
+      "seed": 149,
+      "score": 40.0,
+      "milestones": {
+        "log1": 760
+      },
+      "survival_steps": 2432
+    },
+    {
+      "seed": 211,
+      "score": 75.0,
+      "milestones": {
+        "log1": 2240,
+        "log3": 2400
+      },
+      "survival_steps": 2400
+    },
+    {
+      "seed": 307,
+      "score": 40.0,
+      "milestones": {
+        "log1": 2184
+      },
+      "survival_steps": 2432
+    },
+    {
+      "seed": 401,
+      "score": 0,
+      "milestones": {},
+      "survival_steps": 2400
+    },
+    {
+      "seed": 503,
+      "score": 40.0,
+      "milestones": {
+        "log1": 392
+      },
+      "survival_steps": 2424
+    },
+    {
+      "seed": 607,
+      "score": 40.0,
+      "milestones": {
+        "log1": 1440
+      },
+      "survival_steps": 2440
+    }
+  ],
+  "craft": [
+    {
+      "seed": 11,
+      "score": 0,
+      "milestones": {},
+      "survival_steps": 2951
+    },
+    {
+      "seed": 23,
+      "score": 0,
+      "milestones": {},
+      "survival_steps": 3600
+    },
+    {
+      "seed": 47,
+      "score": 10.0,
+      "milestones": {
+        "log1": 2904
+      },
+      "survival_steps": 3664
+    },
+    {
+      "seed": 83,
+      "score": 0,
+      "milestones": {},
+      "survival_steps": 3600
+    },
+    {
+      "seed": 149,
+      "score": 75.0,
+      "milestones": {
+        "log1": 200,
+        "planks": 496,
+        "table": 504,
+        "placed": 520
+      },
+      "survival_steps": 3608
+    },
+    {
+      "seed": 211,
+      "score": 75.0,
+      "milestones": {
+        "log1": 728,
+        "planks": 736,
+        "table": 816,
+        "placed": 832
+      },
+      "survival_steps": 3600
+    },
+    {
+      "seed": 307,
+      "score": 100.0,
+      "milestones": {
+        "log1": 1264,
+        "planks": 1424,
+        "table": 1432,
+        "placed": 1448,
+        "stick": 1608,
+        "log3": 1768
+      },
+      "survival_steps": 1768
+    },
+    {
+      "seed": 401,
+      "score": 0,
+      "milestones": {},
+      "survival_steps": 3600
+    },
+    {
+      "seed": 503,
+      "score": 100.0,
+      "milestones": {
+        "log1": 568,
+        "planks": 728,
+        "table": 736,
+        "placed": 752,
+        "stick": 912,
+        "log3": 1072
+      },
+      "survival_steps": 1072
+    },
+    {
+      "seed": 607,
+      "score": 100.0,
+      "milestones": {
+        "log1": 576,
+        "planks": 584,
+        "table": 592,
+        "placed": 608,
+        "stick": 696,
+        "log3": 920
+      },
+      "survival_steps": 920
+    }
+  ],
+  "tools": [
+    {
+      "seed": 11,
+      "score": 0,
+      "milestones": {},
+      "survival_steps": 6000
+    },
+    {
+      "seed": 23,
+      "score": 0,
+      "milestones": {},
+      "survival_steps": 6000
+    },
+    {
+      "seed": 47,
+      "score": 0,
+      "milestones": {},
+      "survival_steps": 6000
+    },
+    {
+      "seed": 83,
+      "score": 30.0,
+      "milestones": {
+        "log3": 2128,
+        "table": 2128,
+        "placed": 2128
+      },
+      "survival_steps": 6032
+    },
+    {
+      "seed": 149,
+      "score": 75.0,
+      "milestones": {
+        "log3": 656,
+        "table": 656,
+        "placed": 656,
+        "sword": 1280,
+        "wield": 1296
+      },
+      "survival_steps": 6040
+    },
+    {
+      "seed": 211,
+      "score": 0,
+      "milestones": {},
+      "survival_steps": 6008
+    },
+    {
+      "seed": 307,
+      "score": 0,
+      "milestones": {},
+      "survival_steps": 6000
+    },
+    {
+      "seed": 401,
+      "score": 0,
+      "milestones": {},
+      "survival_steps": 6000
+    },
+    {
+      "seed": 503,
+      "score": 0,
+      "milestones": {},
+      "survival_steps": 6000
+    },
+    {
+      "seed": 607,
+      "score": 30.0,
+      "milestones": {
+        "log3": 4784,
+        "table": 4784,
+        "placed": 4784
+      },
+      "survival_steps": 6000
+    }
+  ],
+  "hunt": [
+    {
+      "seed": 11,
+      "score": 0,
+      "milestones": {},
+      "survival_steps": 6000
+    },
+    {
+      "seed": 23,
+      "score": 0,
+      "milestones": {},
+      "survival_steps": 6000
+    },
+    {
+      "seed": 47,
+      "score": 0,
+      "milestones": {},
+      "survival_steps": 6008
+    },
+    {
+      "seed": 83,
+      "score": 0,
+      "milestones": {},
+      "survival_steps": 6008
+    },
+    {
+      "seed": 149,
+      "score": 0,
+      "milestones": {},
+      "survival_steps": 6008
+    },
+    {
+      "seed": 211,
+      "score": 0,
+      "milestones": {},
+      "survival_steps": 6000
+    },
+    {
+      "seed": 307,
+      "score": 0,
+      "milestones": {},
+      "survival_steps": 6008
+    },
+    {
+      "seed": 401,
+      "score": 0,
+      "milestones": {},
+      "survival_steps": 6000
+    },
+    {
+      "seed": 503,
+      "score": 0,
+      "milestones": {},
+      "survival_steps": 6008
+    },
+    {
+      "seed": 607,
+      "score": 0,
+      "milestones": {},
+      "survival_steps": 6008
+    }
+  ],
+  "eat": [
+    {
+      "seed": 11,
+      "score": 0,
+      "milestones": {},
+      "survival_steps": 7208
+    },
+    {
+      "seed": 23,
+      "score": 0,
+      "milestones": {},
+      "survival_steps": 7200
+    },
+    {
+      "seed": 47,
+      "score": 0,
+      "milestones": {},
+      "survival_steps": 7200
+    },
+    {
+      "seed": 83,
+      "score": 0,
+      "milestones": {},
+      "survival_steps": 7208
+    },
+    {
+      "seed": 149,
+      "score": 0,
+      "milestones": {},
+      "survival_steps": 7208
+    },
+    {
+      "seed": 211,
+      "score": 0,
+      "milestones": {},
+      "survival_steps": 7200
+    },
+    {
+      "seed": 307,
+      "score": 0,
+      "milestones": {},
+      "survival_steps": 7208
+    },
+    {
+      "seed": 401,
+      "score": 0,
+      "milestones": {},
+      "survival_steps": 7200
+    },
+    {
+      "seed": 503,
+      "score": 0,
+      "milestones": {},
+      "survival_steps": 7208
+    },
+    {
+      "seed": 607,
+      "score": 0,
+      "milestones": {},
+      "survival_steps": 7208
+    }
+  ],
+  "shelter": [
+    {
+      "seed": 11,
+      "score": 100.0,
+      "milestones": {
+        "dig1": 48,
+        "dig2": 72,
+        "dig3": 104,
+        "sealed": 104,
+        "stay": 504
+      },
+      "survival_steps": 2424
+    },
+    {
+      "seed": 23,
+      "score": 50.0,
+      "milestones": {
+        "dig1": 48,
+        "dig2": 72,
+        "dig3": 72
+      },
+      "survival_steps": 2440
+    },
+    {
+      "seed": 47,
+      "score": 100.0,
+      "milestones": {
+        "dig1": 48,
+        "dig2": 72,
+        "dig3": 96,
+        "sealed": 128,
+        "stay": 528
+      },
+      "survival_steps": 2408
+    },
+    {
+      "seed": 83,
+      "score": 100.0,
+      "milestones": {
+        "dig1": 48,
+        "dig2": 72,
+        "dig3": 104,
+        "sealed": 104,
+        "stay": 504
+      },
+      "survival_steps": 2424
+    },
+    {
+      "seed": 149,
+      "score": 100.0,
+      "milestones": {
+        "dig1": 24,
+        "dig2": 48,
+        "dig3": 72,
+        "sealed": 104,
+        "stay": 504
+      },
+      "survival_steps": 2424
+    },
+    {
+      "seed": 211,
+      "score": 100.0,
+      "milestones": {
+        "dig1": 48,
+        "dig2": 72,
+        "dig3": 96,
+        "sealed": 128,
+        "stay": 528
+      },
+      "survival_steps": 2408
+    },
+    {
+      "seed": 307,
+      "score": 100.0,
+      "milestones": {
+        "dig1": 48,
+        "dig2": 72,
+        "dig3": 96,
+        "sealed": 128,
+        "stay": 528
+      },
+      "survival_steps": 2408
+    },
+    {
+      "seed": 401,
+      "score": 100.0,
+      "milestones": {
+        "dig1": 48,
+        "dig2": 72,
+        "dig3": 104,
+        "sealed": 104,
+        "stay": 504
+      },
+      "survival_steps": 2424
+    },
+    {
+      "seed": 503,
+      "score": 100.0,
+      "milestones": {
+        "dig1": 24,
+        "dig2": 48,
+        "dig3": 72,
+        "sealed": 136,
+        "stay": 536
+      },
+      "survival_steps": 2416
+    },
+    {
+      "seed": 607,
+      "score": 80.0,
+      "milestones": {
+        "dig1": 48,
+        "dig2": 72,
+        "sealed": 176,
+        "stay": 576
+      },
+      "survival_steps": 2416
+    }
+  ],
+  "nightfall": [
+    {
+      "seed": 11,
+      "score": 90.0,
+      "milestones": {
+        "shelter": 4920,
+        "dusk": 13000,
+        "night": 16000
+      },
+      "survival_steps": 16000
+    },
+    {
+      "seed": 23,
+      "score": 90.0,
+      "milestones": {
+        "shelter": 5576,
+        "dusk": 13016,
+        "night": 16016
+      },
+      "survival_steps": 16016
+    },
+    {
+      "seed": 47,
+      "score": 90.0,
+      "milestones": {
+        "shelter": 7016,
+        "dusk": 13016,
+        "night": 16016
+      },
+      "survival_steps": 16016
+    },
+    {
+      "seed": 83,
+      "score": 90.0,
+      "milestones": {
+        "shelter": 6120,
+        "dusk": 13000,
+        "night": 16000
+      },
+      "survival_steps": 16000
+    },
+    {
+      "seed": 149,
+      "score": 90.0,
+      "milestones": {
+        "shelter": 824,
+        "dusk": 13024,
+        "night": 16024
+      },
+      "survival_steps": 16024
+    },
+    {
+      "seed": 211,
+      "score": 90.0,
+      "milestones": {
+        "shelter": 5664,
+        "dusk": 13024,
+        "night": 16024
+      },
+      "survival_steps": 16024
+    },
+    {
+      "seed": 307,
+      "score": 90.0,
+      "milestones": {
+        "shelter": 3952,
+        "dusk": 13032,
+        "night": 16032
+      },
+      "survival_steps": 16032
+    },
+    {
+      "seed": 401,
+      "score": 90.0,
+      "milestones": {
+        "shelter": 5968,
+        "dusk": 13008,
+        "night": 16008
+      },
+      "survival_steps": 16008
+    },
+    {
+      "seed": 503,
+      "score": 90.0,
+      "milestones": {
+        "shelter": 4080,
+        "dusk": 13000,
+        "night": 16000
+      },
+      "survival_steps": 16000
+    },
+    {
+      "seed": 607,
+      "score": 90.0,
+      "milestones": {
+        "shelter": 1336,
+        "dusk": 13016,
+        "night": 16016
+      },
+      "survival_steps": 16016
+    }
+  ],
+  "torch": [
+    {
+      "seed": 11,
+      "score": 0,
+      "milestones": {},
+      "survival_steps": 12000
+    },
+    {
+      "seed": 23,
+      "score": 0,
+      "milestones": {},
+      "survival_steps": 12000
+    },
+    {
+      "seed": 47,
+      "score": 0,
+      "milestones": {},
+      "survival_steps": 12000
+    },
+    {
+      "seed": 83,
+      "score": 0,
+      "milestones": {},
+      "survival_steps": 12000
+    },
+    {
+      "seed": 149,
+      "score": 0,
+      "milestones": {},
+      "survival_steps": 12000
+    },
+    {
+      "seed": 211,
+      "score": 0,
+      "milestones": {},
+      "survival_steps": 12000
+    },
+    {
+      "seed": 307,
+      "score": 0,
+      "milestones": {},
+      "survival_steps": 12008
+    },
+    {
+      "seed": 401,
+      "score": 0,
+      "milestones": {},
+      "survival_steps": 12000
+    },
+    {
+      "seed": 503,
+      "score": 0,
+      "milestones": {},
+      "survival_steps": 12040
+    },
+    {
+      "seed": 607,
+      "score": 0,
+      "milestones": {},
+      "survival_steps": 12048
+    }
+  ]
+}

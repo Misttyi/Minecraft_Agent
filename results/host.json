@@ -1,0 +1,10 @@
+{
+  "freeze": "0a87fcc85cb39620507684c2c8a05ac2f9d61b3d614baf981cbf154d86d50a88",
+  "host": {
+    "host_episode.py": "83de985dba58a36a33a6fb43a6d34850b99e77784330a87b2e720c63c58961f0",
+    "host_bench.py": "c641012b6bdb5d8bd1347b562ad9f8e98f0373115980afcce4faf71f5cd153b6",
+    "launch.py": "ae46d6321f88280832dda1f9302ae9070efa049d681f2391c8115fb1f4b348cc"
+  },
+  "reason": "Preload course replay renderer outside deployment package. Identical frozen actor, task, scoring and seed list.",
+  "time": 1797250471.5670485
+}

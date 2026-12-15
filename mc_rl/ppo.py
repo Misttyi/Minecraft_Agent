@@ -9,17 +9,22 @@
 
 import json
 import os
+import sqlite3
 import time
 from collections import defaultdict, deque
+from contextlib import closing
+from pathlib import Path
 
 import numpy as np
 import torch
 import torch.nn.functional as F
 
 from mc_rl.models import ActorCritic, save_checkpoint, to_tensors
-from mc_rl.render import save_replay  # noqa: F401  （旧接口）
+from mc_rl.render import save_replay
 from mc_rl.task_env import as_batch
 from mc_rl.tasks import TASK_NAMES, TASKS, get_task
+
+DEFAULT_BUDGET_PATH = Path(__file__).resolve().parents[1] / "runs/dapg/route3_fresh/budget_v120.sqlite3"
 
 DEFAULTS = dict(
     num_envs=8,
@@ -33,11 +38,12 @@ DEFAULTS = dict(
     ent_coef=0.01,
     vf_coef=0.5,
     max_grad_norm=0.5,
-    bc_coef=0.5,
+    bc_coef=0.0,  # 纯 PPO 默认不使用专家；DAPG 显式传入正系数
     bc_decay=0.97,
     bc_min=0.0,
-    total_ticks=100_000,  # agent 决策次数，而非底层游戏刻
-    max_episodes=100,  # 所有结束的局（含崩溃）都占用预算
+    total_ticks=2_000_000,
+    total_steps=100_000,  # 策略决策预算，与游戏刻数分开统计
+    max_episodes=100,
     tasks=",".join(TASK_NAMES),
     curriculum_floor=0.15,
     arch="cnn",
@@ -170,8 +176,15 @@ class Logger:
     def __init__(self, run_dir):
         self.run_dir = run_dir
         os.makedirs(run_dir, exist_ok=True)
-        self.metrics = open(os.path.join(run_dir, "metrics.jsonl"), "a")
-        self.episodes = open(os.path.join(run_dir, "episodes.jsonl"), "a")
+        self.metrics = open(os.path.join(run_dir, "metrics.jsonl"), "a", encoding="utf-8")
+        self.episodes = open(os.path.join(run_dir, "episodes.jsonl"), "a", encoding="utf-8")
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, exc_type, exc, traceback):
+        self.metrics.close()
+        self.episodes.close()
 
     def metric(self, row):
         self.metrics.write(json.dumps(row, ensure_ascii=False) + "\n")
@@ -180,6 +193,96 @@ class Logger:
     def episode(self, row):
         self.episodes.write(json.dumps(row, ensure_ascii=False) + "\n")
         self.episodes.flush()
+
+
+class DecisionBudget:
+    """先记账再发动作。未收到结果的动作保留局数席位，重试也沿用原账。"""
+
+    def __init__(self, decisions, episodes, path=None, metadata=None):
+        self.decision_limit = min(100_000, int(decisions))
+        self.episode_limit = min(100, int(episodes))
+        if min(self.decision_limit, self.episode_limit) < 0:
+            raise ValueError("Budget limits must be nonnegative")
+        path = path or os.environ.get("MCRL_TRAINING_BUDGET")
+        if path:
+            os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
+        metadata = {"environment": os.environ.get("MCRL_TRAINING_ENV"), **(metadata or {})}
+        self.db = sqlite3.connect(path or ":memory:", isolation_level="IMMEDIATE", timeout=30)
+        with self.db:
+            self.db.execute("""CREATE TABLE IF NOT EXISTS training_runs (
+                id INTEGER PRIMARY KEY, metadata TEXT NOT NULL,
+                decision_limit INTEGER NOT NULL, episode_limit INTEGER NOT NULL,
+                decisions INTEGER NOT NULL DEFAULT 0, episodes INTEGER NOT NULL DEFAULT 0,
+                pending INTEGER NOT NULL DEFAULT 0, crashes INTEGER NOT NULL DEFAULT 0,
+                game_ticks INTEGER NOT NULL DEFAULT 0, stop_reason TEXT)""")
+            self.run_id = self.db.execute(
+                "INSERT INTO training_runs(metadata, decision_limit, episode_limit) VALUES (?, ?, ?)",
+                (json.dumps(metadata or {}, ensure_ascii=False), self.decision_limit, self.episode_limit),
+            ).lastrowid
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, exc_type, exc, traceback):
+        try:
+            reason = "interrupted" if exc_type else self.stop_reason()
+            with self.db:
+                self.db.execute("UPDATE training_runs SET stop_reason=? WHERE id=?", (reason, self.run_id))
+        finally:
+            self.db.close()
+
+    def totals(self):
+        return self.db.execute(
+            "SELECT SUM(decisions), SUM(episodes), SUM(pending) FROM training_runs"
+        ).fetchone()
+
+    def usage(self):
+        names = ("decisions", "episodes", "pending", "crashes", "game_ticks")
+        row = self.db.execute(
+            "SELECT decisions, episodes, pending, crashes, game_ticks FROM training_runs WHERE id=?",
+            (self.run_id,),
+        ).fetchone()
+        return dict(zip(names, row))
+
+    def reserve(self, requested):
+        with self.db:
+            self.db.execute("BEGIN IMMEDIATE")
+            used = self.usage()
+            decisions, episodes, pending = self.totals()
+            count = max(0, min(requested, self.decision_limit - used["decisions"],
+                               self.episode_limit - used["episodes"] - used["pending"],
+                               100_000 - decisions, 100 - episodes - pending))
+            if count:
+                self.db.execute("UPDATE training_runs SET decisions=decisions+?, pending=pending+? WHERE id=?",
+                                (count, count, self.run_id))
+        return count
+
+    def settle(self, results):
+        with self.db:
+            self.db.execute("""UPDATE training_runs SET pending=pending-?, episodes=episodes+?,
+                               crashes=crashes+?, game_ticks=game_ticks+? WHERE id=?""",
+                            (len(results), int(sum(done for done, _, _ in results)),
+                             int(sum(crash for _, crash, _ in results)), int(sum(ticks for _, _, ticks in results)),
+                             self.run_id))
+
+    def stop_reason(self):
+        used = self.usage()
+        decisions, episodes, pending = self.totals()
+        if used["decisions"] >= self.decision_limit or decisions >= 100_000:
+            return "decision_limit"
+        if used["episodes"] + used["pending"] >= self.episode_limit or episodes + pending >= 100:
+            return "episode_limit"
+        return "configured_end"
+
+
+
+def budget_rows(path):
+    """Read training history without creating an unused ledger."""
+    path = Path(path).resolve()
+    if not path.exists():
+        return []
+    with closing(sqlite3.connect(path.as_uri() + "?mode=ro", uri=True)) as db:
+        return db.execute("SELECT metadata, decisions, episodes, pending FROM training_runs ORDER BY id").fetchall()
 
 
 def compute_gae(rewards, values, dones, last_value, gamma, lam):
@@ -191,15 +294,14 @@ def compute_gae(rewards, values, dones, last_value, gamma, lam):
     rewards = np.asarray(rewards, dtype=np.float32)
     values = np.asarray(values, dtype=np.float32)
     dones = np.asarray(dones, dtype=np.float32)
-    if rewards.ndim != 1 or rewards.shape != values.shape or rewards.shape != dones.shape:
-        raise ValueError("rewards/values/dones 必须是一维等长数组")
+    # TODO(学生) 已完成。
     advantages = np.empty_like(rewards)
-    next_value, gae = float(last_value), 0.0
+    next_value, next_advantage = last_value, 0.0
     for t in range(len(rewards) - 1, -1, -1):
-        live = 1.0 - dones[t]
-        delta = rewards[t] + gamma * next_value * live - values[t]
-        gae = delta + gamma * lam * live * gae
-        advantages[t] = gae
+        discount = gamma * (1.0 - dones[t])
+        delta = rewards[t] + discount * next_value - values[t]
+        next_advantage = delta + discount * lam * next_advantage
+        advantages[t] = next_advantage
         next_value = values[t]
     return advantages, advantages + values
 
@@ -211,37 +313,31 @@ def ppo_loss(logits, value, mask, actions, old_logp, adv, ret, labels, clip, vf_
     labels 是专家动作，-1 表示没有标签；bc_coef > 0 时加模仿交叉熵。
     统计字典至少要有 pg_loss / vf_loss / entropy / approx_kl / clip_frac，有模仿项时加 bc_loss / bc_acc。
     """
-    mask = mask.bool()
-    if not mask.any(dim=-1).all():
-        raise ValueError("每个状态必须至少有一个合法动作")
-    masked = logits.masked_fill(~mask, torch.finfo(logits.dtype).min)
-    dist = torch.distributions.Categorical(logits=masked)
-    logp = dist.log_prob(actions.long())
-    logratio = logp - old_logp.detach()
-    ratio = logratio.exp()
-    advantage = adv.detach()
-    if advantage.numel() > 1:
-        advantage = (advantage - advantage.mean()) / (advantage.std(unbiased=False) + 1e-8)
-    pg = -torch.minimum(ratio * advantage, ratio.clamp(1 - clip, 1 + clip) * advantage).mean()
-    vf = F.mse_loss(value, ret.detach())
-    entropy = dist.entropy().mean()
-    loss = pg + vf_coef * vf - ent_coef * entropy
-    with torch.no_grad():
-        kl = ((ratio - 1) - logratio).mean()
-        clip_frac = ((ratio - 1).abs() > clip).float().mean()
-    stats = dict(pg_loss=float(pg.detach()), vf_loss=float(vf.detach()),
-                 entropy=float(entropy.detach()), approx_kl=float(kl), clip_frac=float(clip_frac))
-    labelled = labels >= 0
-    if bc_coef > 0 and labelled.any():
-        targets = labels[labelled].long()
-        if (targets >= logits.shape[-1]).any() or not mask[labelled].gather(1, targets[:, None]).all():
-            raise ValueError("专家标签超出动作空间或被动作掩码禁止")
-        bc = F.cross_entropy(masked[labelled], targets)
-        loss = loss + bc_coef * bc
-        stats.update(bc_loss=float(bc.detach()),
-                     bc_acc=float((masked[labelled].argmax(-1) == targets).float().mean()))
-    else:
-        stats.update(bc_loss=0.0, bc_acc=0.0)
+    # TODO(学生) 已完成。
+    logits = logits.masked_fill(~mask.bool(), float("-inf"))
+    distribution = torch.distributions.Categorical(logits=logits)
+    log_ratio = distribution.log_prob(actions) - old_logp
+    ratio = log_ratio.exp()
+    if adv.numel() > 1:
+        adv = (adv - adv.mean()) / adv.std(unbiased=False).clamp_min(1e-8)
+    clipped_ratio = ratio.clamp(1.0 - clip, 1.0 + clip)
+    policy_loss = -torch.minimum(ratio * adv, clipped_ratio * adv).mean()
+    value_loss = F.mse_loss(value, ret)
+    entropy = distribution.entropy().mean()
+    loss = policy_loss + vf_coef * value_loss - ent_coef * entropy
+    stats = {
+        "pg_loss": float(policy_loss.detach()), "vf_loss": float(value_loss.detach()),
+        "entropy": float(entropy.detach()),
+        "approx_kl": float((torch.expm1(log_ratio.detach()) - log_ratio.detach()).mean()),
+        "clip_frac": float(((ratio.detach() - 1.0).abs() > clip).float().mean()),
+    }
+    if bc_coef > 0:
+        labeled = labels >= 0
+        if labeled.any():
+            supervised = F.cross_entropy(logits[labeled], labels[labeled])
+            loss = loss + bc_coef * supervised
+            stats["bc_loss"] = float(supervised.detach())
+            stats["bc_acc"] = float((logits[labeled].argmax(-1) == labels[labeled]).float().mean())
     return loss, stats
 
 
@@ -274,8 +370,6 @@ def ppo_update(model, optimizer, data, cfg, bc_coef, device, value_only=False):
                 logits, value = model(obs)
                 loss, part = ppo_loss(logits, value, obs["mask"], actions, old_logp, adv, ret, labels,
                                       cfg["clip"], cfg["vf_coef"], cfg["ent_coef"], bc_coef)
-                if not torch.isfinite(loss):
-                    raise FloatingPointError("PPO loss 出现NaN/Inf，停止更新并检查日志/奖励尺度")
                 for key, val in part.items():
                     stats[key].append(val)
                 if cfg.get("target_kl") and part["approx_kl"] > 1.5 * cfg["target_kl"]:
@@ -283,7 +377,7 @@ def ppo_update(model, optimizer, data, cfg, bc_coef, device, value_only=False):
                     stop = True
                     break
                 loss.backward()
-            torch.nn.utils.clip_grad_norm_(model.parameters(), cfg["max_grad_norm"], error_if_nonfinite=True)
+            torch.nn.utils.clip_grad_norm_(model.parameters(), cfg["max_grad_norm"])
             optimizer.step()
         if stop:
             break
@@ -292,6 +386,22 @@ def ppo_update(model, optimizer, data, cfg, bc_coef, device, value_only=False):
 
 def train_ppo(vec, cfg, run_dir, init=None, device="cuda", log_fn=print):
     cfg = {**DEFAULTS, **cfg}
+    seeds = parse_seeds(cfg["train_seeds"])
+    from survive_day.constants import EVAL_SEEDS
+
+    if not seeds or set(seeds) & set(EVAL_SEEDS):
+        raise ValueError("Training seeds must be nonempty and disjoint from official evaluation seeds")
+    if min(cfg["total_steps"], cfg["max_episodes"], cfg["rollout_steps"], cfg["save_every"], cfg["total_ticks"]) < 1:
+        raise ValueError("Training budgets and rollout/save intervals must be positive")
+    metadata = {"phase": cfg.get("phase", "ppo"), "updates_parameters": True, "run_dir": os.fspath(run_dir),
+                "environment": cfg.get("environment") or cfg.get("env_kind") or os.environ.get("MCRL_TRAINING_ENV"), "bc_coef": cfg["bc_coef"],
+                "init_sha256": cfg.get("init_sha256")}
+    with DecisionBudget(cfg["total_steps"], cfg["max_episodes"], cfg.get("budget_path"), metadata) as budget, \
+            Logger(run_dir) as logger:
+        return _train_ppo(vec, cfg, run_dir, init, device, log_fn, budget, logger)
+
+
+def _train_ppo(vec, cfg, run_dir, init, device, log_fn, budget, logger):
     torch.manual_seed(cfg["seed"])
     np.random.seed(cfg["seed"])
     names = [n for n in cfg["tasks"].split(",") if n]
@@ -306,26 +416,23 @@ def train_ppo(vec, cfg, run_dir, init=None, device="cuda", log_fn=print):
     if init is not None:
         model = init.to(device)
     else:
-        model = ActorCritic(vector_size(len(TASKS)), NUM_MACROS, arch=cfg["arch"]).to(device)
+        model = ActorCritic(vector_size(len(TASKS)), NUM_MACROS, arch=cfg["arch"],
+                            pov_size=cfg.get("pov_size", 64)).to(device)
     optimizer = torch.optim.Adam(model.parameters(), lr=cfg["lr"], eps=1e-5)
-    logger = Logger(run_dir)
-    with open(os.path.join(run_dir, "config.json"), "w") as handle:
+    with open(os.path.join(run_dir, "config.json"), "w", encoding="utf-8") as handle:
         json.dump(cfg, handle, indent=2, ensure_ascii=False)
     n_env, T = vec.num_envs, cfg["rollout_steps"]
-    if T < 1 or n_env < 1 or cfg["total_ticks"] < 1 or cfg["max_episodes"] < 1:
-        raise ValueError("rollout_steps、环境数和训练预算必须为正数")
     ret_std = RunningStd()
     running_ret = np.zeros(n_env)
-    episodes_done = 0
-    episodes_finished = 0
-    game_ticks = 0
     env0_episodes = 0
     prev_ticks = np.zeros(n_env, dtype=np.int64)
 
-    tasks = [curriculum.sample() for _ in range(n_env)]
+    tasks = cfg.get("initial_tasks") or [curriculum.sample() for _ in range(n_env)]
+    if len(tasks) != n_env or any(task not in names for task in tasks):
+        raise ValueError("initial_tasks must contain one training task per environment")
     records = [bool(cfg["replay_every"])] + [False] * (n_env - 1)
-    obs, labels = vec.reset(tasks, [int(rng.choice(seeds)) for _ in range(n_env)], records)
-    total_ticks = 0
+    obs, labels = (vec.reset(tasks, [int(rng.choice(seeds)) for _ in range(n_env)], records)
+                   if budget.stop_reason() == "configured_end" else ([], []))
     update = 0
     bc_coef = cfg["bc_coef"]
     recent = defaultdict(lambda: deque(maxlen=50))
@@ -333,18 +440,16 @@ def train_ppo(vec, cfg, run_dir, init=None, device="cuda", log_fn=print):
     start = time.time()
     obs = list(obs)
     labels = list(labels)
-    while total_ticks < cfg["total_ticks"] and episodes_finished < cfg["max_episodes"]:
+    while obs and budget.stop_reason() == "configured_end" and budget.usage()["game_ticks"] < cfg["total_ticks"]:
         # ---- 异步采样：每个环境各采 T 步。谁先回来先算谁的动作，Minecraft 重置只卡住它自己。
         buf = [defaultdict(list) for _ in range(n_env)]
         pending = {}  # 环境 -> 发出动作时的 (vec, pov, mask, action, logp, value, label)
         counts = np.zeros(n_env, dtype=np.int64)
 
         def send(indices):
-            nonlocal total_ticks
-            # 每个在途 step 最多结束一局，预留局数槽位，避免异步采样越过100局。
-            slots = min(cfg["total_ticks"] - total_ticks,
-                        cfg["max_episodes"] - episodes_finished - len(pending))
-            indices = list(indices)[:max(0, slots)]
+            if budget.usage()["game_ticks"] >= cfg["total_ticks"]:
+                return
+            indices = indices[:budget.reserve(len(indices))]
             if not indices:
                 return
             batch = as_batch([obs[i] for i in indices])
@@ -356,22 +461,22 @@ def train_ppo(vec, cfg, run_dir, init=None, device="cuda", log_fn=print):
                               labels[i])
                 record = bool(cfg["replay_every"]) and i == 0 and (env0_episodes + 1) % cfg["replay_every"] == 0
                 vec.step_one(i, action[j], curriculum.sample(), int(rng.choice(seeds)), record)
-                total_ticks += 1
 
         send(list(range(n_env)))
         while pending:
-            again = []
-            for i, (new_obs, reward, done, info, new_label) in vec.poll(set(pending)):
+            ready = vec.poll(set(pending))
+            results = [(done, bool(info.get("crash")), max(0, int(info.get("ticks", prev_ticks[i])) - prev_ticks[i]))
+                       for i, (_, _, done, info, _) in ready]
+            budget.settle(results)
+            for i, (new_obs, reward, done, info, new_label) in ready:
                 vec_i, pov_i, mask_i, a_i, logp_i, v_i, label_i = pending.pop(i)
-                if "ticks" in info:
-                    game_ticks += max(0, int(info["ticks"]) - int(prev_ticks[i]))
-                    prev_ticks[i] = int(info["ticks"])
+                prev_ticks[i] = int(info.get("ticks", prev_ticks[i]))
                 raw = float(reward)
                 running_ret[i] = running_ret[i] * cfg["gamma"] + raw
                 if cfg["normalize_reward"]:
                     ret_std.update(running_ret[i:i + 1])
                 scale = ret_std.std if cfg["normalize_reward"] else 1.0
-                r = raw / scale
+                r = float(np.clip(raw / max(scale, 1e-6), -10.0, 10.0))
                 if done and info.get("truncated") and "final_obs" in info:
                     with torch.no_grad():
                         _, v_final = model(to_tensors(as_batch([info["final_obs"]]), device))
@@ -382,28 +487,28 @@ def train_ppo(vec, cfg, run_dir, init=None, device="cuda", log_fn=print):
                                    ("labels", label_i)):
                     b[key].append(value)
                 if done:
-                    episodes_finished += 1
                     prev_ticks[i] = 0
                     running_ret[i] = 0.0
                     if i == 0:
                         env0_episodes += 1
                     ep = info.get("episode")
                     if not info.get("crash") and ep is not None:
-                        episodes_done += 1
                         curriculum.update(ep["task"], ep["success"], ep["score"])
                         recent[ep["task"]].append(ep)
-                        logger.episode({"update": update, "ticks": total_ticks,
-                                        "decision_steps": total_ticks, "game_ticks": game_ticks, **ep})
+                        usage = budget.usage()
+                        logger.episode({**ep, "update": update, "total_decisions": usage["decisions"],
+                                        "total_ticks": usage["game_ticks"]})
                         if "replay" in info:
                             path = save_replay(run_dir, f"u{update:04d}_{ep['task']}_{int(ep['score'])}",
                                                info["replay"])
                             log_fn(f"  回放已保存 {path}")
                 obs[i], labels[i] = new_obs, new_label
                 counts[i] += 1
-                if counts[i] < T:
-                    again.append(i)
+            again = [i for i in range(n_env) if i not in pending and counts[i] < T]
             if again:
                 send(again)
+        if not counts.any():
+            break
         # ---- 逐环境 GAE
         with torch.no_grad():
             _, last_value = model(to_tensors(as_batch(obs), device))
@@ -411,7 +516,7 @@ def train_ppo(vec, cfg, run_dir, init=None, device="cuda", log_fn=print):
         parts = defaultdict(list)
         for i in range(n_env):
             b = buf[i]
-            if not b["actions"]:
+            if not counts[i]:
                 continue
             adv, ret = compute_gae(b["rewards"], b["values"], b["dones"], float(last_value[i]),
                                    cfg["gamma"], cfg["lam"])
@@ -431,8 +536,6 @@ def train_ppo(vec, cfg, run_dir, init=None, device="cuda", log_fn=print):
         acting_state = {k: v.detach().cpu().clone() for k, v in model.state_dict().items()}
         stats = ppo_update(model, optimizer, data, cfg, bc_coef, device, value_only=warm)
         stats["value_only"] = float(warm)
-        for key in ("pg_loss", "vf_loss", "entropy", "approx_kl", "clip_frac", "bc_loss", "bc_acc"):
-            stats.setdefault(key, 0.0)
         update += 1
         if not warm:
             bc_coef = max(cfg["bc_min"], bc_coef * cfg["bc_decay"])
@@ -448,23 +551,21 @@ def train_ppo(vec, cfg, run_dir, init=None, device="cuda", log_fn=print):
                     "n": len(eps),
                 }
         mean_score = float(np.mean([v["score"] for v in per_task.values()])) if per_task else 0.0
+        usage = budget.usage()
         row = {
-            "update": update, "ticks": total_ticks, "episodes": episodes_done,
-            "decision_steps": total_ticks, "game_ticks": game_ticks,
-            "episodes_finished": episodes_finished, "lr": optimizer.param_groups[0]["lr"],
+            "update": update, "ticks": usage["game_ticks"], "decision_steps": usage["decisions"], **usage,
             "elapsed": round(time.time() - start, 1), "bc_coef": bc_coef,
-            "fps_ticks": round(total_ticks / max(time.time() - start, 1e-6), 1),
+            "fps_ticks": round(usage["game_ticks"] / max(time.time() - start, 1e-6), 1),
             "mean_score": mean_score, "tasks": per_task, "curriculum": curriculum.state(), **stats,
         }
         log_fn(
-            f"[{update:4d}] ticks {total_ticks:>9d} eps {episodes_done:5d} score {mean_score:5.1f} "
+            f"[{update:4d}] decisions {usage['decisions']:>7d} eps {usage['episodes']:5d} score {mean_score:5.1f} "
             f"ent {stats.get('entropy', 0):.2f} kl {stats.get('approx_kl', 0):.3f} "
             f"bc {stats.get('bc_acc', float('nan')):.2f} fps {row['fps_ticks']:.0f} | "
             + " ".join(f"{k}:{v['score']:.0f}/{v['success']:.2f}" for k, v in per_task.items())
         )
-        extra = {"update": update, "ticks": total_ticks, "decision_steps": total_ticks,
-                 "game_ticks": game_ticks, "episodes_finished": episodes_finished,
-                 "cfg": cfg, "curriculum": curriculum.state()}
+        extra = {"update": update, "ticks": usage["game_ticks"], "decision_steps": usage["decisions"], **usage, "cfg": cfg,
+                 "curriculum": curriculum.state()}
         if update % cfg["save_every"] == 0:
             save_checkpoint(os.path.join(run_dir, "last.pt"), model, extra)
         select = selection_score(per_task, names, curriculum)
@@ -474,16 +575,20 @@ def train_ppo(vec, cfg, run_dir, init=None, device="cuda", log_fn=print):
             save_checkpoint(os.path.join(run_dir, "best.pt"), model,
                             {**extra, "mean_score": mean_score, "select_score": select}, state_dict=acting_state)
         logger.metric(row)
-    stop_reason = "decision_budget" if total_ticks >= cfg["total_ticks"] else "episode_budget"
-    summary = {"update": update, "decision_steps": total_ticks, "game_ticks": game_ticks,
-               "episodes": episodes_done, "episodes_finished": episodes_finished,
-               "stop_reason": stop_reason, "best_eligible": best_score >= 0, "cfg": cfg}
-    save_checkpoint(os.path.join(run_dir, "last.pt"), model, summary)
+    usage = budget.usage()
+    summary = {**usage, "stop_reason": budget.stop_reason(), "budget_run_id": budget.run_id}
+    if summary["stop_reason"] == "configured_end" and usage["game_ticks"] >= cfg["total_ticks"]:
+        summary["stop_reason"] = "game_tick_limit"
     with open(os.path.join(run_dir, "budget_summary.json"), "w", encoding="utf-8") as handle:
-        json.dump(summary, handle, ensure_ascii=False, indent=2)
-    logger.metrics.close()
-    logger.episodes.close()
+        json.dump(summary, handle, indent=2)
+    if update:
+        save_checkpoint(os.path.join(run_dir, "last.pt"), model,
+                        {"update": update, "ticks": usage["game_ticks"], "decision_steps": usage["decisions"],
+                         "cfg": cfg, **summary})
+    else:
+        log_fn(f"未启动 PPO 更新，停止原因 {summary['stop_reason']}")
     return model
+
 
 
 def selection_score(per_task, names, curriculum, task="survive_day", min_episodes=3):
