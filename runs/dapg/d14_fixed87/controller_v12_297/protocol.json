@@ -1,0 +1,162 @@
+{
+  "weight": "25aa0165999ecf6ff3d9a54672ccfa5241ae31c0addafe9879ab95828d47e2c9",
+  "updates": 297,
+  "training": false,
+  "sample_moves": true,
+  "repeat": 1,
+  "routes": {
+    "explore": "original",
+    "wood": "original",
+    "craft": "original",
+    "tools": "original",
+    "hunt": "v12",
+    "eat": "v12",
+    "shelter": "v1",
+    "nightfall": "v11",
+    "survive_day": "v1",
+    "torch": "v6"
+  },
+  "sizes": {
+    "hunt": 192,
+    "eat": 192
+  },
+  "seeds": [
+    11,
+    23,
+    47,
+    83,
+    149,
+    211,
+    307,
+    401,
+    503,
+    607
+  ],
+  "baseline": "controller_v8_297",
+  "schedule": [
+    [
+      "hunt",
+      11,
+      44214
+    ],
+    [
+      "eat",
+      11,
+      44314
+    ],
+    [
+      "hunt",
+      23,
+      44215
+    ],
+    [
+      "eat",
+      23,
+      44315
+    ],
+    [
+      "hunt",
+      47,
+      44216
+    ],
+    [
+      "eat",
+      47,
+      44316
+    ],
+    [
+      "hunt",
+      83,
+      44217
+    ],
+    [
+      "eat",
+      83,
+      44317
+    ],
+    [
+      "hunt",
+      149,
+      44218
+    ],
+    [
+      "eat",
+      149,
+      44318
+    ],
+    [
+      "hunt",
+      211,
+      44219
+    ],
+    [
+      "eat",
+      211,
+      44319
+    ],
+    [
+      "hunt",
+      307,
+      44220
+    ],
+    [
+      "eat",
+      307,
+      44320
+    ],
+    [
+      "hunt",
+      401,
+      44221
+    ],
+    [
+      "eat",
+      401,
+      44321
+    ],
+    [
+      "hunt",
+      503,
+      44222
+    ],
+    [
+      "eat",
+      503,
+      44322
+    ],
+    [
+      "hunt",
+      607,
+      44223
+    ],
+    [
+      "eat",
+      607,
+      44323
+    ]
+  ],
+  "in_sample": true,
+  "sources": {
+    "mc_rl/agent4_v8.py": "65df961592ea9e65b8cce028ea352d03602bd8841a559f6fc67e0d8527500a7c",
+    "presentation/compare_v8.py": "7f344c1552a0316bb6954f5fb331b50ba506bdabcafca574a5516537f106b85c",
+    "presentation/v8_game.py": "c8c4cffcc5d0226845b57d4021041f323795ae9c3f6604268d01e2921f225ff3",
+    "mc_rl/agent3_final.py": "d62611be8f40681ba4e4d85b916a4543143dd16a202b5d37f7ee172af7e36c3c",
+    "mc_rl/agent3_actions.py": "395a64ae3ea615a6ff71cd493c3677b359938677876cb6fb93c8c87daef5f342",
+    "mc_rl/agent4_shelter.py": "ee9d5cfffe522f8375bc456e3b4d041ad4597e34ef1bf839bdc4a4b7984849d7",
+    "mc_rl/agent4_shelter_v2.py": "e37bb8a93a7994af411ccbba63c52ba848135395114aafef229a0b2306052b42",
+    "mc_rl/agent4_shelter_v3.py": "e994e6f971c6b38a577d21bf854b21ef396647ab6c6468abc848eeccdf24eb2d",
+    "mc_rl/agent4_hunt_v4.py": "abc859408bdf7fb40eaeaec4dd871dcd320415d4dbc61ce52b9a8d8c36f465bf",
+    "mc_rl/agent4_v5.py": "6d48e4e405815d0f16e3500b61ff618b7ae38a0acc2d1f56bb4e216204c5525d",
+    "mc_rl/agent4_v5_vision.py": "186075a2bf02a291e5dda471158a2d06e8fd1d1ddc0991e3b5aafea569b11aa1",
+    "mc_rl/agent4_v6.py": "095cd1c754309bbb67abe42b5630adc240172c9267a7f2c3e41dc8d03e7b4a66",
+    "mc_rl/tasks.py": "db2f8602c262424678cf637633a49598235b4a3dd16264ef15b2bc69285f5c3a",
+    "mc_rl/features.py": "95aff7a927aa4fd9b540a463d4d5422676595f579627e4bb6de5be6cd0952de3",
+    "mc_rl/macros.py": "4c9e6125fb665353b80bb58da59ebd983d2efbf93e7ffcf51e094b19712d7902",
+    "mc_rl/skill_agent.py": "51ff2d44011029a5b28aafbebd0f6c353845304fdd77723c17d2b752dcc94c05",
+    "presentation/d14_policy.py": "c7eea585899a4417f7ec36f25cf73194fe510630cc750ac4de53356634507067",
+    "presentation/d14_run.py": "33ad7dd30484b1fc68cf08780d511867dae0901cbbcff4971fa2ac719017e263",
+    "mc_rl/agent4_v11.py": "21ca6290a08bca8c0575e359d88fb2fd1413eca820f7968f0eb80b5989ae27c6",
+    "mc_rl/agent4_v12.py": "56ea08d5e4ea34f7a148664de6ad92459f86443db5d5fd0fa74e994d6feb6db6",
+    "presentation/compare_v12.py": "874eb7d8c2ae52faca26f0f0509dfb9a13fe0f066ce6dd386d3bd770e03cea4b"
+  }
+}

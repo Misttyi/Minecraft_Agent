@@ -1,0 +1,11 @@
+# The inherited model loader checks source hashes byte-for-byte.
+*.py text eol=lf
+*.json text eol=lf
+*.jsonl text eol=lf
+*.pt binary
+*.gz binary
+*.zip binary
+evidence/agent4/v15/*.html text eol=lf
+evidence/agent4/v15/*.csv text eol=lf
+evidence/agent4/v15/*.md text eol=lf
+evidence/agent4/v15/*.log text eol=lf

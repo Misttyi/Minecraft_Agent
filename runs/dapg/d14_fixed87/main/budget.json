@@ -1,0 +1,1 @@
+{"phase": "main", "init": "10e73914fbe0de71da8afb394693df231032ec004538c1fe7346b6a4bd19228f", "prior": [13531, 13], "limits": [86469, 87], "decision_steps": 75966, "episodes_charged": 87, "joint_steps": 89497, "joint_episodes": 100, "remaining_steps": 10503, "remaining_episodes": 0, "status": "episode_cap", "env": "minerl", "parameter_updating": true, "pid": 17868}
