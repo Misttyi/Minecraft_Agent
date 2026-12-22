@@ -1,0 +1,122 @@
+{
+  "group": "policy",
+  "sha256": "1130cecc0c670744367ac51e39952662a4a710db2ce26f556e4d2dbc05395125",
+  "n": 10,
+  "warnings": 2,
+  "server_deaths": 2,
+  "median": 23968.0,
+  "completed": 8,
+  "action_repeat": 1,
+  "episodes": [
+    {
+      "seed": 11,
+      "steps": 23964,
+      "completed": true,
+      "native_alive": true,
+      "native_life": 20.0,
+      "native_food": 20,
+      "server_death": "",
+      "log": "mc_2104.log",
+      "sha256": "e51376b5e8d064d522f53979adfd38410a2848ace4324ff695105b1bf517e204"
+    },
+    {
+      "seed": 23,
+      "steps": 23999,
+      "completed": true,
+      "native_alive": true,
+      "native_life": 20.0,
+      "native_food": 20,
+      "server_death": "",
+      "log": "mc_2105.log",
+      "sha256": "059bab45a214f8424a664ad695ee1f325e7506cbc6c5d7be4e13f21939c693a0"
+    },
+    {
+      "seed": 47,
+      "steps": 23977,
+      "completed": true,
+      "native_alive": true,
+      "native_life": 20.0,
+      "native_food": 13,
+      "server_death": "",
+      "log": "mc_2106.log",
+      "sha256": "8413aff579de579667a81ccc0777c8bff2d99192153cd3aa758165c8beb9f509"
+    },
+    {
+      "seed": 83,
+      "steps": 1446,
+      "completed": false,
+      "native_alive": true,
+      "native_life": 12.700560213709853,
+      "native_food": 10,
+      "server_death": "was slain by Wolf",
+      "log": "mc_2107.log",
+      "sha256": "84fcbd97392fd87335108f58ee5da36f92c5fe7401c26635f4e0aa9139cf7f3a"
+    },
+    {
+      "seed": 149,
+      "steps": 23996,
+      "completed": true,
+      "native_alive": true,
+      "native_life": 14.833334,
+      "native_food": 6,
+      "server_death": "",
+      "log": "mc_2108.log",
+      "sha256": "e58c09b43a6cb17de009a386aaa5de6b491d3c92265714b065e7f9f188a1f83d"
+    },
+    {
+      "seed": 211,
+      "steps": 23964,
+      "completed": true,
+      "native_alive": true,
+      "native_life": 14.0,
+      "native_food": 9,
+      "server_death": "",
+      "log": "mc_2109.log",
+      "sha256": "bd9253e76a7d2636b99e155c1f1046af646dc80c8c315a2e8b8fbf630c4d209b"
+    },
+    {
+      "seed": 307,
+      "steps": 23972,
+      "completed": true,
+      "native_alive": true,
+      "native_life": 19.166666,
+      "native_food": 5,
+      "server_death": "",
+      "log": "mc_2110.log",
+      "sha256": "59380af66808debe5f955c16ada28c24e2c69bdaecb614760ff1de182810323b"
+    },
+    {
+      "seed": 401,
+      "steps": 7785,
+      "completed": false,
+      "native_alive": true,
+      "native_life": 9.515037725876535,
+      "native_food": 11,
+      "server_death": "fell from a high place",
+      "log": "mc_2111.log",
+      "sha256": "58f34114601dfb7d08fb9fce2b83c960cd39cf92b1d94bf86d6e1ce29c246d00"
+    },
+    {
+      "seed": 503,
+      "steps": 23974,
+      "completed": true,
+      "native_alive": true,
+      "native_life": 19.0,
+      "native_food": 16,
+      "server_death": "",
+      "log": "mc_2112.log",
+      "sha256": "e12e6f7974f62778611f15614b296383b6b2a7123a29d771dd469a19002aa503"
+    },
+    {
+      "seed": 607,
+      "steps": 23959,
+      "completed": true,
+      "native_alive": true,
+      "native_life": 20.0,
+      "native_food": 20,
+      "server_death": "",
+      "log": "mc_2113.log",
+      "sha256": "caaf157e91b080f91abdb4524e9c5855423681003286f4d4da7a6f716244b463"
+    }
+  ]
+}

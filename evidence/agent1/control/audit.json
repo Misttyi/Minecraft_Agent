@@ -1,0 +1,122 @@
+{
+  "group": "no_dapg_actor",
+  "sha256": "45f878e2e28b22f4a2136f50e334f8add1e4c7ff0eae51d270154d74f6b10848",
+  "n": 10,
+  "warnings": 4,
+  "server_deaths": 4,
+  "median": 23942.5,
+  "completed": 6,
+  "action_repeat": 1,
+  "episodes": [
+    {
+      "seed": 11,
+      "steps": 23999,
+      "completed": true,
+      "native_alive": true,
+      "native_life": 20.0,
+      "native_food": 20,
+      "server_death": "",
+      "log": "mc_2451.log",
+      "sha256": "46e0bf6975f9bc0c219a554dc48a9c4f30ed020cff2fe5e59bc6fb25a53c0d7c"
+    },
+    {
+      "seed": 23,
+      "steps": 23944,
+      "completed": true,
+      "native_alive": true,
+      "native_life": 20.0,
+      "native_food": 20,
+      "server_death": "",
+      "log": "mc_2452.log",
+      "sha256": "e80769ac45b073e7c7b866b29671082525d853407c3d87b9bde28d2c8e28dd46"
+    },
+    {
+      "seed": 47,
+      "steps": 3870,
+      "completed": false,
+      "native_alive": true,
+      "native_life": 5.4508355976981075,
+      "native_food": 10,
+      "server_death": "was shot by Skeleton",
+      "log": "mc_2453.log",
+      "sha256": "25765e4331ab98a4d25a9f657e721582304578f3f21a3477f39c96b4f2e49512"
+    },
+    {
+      "seed": 83,
+      "steps": 798,
+      "completed": false,
+      "native_alive": true,
+      "native_life": 16.56670976068398,
+      "native_food": 19,
+      "server_death": "was slain by Wolf",
+      "log": "mc_2454.log",
+      "sha256": "0f685f61a006135b193e9106cb93ef6f4b51a24f066717541462f79ee0065549"
+    },
+    {
+      "seed": 149,
+      "steps": 4922,
+      "completed": false,
+      "native_alive": true,
+      "native_life": 14.19976750879644,
+      "native_food": 12,
+      "server_death": "was slain by Zombie",
+      "log": "mc_2455.log",
+      "sha256": "7ebd6d13c2c39fe2d423957d3bac343c3c76199fe188a0b10e753507f21faed5"
+    },
+    {
+      "seed": 211,
+      "steps": 23986,
+      "completed": true,
+      "native_alive": true,
+      "native_life": 20.0,
+      "native_food": 16,
+      "server_death": "",
+      "log": "mc_2456.log",
+      "sha256": "7d0b77836920daacc930fa7da078df3795f390451d74a21c38155aa7ee0d35cd"
+    },
+    {
+      "seed": 307,
+      "steps": 23941,
+      "completed": true,
+      "native_alive": true,
+      "native_life": 1.0,
+      "native_food": 0,
+      "server_death": "",
+      "log": "mc_2457.log",
+      "sha256": "d87c354312b7e07a5cb837de2e7837ed3ce20b0be808132c35424f9d3703c23a"
+    },
+    {
+      "seed": 401,
+      "steps": 980,
+      "completed": false,
+      "native_alive": true,
+      "native_life": 1.4959178728283273,
+      "native_food": 5,
+      "server_death": "was slain by Spider",
+      "log": "mc_2458.log",
+      "sha256": "0a50ca4262b5c7d518c16247ac2d0417903677cdba1d11814821b90d74b60ebc"
+    },
+    {
+      "seed": 503,
+      "steps": 23983,
+      "completed": true,
+      "native_alive": true,
+      "native_life": 18.0,
+      "native_food": 13,
+      "server_death": "",
+      "log": "mc_2459.log",
+      "sha256": "6417853c28a37836ea515e3c8631aef8b9a60cca3e579d0ae2d03e74b9d66f5d"
+    },
+    {
+      "seed": 607,
+      "steps": 23958,
+      "completed": true,
+      "native_alive": true,
+      "native_life": 19.0,
+      "native_food": 16,
+      "server_death": "",
+      "log": "mc_2460.log",
+      "sha256": "184f2dea6167aff6605e17c55ac58c7ec4fde518bc56227187d4e6582bdf3b7a"
+    }
+  ]
+}

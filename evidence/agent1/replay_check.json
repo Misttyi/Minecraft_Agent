@@ -1,0 +1,51 @@
+[
+  {
+    "tick": "0",
+    "life": "20.0",
+    "macro": "reset",
+    "food": "20.0",
+    "score": "0.00"
+  },
+  {
+    "tick": "400",
+    "life": "20.0",
+    "macro": "look_level",
+    "food": "20.0",
+    "score": "10.0"
+  },
+  {
+    "tick": "1648",
+    "life": "20.0",
+    "macro": "forward",
+    "food": "20.0",
+    "score": "20.0"
+  },
+  {
+    "tick": "1656",
+    "life": "20.0",
+    "macro": "craft_planks",
+    "food": "20.0",
+    "score": "35.0"
+  },
+  {
+    "tick": "1680",
+    "life": "20.0",
+    "macro": "craft_stick",
+    "food": "20.0",
+    "score": "50.0"
+  },
+  {
+    "tick": "1688",
+    "life": "20.0",
+    "macro": "craft_table",
+    "food": "20.0",
+    "score": "70.0"
+  },
+  {
+    "tick": "1704",
+    "life": "20.0",
+    "macro": "place_table",
+    "food": "20.0",
+    "score": "100"
+  }
+]

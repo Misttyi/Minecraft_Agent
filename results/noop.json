@@ -1,0 +1,290 @@
+{
+  "episodes": [
+    {
+      "seed": 11,
+      "survival_steps": 16697,
+      "survived_day": false,
+      "life": 0.0,
+      "food": 19,
+      "alive": false,
+      "completed_day": false,
+      "elapsed_seconds": 445.3,
+      "attempt": 1,
+      "arm": "noop",
+      "environment": "minerl",
+      "minerl_version": "0.4.4",
+      "freeze_sha256": "888d022facc4779017a879fbe57ec7b2037a67a8d033400cdffa5f156b6af471",
+      "macros": 0,
+      "network_calls": 0,
+      "macro_ticks": {
+        "noop": 16697
+      },
+      "score": 25.0,
+      "milestones": {
+        "t6000": 6000,
+        "t12000": 12000
+      }
+    },
+    {
+      "seed": 23,
+      "survival_steps": 14849,
+      "survived_day": false,
+      "life": 0.0,
+      "food": 19,
+      "alive": false,
+      "completed_day": false,
+      "elapsed_seconds": 352.3,
+      "attempt": 1,
+      "arm": "noop",
+      "environment": "minerl",
+      "minerl_version": "0.4.4",
+      "freeze_sha256": "888d022facc4779017a879fbe57ec7b2037a67a8d033400cdffa5f156b6af471",
+      "macros": 0,
+      "network_calls": 0,
+      "macro_ticks": {
+        "noop": 14849
+      },
+      "score": 25.0,
+      "milestones": {
+        "t6000": 6000,
+        "t12000": 12000
+      }
+    },
+    {
+      "seed": 47,
+      "survival_steps": 16519,
+      "survived_day": false,
+      "life": 0.0,
+      "food": 17,
+      "alive": false,
+      "completed_day": false,
+      "elapsed_seconds": 441.9,
+      "attempt": 1,
+      "arm": "noop",
+      "environment": "minerl",
+      "minerl_version": "0.4.4",
+      "freeze_sha256": "888d022facc4779017a879fbe57ec7b2037a67a8d033400cdffa5f156b6af471",
+      "macros": 0,
+      "network_calls": 0,
+      "macro_ticks": {
+        "noop": 16519
+      },
+      "score": 25.0,
+      "milestones": {
+        "t6000": 6000,
+        "t12000": 12000
+      }
+    },
+    {
+      "seed": 83,
+      "survival_steps": 23968,
+      "survived_day": true,
+      "life": 18.333332,
+      "food": 17,
+      "alive": true,
+      "completed_day": true,
+      "elapsed_seconds": 534.7,
+      "attempt": 1,
+      "arm": "noop",
+      "environment": "minerl",
+      "minerl_version": "0.4.4",
+      "freeze_sha256": "888d022facc4779017a879fbe57ec7b2037a67a8d033400cdffa5f156b6af471",
+      "macros": 0,
+      "network_calls": 0,
+      "macro_ticks": {
+        "noop": 23968
+      },
+      "score": 80.0,
+      "milestones": {
+        "t6000": 6000,
+        "t12000": 12000,
+        "t18000": 18000,
+        "t24000": 23800,
+        "fed": 23968
+      }
+    },
+    {
+      "seed": 149,
+      "survival_steps": 23999,
+      "survived_day": true,
+      "life": 20.0,
+      "food": 20,
+      "alive": true,
+      "completed_day": true,
+      "elapsed_seconds": 813.2,
+      "attempt": 1,
+      "arm": "noop",
+      "environment": "minerl",
+      "minerl_version": "0.4.4",
+      "freeze_sha256": "888d022facc4779017a879fbe57ec7b2037a67a8d033400cdffa5f156b6af471",
+      "macros": 0,
+      "network_calls": 0,
+      "macro_ticks": {
+        "noop": 23999
+      },
+      "score": 80.0,
+      "milestones": {
+        "t6000": 6000,
+        "t12000": 12000,
+        "t18000": 18000,
+        "t24000": 23800,
+        "fed": 23999
+      }
+    },
+    {
+      "seed": 211,
+      "survival_steps": 23956,
+      "survived_day": true,
+      "life": 20.0,
+      "food": 20,
+      "alive": true,
+      "completed_day": true,
+      "elapsed_seconds": 686.5,
+      "attempt": 1,
+      "arm": "noop",
+      "environment": "minerl",
+      "minerl_version": "0.4.4",
+      "freeze_sha256": "888d022facc4779017a879fbe57ec7b2037a67a8d033400cdffa5f156b6af471",
+      "macros": 0,
+      "network_calls": 0,
+      "macro_ticks": {
+        "noop": 23956
+      },
+      "score": 80.0,
+      "milestones": {
+        "t6000": 6000,
+        "t12000": 12000,
+        "t18000": 18000,
+        "t24000": 23800,
+        "fed": 23956
+      }
+    },
+    {
+      "seed": 307,
+      "survival_steps": 15492,
+      "survived_day": false,
+      "life": 0.0,
+      "food": 17,
+      "alive": false,
+      "completed_day": false,
+      "elapsed_seconds": 364.0,
+      "attempt": 1,
+      "arm": "noop",
+      "environment": "minerl",
+      "minerl_version": "0.4.4",
+      "freeze_sha256": "888d022facc4779017a879fbe57ec7b2037a67a8d033400cdffa5f156b6af471",
+      "macros": 0,
+      "network_calls": 0,
+      "macro_ticks": {
+        "noop": 15492
+      },
+      "score": 25.0,
+      "milestones": {
+        "t6000": 6000,
+        "t12000": 12000
+      }
+    },
+    {
+      "seed": 401,
+      "survival_steps": 19412,
+      "survived_day": false,
+      "life": 0.0,
+      "food": 17,
+      "alive": false,
+      "completed_day": false,
+      "elapsed_seconds": 444.6,
+      "attempt": 1,
+      "arm": "noop",
+      "environment": "minerl",
+      "minerl_version": "0.4.4",
+      "freeze_sha256": "888d022facc4779017a879fbe57ec7b2037a67a8d033400cdffa5f156b6af471",
+      "macros": 0,
+      "network_calls": 0,
+      "macro_ticks": {
+        "noop": 19412
+      },
+      "score": 45.0,
+      "milestones": {
+        "t6000": 6000,
+        "t12000": 12000,
+        "t18000": 18000
+      }
+    },
+    {
+      "seed": 503,
+      "survival_steps": 19383,
+      "survived_day": false,
+      "life": 0.0,
+      "food": 19,
+      "alive": false,
+      "completed_day": false,
+      "elapsed_seconds": 476.3,
+      "attempt": 1,
+      "arm": "noop",
+      "environment": "minerl",
+      "minerl_version": "0.4.4",
+      "freeze_sha256": "888d022facc4779017a879fbe57ec7b2037a67a8d033400cdffa5f156b6af471",
+      "macros": 0,
+      "network_calls": 0,
+      "macro_ticks": {
+        "noop": 19383
+      },
+      "score": 45.0,
+      "milestones": {
+        "t6000": 6000,
+        "t12000": 12000,
+        "t18000": 18000
+      }
+    },
+    {
+      "seed": 607,
+      "survival_steps": 16033,
+      "survived_day": false,
+      "life": 0.0,
+      "food": 20,
+      "alive": false,
+      "completed_day": false,
+      "elapsed_seconds": 430.4,
+      "attempt": 1,
+      "arm": "noop",
+      "environment": "minerl",
+      "minerl_version": "0.4.4",
+      "freeze_sha256": "888d022facc4779017a879fbe57ec7b2037a67a8d033400cdffa5f156b6af471",
+      "macros": 0,
+      "network_calls": 0,
+      "macro_ticks": {
+        "noop": 16033
+      },
+      "score": 25.0,
+      "milestones": {
+        "t6000": 6000,
+        "t12000": 12000
+      }
+    }
+  ],
+  "median_survival_steps": 18040.0,
+  "survived_day_count": 3,
+  "completed_day_count": 3,
+  "completion_threshold": 23800,
+  "max_episode_steps": 24000,
+  "seeds": [
+    11,
+    23,
+    47,
+    83,
+    149,
+    211,
+    307,
+    401,
+    503,
+    607
+  ],
+  "pov_size": [
+    64,
+    64
+  ],
+  "action_repeat": 1,
+  "arm": "noop",
+  "environment": "minerl",
+  "freeze_sha256": "888d022facc4779017a879fbe57ec7b2037a67a8d033400cdffa5f156b6af471"
+}

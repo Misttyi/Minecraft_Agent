@@ -1,0 +1,86 @@
+[16:58:35] [EnvServerSocketHandler/INFO]: [STDOUT]: Received from localhost:<MissionInit xmlns="http://ProjectMalmo.microsoft.com" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" SchemaVersion="" PlatformVersion="0.37.0"><Mission><About><Summary>MineRLSurviveDay-v0</Summary></About><ModSettings><MsPerTick>50</MsPerTick></ModSettings><ServerSection><ServerInitialConditions><Time><StartTime>0</StartTime><AllowPassageOfTime>true</AllowPassageOfTime></Time><Weather>clear</Weather><AllowSpawning>true</AllowSpawning></ServerInitialConditions><ServerHandlers><DefaultWorldGenerator seed="211" forceReset="true" generatorOptions="{}"/><ServerQuitFromTimeUp timeLimitMs="1200000" description="out_of_time"/><ServerQuitWhenAnyAgentFinishes/></ServerHandlers></ServerSection><AgentSection mode="Survival"><Name>MineRLAgent0</Name><AgentStart/><AgentHandlers><FileBasedPerformanceProducer/><ObservationFromDamage/><PauseCommand/><VideoProducer want_depth="false"><Width>64</Width><Height>64</Height></VideoProducer><ObservationFromFullInventory flat="false"/><ObservationFromEquippedItem/><ObservationFromFullStats/><HumanLevelCommands/><CameraCommands/><SimpleCraftCommands/><NearbyCraftCommands/><NearbySmeltCommands/><EquipCommands/><PlaceCommands/><RewardForPossessingItem sparse="true" excludeLoops="true"><Item amount="1" reward="1" type="log"/><Item amount="1" reward="2" type="planks"/><Item amount="1" reward="4" type="stick"/><Item amount="1" reward="4" type="crafting_table"/><Item amount="1" reward="8" type="wooden_pickaxe"/><Item amount="1" reward="8" type="wooden_sword"/><Item amount="1" reward="16" type="beef"/><Item amount="1" reward="16" type="porkchop"/><Item amount="1" reward="16" type="mutton"/><Item amount="1" reward="16" type="chicken"/><Item amount="1" reward="16" type="rabbit"/><Item amount="1" reward="16" type="coal"/><Item amount="1" reward="32" type="torch"/><Item amount="1" reward="64" type="cooked_beef"/><Item amount="1" reward="64" type="cooked_porkchop"/><Item amount="1" reward="64" type="cooked_mutton"/><Item amount="1" reward="64" type="cooked_chicken"/><Item amount="1" reward="64" type="cooked_rabbit"/></RewardForPossessingItem></AgentHandlers></AgentSection></Mission><ExperimentUID>86ea9bcb-2a4f-461a-9ea5-c61da19870ad</ExperimentUID><ClientRole>0</ClientRole><ClientAgentConnection><ClientIPAddress>127.0.0.1</ClientIPAddress><ClientMissionControlPort>0</ClientMissionControlPort><ClientCommandsPort>0</ClientCommandsPort><AgentIPAddress>127.0.0.1</AgentIPAddress><AgentMissionControlPort>0</AgentMissionControlPort><AgentVideoPort>0</AgentVideoPort><AgentDepthPort>0</AgentDepthPort><AgentLuminancePort>0</AgentLuminancePort><AgentObservationsPort>0</AgentObservationsPort><AgentRewardsPort>0</AgentRewardsPort><AgentColourMapPort>0</AgentColourMapPort></ClientAgentConnection></MissionInit>
+[16:58:35] [Realms Notification Availability checker #1/INFO]: Could not authorize you against Realms server: java.lang.RuntimeException: Failed to parse into SignedJWT: FML
+[16:58:36] [EnvServerSocketHandler/INFO]: [STDOUT]: REPLYING WITH: MALMOOK
+[16:58:36] [Client thread/INFO]: [STDOUT]: Mission received: MineRLSurviveDay-v0
+[16:58:36] [Client thread/INFO]: [STDOUT]: CLIENT request state: CREATING_HANDLERS
+[16:58:36] [Client thread/INFO]: [STDOUT]: CLIENT enter state: CREATING_HANDLERS
+[16:58:36] [Client thread/INFO]: [STDOUT]: Starting command server.
+[16:58:36] [Thread-15/INFO]: [STDOUT]: INFO: ->com(0) Listening for messages on port 10233
+[16:58:36] [Client thread/INFO]: [STDOUT]: CLIENT request state: EVALUATING_WORLD_REQUIREMENTS
+[16:58:36] [Client thread/INFO]: [STDOUT]: CLIENT enter state: EVALUATING_WORLD_REQUIREMENTS
+[16:58:36] [Client thread/INFO]: [STDOUT]: CLIENT request state: CREATING_NEW_WORLD
+[16:58:36] [Client thread/INFO]: [STDOUT]: CLIENT enter state: CREATING_NEW_WORLD
+[16:58:36] [Client thread/INFO]: [STDOUT]: [LOGTOPY] GENERATOR OPTIONS = {}
+[16:58:37] [Server thread/INFO]: Starting integrated minecraft server version 1.11.2
+[16:58:37] [Server thread/INFO]: Generating keypair
+[16:58:39] [Server thread/INFO]: Injecting existing block and item data into this server instance
+[16:58:39] [Server thread/INFO]: Applying holder lookups
+[16:58:39] [Server thread/INFO]: Holder lookups applied
+[16:58:39] [Server thread/INFO]: Loading dimension 0 (TEMP_0_1cc54415-9dbf-45f5-9e24-1f8578eb94d3) (net.minecraft.server.integrated.IntegratedServer@2bc836d3)
+[16:58:39] [Server thread/INFO]: Loading dimension 1 (TEMP_0_1cc54415-9dbf-45f5-9e24-1f8578eb94d3) (net.minecraft.server.integrated.IntegratedServer@2bc836d3)
+[16:58:39] [Server thread/INFO]: Loading dimension -1 (TEMP_0_1cc54415-9dbf-45f5-9e24-1f8578eb94d3) (net.minecraft.server.integrated.IntegratedServer@2bc836d3)
+[16:58:39] [Server thread/INFO]: Preparing start region for level 0
+[16:58:40] [Server thread/INFO]: Preparing spawn area: 9%
+[16:58:41] [Server thread/INFO]: Preparing spawn area: 22%
+[16:58:43] [Server thread/INFO]: Preparing spawn area: 34%
+[16:58:44] [Server thread/INFO]: Preparing spawn area: 46%
+[16:58:45] [Server thread/INFO]: Preparing spawn area: 59%
+[16:58:46] [Server thread/INFO]: Preparing spawn area: 72%
+[16:58:47] [Server thread/INFO]: Preparing spawn area: 87%
+[16:58:48] [Server thread/INFO]: Changing view distance to 4, from 10
+[16:58:48] [Netty Local Client IO #0/INFO]: [STDOUT]: Transformed Name: net.minecraft.client.entity.EntityOtherPlayerMP
+[16:58:48] [Netty Local Client IO #0/INFO]: [STDOUT]: MALMO: Found EntityOtherPlayerMP, attempting to transform it
+[16:58:48] [Server thread/INFO]: [STDOUT]: SERVER request state: WAITING_FOR_MOD_READY
+[16:58:48] [Server thread/INFO]: [STDOUT]: CLIENT request state: WAITING_FOR_SERVER_READY
+[16:58:48] [Server thread/INFO]: [STDOUT]: SERVER enter state: WAITING_FOR_MOD_READY
+[16:58:48] [Netty Local Client IO #0/INFO]: Server protocol version 2
+[16:58:48] [Netty Server IO #1/INFO]: Client protocol version 2
+[16:58:48] [Client thread/INFO]: [STDOUT]: CLIENT enter state: WAITING_FOR_SERVER_READY
+[16:58:48] [Netty Server IO #1/INFO]: Client attempting to join with 5 mods : minecraft@1.11.2,FML@8.0.99.99,malmomod@0.37.0,forge@13.20.1.2588,mcp@9.19
+[16:58:48] [Netty Local Client IO #0/INFO]: [Netty Local Client IO #0] Client side modded connection established
+[16:58:49] [Server thread/INFO]: [Server thread] Server side modded connection established
+[16:58:49] [Server thread/INFO]: MineRLAgent0[local:E:da65d81e] logged in with entity id 629 at (-101.5, 83.0, 247.5)
+[16:58:49] [Server thread/INFO]: MineRLAgent0 joined the game
+[16:58:49] [Server thread/INFO]: [STDOUT]: SERVER request state: DORMANT
+[16:58:49] [Server thread/INFO]: [STDOUT]: SERVER enter state: DORMANT
+[16:58:49] [Server thread/INFO]: [STDOUT]: INCOMING MISSION: Received MissionInit directly through ServerStateMachine constructor.
+[16:58:49] [Server thread/INFO]: [STDOUT]: Mission received: MineRLSurviveDay-v0
+[16:58:49] [Server thread/INFO]: Received mission: §9MineRLSurviveDay-v0
+[16:58:49] [Server thread/INFO]: Source: §alocalhost
+[16:58:49] [Server thread/INFO]: [STDOUT]: SERVER request state: BUILDING_WORLD
+[16:58:49] [Server thread/INFO]: [STDOUT]: SERVER enter state: BUILDING_WORLD
+[16:58:49] [Server thread/INFO]: [STDOUT]: SERVER request state: WAITING_FOR_AGENTS_TO_ASSEMBLE
+[16:58:49] [Server thread/INFO]: [STDOUT]: SERVER enter state: WAITING_FOR_AGENTS_TO_ASSEMBLE
+[16:58:49] [Server thread/INFO]: [STDOUT]: Experiment requires: 
+[16:58:49] [Server thread/INFO]: [STDOUT]: >>>> MineRLAgent0
+[16:58:50] [Client thread/INFO]: [CHAT] Received mission: §9MineRLSurviveDay-v0
+[16:58:50] [Client thread/INFO]: [CHAT] Source: §alocalhost
+[16:58:50] [Client thread/INFO]: [STDOUT]: ***Telling server we are ready - MineRLAgent0
+[16:58:50] [Server thread/INFO]: [STDOUT]: Initializing player with username MineRLAgent0 and agentname MineRLAgent0
+[16:58:51] [Client thread/INFO]: [STDOUT]: CLIENT request state: RUNNING
+[16:58:51] [Client thread/INFO]: [STDOUT]: CLIENT enter state: RUNNING
+[16:58:51] [Server thread/INFO]: [STDOUT]: SERVER request state: RUNNING
+[16:58:51] [Client thread/INFO]: [STDOUT]: Preparing reward com.microsoft.Malmo.MissionHandlers.RewardForPossessingItemImplementation@1e82f059 with agent name MineRLAgent0
+[16:58:51] [Client thread/INFO]: [STDOUT]: [LOGTOPY] On Mac OSX Catalina make sure to install this OpenJDK 1.8.0_152-release-1056-b12, this prevents the NSDragRegions crash
+[16:58:51] [Server thread/INFO]: [STDOUT]: SERVER enter state: RUNNING
+[16:58:51] [Client thread/INFO]: [STDOUT]: Resized the window
+[16:58:51] [Client thread/INFO]: [STDOUT]: Unpausing
+[16:58:53] [Server thread/INFO]: [STDOUT]: Warning: managed 17/20 ticks this second.
+RewardForPossessingItemImplementation - MineRLAgent0: 1
+[16:59:13] [Server thread/INFO]: [STDOUT]: Warning: managed 5/20 ticks this second.
+RewardForPossessingItemImplementation - MineRLAgent0: 2
+RewardForPossessingItemImplementation - MineRLAgent0: 3
+RewardForPossessingItemImplementation - MineRLAgent0: 4
+RewardForPossessingItemImplementation - MineRLAgent0: 8
+RewardForPossessingItemImplementation - MineRLAgent0: 12
+RewardForPossessingItemImplementation - MineRLAgent0: 4
+RewardForPossessingItemImplementation - MineRLAgent0: 1
+RewardForPossessingItemImplementation - MineRLAgent0: 1
+RewardForPossessingItemImplementation - MineRLAgent0: 1
+[16:59:48] [Server thread/INFO]: [STDOUT]: Warning: managed 3/20 ticks this second.
+[16:59:51] [Client thread/INFO]: [STDOUT]: 2.0 damage from fall by entity null
+[17:00:05] [Client thread/INFO]: [STDOUT]: 2.0 damage from fall by entity null
+[17:00:06] [Client thread/INFO]: [STDOUT]: 15.0 damage from fall by entity null
+RewardForPossessingItemImplementation - MineRLAgent0: 1
+[17:00:16] [Client thread/INFO]: [STDOUT]: 2.0 damage from fall by entity null
+/tmp/tmp2eos5agb/Minecraft/launchClient.sh: line 135:  2607 Killed                  $cmd

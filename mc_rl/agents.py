@@ -9,7 +9,7 @@
 import numpy as np
 
 from mc_rl.features import EpisodeMemory, pov_array, snapshot, vectorize
-from mc_rl.macros import MACROS, action_mask, expand
+from mc_rl.macros import MACROS, MACRO_INDEX, action_mask, expand
 from mc_rl.task_env import merge_action
 from mc_rl.tasks import TASK_INDEX, TASKS
 
@@ -150,17 +150,35 @@ class RandomMacroAgent(MacroAgent):
 
 
 class DaytimeScript(MacroAgent):
-    """作业基线 2：sun > 0.5 时转向并挥击直到有原木；合成木板、木棍、工作台；然后蹲下。"""
+    """白天搜索原木和合成工作台，完成合成或天暗后蹲下。"""
 
-    def __init__(self, task="survive_day"):
-        super().__init__(task)
+    # 每个方向连续挥击两次，保留原木破坏进度，再转 15 度。
+    # 扫完一圈后换个站位，避免出生点附近没有够得着的树时一直空挥。
+    _SEARCH_SWEEP = ("chop", "chop", "turn_right") * 24 + (
+        "turn_right", "forward_jump", "forward", "forward",
+    )
 
     def reset(self):
         super().reset()
-        self.turns = 0
+        self.search_step = 0
 
     def choose(self, observation, state):
-        raise NotImplementedError(
-            "TODO(学生)：白天脚本：sun>0.5 时转向+挥击直到有原木；合成木板、木棍、工作台；"
-            "然后蹲下（不进食、不打怪、不挖洞）"
-        )
+        # TODO(学生) 已完成。
+        mask = action_mask(state)
+        if state["sun"] <= 0.5 or state["crafting_table"] >= 1:
+            return "sneak" if mask[MACRO_INDEX["sneak"]] else "noop"
+
+        need_sticks = state["stick"] < 1
+        planks_needed = 6 if need_sticks else 4
+        if state["planks"] < planks_needed and mask[MACRO_INDEX["craft_planks"]]:
+            return "craft_planks"
+        if need_sticks and mask[MACRO_INDEX["craft_stick"]]:
+            return "craft_stick"
+        if not need_sticks and mask[MACRO_INDEX["craft_table"]]:
+            return "craft_table"
+
+        if abs(state["pitch"]) > 30 and mask[MACRO_INDEX["look_level"]]:
+            return "look_level"
+        macro = self._SEARCH_SWEEP[self.search_step % len(self._SEARCH_SWEEP)]
+        self.search_step += 1
+        return macro if mask[MACRO_INDEX[macro]] else "noop"

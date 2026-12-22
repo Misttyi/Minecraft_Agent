@@ -9,3 +9,9 @@ evidence/agent4/v15/*.html text eol=lf
 evidence/agent4/v15/*.csv text eol=lf
 evidence/agent4/v15/*.md text eol=lf
 evidence/agent4/v15/*.log text eol=lf
+
+# Keep Agent 1 evidence, checksummed reports and workspace snapshots byte-exact.
+evidence/agent1/** -text
+results/** -text
+final/** -text
+logs/mc_*.log -text

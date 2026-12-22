@@ -1,0 +1,11 @@
+﻿seed,log,planks,stick,table,sword,pickaxe,meat,ate,shelter,completed_at_end,end,trace
+11,1648,1808,1832,1840,1872,1888,6936,,9322,23998,23998,evidence/agent4/v15/traces/survive_day_11_v15.jsonl.gz
+23,7905,8617,8641,8649,8705,8721,,,9259,23980,23980,evidence/agent4/v15/traces/survive_day_23_v15.jsonl.gz
+47,216,768,792,800,832,848,,,,23974,23974,evidence/agent4/v15/traces/survive_day_47_v15.jsonl.gz
+83,104,2096,2120,2128,2160,2176,,,,,2899,evidence/agent4/v15/traces/survive_day_83_v15.jsonl.gz
+149,216,2992,3016,3024,3056,3072,8823,8879,9633,23999,23999,evidence/agent4/v15/traces/survive_day_149_v15.jsonl.gz
+211,264,488,512,520,552,568,,,,,3876,evidence/agent4/v15/traces/survive_day_211_v15.jsonl.gz
+307,,,,,,,,,,,4043,evidence/agent4/v15/traces/survive_day_307_v15.jsonl.gz
+401,558,774,798,806,838,854,,,,23986,23986,evidence/agent4/v15/traces/survive_day_401_v15.jsonl.gz
+503,240,880,904,912,968,984,,,,23980,23980,evidence/agent4/v15/traces/survive_day_503_v15.jsonl.gz
+607,400,1032,1056,1064,1120,1136,,,,23999,23999,evidence/agent4/v15/traces/survive_day_607_v15.jsonl.gz

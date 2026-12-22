@@ -1,0 +1,17 @@
+{
+  "protocol": "specialist only, 10 in-sample survival worlds",
+  "n": 10,
+  "counts": {
+    "log": 9,
+    "planks": 9,
+    "stick": 9,
+    "table": 9,
+    "sword": 9,
+    "pickaxe": 9,
+    "meat": 2,
+    "ate": 1,
+    "shelter": 3,
+    "completed_at_end": 7
+  },
+  "ordered_full_chain": 1
+}
