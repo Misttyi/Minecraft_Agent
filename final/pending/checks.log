@@ -70,6 +70,6 @@ test_repeat_helper_does_not_mutate_the_original_action (test_survival.WrapperTes
 test_wrapper_closes_the_inner_env (test_survival.WrapperTests) ... ok
 
 ----------------------------------------------------------------------
-Ran 58 tests in 10.582s
+Ran 58 tests in 10.678s
 
 OK (skipped=1)

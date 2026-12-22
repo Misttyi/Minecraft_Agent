@@ -1,7 +1,7 @@
 {
-  "sha256": "b041e480a45ca38bc4befc2cb238c3e0a11bbd51457e289d6651a11edf0fbba5",
+  "sha256": "3885f853798244bcfb02b2b3e0464bb8cd17f7112380b5f48371d4b3bc3d6cb2",
   "mode": "pending",
-  "clean": "pending/tmpukfveqzx/evaluation",
+  "clean": "pending/tmpnupcvafc/evaluation",
   "entries": {
     "submission.py": "247808ef4b8b3e509b08c957a38f7b01062ec3f9e0f1c642f0b2b2db1092e0f7",
     "weights/best.pt": "25aa0165999ecf6ff3d9a54672ccfa5241ae31c0addafe9879ab95828d47e2c9",
@@ -66,7 +66,22 @@
     "results/random_macro.json": "70f94a3fb26f5612215ca24afa4303cf6d8244d5d30eb3438733e56eb6d0b50f",
     "results/policy.json": "1130cecc0c670744367ac51e39952662a4a710db2ce26f556e4d2dbc05395125",
     "results/no_dapg_actor.json": "45f878e2e28b22f4a2136f50e334f8add1e4c7ff0eae51d270154d74f6b10848",
+    "results/replay/00_replay_index.html": "aa9f9f8913606f438bf8fd683d45ee299a3aa340ae8cc10a953a28c7a0032ab4",
     "results/replay/craft_83.html": "6532afae53065ccc07e3748da253f7a6917833cee4636c5b54df17813a0a08c7",
-    "results/replay/specialist_highlights.html": "8d3d461ec8c612691bf06a0af404d29fcba4c2aa4032b5681e7f21be4aa4a775"
+    "results/replay/specialist_highlights.html": "8d3d461ec8c612691bf06a0af404d29fcba4c2aa4032b5681e7f21be4aa4a775",
+    "results/replay/v15_craft_83_macro.html": "76c183bcb1e8535035907f74c0584fa3fccf54468ed20586f1b1076744a09873",
+    "results/replay/v15_eat_211_macro.html": "4652257b5649b448611d78c3a398a10fd61ab17fbd328835dc903d4a3694967d",
+    "results/replay/v15_eat_47_macro.html": "7982c4ad32c2610b2a5a97966ecb0afcd0c99291e35cdf120b829d7a9f03c4dd",
+    "results/replay/v15_hunt_211_macro.html": "8ba804e8680067ab9fd0f8a24a8d5b72c84be6c9084a8c0d1a182e00e73185bf",
+    "results/replay/v15_hunt_83_macro.html": "3db51be3d4fc4466385fd9bb5cd250a0a024478b300475472664807aa466915c",
+    "results/replay/v15_nightfall_149_macro.html": "80245755c90e7bab293f402f822a1926c299962bc58f4110c55fbab09fc5c24c",
+    "results/replay/v15_shelter_11_macro.html": "2bc53a8398da419fa10c87dbb4edcd902938212721cbd6821c6e014800cf5c3a",
+    "results/replay/v15_survive_day_11_macro.html": "ae5bf5f829165b206bd566453d30a7e920b8774a29ce20b226621dd50ae0e09f",
+    "results/replay/v15_survive_day_149_macro.html": "acaafa0a3fb81b2eee976a5e0b89bb970bcba30fee3e0b10b62e238ec1d02c31",
+    "results/replay/v15_survive_day_83_macro.html": "565b4583e6d656352543a6239d6c6e65284299df67a86c33c4639738eb82c4c3",
+    "results/replay/v15_tools_149_macro.html": "7502da76a32e1164037e6110ca836a750940f47cf0506328fda3b49e8bf7cba7",
+    "results/replay/v15_torch_11_macro.html": "2560481f6094056aece403ed51958dbc2108b90e1f1849c243cb6e407fffc4ac",
+    "results/replay/v15_torch_149_macro.html": "83ef918da5eca9bd258fea125a8e9690b8a0e90328f3ecdfc00cc632197d14ed",
+    "results/replay/v15_wood_47_macro.html": "dad063e209ec9978c6f830229d9d01b063588afae54fb0dd2eb82cc7afa12418"
   }
 }
