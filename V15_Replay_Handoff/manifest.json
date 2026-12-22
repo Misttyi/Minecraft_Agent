@@ -1,0 +1,1826 @@
+{
+  "part": "ALL",
+  "count": 100,
+  "agent1": "65a4ddc3c3f2de2c99d6c1b0fe7ff7adac5b8912",
+  "agent4": "bde96ffe892b37ca19c25c86d2fd7a368e6c30f1",
+  "packages": {
+    "V15_Replay_P0": [
+      "survive_day:149",
+      "survive_day:11",
+      "hunt:83",
+      "hunt:211",
+      "eat:47",
+      "eat:211",
+      "torch:11",
+      "torch:149",
+      "tools:149",
+      "craft:83",
+      "wood:47",
+      "shelter:11",
+      "nightfall:149"
+    ],
+    "V15_Replay_P1_01": [
+      "eat:149",
+      "hunt:149",
+      "eat:11",
+      "survive_day:503",
+      "survive_day:83"
+    ],
+    "V15_Replay_P1_02": [
+      "hunt:47",
+      "torch:83",
+      "torch:47",
+      "survive_day:401",
+      "survive_day:47",
+      "survive_day:607",
+      "survive_day:211",
+      "survive_day:307",
+      "shelter:83",
+      "shelter:503"
+    ],
+    "V15_Replay_Remainder_01": [
+      "torch:23",
+      "eat:401",
+      "nightfall:211",
+      "explore:503"
+    ],
+    "V15_Replay_Remainder_02": [
+      "eat:503",
+      "eat:607",
+      "torch:503",
+      "wood:503"
+    ],
+    "V15_Replay_Remainder_03": [
+      "torch:401",
+      "hunt:11",
+      "eat:307",
+      "hunt:503",
+      "explore:211"
+    ],
+    "V15_Replay_Remainder_04": [
+      "hunt:401",
+      "hunt:307",
+      "hunt:607",
+      "torch:307",
+      "torch:607",
+      "tools:307",
+      "explore:401"
+    ],
+    "V15_Replay_Remainder_05": [
+      "eat:23",
+      "hunt:23",
+      "torch:211",
+      "nightfall:23",
+      "eat:83",
+      "survive_day:23",
+      "nightfall:401",
+      "craft:401",
+      "tools:23",
+      "nightfall:307",
+      "craft:307",
+      "tools:211",
+      "wood:401",
+      "craft:23",
+      "wood:307",
+      "nightfall:607",
+      "wood:23",
+      "tools:401",
+      "nightfall:83",
+      "nightfall:503",
+      "wood:11",
+      "nightfall:11",
+      "nightfall:47",
+      "craft:211",
+      "wood:83",
+      "wood:607",
+      "tools:83",
+      "wood:211",
+      "wood:149",
+      "tools:503",
+      "tools:11",
+      "craft:503",
+      "tools:47",
+      "craft:607",
+      "craft:47",
+      "craft:11",
+      "tools:607",
+      "explore:83",
+      "explore:23",
+      "explore:149",
+      "shelter:401",
+      "shelter:307",
+      "craft:149",
+      "shelter:149",
+      "shelter:47",
+      "shelter:607",
+      "shelter:23",
+      "explore:607",
+      "explore:47",
+      "shelter:211",
+      "explore:307",
+      "explore:11"
+    ]
+  },
+  "episodes": [
+    {
+      "task": "survive_day",
+      "seed": 149,
+      "priority": "P0",
+      "part": "V15_Replay_P0.zip",
+      "frames": 1545,
+      "terminal": 23999,
+      "score": 100.0,
+      "success": true,
+      "controller": "v1",
+      "files": {
+        "frames.npz": "replays/survive_day/149/frames.npz",
+        "metadata.json": "replays/survive_day/149/metadata.json",
+        "result.json": "replays/survive_day/149/result.json",
+        "trace.jsonl.gz": "replays/survive_day/149/trace.jsonl.gz"
+      }
+    },
+    {
+      "task": "survive_day",
+      "seed": 11,
+      "priority": "P0",
+      "part": "V15_Replay_P0.zip",
+      "frames": 2710,
+      "terminal": 23998,
+      "score": 100.0,
+      "success": true,
+      "controller": "v1",
+      "files": {
+        "frames.npz": "replays/survive_day/11/frames.npz",
+        "metadata.json": "replays/survive_day/11/metadata.json",
+        "result.json": "replays/survive_day/11/result.json",
+        "trace.jsonl.gz": "replays/survive_day/11/trace.jsonl.gz"
+      }
+    },
+    {
+      "task": "hunt",
+      "seed": 83,
+      "priority": "P0",
+      "part": "V15_Replay_P0.zip",
+      "frames": 210,
+      "terminal": 2098,
+      "score": 100.0,
+      "success": true,
+      "controller": "v14",
+      "files": {
+        "frames.npz": "replays/hunt/83/frames.npz",
+        "metadata.json": "replays/hunt/83/metadata.json",
+        "result.json": "replays/hunt/83/result.json",
+        "trace.jsonl.gz": "replays/hunt/83/trace.jsonl.gz"
+      }
+    },
+    {
+      "task": "hunt",
+      "seed": 211,
+      "priority": "P0",
+      "part": "V15_Replay_P0.zip",
+      "frames": 540,
+      "terminal": 6000,
+      "score": 75.0,
+      "success": true,
+      "controller": "v14",
+      "files": {
+        "frames.npz": "replays/hunt/211/frames.npz",
+        "metadata.json": "replays/hunt/211/metadata.json",
+        "result.json": "replays/hunt/211/result.json",
+        "trace.jsonl.gz": "replays/hunt/211/trace.jsonl.gz"
+      }
+    },
+    {
+      "task": "eat",
+      "seed": 47,
+      "priority": "P0",
+      "part": "V15_Replay_P0.zip",
+      "frames": 444,
+      "terminal": 3619,
+      "score": 100.0,
+      "success": true,
+      "controller": "v12",
+      "files": {
+        "frames.npz": "replays/eat/47/frames.npz",
+        "metadata.json": "replays/eat/47/metadata.json",
+        "result.json": "replays/eat/47/result.json",
+        "trace.jsonl.gz": "replays/eat/47/trace.jsonl.gz"
+      }
+    },
+    {
+      "task": "eat",
+      "seed": 211,
+      "priority": "P0",
+      "part": "V15_Replay_P0.zip",
+      "frames": 177,
+      "terminal": 1251,
+      "score": 100.0,
+      "success": true,
+      "controller": "v12",
+      "files": {
+        "frames.npz": "replays/eat/211/frames.npz",
+        "metadata.json": "replays/eat/211/metadata.json",
+        "result.json": "replays/eat/211/result.json",
+        "trace.jsonl.gz": "replays/eat/211/trace.jsonl.gz"
+      }
+    },
+    {
+      "task": "torch",
+      "seed": 11,
+      "priority": "P0",
+      "part": "V15_Replay_P0.zip",
+      "frames": 322,
+      "terminal": 6303,
+      "score": 100.0,
+      "success": true,
+      "controller": "v6",
+      "files": {
+        "frames.npz": "replays/torch/11/frames.npz",
+        "metadata.json": "replays/torch/11/metadata.json",
+        "result.json": "replays/torch/11/result.json",
+        "trace.jsonl.gz": "replays/torch/11/trace.jsonl.gz"
+      }
+    },
+    {
+      "task": "torch",
+      "seed": 149,
+      "priority": "P0",
+      "part": "V15_Replay_P0.zip",
+      "frames": 329,
+      "terminal": 6657,
+      "score": 100.0,
+      "success": true,
+      "controller": "v6",
+      "files": {
+        "frames.npz": "replays/torch/149/frames.npz",
+        "metadata.json": "replays/torch/149/metadata.json",
+        "result.json": "replays/torch/149/result.json",
+        "trace.jsonl.gz": "replays/torch/149/trace.jsonl.gz"
+      }
+    },
+    {
+      "task": "tools",
+      "seed": 149,
+      "priority": "P0",
+      "part": "V15_Replay_P0.zip",
+      "frames": 61,
+      "terminal": 792,
+      "score": 100.0,
+      "success": true,
+      "controller": "original",
+      "files": {
+        "frames.npz": "replays/tools/149/frames.npz",
+        "metadata.json": "replays/tools/149/metadata.json",
+        "result.json": "replays/tools/149/result.json",
+        "trace.jsonl.gz": "replays/tools/149/trace.jsonl.gz"
+      }
+    },
+    {
+      "task": "craft",
+      "seed": 83,
+      "priority": "P0",
+      "part": "V15_Replay_P0.zip",
+      "frames": 54,
+      "terminal": 680,
+      "score": 100.0,
+      "success": true,
+      "controller": "original",
+      "files": {
+        "frames.npz": "replays/craft/83/frames.npz",
+        "metadata.json": "replays/craft/83/metadata.json",
+        "result.json": "replays/craft/83/result.json",
+        "trace.jsonl.gz": "replays/craft/83/trace.jsonl.gz"
+      }
+    },
+    {
+      "task": "wood",
+      "seed": 47,
+      "priority": "P0",
+      "part": "V15_Replay_P0.zip",
+      "frames": 73,
+      "terminal": 1304,
+      "score": 100.0,
+      "success": true,
+      "controller": "original",
+      "files": {
+        "frames.npz": "replays/wood/47/frames.npz",
+        "metadata.json": "replays/wood/47/metadata.json",
+        "result.json": "replays/wood/47/result.json",
+        "trace.jsonl.gz": "replays/wood/47/trace.jsonl.gz"
+      }
+    },
+    {
+      "task": "shelter",
+      "seed": 11,
+      "priority": "P0",
+      "part": "V15_Replay_P0.zip",
+      "frames": 291,
+      "terminal": 2400,
+      "score": 100.0,
+      "success": true,
+      "controller": "v1",
+      "files": {
+        "frames.npz": "replays/shelter/11/frames.npz",
+        "metadata.json": "replays/shelter/11/metadata.json",
+        "result.json": "replays/shelter/11/result.json",
+        "trace.jsonl.gz": "replays/shelter/11/trace.jsonl.gz"
+      }
+    },
+    {
+      "task": "nightfall",
+      "seed": 149,
+      "priority": "P0",
+      "part": "V15_Replay_P0.zip",
+      "frames": 1912,
+      "terminal": 16000,
+      "score": 100.0,
+      "success": true,
+      "controller": "v11",
+      "files": {
+        "frames.npz": "replays/nightfall/149/frames.npz",
+        "metadata.json": "replays/nightfall/149/metadata.json",
+        "result.json": "replays/nightfall/149/result.json",
+        "trace.jsonl.gz": "replays/nightfall/149/trace.jsonl.gz"
+      }
+    },
+    {
+      "task": "eat",
+      "seed": 149,
+      "priority": "P1",
+      "part": "V15_Replay_P1_01.zip",
+      "frames": 785,
+      "terminal": 7200,
+      "score": 0,
+      "success": false,
+      "controller": "v12",
+      "files": {
+        "frames.npz": "replays/eat/149/frames.npz",
+        "metadata.json": "replays/eat/149/metadata.json",
+        "result.json": "replays/eat/149/result.json",
+        "trace.jsonl.gz": "replays/eat/149/trace.jsonl.gz"
+      }
+    },
+    {
+      "task": "hunt",
+      "seed": 149,
+      "priority": "P1",
+      "part": "V15_Replay_P1_01.zip",
+      "frames": 683,
+      "terminal": 5628,
+      "score": 0,
+      "success": false,
+      "controller": "v14",
+      "files": {
+        "frames.npz": "replays/hunt/149/frames.npz",
+        "metadata.json": "replays/hunt/149/metadata.json",
+        "result.json": "replays/hunt/149/result.json",
+        "trace.jsonl.gz": "replays/hunt/149/trace.jsonl.gz"
+      }
+    },
+    {
+      "task": "eat",
+      "seed": 11,
+      "priority": "P1",
+      "part": "V15_Replay_P1_01.zip",
+      "frames": 775,
+      "terminal": 7200,
+      "score": 0,
+      "success": false,
+      "controller": "v12",
+      "files": {
+        "frames.npz": "replays/eat/11/frames.npz",
+        "metadata.json": "replays/eat/11/metadata.json",
+        "result.json": "replays/eat/11/result.json",
+        "trace.jsonl.gz": "replays/eat/11/trace.jsonl.gz"
+      }
+    },
+    {
+      "task": "survive_day",
+      "seed": 503,
+      "priority": "P1",
+      "part": "V15_Replay_P1_01.zip",
+      "frames": 2621,
+      "terminal": 23980,
+      "score": 80.0,
+      "success": true,
+      "controller": "v1",
+      "files": {
+        "frames.npz": "replays/survive_day/503/frames.npz",
+        "metadata.json": "replays/survive_day/503/metadata.json",
+        "result.json": "replays/survive_day/503/result.json",
+        "trace.jsonl.gz": "replays/survive_day/503/trace.jsonl.gz"
+      }
+    },
+    {
+      "task": "survive_day",
+      "seed": 83,
+      "priority": "P1",
+      "part": "V15_Replay_P1_01.zip",
+      "frames": 192,
+      "terminal": 2899,
+      "score": 10.0,
+      "success": false,
+      "controller": "v1",
+      "files": {
+        "frames.npz": "replays/survive_day/83/frames.npz",
+        "metadata.json": "replays/survive_day/83/metadata.json",
+        "result.json": "replays/survive_day/83/result.json",
+        "trace.jsonl.gz": "replays/survive_day/83/trace.jsonl.gz"
+      }
+    },
+    {
+      "task": "hunt",
+      "seed": 47,
+      "priority": "P1",
+      "part": "V15_Replay_P1_02.zip",
+      "frames": 646,
+      "terminal": 6000,
+      "score": 0,
+      "success": false,
+      "controller": "v14",
+      "files": {
+        "frames.npz": "replays/hunt/47/frames.npz",
+        "metadata.json": "replays/hunt/47/metadata.json",
+        "result.json": "replays/hunt/47/result.json",
+        "trace.jsonl.gz": "replays/hunt/47/trace.jsonl.gz"
+      }
+    },
+    {
+      "task": "torch",
+      "seed": 83,
+      "priority": "P1",
+      "part": "V15_Replay_P1_02.zip",
+      "frames": 708,
+      "terminal": 12000,
+      "score": 40.0,
+      "success": false,
+      "controller": "v6",
+      "files": {
+        "frames.npz": "replays/torch/83/frames.npz",
+        "metadata.json": "replays/torch/83/metadata.json",
+        "result.json": "replays/torch/83/result.json",
+        "trace.jsonl.gz": "replays/torch/83/trace.jsonl.gz"
+      }
+    },
+    {
+      "task": "torch",
+      "seed": 47,
+      "priority": "P1",
+      "part": "V15_Replay_P1_02.zip",
+      "frames": 534,
+      "terminal": 8290,
+      "score": 40.0,
+      "success": false,
+      "controller": "v6",
+      "files": {
+        "frames.npz": "replays/torch/47/frames.npz",
+        "metadata.json": "replays/torch/47/metadata.json",
+        "result.json": "replays/torch/47/result.json",
+        "trace.jsonl.gz": "replays/torch/47/trace.jsonl.gz"
+      }
+    },
+    {
+      "task": "survive_day",
+      "seed": 401,
+      "priority": "P1",
+      "part": "V15_Replay_P1_02.zip",
+      "frames": 2138,
+      "terminal": 23986,
+      "score": 90.0,
+      "success": true,
+      "controller": "v1",
+      "files": {
+        "frames.npz": "replays/survive_day/401/frames.npz",
+        "metadata.json": "replays/survive_day/401/metadata.json",
+        "result.json": "replays/survive_day/401/result.json",
+        "trace.jsonl.gz": "replays/survive_day/401/trace.jsonl.gz"
+      }
+    },
+    {
+      "task": "survive_day",
+      "seed": 47,
+      "priority": "P1",
+      "part": "V15_Replay_P1_02.zip",
+      "frames": 2411,
+      "terminal": 23974,
+      "score": 90.0,
+      "success": true,
+      "controller": "v1",
+      "files": {
+        "frames.npz": "replays/survive_day/47/frames.npz",
+        "metadata.json": "replays/survive_day/47/metadata.json",
+        "result.json": "replays/survive_day/47/result.json",
+        "trace.jsonl.gz": "replays/survive_day/47/trace.jsonl.gz"
+      }
+    },
+    {
+      "task": "survive_day",
+      "seed": 607,
+      "priority": "P1",
+      "part": "V15_Replay_P1_02.zip",
+      "frames": 2626,
+      "terminal": 23999,
+      "score": 90.0,
+      "success": true,
+      "controller": "v1",
+      "files": {
+        "frames.npz": "replays/survive_day/607/frames.npz",
+        "metadata.json": "replays/survive_day/607/metadata.json",
+        "result.json": "replays/survive_day/607/result.json",
+        "trace.jsonl.gz": "replays/survive_day/607/trace.jsonl.gz"
+      }
+    },
+    {
+      "task": "survive_day",
+      "seed": 211,
+      "priority": "P1",
+      "part": "V15_Replay_P1_02.zip",
+      "frames": 384,
+      "terminal": 3876,
+      "score": 10.0,
+      "success": false,
+      "controller": "v1",
+      "files": {
+        "frames.npz": "replays/survive_day/211/frames.npz",
+        "metadata.json": "replays/survive_day/211/metadata.json",
+        "result.json": "replays/survive_day/211/result.json",
+        "trace.jsonl.gz": "replays/survive_day/211/trace.jsonl.gz"
+      }
+    },
+    {
+      "task": "survive_day",
+      "seed": 307,
+      "priority": "P1",
+      "part": "V15_Replay_P1_02.zip",
+      "frames": 367,
+      "terminal": 4043,
+      "score": 0,
+      "success": false,
+      "controller": "v1",
+      "files": {
+        "frames.npz": "replays/survive_day/307/frames.npz",
+        "metadata.json": "replays/survive_day/307/metadata.json",
+        "result.json": "replays/survive_day/307/result.json",
+        "trace.jsonl.gz": "replays/survive_day/307/trace.jsonl.gz"
+      }
+    },
+    {
+      "task": "shelter",
+      "seed": 83,
+      "priority": "P1",
+      "part": "V15_Replay_P1_02.zip",
+      "frames": 241,
+      "terminal": 2400,
+      "score": 50.0,
+      "success": false,
+      "controller": "v1",
+      "files": {
+        "frames.npz": "replays/shelter/83/frames.npz",
+        "metadata.json": "replays/shelter/83/metadata.json",
+        "result.json": "replays/shelter/83/result.json",
+        "trace.jsonl.gz": "replays/shelter/83/trace.jsonl.gz"
+      }
+    },
+    {
+      "task": "shelter",
+      "seed": 503,
+      "priority": "P1",
+      "part": "V15_Replay_P1_02.zip",
+      "frames": 265,
+      "terminal": 2400,
+      "score": 50.0,
+      "success": false,
+      "controller": "v1",
+      "files": {
+        "frames.npz": "replays/shelter/503/frames.npz",
+        "metadata.json": "replays/shelter/503/metadata.json",
+        "result.json": "replays/shelter/503/result.json",
+        "trace.jsonl.gz": "replays/shelter/503/trace.jsonl.gz"
+      }
+    },
+    {
+      "task": "torch",
+      "seed": 23,
+      "priority": "P2",
+      "part": "V15_Replay_Remainder_01.zip",
+      "frames": 1684,
+      "terminal": 12000,
+      "score": 0,
+      "success": false,
+      "controller": "v6",
+      "files": {
+        "frames.npz": "replays/torch/23/frames.npz",
+        "metadata.json": "replays/torch/23/metadata.json",
+        "result.json": "replays/torch/23/result.json",
+        "trace.jsonl.gz": "replays/torch/23/trace.jsonl.gz"
+      }
+    },
+    {
+      "task": "eat",
+      "seed": 401,
+      "priority": "P2",
+      "part": "V15_Replay_Remainder_01.zip",
+      "frames": 782,
+      "terminal": 7200,
+      "score": 0,
+      "success": false,
+      "controller": "v12",
+      "files": {
+        "frames.npz": "replays/eat/401/frames.npz",
+        "metadata.json": "replays/eat/401/metadata.json",
+        "result.json": "replays/eat/401/result.json",
+        "trace.jsonl.gz": "replays/eat/401/trace.jsonl.gz"
+      }
+    },
+    {
+      "task": "nightfall",
+      "seed": 211,
+      "priority": "P2",
+      "part": "V15_Replay_Remainder_01.zip",
+      "frames": 1801,
+      "terminal": 16000,
+      "score": 100.0,
+      "success": true,
+      "controller": "v11",
+      "files": {
+        "frames.npz": "replays/nightfall/211/frames.npz",
+        "metadata.json": "replays/nightfall/211/metadata.json",
+        "result.json": "replays/nightfall/211/result.json",
+        "trace.jsonl.gz": "replays/nightfall/211/trace.jsonl.gz"
+      }
+    },
+    {
+      "task": "explore",
+      "seed": 503,
+      "priority": "P2",
+      "part": "V15_Replay_Remainder_01.zip",
+      "frames": 26,
+      "terminal": 301,
+      "score": 100.0,
+      "success": true,
+      "controller": "original",
+      "files": {
+        "frames.npz": "replays/explore/503/frames.npz",
+        "metadata.json": "replays/explore/503/metadata.json",
+        "result.json": "replays/explore/503/result.json",
+        "trace.jsonl.gz": "replays/explore/503/trace.jsonl.gz"
+      }
+    },
+    {
+      "task": "eat",
+      "seed": 503,
+      "priority": "P2",
+      "part": "V15_Replay_Remainder_02.zip",
+      "frames": 854,
+      "terminal": 7200,
+      "score": 0,
+      "success": false,
+      "controller": "v12",
+      "files": {
+        "frames.npz": "replays/eat/503/frames.npz",
+        "metadata.json": "replays/eat/503/metadata.json",
+        "result.json": "replays/eat/503/result.json",
+        "trace.jsonl.gz": "replays/eat/503/trace.jsonl.gz"
+      }
+    },
+    {
+      "task": "eat",
+      "seed": 607,
+      "priority": "P2",
+      "part": "V15_Replay_Remainder_02.zip",
+      "frames": 846,
+      "terminal": 7200,
+      "score": 0,
+      "success": false,
+      "controller": "v12",
+      "files": {
+        "frames.npz": "replays/eat/607/frames.npz",
+        "metadata.json": "replays/eat/607/metadata.json",
+        "result.json": "replays/eat/607/result.json",
+        "trace.jsonl.gz": "replays/eat/607/trace.jsonl.gz"
+      }
+    },
+    {
+      "task": "torch",
+      "seed": 503,
+      "priority": "P2",
+      "part": "V15_Replay_Remainder_02.zip",
+      "frames": 718,
+      "terminal": 12000,
+      "score": 40.0,
+      "success": false,
+      "controller": "v6",
+      "files": {
+        "frames.npz": "replays/torch/503/frames.npz",
+        "metadata.json": "replays/torch/503/metadata.json",
+        "result.json": "replays/torch/503/result.json",
+        "trace.jsonl.gz": "replays/torch/503/trace.jsonl.gz"
+      }
+    },
+    {
+      "task": "wood",
+      "seed": 503,
+      "priority": "P2",
+      "part": "V15_Replay_Remainder_02.zip",
+      "frames": 88,
+      "terminal": 1524,
+      "score": 100.0,
+      "success": true,
+      "controller": "original",
+      "files": {
+        "frames.npz": "replays/wood/503/frames.npz",
+        "metadata.json": "replays/wood/503/metadata.json",
+        "result.json": "replays/wood/503/result.json",
+        "trace.jsonl.gz": "replays/wood/503/trace.jsonl.gz"
+      }
+    },
+    {
+      "task": "torch",
+      "seed": 401,
+      "priority": "P2",
+      "part": "V15_Replay_Remainder_03.zip",
+      "frames": 616,
+      "terminal": 5006,
+      "score": 0,
+      "success": false,
+      "controller": "v6",
+      "files": {
+        "frames.npz": "replays/torch/401/frames.npz",
+        "metadata.json": "replays/torch/401/metadata.json",
+        "result.json": "replays/torch/401/result.json",
+        "trace.jsonl.gz": "replays/torch/401/trace.jsonl.gz"
+      }
+    },
+    {
+      "task": "hunt",
+      "seed": 11,
+      "priority": "P2",
+      "part": "V15_Replay_Remainder_03.zip",
+      "frames": 623,
+      "terminal": 5296,
+      "score": 50.0,
+      "success": true,
+      "controller": "v14",
+      "files": {
+        "frames.npz": "replays/hunt/11/frames.npz",
+        "metadata.json": "replays/hunt/11/metadata.json",
+        "result.json": "replays/hunt/11/result.json",
+        "trace.jsonl.gz": "replays/hunt/11/trace.jsonl.gz"
+      }
+    },
+    {
+      "task": "eat",
+      "seed": 307,
+      "priority": "P2",
+      "part": "V15_Replay_Remainder_03.zip",
+      "frames": 814,
+      "terminal": 7200,
+      "score": 0,
+      "success": false,
+      "controller": "v12",
+      "files": {
+        "frames.npz": "replays/eat/307/frames.npz",
+        "metadata.json": "replays/eat/307/metadata.json",
+        "result.json": "replays/eat/307/result.json",
+        "trace.jsonl.gz": "replays/eat/307/trace.jsonl.gz"
+      }
+    },
+    {
+      "task": "hunt",
+      "seed": 503,
+      "priority": "P2",
+      "part": "V15_Replay_Remainder_03.zip",
+      "frames": 454,
+      "terminal": 6000,
+      "score": 0,
+      "success": false,
+      "controller": "v14",
+      "files": {
+        "frames.npz": "replays/hunt/503/frames.npz",
+        "metadata.json": "replays/hunt/503/metadata.json",
+        "result.json": "replays/hunt/503/result.json",
+        "trace.jsonl.gz": "replays/hunt/503/trace.jsonl.gz"
+      }
+    },
+    {
+      "task": "explore",
+      "seed": 211,
+      "priority": "P2",
+      "part": "V15_Replay_Remainder_03.zip",
+      "frames": 38,
+      "terminal": 468,
+      "score": 100.0,
+      "success": true,
+      "controller": "original",
+      "files": {
+        "frames.npz": "replays/explore/211/frames.npz",
+        "metadata.json": "replays/explore/211/metadata.json",
+        "result.json": "replays/explore/211/result.json",
+        "trace.jsonl.gz": "replays/explore/211/trace.jsonl.gz"
+      }
+    },
+    {
+      "task": "hunt",
+      "seed": 401,
+      "priority": "P2",
+      "part": "V15_Replay_Remainder_04.zip",
+      "frames": 583,
+      "terminal": 6000,
+      "score": 0,
+      "success": false,
+      "controller": "v14",
+      "files": {
+        "frames.npz": "replays/hunt/401/frames.npz",
+        "metadata.json": "replays/hunt/401/metadata.json",
+        "result.json": "replays/hunt/401/result.json",
+        "trace.jsonl.gz": "replays/hunt/401/trace.jsonl.gz"
+      }
+    },
+    {
+      "task": "hunt",
+      "seed": 307,
+      "priority": "P2",
+      "part": "V15_Replay_Remainder_04.zip",
+      "frames": 559,
+      "terminal": 6000,
+      "score": 0,
+      "success": false,
+      "controller": "v14",
+      "files": {
+        "frames.npz": "replays/hunt/307/frames.npz",
+        "metadata.json": "replays/hunt/307/metadata.json",
+        "result.json": "replays/hunt/307/result.json",
+        "trace.jsonl.gz": "replays/hunt/307/trace.jsonl.gz"
+      }
+    },
+    {
+      "task": "hunt",
+      "seed": 607,
+      "priority": "P2",
+      "part": "V15_Replay_Remainder_04.zip",
+      "frames": 546,
+      "terminal": 6000,
+      "score": 0,
+      "success": false,
+      "controller": "v14",
+      "files": {
+        "frames.npz": "replays/hunt/607/frames.npz",
+        "metadata.json": "replays/hunt/607/metadata.json",
+        "result.json": "replays/hunt/607/result.json",
+        "trace.jsonl.gz": "replays/hunt/607/trace.jsonl.gz"
+      }
+    },
+    {
+      "task": "torch",
+      "seed": 307,
+      "priority": "P2",
+      "part": "V15_Replay_Remainder_04.zip",
+      "frames": 769,
+      "terminal": 12000,
+      "score": 40.0,
+      "success": false,
+      "controller": "v6",
+      "files": {
+        "frames.npz": "replays/torch/307/frames.npz",
+        "metadata.json": "replays/torch/307/metadata.json",
+        "result.json": "replays/torch/307/result.json",
+        "trace.jsonl.gz": "replays/torch/307/trace.jsonl.gz"
+      }
+    },
+    {
+      "task": "torch",
+      "seed": 607,
+      "priority": "P2",
+      "part": "V15_Replay_Remainder_04.zip",
+      "frames": 1017,
+      "terminal": 12000,
+      "score": 40.0,
+      "success": false,
+      "controller": "v6",
+      "files": {
+        "frames.npz": "replays/torch/607/frames.npz",
+        "metadata.json": "replays/torch/607/metadata.json",
+        "result.json": "replays/torch/607/result.json",
+        "trace.jsonl.gz": "replays/torch/607/trace.jsonl.gz"
+      }
+    },
+    {
+      "task": "tools",
+      "seed": 307,
+      "priority": "P2",
+      "part": "V15_Replay_Remainder_04.zip",
+      "frames": 169,
+      "terminal": 2373,
+      "score": 100.0,
+      "success": true,
+      "controller": "original",
+      "files": {
+        "frames.npz": "replays/tools/307/frames.npz",
+        "metadata.json": "replays/tools/307/metadata.json",
+        "result.json": "replays/tools/307/result.json",
+        "trace.jsonl.gz": "replays/tools/307/trace.jsonl.gz"
+      }
+    },
+    {
+      "task": "explore",
+      "seed": 401,
+      "priority": "P2",
+      "part": "V15_Replay_Remainder_04.zip",
+      "frames": 8,
+      "terminal": 112,
+      "score": 100.0,
+      "success": true,
+      "controller": "original",
+      "files": {
+        "frames.npz": "replays/explore/401/frames.npz",
+        "metadata.json": "replays/explore/401/metadata.json",
+        "result.json": "replays/explore/401/result.json",
+        "trace.jsonl.gz": "replays/explore/401/trace.jsonl.gz"
+      }
+    },
+    {
+      "task": "eat",
+      "seed": 23,
+      "priority": "P2",
+      "part": "V15_Replay_Remainder_05.zip",
+      "frames": 645,
+      "terminal": 7200,
+      "score": 0,
+      "success": false,
+      "controller": "v12",
+      "files": {
+        "frames.npz": "replays/eat/23/frames.npz",
+        "metadata.json": "replays/eat/23/metadata.json",
+        "result.json": "replays/eat/23/result.json",
+        "trace.jsonl.gz": "replays/eat/23/trace.jsonl.gz"
+      }
+    },
+    {
+      "task": "hunt",
+      "seed": 23,
+      "priority": "P2",
+      "part": "V15_Replay_Remainder_05.zip",
+      "frames": 544,
+      "terminal": 6000,
+      "score": 0,
+      "success": false,
+      "controller": "v14",
+      "files": {
+        "frames.npz": "replays/hunt/23/frames.npz",
+        "metadata.json": "replays/hunt/23/metadata.json",
+        "result.json": "replays/hunt/23/result.json",
+        "trace.jsonl.gz": "replays/hunt/23/trace.jsonl.gz"
+      }
+    },
+    {
+      "task": "torch",
+      "seed": 211,
+      "priority": "P2",
+      "part": "V15_Replay_Remainder_05.zip",
+      "frames": 800,
+      "terminal": 12000,
+      "score": 40.0,
+      "success": false,
+      "controller": "v6",
+      "files": {
+        "frames.npz": "replays/torch/211/frames.npz",
+        "metadata.json": "replays/torch/211/metadata.json",
+        "result.json": "replays/torch/211/result.json",
+        "trace.jsonl.gz": "replays/torch/211/trace.jsonl.gz"
+      }
+    },
+    {
+      "task": "nightfall",
+      "seed": 23,
+      "priority": "P2",
+      "part": "V15_Replay_Remainder_05.zip",
+      "frames": 1602,
+      "terminal": 16000,
+      "score": 55.0,
+      "success": true,
+      "controller": "v11",
+      "files": {
+        "frames.npz": "replays/nightfall/23/frames.npz",
+        "metadata.json": "replays/nightfall/23/metadata.json",
+        "result.json": "replays/nightfall/23/result.json",
+        "trace.jsonl.gz": "replays/nightfall/23/trace.jsonl.gz"
+      }
+    },
+    {
+      "task": "eat",
+      "seed": 83,
+      "priority": "P2",
+      "part": "V15_Replay_Remainder_05.zip",
+      "frames": 132,
+      "terminal": 1666,
+      "score": 0,
+      "success": false,
+      "controller": "v12",
+      "files": {
+        "frames.npz": "replays/eat/83/frames.npz",
+        "metadata.json": "replays/eat/83/metadata.json",
+        "result.json": "replays/eat/83/result.json",
+        "trace.jsonl.gz": "replays/eat/83/trace.jsonl.gz"
+      }
+    },
+    {
+      "task": "survive_day",
+      "seed": 23,
+      "priority": "P2",
+      "part": "V15_Replay_Remainder_05.zip",
+      "frames": 2595,
+      "terminal": 23980,
+      "score": 100.0,
+      "success": true,
+      "controller": "v1",
+      "files": {
+        "frames.npz": "replays/survive_day/23/frames.npz",
+        "metadata.json": "replays/survive_day/23/metadata.json",
+        "result.json": "replays/survive_day/23/result.json",
+        "trace.jsonl.gz": "replays/survive_day/23/trace.jsonl.gz"
+      }
+    },
+    {
+      "task": "nightfall",
+      "seed": 401,
+      "priority": "P2",
+      "part": "V15_Replay_Remainder_05.zip",
+      "frames": 1761,
+      "terminal": 16000,
+      "score": 100.0,
+      "success": true,
+      "controller": "v11",
+      "files": {
+        "frames.npz": "replays/nightfall/401/frames.npz",
+        "metadata.json": "replays/nightfall/401/metadata.json",
+        "result.json": "replays/nightfall/401/result.json",
+        "trace.jsonl.gz": "replays/nightfall/401/trace.jsonl.gz"
+      }
+    },
+    {
+      "task": "craft",
+      "seed": 401,
+      "priority": "P2",
+      "part": "V15_Replay_Remainder_05.zip",
+      "frames": 310,
+      "terminal": 3600,
+      "score": 10.0,
+      "success": false,
+      "controller": "original",
+      "files": {
+        "frames.npz": "replays/craft/401/frames.npz",
+        "metadata.json": "replays/craft/401/metadata.json",
+        "result.json": "replays/craft/401/result.json",
+        "trace.jsonl.gz": "replays/craft/401/trace.jsonl.gz"
+      }
+    },
+    {
+      "task": "tools",
+      "seed": 23,
+      "priority": "P2",
+      "part": "V15_Replay_Remainder_05.zip",
+      "frames": 514,
+      "terminal": 6000,
+      "score": 0,
+      "success": false,
+      "controller": "original",
+      "files": {
+        "frames.npz": "replays/tools/23/frames.npz",
+        "metadata.json": "replays/tools/23/metadata.json",
+        "result.json": "replays/tools/23/result.json",
+        "trace.jsonl.gz": "replays/tools/23/trace.jsonl.gz"
+      }
+    },
+    {
+      "task": "nightfall",
+      "seed": 307,
+      "priority": "P2",
+      "part": "V15_Replay_Remainder_05.zip",
+      "frames": 1782,
+      "terminal": 16000,
+      "score": 100.0,
+      "success": true,
+      "controller": "v11",
+      "files": {
+        "frames.npz": "replays/nightfall/307/frames.npz",
+        "metadata.json": "replays/nightfall/307/metadata.json",
+        "result.json": "replays/nightfall/307/result.json",
+        "trace.jsonl.gz": "replays/nightfall/307/trace.jsonl.gz"
+      }
+    },
+    {
+      "task": "craft",
+      "seed": 307,
+      "priority": "P2",
+      "part": "V15_Replay_Remainder_05.zip",
+      "frames": 348,
+      "terminal": 3600,
+      "score": 0,
+      "success": false,
+      "controller": "original",
+      "files": {
+        "frames.npz": "replays/craft/307/frames.npz",
+        "metadata.json": "replays/craft/307/metadata.json",
+        "result.json": "replays/craft/307/result.json",
+        "trace.jsonl.gz": "replays/craft/307/trace.jsonl.gz"
+      }
+    },
+    {
+      "task": "tools",
+      "seed": 211,
+      "priority": "P2",
+      "part": "V15_Replay_Remainder_05.zip",
+      "frames": 278,
+      "terminal": 4576,
+      "score": 100.0,
+      "success": true,
+      "controller": "original",
+      "files": {
+        "frames.npz": "replays/tools/211/frames.npz",
+        "metadata.json": "replays/tools/211/metadata.json",
+        "result.json": "replays/tools/211/result.json",
+        "trace.jsonl.gz": "replays/tools/211/trace.jsonl.gz"
+      }
+    },
+    {
+      "task": "wood",
+      "seed": 401,
+      "priority": "P2",
+      "part": "V15_Replay_Remainder_05.zip",
+      "frames": 212,
+      "terminal": 2400,
+      "score": 0,
+      "success": false,
+      "controller": "original",
+      "files": {
+        "frames.npz": "replays/wood/401/frames.npz",
+        "metadata.json": "replays/wood/401/metadata.json",
+        "result.json": "replays/wood/401/result.json",
+        "trace.jsonl.gz": "replays/wood/401/trace.jsonl.gz"
+      }
+    },
+    {
+      "task": "craft",
+      "seed": 23,
+      "priority": "P2",
+      "part": "V15_Replay_Remainder_05.zip",
+      "frames": 302,
+      "terminal": 3600,
+      "score": 0,
+      "success": false,
+      "controller": "original",
+      "files": {
+        "frames.npz": "replays/craft/23/frames.npz",
+        "metadata.json": "replays/craft/23/metadata.json",
+        "result.json": "replays/craft/23/result.json",
+        "trace.jsonl.gz": "replays/craft/23/trace.jsonl.gz"
+      }
+    },
+    {
+      "task": "wood",
+      "seed": 307,
+      "priority": "P2",
+      "part": "V15_Replay_Remainder_05.zip",
+      "frames": 209,
+      "terminal": 2400,
+      "score": 0,
+      "success": false,
+      "controller": "original",
+      "files": {
+        "frames.npz": "replays/wood/307/frames.npz",
+        "metadata.json": "replays/wood/307/metadata.json",
+        "result.json": "replays/wood/307/result.json",
+        "trace.jsonl.gz": "replays/wood/307/trace.jsonl.gz"
+      }
+    },
+    {
+      "task": "nightfall",
+      "seed": 607,
+      "priority": "P2",
+      "part": "V15_Replay_Remainder_05.zip",
+      "frames": 1911,
+      "terminal": 16000,
+      "score": 100.0,
+      "success": true,
+      "controller": "v11",
+      "files": {
+        "frames.npz": "replays/nightfall/607/frames.npz",
+        "metadata.json": "replays/nightfall/607/metadata.json",
+        "result.json": "replays/nightfall/607/result.json",
+        "trace.jsonl.gz": "replays/nightfall/607/trace.jsonl.gz"
+      }
+    },
+    {
+      "task": "wood",
+      "seed": 23,
+      "priority": "P2",
+      "part": "V15_Replay_Remainder_05.zip",
+      "frames": 202,
+      "terminal": 2400,
+      "score": 0,
+      "success": false,
+      "controller": "original",
+      "files": {
+        "frames.npz": "replays/wood/23/frames.npz",
+        "metadata.json": "replays/wood/23/metadata.json",
+        "result.json": "replays/wood/23/result.json",
+        "trace.jsonl.gz": "replays/wood/23/trace.jsonl.gz"
+      }
+    },
+    {
+      "task": "tools",
+      "seed": 401,
+      "priority": "P2",
+      "part": "V15_Replay_Remainder_05.zip",
+      "frames": 172,
+      "terminal": 1583,
+      "score": 0,
+      "success": false,
+      "controller": "original",
+      "files": {
+        "frames.npz": "replays/tools/401/frames.npz",
+        "metadata.json": "replays/tools/401/metadata.json",
+        "result.json": "replays/tools/401/result.json",
+        "trace.jsonl.gz": "replays/tools/401/trace.jsonl.gz"
+      }
+    },
+    {
+      "task": "nightfall",
+      "seed": 83,
+      "priority": "P2",
+      "part": "V15_Replay_Remainder_05.zip",
+      "frames": 1929,
+      "terminal": 16000,
+      "score": 100.0,
+      "success": true,
+      "controller": "v11",
+      "files": {
+        "frames.npz": "replays/nightfall/83/frames.npz",
+        "metadata.json": "replays/nightfall/83/metadata.json",
+        "result.json": "replays/nightfall/83/result.json",
+        "trace.jsonl.gz": "replays/nightfall/83/trace.jsonl.gz"
+      }
+    },
+    {
+      "task": "nightfall",
+      "seed": 503,
+      "priority": "P2",
+      "part": "V15_Replay_Remainder_05.zip",
+      "frames": 1936,
+      "terminal": 16000,
+      "score": 100.0,
+      "success": true,
+      "controller": "v11",
+      "files": {
+        "frames.npz": "replays/nightfall/503/frames.npz",
+        "metadata.json": "replays/nightfall/503/metadata.json",
+        "result.json": "replays/nightfall/503/result.json",
+        "trace.jsonl.gz": "replays/nightfall/503/trace.jsonl.gz"
+      }
+    },
+    {
+      "task": "wood",
+      "seed": 11,
+      "priority": "P2",
+      "part": "V15_Replay_Remainder_05.zip",
+      "frames": 166,
+      "terminal": 2400,
+      "score": 0,
+      "success": false,
+      "controller": "original",
+      "files": {
+        "frames.npz": "replays/wood/11/frames.npz",
+        "metadata.json": "replays/wood/11/metadata.json",
+        "result.json": "replays/wood/11/result.json",
+        "trace.jsonl.gz": "replays/wood/11/trace.jsonl.gz"
+      }
+    },
+    {
+      "task": "nightfall",
+      "seed": 11,
+      "priority": "P2",
+      "part": "V15_Replay_Remainder_05.zip",
+      "frames": 1896,
+      "terminal": 16000,
+      "score": 100.0,
+      "success": true,
+      "controller": "v11",
+      "files": {
+        "frames.npz": "replays/nightfall/11/frames.npz",
+        "metadata.json": "replays/nightfall/11/metadata.json",
+        "result.json": "replays/nightfall/11/result.json",
+        "trace.jsonl.gz": "replays/nightfall/11/trace.jsonl.gz"
+      }
+    },
+    {
+      "task": "nightfall",
+      "seed": 47,
+      "priority": "P2",
+      "part": "V15_Replay_Remainder_05.zip",
+      "frames": 1900,
+      "terminal": 16000,
+      "score": 100.0,
+      "success": true,
+      "controller": "v11",
+      "files": {
+        "frames.npz": "replays/nightfall/47/frames.npz",
+        "metadata.json": "replays/nightfall/47/metadata.json",
+        "result.json": "replays/nightfall/47/result.json",
+        "trace.jsonl.gz": "replays/nightfall/47/trace.jsonl.gz"
+      }
+    },
+    {
+      "task": "craft",
+      "seed": 211,
+      "priority": "P2",
+      "part": "V15_Replay_Remainder_05.zip",
+      "frames": 149,
+      "terminal": 2298,
+      "score": 100.0,
+      "success": true,
+      "controller": "original",
+      "files": {
+        "frames.npz": "replays/craft/211/frames.npz",
+        "metadata.json": "replays/craft/211/metadata.json",
+        "result.json": "replays/craft/211/result.json",
+        "trace.jsonl.gz": "replays/craft/211/trace.jsonl.gz"
+      }
+    },
+    {
+      "task": "wood",
+      "seed": 83,
+      "priority": "P2",
+      "part": "V15_Replay_Remainder_05.zip",
+      "frames": 157,
+      "terminal": 2400,
+      "score": 75.0,
+      "success": true,
+      "controller": "original",
+      "files": {
+        "frames.npz": "replays/wood/83/frames.npz",
+        "metadata.json": "replays/wood/83/metadata.json",
+        "result.json": "replays/wood/83/result.json",
+        "trace.jsonl.gz": "replays/wood/83/trace.jsonl.gz"
+      }
+    },
+    {
+      "task": "wood",
+      "seed": 607,
+      "priority": "P2",
+      "part": "V15_Replay_Remainder_05.zip",
+      "frames": 156,
+      "terminal": 2400,
+      "score": 75.0,
+      "success": true,
+      "controller": "original",
+      "files": {
+        "frames.npz": "replays/wood/607/frames.npz",
+        "metadata.json": "replays/wood/607/metadata.json",
+        "result.json": "replays/wood/607/result.json",
+        "trace.jsonl.gz": "replays/wood/607/trace.jsonl.gz"
+      }
+    },
+    {
+      "task": "tools",
+      "seed": 83,
+      "priority": "P2",
+      "part": "V15_Replay_Remainder_05.zip",
+      "frames": 181,
+      "terminal": 2600,
+      "score": 100.0,
+      "success": true,
+      "controller": "original",
+      "files": {
+        "frames.npz": "replays/tools/83/frames.npz",
+        "metadata.json": "replays/tools/83/metadata.json",
+        "result.json": "replays/tools/83/result.json",
+        "trace.jsonl.gz": "replays/tools/83/trace.jsonl.gz"
+      }
+    },
+    {
+      "task": "wood",
+      "seed": 211,
+      "priority": "P2",
+      "part": "V15_Replay_Remainder_05.zip",
+      "frames": 118,
+      "terminal": 2080,
+      "score": 100.0,
+      "success": true,
+      "controller": "original",
+      "files": {
+        "frames.npz": "replays/wood/211/frames.npz",
+        "metadata.json": "replays/wood/211/metadata.json",
+        "result.json": "replays/wood/211/result.json",
+        "trace.jsonl.gz": "replays/wood/211/trace.jsonl.gz"
+      }
+    },
+    {
+      "task": "wood",
+      "seed": 149,
+      "priority": "P2",
+      "part": "V15_Replay_Remainder_05.zip",
+      "frames": 114,
+      "terminal": 1824,
+      "score": 100.0,
+      "success": true,
+      "controller": "original",
+      "files": {
+        "frames.npz": "replays/wood/149/frames.npz",
+        "metadata.json": "replays/wood/149/metadata.json",
+        "result.json": "replays/wood/149/result.json",
+        "trace.jsonl.gz": "replays/wood/149/trace.jsonl.gz"
+      }
+    },
+    {
+      "task": "tools",
+      "seed": 503,
+      "priority": "P2",
+      "part": "V15_Replay_Remainder_05.zip",
+      "frames": 106,
+      "terminal": 1800,
+      "score": 100.0,
+      "success": true,
+      "controller": "original",
+      "files": {
+        "frames.npz": "replays/tools/503/frames.npz",
+        "metadata.json": "replays/tools/503/metadata.json",
+        "result.json": "replays/tools/503/result.json",
+        "trace.jsonl.gz": "replays/tools/503/trace.jsonl.gz"
+      }
+    },
+    {
+      "task": "tools",
+      "seed": 11,
+      "priority": "P2",
+      "part": "V15_Replay_Remainder_05.zip",
+      "frames": 120,
+      "terminal": 1872,
+      "score": 100.0,
+      "success": true,
+      "controller": "original",
+      "files": {
+        "frames.npz": "replays/tools/11/frames.npz",
+        "metadata.json": "replays/tools/11/metadata.json",
+        "result.json": "replays/tools/11/result.json",
+        "trace.jsonl.gz": "replays/tools/11/trace.jsonl.gz"
+      }
+    },
+    {
+      "task": "craft",
+      "seed": 503,
+      "priority": "P2",
+      "part": "V15_Replay_Remainder_05.zip",
+      "frames": 99,
+      "terminal": 1483,
+      "score": 100.0,
+      "success": true,
+      "controller": "original",
+      "files": {
+        "frames.npz": "replays/craft/503/frames.npz",
+        "metadata.json": "replays/craft/503/metadata.json",
+        "result.json": "replays/craft/503/result.json",
+        "trace.jsonl.gz": "replays/craft/503/trace.jsonl.gz"
+      }
+    },
+    {
+      "task": "tools",
+      "seed": 47,
+      "priority": "P2",
+      "part": "V15_Replay_Remainder_05.zip",
+      "frames": 90,
+      "terminal": 1496,
+      "score": 100.0,
+      "success": true,
+      "controller": "original",
+      "files": {
+        "frames.npz": "replays/tools/47/frames.npz",
+        "metadata.json": "replays/tools/47/metadata.json",
+        "result.json": "replays/tools/47/result.json",
+        "trace.jsonl.gz": "replays/tools/47/trace.jsonl.gz"
+      }
+    },
+    {
+      "task": "craft",
+      "seed": 607,
+      "priority": "P2",
+      "part": "V15_Replay_Remainder_05.zip",
+      "frames": 73,
+      "terminal": 1072,
+      "score": 100.0,
+      "success": true,
+      "controller": "original",
+      "files": {
+        "frames.npz": "replays/craft/607/frames.npz",
+        "metadata.json": "replays/craft/607/metadata.json",
+        "result.json": "replays/craft/607/result.json",
+        "trace.jsonl.gz": "replays/craft/607/trace.jsonl.gz"
+      }
+    },
+    {
+      "task": "craft",
+      "seed": 47,
+      "priority": "P2",
+      "part": "V15_Replay_Remainder_05.zip",
+      "frames": 82,
+      "terminal": 1632,
+      "score": 100.0,
+      "success": true,
+      "controller": "original",
+      "files": {
+        "frames.npz": "replays/craft/47/frames.npz",
+        "metadata.json": "replays/craft/47/metadata.json",
+        "result.json": "replays/craft/47/result.json",
+        "trace.jsonl.gz": "replays/craft/47/trace.jsonl.gz"
+      }
+    },
+    {
+      "task": "craft",
+      "seed": 11,
+      "priority": "P2",
+      "part": "V15_Replay_Remainder_05.zip",
+      "frames": 83,
+      "terminal": 1568,
+      "score": 100.0,
+      "success": true,
+      "controller": "original",
+      "files": {
+        "frames.npz": "replays/craft/11/frames.npz",
+        "metadata.json": "replays/craft/11/metadata.json",
+        "result.json": "replays/craft/11/result.json",
+        "trace.jsonl.gz": "replays/craft/11/trace.jsonl.gz"
+      }
+    },
+    {
+      "task": "tools",
+      "seed": 607,
+      "priority": "P2",
+      "part": "V15_Replay_Remainder_05.zip",
+      "frames": 43,
+      "terminal": 768,
+      "score": 100.0,
+      "success": true,
+      "controller": "original",
+      "files": {
+        "frames.npz": "replays/tools/607/frames.npz",
+        "metadata.json": "replays/tools/607/metadata.json",
+        "result.json": "replays/tools/607/result.json",
+        "trace.jsonl.gz": "replays/tools/607/trace.jsonl.gz"
+      }
+    },
+    {
+      "task": "explore",
+      "seed": 83,
+      "priority": "P2",
+      "part": "V15_Replay_Remainder_05.zip",
+      "frames": 40,
+      "terminal": 584,
+      "score": 100.0,
+      "success": true,
+      "controller": "original",
+      "files": {
+        "frames.npz": "replays/explore/83/frames.npz",
+        "metadata.json": "replays/explore/83/metadata.json",
+        "result.json": "replays/explore/83/result.json",
+        "trace.jsonl.gz": "replays/explore/83/trace.jsonl.gz"
+      }
+    },
+    {
+      "task": "explore",
+      "seed": 23,
+      "priority": "P2",
+      "part": "V15_Replay_Remainder_05.zip",
+      "frames": 31,
+      "terminal": 338,
+      "score": 100.0,
+      "success": true,
+      "controller": "original",
+      "files": {
+        "frames.npz": "replays/explore/23/frames.npz",
+        "metadata.json": "replays/explore/23/metadata.json",
+        "result.json": "replays/explore/23/result.json",
+        "trace.jsonl.gz": "replays/explore/23/trace.jsonl.gz"
+      }
+    },
+    {
+      "task": "explore",
+      "seed": 149,
+      "priority": "P2",
+      "part": "V15_Replay_Remainder_05.zip",
+      "frames": 28,
+      "terminal": 378,
+      "score": 100.0,
+      "success": true,
+      "controller": "original",
+      "files": {
+        "frames.npz": "replays/explore/149/frames.npz",
+        "metadata.json": "replays/explore/149/metadata.json",
+        "result.json": "replays/explore/149/result.json",
+        "trace.jsonl.gz": "replays/explore/149/trace.jsonl.gz"
+      }
+    },
+    {
+      "task": "shelter",
+      "seed": 401,
+      "priority": "P2",
+      "part": "V15_Replay_Remainder_05.zip",
+      "frames": 291,
+      "terminal": 2400,
+      "score": 100.0,
+      "success": true,
+      "controller": "v1",
+      "files": {
+        "frames.npz": "replays/shelter/401/frames.npz",
+        "metadata.json": "replays/shelter/401/metadata.json",
+        "result.json": "replays/shelter/401/result.json",
+        "trace.jsonl.gz": "replays/shelter/401/trace.jsonl.gz"
+      }
+    },
+    {
+      "task": "shelter",
+      "seed": 307,
+      "priority": "P2",
+      "part": "V15_Replay_Remainder_05.zip",
+      "frames": 291,
+      "terminal": 2400,
+      "score": 100.0,
+      "success": true,
+      "controller": "v1",
+      "files": {
+        "frames.npz": "replays/shelter/307/frames.npz",
+        "metadata.json": "replays/shelter/307/metadata.json",
+        "result.json": "replays/shelter/307/result.json",
+        "trace.jsonl.gz": "replays/shelter/307/trace.jsonl.gz"
+      }
+    },
+    {
+      "task": "craft",
+      "seed": 149,
+      "priority": "P2",
+      "part": "V15_Replay_Remainder_05.zip",
+      "frames": 36,
+      "terminal": 688,
+      "score": 100.0,
+      "success": true,
+      "controller": "original",
+      "files": {
+        "frames.npz": "replays/craft/149/frames.npz",
+        "metadata.json": "replays/craft/149/metadata.json",
+        "result.json": "replays/craft/149/result.json",
+        "trace.jsonl.gz": "replays/craft/149/trace.jsonl.gz"
+      }
+    },
+    {
+      "task": "shelter",
+      "seed": 149,
+      "priority": "P2",
+      "part": "V15_Replay_Remainder_05.zip",
+      "frames": 291,
+      "terminal": 2400,
+      "score": 100.0,
+      "success": true,
+      "controller": "v1",
+      "files": {
+        "frames.npz": "replays/shelter/149/frames.npz",
+        "metadata.json": "replays/shelter/149/metadata.json",
+        "result.json": "replays/shelter/149/result.json",
+        "trace.jsonl.gz": "replays/shelter/149/trace.jsonl.gz"
+      }
+    },
+    {
+      "task": "shelter",
+      "seed": 47,
+      "priority": "P2",
+      "part": "V15_Replay_Remainder_05.zip",
+      "frames": 291,
+      "terminal": 2400,
+      "score": 100.0,
+      "success": true,
+      "controller": "v1",
+      "files": {
+        "frames.npz": "replays/shelter/47/frames.npz",
+        "metadata.json": "replays/shelter/47/metadata.json",
+        "result.json": "replays/shelter/47/result.json",
+        "trace.jsonl.gz": "replays/shelter/47/trace.jsonl.gz"
+      }
+    },
+    {
+      "task": "shelter",
+      "seed": 607,
+      "priority": "P2",
+      "part": "V15_Replay_Remainder_05.zip",
+      "frames": 291,
+      "terminal": 2400,
+      "score": 100.0,
+      "success": true,
+      "controller": "v1",
+      "files": {
+        "frames.npz": "replays/shelter/607/frames.npz",
+        "metadata.json": "replays/shelter/607/metadata.json",
+        "result.json": "replays/shelter/607/result.json",
+        "trace.jsonl.gz": "replays/shelter/607/trace.jsonl.gz"
+      }
+    },
+    {
+      "task": "shelter",
+      "seed": 23,
+      "priority": "P2",
+      "part": "V15_Replay_Remainder_05.zip",
+      "frames": 291,
+      "terminal": 2400,
+      "score": 100.0,
+      "success": true,
+      "controller": "v1",
+      "files": {
+        "frames.npz": "replays/shelter/23/frames.npz",
+        "metadata.json": "replays/shelter/23/metadata.json",
+        "result.json": "replays/shelter/23/result.json",
+        "trace.jsonl.gz": "replays/shelter/23/trace.jsonl.gz"
+      }
+    },
+    {
+      "task": "explore",
+      "seed": 607,
+      "priority": "P2",
+      "part": "V15_Replay_Remainder_05.zip",
+      "frames": 15,
+      "terminal": 216,
+      "score": 100.0,
+      "success": true,
+      "controller": "original",
+      "files": {
+        "frames.npz": "replays/explore/607/frames.npz",
+        "metadata.json": "replays/explore/607/metadata.json",
+        "result.json": "replays/explore/607/result.json",
+        "trace.jsonl.gz": "replays/explore/607/trace.jsonl.gz"
+      }
+    },
+    {
+      "task": "explore",
+      "seed": 47,
+      "priority": "P2",
+      "part": "V15_Replay_Remainder_05.zip",
+      "frames": 14,
+      "terminal": 200,
+      "score": 100.0,
+      "success": true,
+      "controller": "original",
+      "files": {
+        "frames.npz": "replays/explore/47/frames.npz",
+        "metadata.json": "replays/explore/47/metadata.json",
+        "result.json": "replays/explore/47/result.json",
+        "trace.jsonl.gz": "replays/explore/47/trace.jsonl.gz"
+      }
+    },
+    {
+      "task": "shelter",
+      "seed": 211,
+      "priority": "P2",
+      "part": "V15_Replay_Remainder_05.zip",
+      "frames": 291,
+      "terminal": 2400,
+      "score": 100.0,
+      "success": true,
+      "controller": "v1",
+      "files": {
+        "frames.npz": "replays/shelter/211/frames.npz",
+        "metadata.json": "replays/shelter/211/metadata.json",
+        "result.json": "replays/shelter/211/result.json",
+        "trace.jsonl.gz": "replays/shelter/211/trace.jsonl.gz"
+      }
+    },
+    {
+      "task": "explore",
+      "seed": 307,
+      "priority": "P2",
+      "part": "V15_Replay_Remainder_05.zip",
+      "frames": 9,
+      "terminal": 128,
+      "score": 100.0,
+      "success": true,
+      "controller": "original",
+      "files": {
+        "frames.npz": "replays/explore/307/frames.npz",
+        "metadata.json": "replays/explore/307/metadata.json",
+        "result.json": "replays/explore/307/result.json",
+        "trace.jsonl.gz": "replays/explore/307/trace.jsonl.gz"
+      }
+    },
+    {
+      "task": "explore",
+      "seed": 11,
+      "priority": "P2",
+      "part": "V15_Replay_Remainder_05.zip",
+      "frames": 7,
+      "terminal": 96,
+      "score": 100.0,
+      "success": true,
+      "controller": "original",
+      "files": {
+        "frames.npz": "replays/explore/11/frames.npz",
+        "metadata.json": "replays/explore/11/metadata.json",
+        "result.json": "replays/explore/11/result.json",
+        "trace.jsonl.gz": "replays/explore/11/trace.jsonl.gz"
+      }
+    }
+  ]
+}
