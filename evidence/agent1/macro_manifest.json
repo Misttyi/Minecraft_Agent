@@ -1,0 +1,1005 @@
+{
+  "commit": "9f4a8de98940ed7977519a627dfaa25491017f8c",
+  "archives": {
+    "P0": {
+      "episodes": 13,
+      "frames": 8668,
+      "sha256": "024051b1308bb6a2c8cf26e0a1b42776cb664792bad7eb0555c344cfc9d580f8"
+    },
+    "P1_01": {
+      "episodes": 5,
+      "frames": 5056,
+      "sha256": "6ae323813a8e5fc6223a8383cfd57a4a04cb7d8f93bf365f8c3c3577fdfcda58"
+    },
+    "P1_02": {
+      "episodes": 10,
+      "frames": 10320,
+      "sha256": "d245a6a7f1b9772b7944628fe45a428346edd2337af35c9e55b7edb21e9d2784"
+    }
+  },
+  "pages": [
+    {
+      "task": "survive_day",
+      "seed": 149,
+      "success": true,
+      "score": 100.0,
+      "ticks": 23999,
+      "alive": true,
+      "decisions": 1486,
+      "size": 64,
+      "version": "v1",
+      "rng": 44118,
+      "events": {
+        "torch_sealed": 0,
+        "table_placed": 1,
+        "hold_sword": 478,
+        "hold_meat": 2,
+        "ate": 1
+      },
+      "frames_sha256": "a6858e8f8d7a94eefc7cb31d4825a1f5e079bc9ecd8b172c404e884d78dfe233",
+      "trace_sha256": "11bc4a5264897a131a75a8c638b87edabcf18bcc2a564faa32d3940ab110923b",
+      "weights": "25aa0165999ecf6ff3d9a54672ccfa5241ae31c0addafe9879ab95828d47e2c9",
+      "title": "全天生存",
+      "summary": "从首木到木镐，随后获肉、进食并满足庇护条件。正式组同种子存活 23,996 刻，属于另一次运行。",
+      "part": "P0",
+      "commit": "9f4a8de98940ed7977519a627dfaa25491017f8c",
+      "frames": 1545,
+      "extras": 58,
+      "file": "v15_survive_day_149_macro.html",
+      "html_sha256": "acaafa0a3fb81b2eee976a5e0b89bb970bcba30fee3e0b10b62e238ec1d02c31",
+      "points": [
+        [
+          216,
+          "里程碑",
+          "首根原木"
+        ],
+        [
+          2992,
+          "库存",
+          "木板"
+        ],
+        [
+          3016,
+          "库存",
+          "木棍"
+        ],
+        [
+          3024,
+          "里程碑",
+          "合成工作台"
+        ],
+        [
+          3056,
+          "库存",
+          "木剑"
+        ],
+        [
+          3072,
+          "库存",
+          "木镐"
+        ],
+        [
+          3120,
+          "动作",
+          "首次攻击结束"
+        ],
+        [
+          6003,
+          "里程碑",
+          "存活至正午"
+        ],
+        [
+          8823,
+          "库存",
+          "获得肉"
+        ],
+        [
+          8879,
+          "动作",
+          "进食"
+        ],
+        [
+          9393,
+          "状态",
+          "已有封顶计数，仍可见天空"
+        ],
+        [
+          9633,
+          "里程碑",
+          "首次满足庇护条件"
+        ],
+        [
+          12017,
+          "里程碑",
+          "存活至日落"
+        ],
+        [
+          18001,
+          "里程碑",
+          "存活至午夜"
+        ],
+        [
+          23825,
+          "里程碑",
+          "存活达标 ≥ 23,800 刻"
+        ],
+        [
+          23999,
+          "里程碑",
+          "终局饱食达标"
+        ],
+        [
+          23999,
+          "成就",
+          "终局饱食 ≥ 18"
+        ],
+        [
+          23999,
+          "结算",
+          "终局存活"
+        ]
+      ]
+    },
+    {
+      "task": "survive_day",
+      "seed": 11,
+      "success": true,
+      "score": 100.0,
+      "ticks": 23998,
+      "alive": true,
+      "decisions": 2639,
+      "size": 64,
+      "version": "v1",
+      "rng": 44114,
+      "events": {
+        "torch_sealed": 0,
+        "table_placed": 1,
+        "hold_sword": 2379
+      },
+      "frames_sha256": "7d183a23d88286447bcd47dcef0eb17abef23a66517eb94e18357e7e11dbd0d5",
+      "trace_sha256": "65b42f143ca223526733a1e2f3b18f145a4f5b20c69af8bee0a91b9ad8ae663e",
+      "weights": "25aa0165999ecf6ff3d9a54672ccfa5241ae31c0addafe9879ab95828d47e2c9",
+      "title": "全天生存",
+      "summary": "取得肉后没有记录到进食。9,330 刻起持续潜行守夜至终局。",
+      "part": "P0",
+      "commit": "9f4a8de98940ed7977519a627dfaa25491017f8c",
+      "frames": 2710,
+      "extras": 70,
+      "file": "v15_survive_day_11_macro.html",
+      "html_sha256": "ae5bf5f829165b206bd566453d30a7e920b8774a29ce20b226621dd50ae0e09f",
+      "points": [
+        [
+          1648,
+          "里程碑",
+          "首根原木"
+        ],
+        [
+          1808,
+          "库存",
+          "木板"
+        ],
+        [
+          1832,
+          "库存",
+          "木棍"
+        ],
+        [
+          1840,
+          "里程碑",
+          "合成工作台"
+        ],
+        [
+          1872,
+          "库存",
+          "木剑"
+        ],
+        [
+          1888,
+          "库存",
+          "木镐"
+        ],
+        [
+          2160,
+          "动作",
+          "首次攻击结束"
+        ],
+        [
+          6000,
+          "里程碑",
+          "存活至正午"
+        ],
+        [
+          6936,
+          "库存",
+          "获得肉"
+        ],
+        [
+          9322,
+          "里程碑",
+          "首次满足庇护条件"
+        ],
+        [
+          9330,
+          "动作",
+          "开始持续潜行"
+        ],
+        [
+          12002,
+          "里程碑",
+          "存活至日落"
+        ],
+        [
+          18002,
+          "里程碑",
+          "存活至午夜"
+        ],
+        [
+          23802,
+          "里程碑",
+          "存活达标 ≥ 23,800 刻"
+        ],
+        [
+          23998,
+          "里程碑",
+          "终局饱食达标"
+        ],
+        [
+          23998,
+          "成就",
+          "全天无伤"
+        ],
+        [
+          23998,
+          "成就",
+          "终局饱食 ≥ 18"
+        ],
+        [
+          23998,
+          "结算",
+          "终局存活"
+        ]
+      ]
+    },
+    {
+      "task": "survive_day",
+      "seed": 83,
+      "success": false,
+      "score": 10.0,
+      "ticks": 2899,
+      "alive": false,
+      "decisions": 185,
+      "size": 64,
+      "version": "v1",
+      "rng": 44117,
+      "events": {
+        "torch_sealed": 0,
+        "table_placed": 1,
+        "hold_sword": 63
+      },
+      "frames_sha256": "f64bd4c12b69ab6dd8391d161c8d12c2e6fb55e475f751198f10aec9992a53b8",
+      "trace_sha256": "33ab0c8cf17da2c3c8bcd6df04e51fe34b383c1c1c04e05e6a074ce254c5711c",
+      "weights": "25aa0165999ecf6ff3d9a54672ccfa5241ae31c0addafe9879ab95828d47e2c9",
+      "title": "全天生存",
+      "summary": "专项在 2,899 刻死亡。该局未记录可核实的死因。",
+      "part": "P1_01",
+      "commit": "9f4a8de98940ed7977519a627dfaa25491017f8c",
+      "frames": 192,
+      "extras": 6,
+      "file": "v15_survive_day_83_macro.html",
+      "html_sha256": "565b4583e6d656352543a6239d6c6e65284299df67a86c33c4639738eb82c4c3",
+      "points": [
+        [
+          104,
+          "里程碑",
+          "首根原木"
+        ],
+        [
+          2096,
+          "库存",
+          "木板"
+        ],
+        [
+          2120,
+          "库存",
+          "木棍"
+        ],
+        [
+          2128,
+          "里程碑",
+          "合成工作台"
+        ],
+        [
+          2160,
+          "库存",
+          "木剑"
+        ],
+        [
+          2176,
+          "库存",
+          "木镐"
+        ],
+        [
+          2288,
+          "动作",
+          "首次攻击结束"
+        ],
+        [
+          2899,
+          "结算",
+          "终局死亡"
+        ]
+      ]
+    },
+    {
+      "task": "hunt",
+      "seed": 83,
+      "success": true,
+      "score": 100.0,
+      "ticks": 2098,
+      "alive": true,
+      "decisions": 193,
+      "size": 192,
+      "version": "v14",
+      "rng": 44217,
+      "events": {
+        "table_placed": 1,
+        "hold_sword": 132
+      },
+      "frames_sha256": "879ebcb43bc273696b56ca0136d6ed16a4f6d1d572fde6dcbdbae2a4b9e4953e",
+      "trace_sha256": "0fb354ba6f37fcf27ac96557083da6e8f7177a9b08debcc326ea8751e00f97a0",
+      "weights": "25aa0165999ecf6ff3d9a54672ccfa5241ae31c0addafe9879ab95828d47e2c9",
+      "title": "狩猎",
+      "summary": "取得首块肉后累计获得三块肉。以库存增量确认获取。",
+      "part": "P0",
+      "commit": "9f4a8de98940ed7977519a627dfaa25491017f8c",
+      "frames": 210,
+      "extras": 16,
+      "file": "v15_hunt_83_macro.html",
+      "html_sha256": "3db51be3d4fc4466385fd9bb5cd250a0a024478b300475472664807aa466915c",
+      "points": [
+        [
+          1216,
+          "动作",
+          "首次攻击结束"
+        ],
+        [
+          2066,
+          "里程碑",
+          "首次获肉"
+        ],
+        [
+          2098,
+          "里程碑",
+          "累计三块肉"
+        ],
+        [
+          2098,
+          "里程碑",
+          "终局生命 ≥ 14"
+        ],
+        [
+          2098,
+          "结算",
+          "终局存活"
+        ]
+      ]
+    },
+    {
+      "task": "hunt",
+      "seed": 211,
+      "success": true,
+      "score": 75.0,
+      "ticks": 6000,
+      "alive": true,
+      "decisions": 525,
+      "size": 192,
+      "version": "v14",
+      "rng": 44219,
+      "events": {
+        "table_placed": 1,
+        "hold_sword": 316
+      },
+      "frames_sha256": "6da4ec8f80103fd19a26748fdc41a355ab027b3f5e5fd15f623de4af372137e1",
+      "trace_sha256": "298714d4bbbe129d7e6cf8f6f35558ce2d16b137bb5b008eb9c6c96e142df386",
+      "weights": "25aa0165999ecf6ff3d9a54672ccfa5241ae31c0addafe9879ab95828d47e2c9",
+      "title": "狩猎",
+      "summary": "取得首块肉并达标，未达到累计三块肉的里程碑。",
+      "part": "P0",
+      "commit": "9f4a8de98940ed7977519a627dfaa25491017f8c",
+      "frames": 540,
+      "extras": 14,
+      "file": "v15_hunt_211_macro.html",
+      "html_sha256": "8ba804e8680067ab9fd0f8a24a8d5b72c84be6c9084a8c0d1a182e00e73185bf",
+      "points": [
+        [
+          3576,
+          "动作",
+          "首次攻击结束"
+        ],
+        [
+          4592,
+          "里程碑",
+          "首次获肉"
+        ],
+        [
+          6000,
+          "里程碑",
+          "终局生命 ≥ 14"
+        ],
+        [
+          6000,
+          "结算",
+          "终局存活"
+        ]
+      ]
+    },
+    {
+      "task": "eat",
+      "seed": 47,
+      "success": true,
+      "score": 100.0,
+      "ticks": 3619,
+      "alive": true,
+      "decisions": 425,
+      "size": 192,
+      "version": "v12",
+      "rng": 44316,
+      "events": {
+        "table_placed": 1,
+        "hold_sword": 93,
+        "hold_meat": 259,
+        "ate": 1
+      },
+      "frames_sha256": "2084e325795cb2f66076b543a75b9950139c1fc6216b652d2c3000de2992af3c",
+      "trace_sha256": "dc7a212c343e5459a42ddef3c5c7b4bf114be2c4724bfa923b3c8d6854a3eb16",
+      "weights": "25aa0165999ecf6ff3d9a54672ccfa5241ae31c0addafe9879ab95828d47e2c9",
+      "title": "进食",
+      "summary": "依次获得肉、主手持肉、进食，终局饱食度达到 20。",
+      "part": "P0",
+      "commit": "9f4a8de98940ed7977519a627dfaa25491017f8c",
+      "frames": 444,
+      "extras": 18,
+      "file": "v15_eat_47_macro.html",
+      "html_sha256": "7982c4ad32c2610b2a5a97966ecb0afcd0c99291e35cdf120b829d7a9f03c4dd",
+      "points": [
+        [
+          1448,
+          "动作",
+          "首次攻击结束"
+        ],
+        [
+          2280,
+          "里程碑",
+          "首次获肉"
+        ],
+        [
+          2296,
+          "里程碑",
+          "主手持肉"
+        ],
+        [
+          3619,
+          "里程碑",
+          "进食"
+        ],
+        [
+          3619,
+          "里程碑",
+          "终局饱食达标"
+        ],
+        [
+          3619,
+          "成就",
+          "吃肉后满饱食"
+        ],
+        [
+          3619,
+          "结算",
+          "终局存活"
+        ]
+      ]
+    },
+    {
+      "task": "eat",
+      "seed": 211,
+      "success": true,
+      "score": 100.0,
+      "ticks": 1251,
+      "alive": true,
+      "decisions": 168,
+      "size": 192,
+      "version": "v12",
+      "rng": 44319,
+      "events": {
+        "table_placed": 1,
+        "hold_sword": 138,
+        "hold_meat": 12,
+        "ate": 1
+      },
+      "frames_sha256": "c1795ca63a2433911d355ceec209f56e240ff6c0f999ee18e0450a0a8f5e4e80",
+      "trace_sha256": "9f84d06ce1d35f649f497d49aa1a09826c16dd1ec10c762199da37f258cb6c10",
+      "weights": "25aa0165999ecf6ff3d9a54672ccfa5241ae31c0addafe9879ab95828d47e2c9",
+      "title": "进食",
+      "summary": "首次获肉后切换到手持肉，随后记录到进食。",
+      "part": "P0",
+      "commit": "9f4a8de98940ed7977519a627dfaa25491017f8c",
+      "frames": 177,
+      "extras": 8,
+      "file": "v15_eat_211_macro.html",
+      "html_sha256": "4652257b5649b448611d78c3a398a10fd61ab17fbd328835dc903d4a3694967d",
+      "points": [
+        [
+          432,
+          "动作",
+          "首次攻击结束"
+        ],
+        [
+          1019,
+          "里程碑",
+          "首次获肉"
+        ],
+        [
+          1035,
+          "里程碑",
+          "主手持肉"
+        ],
+        [
+          1251,
+          "里程碑",
+          "进食"
+        ],
+        [
+          1251,
+          "里程碑",
+          "终局饱食达标"
+        ],
+        [
+          1251,
+          "成就",
+          "吃肉后满饱食"
+        ],
+        [
+          1251,
+          "结算",
+          "终局存活"
+        ]
+      ]
+    },
+    {
+      "task": "torch",
+      "seed": 11,
+      "success": true,
+      "score": 100.0,
+      "ticks": 6303,
+      "alive": true,
+      "decisions": 321,
+      "size": 192,
+      "version": "v6",
+      "rng": 44414,
+      "events": {
+        "torch_placed": 1,
+        "table_placed": 1
+      },
+      "frames_sha256": "31c705fab93d37c52d44711f8f03cba0903803cdc900e46d34ccecb94a0745df",
+      "trace_sha256": "9bf15a3ae57bbccd095ed5a1fa4f2640316cb9a8966443195c3d517ca9fe524c",
+      "weights": "25aa0165999ecf6ff3d9a54672ccfa5241ae31c0addafe9879ab95828d47e2c9",
+      "title": "煤炭与火把",
+      "summary": "取得木镐、圆石和煤，合成并放置火把。",
+      "part": "P0",
+      "commit": "9f4a8de98940ed7977519a627dfaa25491017f8c",
+      "frames": 322,
+      "extras": 0,
+      "file": "v15_torch_11_macro.html",
+      "html_sha256": "2560481f6094056aece403ed51958dbc2108b90e1f1849c243cb6e407fffc4ac",
+      "points": [
+        [
+          2408,
+          "里程碑",
+          "木镐"
+        ],
+        [
+          2640,
+          "里程碑",
+          "圆石"
+        ],
+        [
+          6279,
+          "里程碑",
+          "获得煤"
+        ],
+        [
+          6287,
+          "里程碑",
+          "合成火把"
+        ],
+        [
+          6303,
+          "里程碑",
+          "放置火把"
+        ],
+        [
+          6303,
+          "结算",
+          "终局存活"
+        ]
+      ]
+    },
+    {
+      "task": "torch",
+      "seed": 149,
+      "success": true,
+      "score": 100.0,
+      "ticks": 6657,
+      "alive": true,
+      "decisions": 328,
+      "size": 192,
+      "version": "v6",
+      "rng": 44418,
+      "events": {
+        "torch_placed": 1,
+        "table_placed": 1
+      },
+      "frames_sha256": "1951cf2b9c8a2dc47da5ef5f1a8c39143de9766fb9bf6c0ddf574e7c4d2c5a73",
+      "trace_sha256": "89d9a1e4c9012542e8fcec763601278ec2c892e1df505a9dcc28d25c17d10b07",
+      "weights": "25aa0165999ecf6ff3d9a54672ccfa5241ae31c0addafe9879ab95828d47e2c9",
+      "title": "煤炭与火把",
+      "summary": "6,633 刻获得煤，6,641 刻合成火把，6,657 刻确认放置。",
+      "part": "P0",
+      "commit": "9f4a8de98940ed7977519a627dfaa25491017f8c",
+      "frames": 329,
+      "extras": 0,
+      "file": "v15_torch_149_macro.html",
+      "html_sha256": "83ef918da5eca9bd258fea125a8e9690b8a0e90328f3ecdfc00cc632197d14ed",
+      "points": [
+        [
+          1272,
+          "里程碑",
+          "木镐"
+        ],
+        [
+          1728,
+          "里程碑",
+          "圆石"
+        ],
+        [
+          6633,
+          "里程碑",
+          "获得煤"
+        ],
+        [
+          6641,
+          "里程碑",
+          "合成火把"
+        ],
+        [
+          6657,
+          "里程碑",
+          "放置火把"
+        ],
+        [
+          6657,
+          "结算",
+          "终局存活"
+        ]
+      ]
+    },
+    {
+      "task": "wood",
+      "seed": 47,
+      "success": true,
+      "score": 100.0,
+      "ticks": 1304,
+      "alive": true,
+      "decisions": 72,
+      "size": 64,
+      "version": "original",
+      "rng": 44616,
+      "events": {},
+      "frames_sha256": "2b73cec0e635c8c91773f03e2bead21462f7006f65f1633e91c2fcc6b3781535",
+      "trace_sha256": "1ef275ac0621d126556f9fc8e6c143e0eac633ded9555bc7bb0ba7c915c80635",
+      "weights": "25aa0165999ecf6ff3d9a54672ccfa5241ae31c0addafe9879ab95828d47e2c9",
+      "title": "采木",
+      "summary": "核对累计获得一根、三根、五根原木的边界。",
+      "part": "P0",
+      "commit": "9f4a8de98940ed7977519a627dfaa25491017f8c",
+      "frames": 73,
+      "extras": 0,
+      "file": "v15_wood_47_macro.html",
+      "html_sha256": "dad063e209ec9978c6f830229d9d01b063588afae54fb0dd2eb82cc7afa12418",
+      "points": [
+        [
+          224,
+          "里程碑",
+          "首根原木"
+        ],
+        [
+          872,
+          "里程碑",
+          "累计三根原木"
+        ],
+        [
+          1304,
+          "里程碑",
+          "累计五根原木"
+        ],
+        [
+          1304,
+          "成就",
+          "全程无伤"
+        ],
+        [
+          1304,
+          "结算",
+          "终局存活"
+        ]
+      ]
+    },
+    {
+      "task": "craft",
+      "seed": 83,
+      "success": true,
+      "score": 100.0,
+      "ticks": 680,
+      "alive": true,
+      "decisions": 53,
+      "size": 64,
+      "version": "original",
+      "rng": 44717,
+      "events": {
+        "table_placed": 1
+      },
+      "frames_sha256": "58de5b0ff7f7b61ec6d1421c718d059322da74018af7fd61771364d406d57ae3",
+      "trace_sha256": "536894e90bf97ca6c5d393d63694f91a67b8c6c064bf7267044132089ba659af",
+      "weights": "25aa0165999ecf6ff3d9a54672ccfa5241ae31c0addafe9879ab95828d47e2c9",
+      "title": "合成",
+      "summary": "本局在 680 刻放置工作台。逐刻示例 craft_83.html 为另一次独立录制。",
+      "part": "P0",
+      "commit": "9f4a8de98940ed7977519a627dfaa25491017f8c",
+      "frames": 54,
+      "extras": 0,
+      "file": "v15_craft_83_macro.html",
+      "html_sha256": "76c183bcb1e8535035907f74c0584fa3fccf54468ed20586f1b1076744a09873",
+      "points": [
+        [
+          104,
+          "里程碑",
+          "首根原木"
+        ],
+        [
+          624,
+          "里程碑",
+          "累计三根原木"
+        ],
+        [
+          632,
+          "里程碑",
+          "木板"
+        ],
+        [
+          656,
+          "里程碑",
+          "木棍"
+        ],
+        [
+          664,
+          "里程碑",
+          "合成工作台"
+        ],
+        [
+          680,
+          "里程碑",
+          "放置工作台"
+        ],
+        [
+          680,
+          "成就",
+          "速通"
+        ],
+        [
+          680,
+          "结算",
+          "终局存活"
+        ]
+      ]
+    },
+    {
+      "task": "tools",
+      "seed": 149,
+      "success": true,
+      "score": 100.0,
+      "ticks": 792,
+      "alive": true,
+      "decisions": 60,
+      "size": 64,
+      "version": "original",
+      "rng": 44818,
+      "events": {
+        "table_placed": 1,
+        "hold_sword": 2
+      },
+      "frames_sha256": "0e5dfed73a0547097154658ab7c517527b9439997137ff46a93f72d3435e86ae",
+      "trace_sha256": "8b2dd3ce8d496cf968944993a124aa67600dfea77e3fb9faed0391854ef803ee",
+      "weights": "25aa0165999ecf6ff3d9a54672ccfa5241ae31c0addafe9879ab95828d47e2c9",
+      "title": "制作工具",
+      "summary": "制作工作台和木制工具，随后手持木剑。",
+      "part": "P0",
+      "commit": "9f4a8de98940ed7977519a627dfaa25491017f8c",
+      "frames": 61,
+      "extras": 0,
+      "file": "v15_tools_149_macro.html",
+      "html_sha256": "7502da76a32e1164037e6110ca836a750940f47cf0506328fda3b49e8bf7cba7",
+      "points": [
+        [
+          648,
+          "里程碑",
+          "累计三根原木"
+        ],
+        [
+          688,
+          "里程碑",
+          "合成工作台"
+        ],
+        [
+          704,
+          "里程碑",
+          "放置工作台"
+        ],
+        [
+          760,
+          "里程碑",
+          "木剑"
+        ],
+        [
+          776,
+          "里程碑",
+          "木镐"
+        ],
+        [
+          776,
+          "成就",
+          "速通"
+        ],
+        [
+          792,
+          "里程碑",
+          "手持木剑"
+        ],
+        [
+          792,
+          "结算",
+          "终局存活"
+        ]
+      ]
+    },
+    {
+      "task": "shelter",
+      "seed": 11,
+      "success": true,
+      "score": 100.0,
+      "ticks": 2400,
+      "alive": true,
+      "decisions": 290,
+      "size": 64,
+      "version": "v1",
+      "rng": 44014,
+      "events": {},
+      "frames_sha256": "1a758e5a90816db7d5b2720eec8c63d306709fd668a259d769e890a13cd85c30",
+      "trace_sha256": "9a8e522b776c58e55067cad600686d5f67ce0715b03843663436390e2392518c",
+      "weights": "25aa0165999ecf6ff3d9a54672ccfa5241ae31c0addafe9879ab95828d47e2c9",
+      "title": "庇护",
+      "summary": "核对挖掘深度、封顶及停留条件。封顶判据与放置动作分开记录。",
+      "part": "P0",
+      "commit": "9f4a8de98940ed7977519a627dfaa25491017f8c",
+      "frames": 291,
+      "extras": 0,
+      "file": "v15_shelter_11_macro.html",
+      "html_sha256": "2bc53a8398da419fa10c87dbb4edcd902938212721cbd6821c6e014800cf5c3a",
+      "points": [
+        [
+          48,
+          "里程碑",
+          "深度一格"
+        ],
+        [
+          72,
+          "里程碑",
+          "深度两格"
+        ],
+        [
+          104,
+          "里程碑",
+          "深度三格"
+        ],
+        [
+          104,
+          "里程碑",
+          "满足封顶判据"
+        ],
+        [
+          104,
+          "成就",
+          "快速封顶"
+        ],
+        [
+          472,
+          "里程碑",
+          "封顶后停留达标"
+        ],
+        [
+          2400,
+          "成就",
+          "全程无伤"
+        ],
+        [
+          2400,
+          "结算",
+          "终局存活"
+        ]
+      ]
+    },
+    {
+      "task": "nightfall",
+      "seed": 149,
+      "success": true,
+      "score": 100.0,
+      "ticks": 16000,
+      "alive": true,
+      "decisions": 1911,
+      "size": 64,
+      "version": "v11",
+      "rng": 44918,
+      "events": {
+        "torch_sealed": 0,
+        "table_placed": 1
+      },
+      "frames_sha256": "961fb57775791de3d9d54bf08cf6b9fb7aa390932c3a40bbcedf3d72e6c646b3",
+      "trace_sha256": "a594928bd5864888154ba4dfdca9585613748a6e5e608ed5c27fdd6300e4b403",
+      "weights": "25aa0165999ecf6ff3d9a54672ccfa5241ae31c0addafe9879ab95828d47e2c9",
+      "title": "入夜",
+      "summary": "白天满足庇护条件，持续至黄昏和夜晚。",
+      "part": "P0",
+      "commit": "9f4a8de98940ed7977519a627dfaa25491017f8c",
+      "frames": 1912,
+      "extras": 0,
+      "file": "v15_nightfall_149_macro.html",
+      "html_sha256": "80245755c90e7bab293f402f822a1926c299962bc58f4110c55fbab09fc5c24c",
+      "points": [
+        [
+          1032,
+          "里程碑",
+          "累计三根原木"
+        ],
+        [
+          1072,
+          "里程碑",
+          "合成工作台"
+        ],
+        [
+          1257,
+          "里程碑",
+          "首次满足庇护条件"
+        ],
+        [
+          1257,
+          "成就",
+          "提前封顶"
+        ],
+        [
+          13001,
+          "里程碑",
+          "黄昏"
+        ],
+        [
+          16000,
+          "里程碑",
+          "夜晚"
+        ],
+        [
+          16000,
+          "结算",
+          "终局存活"
+        ]
+      ]
+    }
+  ]
+}

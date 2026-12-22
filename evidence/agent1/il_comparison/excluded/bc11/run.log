@@ -1,0 +1,68 @@
+/home/king/miniconda3/envs/mc/lib/python3.8/site-packages/sitecustomize.py:12: FutureWarning: In the future `np.bool` will be defined as the corresponding NumPy scalar.
+  if not hasattr(_np, _name):
+/home/king/miniconda3/envs/mc/lib/python3.8/site-packages/sitecustomize.py:12: FutureWarning: In the future `np.object` will be defined as the corresponding NumPy scalar.
+  if not hasattr(_np, _name):
+/home/king/miniconda3/envs/mc/lib/python3.8/site-packages/sitecustomize.py:12: FutureWarning: In the future `np.str` will be defined as the corresponding NumPy scalar.
+  if not hasattr(_np, _name):
+/home/king/miniconda3/envs/mc/lib/python3.8/site-packages/gym/logger.py:30: UserWarning: [33mWARN: Box bound precision lowered by casting to float32[0m
+  warnings.warn(colorize('%s: %s'%('WARN', msg % args), 'yellow'))
+/home/king/miniconda3/envs/mc/lib/python3.8/site-packages/sitecustomize.py:12: FutureWarning: In the future `np.bool` will be defined as the corresponding NumPy scalar.
+  if not hasattr(_np, _name):
+/home/king/miniconda3/envs/mc/lib/python3.8/site-packages/sitecustomize.py:12: FutureWarning: In the future `np.object` will be defined as the corresponding NumPy scalar.
+  if not hasattr(_np, _name):
+/home/king/miniconda3/envs/mc/lib/python3.8/site-packages/sitecustomize.py:12: FutureWarning: In the future `np.str` will be defined as the corresponding NumPy scalar.
+  if not hasattr(_np, _name):
+/home/king/miniconda3/envs/mc/lib/python3.8/site-packages/gym/logger.py:30: UserWarning: [33mWARN: Box bound precision lowered by casting to float32[0m
+  warnings.warn(colorize('%s: %s'%('WARN', msg % args), 'yellow'))
+/home/king/miniconda3/envs/mc/lib/python3.8/runpy.py:127: RuntimeWarning: 'minerl.utils.process_watcher' found in sys.modules after import of package 'minerl.utils', but prior to execution of 'minerl.utils.process_watcher'; this may result in unpredictable behaviour
+  warn(RuntimeWarning(msg))
+Tue Dec 22 15:35:17 2026 world 1 previous calls []
+Tue Dec 22 15:36:18 2026 world 1 calls 2000 decisions 154
+Tue Dec 22 15:37:21 2026 world 1 calls 4000 decisions 349
+Tue Dec 22 15:38:24 2026 world 1 calls 6000 decisions 566
+Tue Dec 22 15:39:23 2026 world 1 calls 8000 decisions 723
+Tue Dec 22 15:40:21 2026 world 1 calls 10000 decisions 853
+Tue Dec 22 15:41:12 2026 world 1 calls 12000 decisions 1058
+Tue Dec 22 15:42:02 2026 world 1 calls 14000 decisions 1308
+Tue Dec 22 15:42:56 2026 world 1 calls 16000 decisions 1558
+Tue Dec 22 15:43:47 2026 world 1 calls 18000 decisions 1808
+Tue Dec 22 15:44:55 2026 world 1 calls 20000 decisions 2058
+Tue Dec 22 15:45:51 2026 world 1 calls 22000 decisions 2308
+/home/king/miniconda3/envs/mc/lib/python3.8/site-packages/sitecustomize.py:12: FutureWarning: In the future `np.bool` will be defined as the corresponding NumPy scalar.
+  if not hasattr(_np, _name):
+/home/king/miniconda3/envs/mc/lib/python3.8/site-packages/sitecustomize.py:12: FutureWarning: In the future `np.object` will be defined as the corresponding NumPy scalar.
+  if not hasattr(_np, _name):
+/home/king/miniconda3/envs/mc/lib/python3.8/site-packages/sitecustomize.py:12: FutureWarning: In the future `np.str` will be defined as the corresponding NumPy scalar.
+  if not hasattr(_np, _name):
+/home/king/miniconda3/envs/mc/lib/python3.8/site-packages/gym/logger.py:30: UserWarning: [33mWARN: Box bound precision lowered by casting to float32[0m
+  warnings.warn(colorize('%s: %s'%('WARN', msg % args), 'yellow'))
+/home/king/miniconda3/envs/mc/lib/python3.8/runpy.py:127: RuntimeWarning: 'minerl.utils.process_watcher' found in sys.modules after import of package 'minerl.utils', but prior to execution of 'minerl.utils.process_watcher'; this may result in unpredictable behaviour
+  warn(RuntimeWarning(msg))
+Tue Dec 22 15:47:42 2026 world 2 previous calls [23980]
+Tue Dec 22 15:48:29 2026 world 2 calls 2000 decisions 236
+Tue Dec 22 15:49:12 2026 world 2 calls 4000 decisions 486
+Tue Dec 22 15:49:48 2026 world 2 calls 6000 decisions 736
+Tue Dec 22 15:50:23 2026 world 2 calls 8000 decisions 986
+Tue Dec 22 15:50:59 2026 world 2 calls 10000 decisions 1236
+Tue Dec 22 15:51:37 2026 world 2 calls 12000 decisions 1470
+Tue Dec 22 15:52:12 2026 world 2 calls 14000 decisions 1720
+Tue Dec 22 15:52:50 2026 world 2 calls 16000 decisions 1970
+Tue Dec 22 15:53:32 2026 world 2 calls 18000 decisions 2220
+Traceback (most recent call last):
+  File "/home/king/miniconda3/envs/mc/lib/python3.8/runpy.py", line 194, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/home/king/miniconda3/envs/mc/lib/python3.8/runpy.py", line 87, in _run_code
+    exec(code, run_globals)
+  File "/mnt/c/Users/LENOVO/Desktop/homework/RL-IL/final/Minecraft_V15/scripts/evaluate_il.py", line 131, in <module>
+    main(sys.argv[1])
+  File "/mnt/c/Users/LENOVO/Desktop/homework/RL-IL/final/Minecraft_V15/scripts/evaluate_il.py", line 123, in main
+    report=evaluate(monitor)
+  File "/mnt/c/Users/LENOVO/Desktop/homework/RL-IL/final/Minecraft_V15/survive_day/eval.py", line 85, in evaluate
+    episodes = [
+  File "/mnt/c/Users/LENOVO/Desktop/homework/RL-IL/final/Minecraft_V15/survive_day/eval.py", line 86, in <listcomp>
+    run_episode(agent, seed, action_repeat=action_repeat, resolution=resolution)
+  File "/mnt/c/Users/LENOVO/Desktop/homework/RL-IL/final/Minecraft_V15/survive_day/eval.py", line 66, in run_episode
+    action = agent(observation, agent_env)
+  File "/mnt/c/Users/LENOVO/Desktop/homework/RL-IL/final/Minecraft_V15/scripts/evaluate_il.py", line 71, in __call__
+    assert isinstance(action,dict)
+AssertionError

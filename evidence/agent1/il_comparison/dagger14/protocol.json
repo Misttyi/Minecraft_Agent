@@ -1,0 +1,36 @@
+{
+  "name": "dagger14",
+  "model": "Final",
+  "checkpoint_sha256": {
+    "phase1_1_bc/conditional": "0f19ffd6f94b7934ae78c51531cacb10844158184dc48b57d221051af6ee53b6",
+    "phase2_dagger_1_2": "89d889c815db914f914541b9573e929eac1557c9e80264c35dfb9d127dee0dd8",
+    "phase3_2": "1371fd6ed8470c1f717f0d4928f2a613b6379d4a0f3cd5e4841d3ad8a8881bd4",
+    "dagger14": "10e73914fbe0de71da8afb394693df231032ec004538c1fe7346b6a4bd19228f"
+  },
+  "death_adapter": "no_op only after SkillAgent returns None on observed death, until native done",
+  "active_checkpoint": "dagger14",
+  "controller": "Agent 3 Final + M1.3",
+  "original_record_limit": 4000,
+  "record_limit": 24001,
+  "evaluate_sha256": "8bcd11b8d6344e3f551235c7b704fd81a84a80b4b545886fc660769a354716b3",
+  "script_sha256": "22d19ae146611fc922745f16ea49fb490c571ae282f1bebc3c9004cd5862ee2f",
+  "pov_size": [
+    64,
+    64
+  ],
+  "action_repeat": 1,
+  "training": false,
+  "dapg": false,
+  "seeds": [
+    11,
+    23,
+    47,
+    83,
+    149,
+    211,
+    307,
+    401,
+    503,
+    607
+  ]
+}

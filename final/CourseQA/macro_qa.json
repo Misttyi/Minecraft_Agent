@@ -1,0 +1,121 @@
+{
+  "offline": true,
+  "links": 17,
+  "browser": "159.0.8154.108",
+  "errors": [],
+  "externalRequests": [],
+  "receipts": [
+    {
+      "file": "v15_survive_day_149_macro.html",
+      "frames": 1545,
+      "verifiedEvents": 18,
+      "mid": 8463,
+      "terminal": 23999,
+      "attackSampleChecked": true
+    },
+    {
+      "file": "v15_survive_day_11_macro.html",
+      "frames": 2710,
+      "verifiedEvents": 18,
+      "mid": 13162,
+      "terminal": 23998,
+      "attackSampleChecked": true
+    },
+    {
+      "file": "v15_survive_day_83_macro.html",
+      "frames": 192,
+      "verifiedEvents": 8,
+      "mid": 1680,
+      "terminal": 2899,
+      "attackSampleChecked": true
+    },
+    {
+      "file": "v15_hunt_83_macro.html",
+      "frames": 210,
+      "verifiedEvents": 5,
+      "mid": 1248,
+      "terminal": 2098,
+      "attackSampleChecked": true
+    },
+    {
+      "file": "v15_hunt_211_macro.html",
+      "frames": 540,
+      "verifiedEvents": 4,
+      "mid": 3648,
+      "terminal": 6000,
+      "attackSampleChecked": true
+    },
+    {
+      "file": "v15_eat_47_macro.html",
+      "frames": 444,
+      "verifiedEvents": 7,
+      "mid": 2762,
+      "terminal": 3619,
+      "attackSampleChecked": true
+    },
+    {
+      "file": "v15_eat_211_macro.html",
+      "frames": 177,
+      "verifiedEvents": 7,
+      "mid": 583,
+      "terminal": 1251,
+      "attackSampleChecked": true
+    },
+    {
+      "file": "v15_torch_11_macro.html",
+      "frames": 322,
+      "verifiedEvents": 6,
+      "mid": 2960,
+      "terminal": 6303,
+      "attackSampleChecked": false
+    },
+    {
+      "file": "v15_torch_149_macro.html",
+      "frames": 329,
+      "verifiedEvents": 6,
+      "mid": 3392,
+      "terminal": 6657,
+      "attackSampleChecked": false
+    },
+    {
+      "file": "v15_wood_47_macro.html",
+      "frames": 73,
+      "verifiedEvents": 5,
+      "mid": 848,
+      "terminal": 1304,
+      "attackSampleChecked": false
+    },
+    {
+      "file": "v15_craft_83_macro.html",
+      "frames": 54,
+      "verifiedEvents": 8,
+      "mid": 368,
+      "terminal": 680,
+      "attackSampleChecked": false
+    },
+    {
+      "file": "v15_tools_149_macro.html",
+      "frames": 61,
+      "verifiedEvents": 8,
+      "mid": 320,
+      "terminal": 792,
+      "attackSampleChecked": false
+    },
+    {
+      "file": "v15_shelter_11_macro.html",
+      "frames": 291,
+      "verifiedEvents": 8,
+      "mid": 1240,
+      "terminal": 2400,
+      "attackSampleChecked": false
+    },
+    {
+      "file": "v15_nightfall_149_macro.html",
+      "frames": 1912,
+      "verifiedEvents": 7,
+      "mid": 8353,
+      "terminal": 16000,
+      "attackSampleChecked": false
+    }
+  ]
+}

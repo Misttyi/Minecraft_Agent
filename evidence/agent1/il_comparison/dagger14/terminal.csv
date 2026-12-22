@@ -1,0 +1,11 @@
+﻿arm,seed,steps,completed,raw_alive,raw_life,server_death,waiting_noops,recovery_reads,macros,old_recorder_limit_reached,sources,log,log_sha256
+dagger14,11,23977,True,True,20.0,,0,0,2792,False,"{""bc"": 326, ""controller"": 2466}",mc_2467.log,7991103d4cb15f6a9b08f92b106a08ceb36548f201ff75429c2f6d28bfbbe782
+dagger14,23,23998,True,True,20.0,,0,0,2703,False,"{""bc"": 801, ""controller"": 1902}",mc_2468.log,f2969833e5599bdc2506f4c91dfb81a3ae1a8831af2a6e34028b2bdcec2cb10a
+dagger14,47,23950,True,True,20.0,,0,0,2698,False,"{""bc"": 430, ""controller"": 2268}",mc_2469.log,7c883a7fa1eb088fb4724dea933fe6d80d75112ceb38cdf1d2d5f967e67a5195
+dagger14,83,23968,True,True,16.5,,0,0,2783,False,"{""bc"": 247, ""controller"": 2536}",mc_2470.log,edc0e603955559d8fab100d89364a19d705a57c3a1c09933cb85ab4f8b0ed19b
+dagger14,149,23999,True,True,20.0,,0,0,2811,False,"{""bc"": 287, ""controller"": 2524}",mc_2471.log,dd78edb69cf09a714773c9bb9ccb1d3bab18c74cc88d079788426ecb3011effa
+dagger14,211,4330,False,False,0.0,tried to swim in lava,19,0,357,False,"{""bc"": 280, ""controller"": 77}",mc_2472.log,d68d73cfa1327eb7c3a65a8f75fb4df6aedd0079d7155ee95cd414bf6fdcea80
+dagger14,307,23980,True,True,6.0,,0,0,2361,False,"{""bc"": 1293, ""controller"": 1068}",mc_2473.log,57a94e6bd24347d3d4197d0db6eeb668c09fa5db4f294daa8e9e22eca053463d
+dagger14,401,23977,True,True,20.0,,0,0,2738,False,"{""bc"": 369, ""controller"": 2369}",mc_2474.log,f8efad971f0ff21cc0c2469c41e2580062c002cdc2323d8c2d721447561fa67a
+dagger14,503,23966,True,True,20.0,,0,0,2829,False,"{""bc"": 263, ""controller"": 2566}",mc_2475.log,93b3021b9643787ad9c4321d0f752d069f781355d87f9c5dec3c8e5dc4a20ebb
+dagger14,607,23951,True,True,20.0,,0,0,2791,False,"{""bc"": 290, ""controller"": 2501}",mc_2476.log,2d630a0c894dfc6c13314489400689ed95b03b907c968f2fcbd0887e7c5b72a2

@@ -40,6 +40,26 @@
 
 冻结路线继承 13,531 决策 / 13 局，DAPG 75,966 决策 / 87 局，总计 89,497 决策 / 100 局。已触及局数上限。该账本仅覆盖最终模型路线，报告需另列历史试验、示范、评测和消融规模。1 号未更新模型。首次并行尝试因 WSL 内存不足导致游戏连接中断，整组作废，改用低内存串行模式。只采纳完整重跑，不拼接不同运行的局次。
 
+## 专项回放补充
+
+[回放目录](../results/replay/00_replay_index.html) 含原逐刻合成示例、原选帧摘要及 14 局专项。保留目录内全部 HTML 后打开目录页，每个播放页也可单独离线打开。专项来自 4 号交接提交 `9f4a8de98940ed7977519a627dfaa25491017f8c`。P0、P1_01 和 P1_02 共 28 局、24,044 帧已核对原包摘要、轨迹和冻结结算。本次没有重新评测或更新模型。
+
+- [全天 149](../results/replay/v15_survive_day_149_macro.html) 包含 1,545 张实测画面。点击第 8,879 刻核对羊肉从 2 到 1、饱食从 18 到 20，[进食截图](../evidence/agent1/day149_8879.png) 可用于报告。第 9,393 刻已有封顶计数，仍可见天空。第 9,633 刻完成前跳并首次满足庇护条件，见[庇护截图](../evidence/agent1/day149_9633.png)。本局结束于 23,999 刻。正式组同种子结束于 23,996 刻。
+- [全天 11](../results/replay/v15_survive_day_11_macro.html) 在第 9,330 刻起持续潜行至结束，获得肉后没有记录进食。[全天 83](../results/replay/v15_survive_day_83_macro.html) 为失败对照，专项死亡于第 2,899 刻，不能套用正式组死因。
+- 狩猎 83、211 通过肉类库存正增量核对获取。进食 47、211 经持肉、进食动作及库存变化核对。火把 11、149 可复查木镐、圆石、煤、火把与实际放置。其余专项覆盖采木、合成、工具、庇护和入夜。专项合成 83 仅到第 680 刻，和逐刻示例分别录制。
+- [数据清单](../evidence/agent1/macro_manifest.json) 记录各页原始摘要、事件时刻及 HTML 哈希。[浏览器验收](../evidence/agent1/macro_qa.json) 记录断网播放、拖动、事件定位、攻击补帧、末帧及窄屏检查。14 局保留全部 8,860 张已有采样，使用无损 WebP 并对解码后的 RGB 逐帧比对。界面分开显示刚执行的宏动作和下一动作，不填补未采样的游戏刻。攻击补帧没有同期完整状态，缺失字段显示为横线。
+
+### 复现方式
+
+在 1 号仓库根目录用 Python 3.8+、NumPy、支持 WebP 的 Pillow 运行以下命令。将第一个路径指向上述提交中的三个分包，输出到独立空目录。仅有 P0 时可去掉 `--comparison` 和 `--curated ReplayCourse` 生成 13 局重点页。
+
+```bash
+python -B scripts/build_macro_replays.py ../V15_Transfer/V15_Replay_Handoff ../ReplayReview --comparison --curated ../ReplayCourse
+node final/macro_qa.cjs ../ReplayCourse ../ReplayCourse/macro_manifest.json ../CourseQA
+```
+
+浏览器测试依赖 Playwright 和本机 Chrome。可通过环境变量 `CHROME_PATH` 指定可执行文件。复核版目录 `ReplayReview` 额外包含狩猎 47、进食 11、火把 47 三个失败案例。课程版目录 `ReplayCourse` 的 HTML 进入待合并包，清单及测试报告仅作组内证据。
+
 ## 集成记录
 
 - WSL Ubuntu 22.04，Python 3.8，NumPy 1.24.4，PyTorch 2.4.1 CPU，MineRL 0.4.4，Java 8，Xvfb。离线自检 V15_SUBMISSION_OK，两组回归共 14 项通过。

@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
+<title>V15 专项 · 宏动作边界及攻击补充采样</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0c141b;color:#eef2f0;font:14px/1.55 "Segoe UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums;--f:#76e5c1;--s:#ffca7a;--m:#a4b5bf;--line:#30404a}main{max-width:1170px;margin:auto;padding:24px}header,.row,.tools,.pairs,header>div,.event{display:flex;align-items:center;gap:10px}header,.row,.event{justify-content:space-between}header{border-bottom:1px solid var(--line);padding-bottom:16px;flex-wrap:wrap}header>div{gap:16px}h1,h2,p{margin:0}h1{font-size:26px;line-height:1.35}h2{font-size:16px}small,.muted,footer,details{color:var(--m);font-size:12px}strong,.green{color:var(--f)}.amber{color:var(--s)}.logo{width:42px}.label{letter-spacing:.08em;color:var(--f);font-weight:600;font-size:12px}.stat{text-align:center;min-width:74px}.stat b{display:block;font-size:19px}#intro{margin:14px 0 18px;color:#d1dbe0}.layout{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(310px,1fr);gap:18px;align-items:start}.card{border-radius:14px;background:#15212b;border:1px solid #273944;padding:16px;min-width:0}.stage{display:flex;align-items:center;justify-content:center;background:#070d13;border-radius:8px;overflow:hidden;margin:12px 0}#frame{width:min(100%,49vh);height:auto;aspect-ratio:1;image-rendering:pixelated}.clock{font:600 22px/1.2 Consolas,monospace;color:var(--f)}.pill{font-size:12px;border:1px solid #425361;padding:3px 8px;border-radius:6px}.tools{gap:6px;flex-wrap:wrap;margin:7px 0 14px}button,select,input{font:inherit;accent-color:var(--f)}button,select,input[type=number]{background:#22333f;color:inherit;border:1px solid #3b505f;border-radius:6px;padding:6px 10px;cursor:pointer}button:hover,.event:hover{background:#304952}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--s)}button:disabled{opacity:.4;cursor:default}#play{background:var(--f);color:#08231d;min-width:66px;font-weight:bold}#go{width:85px;cursor:text}form{display:flex;gap:5px;margin-left:auto}#slider{width:100%;margin:10px 0;cursor:pointer}.pairs{align-items:flex-start;flex-wrap:wrap}.pairs div{flex:1;min-width:90px}.pairs b{display:block;word-break:break-word}.state{margin-top:14px;padding:12px 0;border-top:1px solid var(--line)}#change{margin-top:8px;color:var(--s);min-height:22px}#route{margin-top:6px;overflow-wrap:anywhere}aside{display:grid;gap:14px;min-width:0}.event{padding:7px 8px;background:transparent;border:1px solid transparent;border-bottom:1px solid var(--line);width:100%;font-size:13px;text-align:left}.event time{width:56px;font:14px Consolas,monospace;color:var(--m)}.event span{flex:1}.event.done time,.done .check{color:var(--f)}.event[aria-current=true]{background:#203e40;border-color:var(--f)}.event .check{width:12px;font-weight:600;color:var(--m)}#events{max-height:325px;overflow:auto;scrollbar-color:#536975 #15212b;margin-top:8px}#inventory{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:10px 0}#inventory div{display:flex;justify-content:space-between;gap:4px;background:#0f1a23;padding:6px 8px;border-radius:4px;font-size:13px}#inventory span{color:var(--m)}#inventory .changed{outline:1px solid #cd9e5d;color:var(--s)}#chart{display:block;width:100%;height:72px;margin-top:6px;cursor:crosshair}#note{font-size:13px;margin-top:8px;color:#d5e0e1}footer{padding:16px 0 5px}summary{cursor:pointer;margin:8px 0}#provenance{overflow-wrap:anywhere}#notice{margin-top:5px;color:var(--s);font-size:12px}.settings{font-size:12px;color:var(--m);margin-top:4px}
+@media(max-width:850px){main{padding:14px}.layout{grid-template-columns:1fr}h1{font-size:22px}.card{padding:12px}.stage{margin:8px 0}#events{max-height:none}form{margin-left:0}.clock{font-size:18px}.stat{min-width:60px}#inventory{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#anchors:empty{display:none}#anchors button{font-size:13px;padding:4px 10px;color:var(--f)}#anchors{margin:-6px 0 14px}
+@media(min-width:1050px){#events.long{display:grid;grid-template-columns:1fr 1fr;max-height:none;gap:0 9px}#events.long .event{padding:7px 3px;gap:4px}#events.long .event time{width:43px}#events.long small{display:none}}
+</style></head><body><main>
+<header><div><svg class="logo" viewBox="0 0 40 46" aria-hidden="true"><path fill="#76e5c1" d="M20 1 39 11 20 21 1 11Z"/><path fill="#369583" d="M1 14 19 24V45L1 35Z"/><path fill="#215f5d" d="M39 14 21 24V45L39 35Z"/><path fill="#fff" d="m25 26 8 2-8 10z"/></svg><section><div class="label">V15 专项 · 宏动作边界及攻击补充采样</div><h1 id="title"></h1><p id="settings" class="settings"></p></section></div>
+<div><div class="stat"><small>专项结算</small><b id="result"></b></div><div class="stat"><small>专项分数</small><b id="score"></b></div><div class="stat"><small>终局刻</small><b id="last"></b></div></div></header>
+<p id="intro"></p>
+<div id="anchors" class="tools"></div>
+<div class="layout"><section class="card">
+<div class="row"><div><span class="clock" id="tick"></span> <small>游戏刻</small></div><span class="pill" id="kind"></span><small id="pos"></small></div>
+<div class="stage"><img id="frame" alt="当前游戏原始 RGB 画面"></div>
+<input type="range" id="slider" min="0" value="0" aria-label="记录帧索引">
+<div class="tools"><button id="prev" aria-label="上一帧">◀</button><button id="play">播放</button><button id="next" aria-label="下一帧">▶</button><select id="speed" aria-label="每秒记录帧数"><option value="2">2 帧/秒</option><option value="8" selected>8 帧/秒</option><option value="20">20 帧/秒</option><option value="40">40 帧/秒</option></select>
+<form id="seek"><input type="number" min="0" required placeholder="游戏刻" aria-label="定位游戏刻" id="go"><button>定位</button></form></div>
+<div id="notice" role="status"></div>
+<div class="pairs"><div><small id="when"></small><b id="action"></b></div><div><small>动作区间 [起点, 终点)</small><b id="interval"></b></div><div><small>下一动作</small><b id="following"></b></div></div>
+<p id="route" class="muted"></p><p id="change"></p><p id="note"></p>
+</section><aside>
+<section class="card"><div class="row"><h2>事件定位</h2><small>点击跳转 · ✓ 已发生</small></div><div id="events"></div></section>
+<section class="card"><div class="row"><h2>状态记录</h2><small id="points"></small></div>
+<div class="row"><b class="green" id="life"></b><b class="amber" id="food"></b><small id="air"></small></div>
+<canvas width="900" height="144" id="chart" aria-label="生命与饱食度的实测边界散点图"></canvas><small>横轴为游戏刻，纵轴 0–20。仅绘制实测点。</small>
+<div class="state"><div class="row"><h2>背包与环境</h2><small id="hand"></small></div><div id="inventory"></div><p id="env" class="muted"></p></div>
+</section></aside></div>
+<footer><p id="coverage"></p><p>播放速度按记录帧计算。滑块及 ← → 逐帧，空格播放，Home / End 跳至首末。未记录的游戏刻定位到最近的实测帧。缺失值用 — 表示，攻击补帧仅有画面及所属动作。</p>
+<p>本局来自固定种子专项，种子曾参与训练与选型。正式评测另行运行，同一种子的结果也可能不同。专项分数不直接换算课程分。</p>
+<details><summary>录制来源和校验摘要</summary><div id="provenance"></div></details></footer></main>
+<script>
+'use strict';
+const {meta:m,ticks:T,keys:K,first,actions:A,events:E}=@@DATA@@;
+const frames=@@FRAMES@@;
+const $=s=>document.getElementById(s),put=(k,v)=>$(k).textContent=v;
+const num=x=>x==null?'—':typeof x==='number'?String(+x.toFixed(2)):x;
+const names={meat:'肉',log:'原木',planks:'木板',stick:'木棍',crafting_table:'工作台',wooden_sword:'木剑',wooden_pickaxe:'木镐',cobblestone:'圆石',coal:'煤',torch:'火把'};
+const hand={air:'空手',mutton:'羊肉',beef:'牛肉',porkchop:'猪肉',chicken:'鸡肉',...names};
+const val=(o,k)=>k==='hand'?(hand[o[k]]||num(o[k])):num(o[k]);
+const src={bc:'BC',controller:'控制器',sampled:'DAPG 采样'};
+const max=T.length-1,end=new Map(A.map((a,j)=>[a[1],j]));
+const rows=A.map(a=>Object.fromEntries(K.map((k,j)=>[k,a[5][j]])));
+const tickState=T.map(t=>t===0?first:end.has(t)?rows[end.get(t)]:{});
+let i=0,timer=null;
+put('title',m.title+'　/　种子 '+m.seed);
+document.title=$('title').textContent+' · '+document.title;
+put('settings','控制器 '+m.version+'　·　原始 RGB '+m.size+' × '+m.size+'　·　动作重复 1　·　采样种子 '+m.rng);
+put('result',m.success?'达标':'未达标');$('result').className=m.success?'green':'amber';
+put('score',m.score+' / 100');put('last',m.ticks);put('intro',m.summary);
+put('coverage','本局收录 '+T.length+' 帧，含 1 张初始画面、'+A.length+' 张动作结束画面及 '+m.extras+' 张攻击补帧。游戏刻间隔不等，未插帧。');
+$('provenance').innerText=['交接提交 '+m.commit,'分包 '+m.part,'策略 '+m.weights,'原始画面 NPZ '+m.frames_sha256,'宏动作轨迹 '+m.trace_sha256].join('\n');
+$('slider').max=max;$('go').max=m.ticks;
+if(E.length>9)$('events').classList.add('long');
+const btns=E.map(([n,type,name])=>{
+ const b=document.createElement('button');b.className='event';b.dataset.tick=T[n];
+ b.innerHTML='<i class="check"></i><time>'+T[n]+'</time><span></span><small></small>';
+ b.children[2].textContent=name;b.lastChild.textContent=type;b.title=type+' · '+name;
+ b.onclick=()=>jump(n);$('events').append(b);return b;
+});
+const cells=Object.keys(names).map(k=>{
+ const d=document.createElement('div');d.innerHTML='<span>'+names[k]+'</span><b></b>';
+ $('inventory').append(d);return [k,d];
+});
+if(m.task==='survive_day'&&m.seed===149){
+ for(const [t,label] of [[8823,'获肉'],[8879,'进食'],[9393,'仍可见天空'],[9633,'满足庇护条件'],[23999,'终局']]){
+  const b=document.createElement('button');b.textContent=label+' · '+t;b.onclick=()=>jump(T.indexOf(t));$('anchors').append(b);
+ }
+}
+const canvas=$('chart'),ctx=canvas.getContext('2d'),plot=document.createElement('canvas');
+plot.width=900;plot.height=144;
+const g=plot.getContext('2d'),x=t=>4+t/m.ticks*892;
+g.fillStyle='#344653';for(const y of [8,72,136])g.fillRect(0,y,900,1);
+for(const [key,color,r] of [['life','#76e5c1',4],['food','#ffca7a',2]]){
+ g.fillStyle=color;tickState.forEach((s,j)=>{if(s[key]!=null)g.fillRect(x(T[j])-r,136-6.4*s[key]-r,r*2,r*2)});
+}
+function show(n){
+ i=Math.min(max,Math.max(0,n));const t=T[i],a=end.get(t),mid=i!==0&&a===undefined;
+ const j=mid?A.findIndex(r=>r[0]<t&&r[1]>t):a,act=A[j],s=tickState[i],old=j>0?rows[j-1]:first;
+ $('frame').src='data:image/webp;base64,'+frames[i];$('slider').value=i;
+ put('tick',t);put('pos','帧号 '+i+' / '+max);put('kind',!i?'重置 · reset':mid?'攻击补帧':i===max?'终局':'动作边界');
+ put('when',mid?'进行中':'刚完成的动作');put('action',act?act[2]:'—');
+ put('interval',act?'['+act[0]+', '+act[1]+')':'—');
+ put('following',mid?'—':(A[i===0?0:j+1]?.[2]||'—'));
+ put('route',act?(src[act[3]]||act[3])+'　·　'+act[4]:'初始观测，尚未执行动作');
+ put('life','生命 '+num(s.life));put('food','饱食 '+num(s.food));put('air','空气 '+num(s.air));
+ put('hand','主手 '+val(s,'hand'));put('points','累计专项分 '+num(s.score));
+ put('env','可见天空 '+num(s.sky)+'　·　深度 '+num(s.depth)+'　·　封顶计数 '+num(s.sealed));
+ const changed=k=>i&&!mid&&s[k]!=null&&old[k]!=null&&s[k]!==old[k];
+ for(const [k,d] of cells){d.lastChild.textContent=num(s[k]);d.classList.toggle('changed',!!changed(k))}
+ const delta=[...Object.keys(names),'food','life','hand','sky','sealed'].filter(changed);
+ const labels={...names,food:'饱食',life:'生命',hand:'主手',sky:'可见天空',sealed:'封顶计数'};
+ put('change',!i?'初始帧仅展示记录到的字段':mid?'补帧无同期生命、库存和分数记录':delta.map(k=>labels[k]+' '+val(old,k)+' → '+val(s,k)).join('　')||'未观察到可比物品、生命或饱食变化');
+ const notes=E.filter(e=>e[0]===i).map(e=>e[1]+' · '+e[2]);
+ if(!mid&&act?.[2]==='eat'&&m.events.ate)notes.push('整局进食计数 ate = '+m.events.ate);
+ if(!mid&&act?.[2]==='place_torch'&&changed('torch')&&s.torch<old.torch)notes.push('整局放置计数 torch_placed = '+m.events.torch_placed);
+ if(m.task==='survive_day'&&m.seed===149&&t===9633)notes.push('本刻为前跳结束，庇护条件首次全部满足。');
+ put('note',notes.join('　/　'));
+ btns.forEach((b,k)=>{const n=E[k][0];b.setAttribute('aria-current',n===i);b.classList.toggle('done',n<=i);b.firstChild.textContent=n<=i?'✓':'·'});
+ const active=btns.find((b,k)=>E[k][0]===i),box=$('events');
+ if(!i)box.scrollTop=0;
+ if(active&&box.scrollHeight>box.clientHeight){
+  const offset=active.getBoundingClientRect().top-box.getBoundingClientRect().top;
+  if(offset<0||offset+active.offsetHeight>box.clientHeight)box.scrollTop+=offset-box.clientHeight/2;
+ }
+ ctx.clearRect(0,0,900,144);ctx.drawImage(plot,0,0);ctx.fillStyle='#fff';ctx.fillRect(x(t)-1,0,2,144);
+ $('prev').disabled=i===0;$('next').disabled=i===max;
+ if(i===max)stop();
+}
+function stop(){clearInterval(timer);timer=null;put('play',i===max?'重播':'播放')}
+function jump(n){stop();put('notice','');show(n);stop()}
+function play(){if(timer!==null){stop();return}if(i===max)show(0);put('notice','');put('play','暂停');timer=setInterval(()=>show(i+1),1000/Number($('speed').value))}
+function seek(t){const n=T.reduce((b,x,j)=>Math.abs(x-t)<Math.abs(T[b]-t)?j:b,0);jump(n);if(T[n]!==t)put('notice','第 '+t+' 刻未采样，已定位至 '+T[n]+' 刻。')}
+$('seek').onsubmit=e=>{e.preventDefault();seek(+$('go').value)};
+canvas.onclick=e=>seek(Math.round(m.ticks*Math.min(1,Math.max(0,(e.offsetX/canvas.clientWidth*900-4)/892))));
+$('slider').oninput=e=>jump(+e.target.value);$('prev').onclick=()=>jump(i-1);$('next').onclick=()=>jump(i+1);
+$('speed').onchange=()=>{if(timer!==null){stop();play()}};$('play').onclick=play;
+document.onkeydown=e=>{if(e.target.id==='go'||e.target.tagName==='SELECT'||e.altKey||e.metaKey||e.ctrlKey)return;
+ const map={ArrowLeft:i-1,ArrowRight:i+1,Home:0,End:max};
+ if(e.key in map){e.preventDefault();jump(map[e.key])}else if(e.code==='Space'&&e.target.tagName!=='BUTTON'){e.preventDefault();play()}};
+show(0);
+</script></body></html>

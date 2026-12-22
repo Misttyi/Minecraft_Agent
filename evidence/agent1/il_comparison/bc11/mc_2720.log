@@ -1,0 +1,138 @@
+[23:02:28] [EnvServerSocketHandler/INFO]: [STDOUT]: Received from localhost:<MissionInit xmlns="http://ProjectMalmo.microsoft.com" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" SchemaVersion="" PlatformVersion="0.37.0"><Mission><About><Summary>MineRLSurviveDay-v0</Summary></About><ModSettings><MsPerTick>50</MsPerTick></ModSettings><ServerSection><ServerInitialConditions><Time><StartTime>0</StartTime><AllowPassageOfTime>true</AllowPassageOfTime></Time><Weather>clear</Weather><AllowSpawning>true</AllowSpawning></ServerInitialConditions><ServerHandlers><DefaultWorldGenerator seed="607" forceReset="true" generatorOptions="{}"/><ServerQuitFromTimeUp timeLimitMs="1200000" description="out_of_time"/><ServerQuitWhenAnyAgentFinishes/></ServerHandlers></ServerSection><AgentSection mode="Survival"><Name>MineRLAgent0</Name><AgentStart/><AgentHandlers><FileBasedPerformanceProducer/><ObservationFromDamage/><PauseCommand/><VideoProducer want_depth="false"><Width>64</Width><Height>64</Height></VideoProducer><ObservationFromFullInventory flat="false"/><ObservationFromEquippedItem/><ObservationFromFullStats/><HumanLevelCommands/><CameraCommands/><SimpleCraftCommands/><NearbyCraftCommands/><NearbySmeltCommands/><EquipCommands/><PlaceCommands/><RewardForPossessingItem sparse="true" excludeLoops="true"><Item amount="1" reward="1" type="log"/><Item amount="1" reward="2" type="planks"/><Item amount="1" reward="4" type="stick"/><Item amount="1" reward="4" type="crafting_table"/><Item amount="1" reward="8" type="wooden_pickaxe"/><Item amount="1" reward="8" type="wooden_sword"/><Item amount="1" reward="16" type="beef"/><Item amount="1" reward="16" type="porkchop"/><Item amount="1" reward="16" type="mutton"/><Item amount="1" reward="16" type="chicken"/><Item amount="1" reward="16" type="rabbit"/><Item amount="1" reward="16" type="coal"/><Item amount="1" reward="32" type="torch"/><Item amount="1" reward="64" type="cooked_beef"/><Item amount="1" reward="64" type="cooked_porkchop"/><Item amount="1" reward="64" type="cooked_mutton"/><Item amount="1" reward="64" type="cooked_chicken"/><Item amount="1" reward="64" type="cooked_rabbit"/></RewardForPossessingItem></AgentHandlers></AgentSection></Mission><ExperimentUID>ffe6ad8b-2d80-4949-8d40-cfd80799950a</ExperimentUID><ClientRole>0</ClientRole><ClientAgentConnection><ClientIPAddress>127.0.0.1</ClientIPAddress><ClientMissionControlPort>0</ClientMissionControlPort><ClientCommandsPort>0</ClientCommandsPort><AgentIPAddress>127.0.0.1</AgentIPAddress><AgentMissionControlPort>0</AgentMissionControlPort><AgentVideoPort>0</AgentVideoPort><AgentDepthPort>0</AgentDepthPort><AgentLuminancePort>0</AgentLuminancePort><AgentObservationsPort>0</AgentObservationsPort><AgentRewardsPort>0</AgentRewardsPort><AgentColourMapPort>0</AgentColourMapPort></ClientAgentConnection></MissionInit>
+[23:02:28] [Realms Notification Availability checker #1/INFO]: Could not authorize you against Realms server: java.lang.RuntimeException: Failed to parse into SignedJWT: FML
+[23:02:29] [EnvServerSocketHandler/INFO]: [STDOUT]: REPLYING WITH: MALMOOK
+[23:02:29] [Client thread/INFO]: [STDOUT]: Mission received: MineRLSurviveDay-v0
+[23:02:29] [Client thread/INFO]: [STDOUT]: CLIENT request state: CREATING_HANDLERS
+[23:02:29] [Client thread/INFO]: [STDOUT]: CLIENT enter state: CREATING_HANDLERS
+[23:02:29] [Client thread/INFO]: [STDOUT]: Starting command server.
+[23:02:29] [Thread-15/INFO]: [STDOUT]: INFO: ->com(0) Listening for messages on port 10538
+[23:02:29] [Client thread/INFO]: [STDOUT]: CLIENT request state: EVALUATING_WORLD_REQUIREMENTS
+[23:02:29] [Client thread/INFO]: [STDOUT]: CLIENT enter state: EVALUATING_WORLD_REQUIREMENTS
+[23:02:29] [Client thread/INFO]: [STDOUT]: CLIENT request state: CREATING_NEW_WORLD
+[23:02:29] [Client thread/INFO]: [STDOUT]: CLIENT enter state: CREATING_NEW_WORLD
+[23:02:29] [Client thread/INFO]: [STDOUT]: [LOGTOPY] GENERATOR OPTIONS = {}
+[23:02:30] [Server thread/INFO]: Starting integrated minecraft server version 1.11.2
+[23:02:30] [Server thread/INFO]: Generating keypair
+[23:02:30] [Server thread/INFO]: Injecting existing block and item data into this server instance
+[23:02:30] [Server thread/INFO]: Applying holder lookups
+[23:02:30] [Server thread/INFO]: Holder lookups applied
+[23:02:30] [Server thread/INFO]: Loading dimension 0 (TEMP_0_d74fa4fd-eb04-478a-8f44-3e200652c33b) (net.minecraft.server.integrated.IntegratedServer@3b790ae)
+[23:02:31] [Server thread/INFO]: Loading dimension 1 (TEMP_0_d74fa4fd-eb04-478a-8f44-3e200652c33b) (net.minecraft.server.integrated.IntegratedServer@3b790ae)
+[23:02:31] [Server thread/INFO]: Loading dimension -1 (TEMP_0_d74fa4fd-eb04-478a-8f44-3e200652c33b) (net.minecraft.server.integrated.IntegratedServer@3b790ae)
+[23:02:31] [Server thread/INFO]: Preparing start region for level 0
+[23:02:32] [Server thread/INFO]: Preparing spawn area: 8%
+[23:02:33] [Server thread/INFO]: Preparing spawn area: 18%
+[23:02:34] [Server thread/INFO]: Preparing spawn area: 29%
+[23:02:35] [Server thread/INFO]: Preparing spawn area: 38%
+[23:02:36] [Server thread/INFO]: Preparing spawn area: 48%
+[23:02:36] [Server thread/WARN]: Microsoft Malmo Mod loaded a new chunk (-14, -1  Dimension: 0) during chunk population, causing cascading worldgen lag. Please report this to the mod's issue tracker. This log can be disabled in the Forge config.
+[23:02:36] [Server thread/WARN]: Microsoft Malmo Mod loaded a new chunk (-15, -1  Dimension: 0) during chunk population, causing cascading worldgen lag. Please report this to the mod's issue tracker. This log can be disabled in the Forge config.
+[23:02:37] [Server thread/INFO]: Preparing spawn area: 59%
+[23:02:37] [Server thread/WARN]: Microsoft Malmo Mod loaded a new chunk (-11, -1  Dimension: 0) during chunk population, causing cascading worldgen lag. Please report this to the mod's issue tracker. This log can be disabled in the Forge config.
+[23:02:38] [Server thread/INFO]: Preparing spawn area: 70%
+[23:02:39] [Server thread/INFO]: Preparing spawn area: 81%
+[23:02:40] [Server thread/INFO]: Preparing spawn area: 93%
+[23:02:41] [Server thread/INFO]: Changing view distance to 4, from 10
+[23:02:41] [Netty Local Client IO #0/INFO]: [STDOUT]: Transformed Name: net.minecraft.client.entity.EntityOtherPlayerMP
+[23:02:41] [Netty Local Client IO #0/INFO]: [STDOUT]: MALMO: Found EntityOtherPlayerMP, attempting to transform it
+[23:02:41] [Server thread/INFO]: [STDOUT]: SERVER request state: WAITING_FOR_MOD_READY
+[23:02:41] [Server thread/INFO]: [STDOUT]: CLIENT request state: WAITING_FOR_SERVER_READY
+[23:02:41] [Server thread/INFO]: [STDOUT]: SERVER enter state: WAITING_FOR_MOD_READY
+[23:02:41] [Client thread/INFO]: [STDOUT]: CLIENT enter state: WAITING_FOR_SERVER_READY
+[23:02:41] [Netty Local Client IO #0/INFO]: Server protocol version 2
+[23:02:41] [Netty Server IO #1/INFO]: Client protocol version 2
+[23:02:41] [Netty Server IO #1/INFO]: Client attempting to join with 5 mods : minecraft@1.11.2,FML@8.0.99.99,malmomod@0.37.0,forge@13.20.1.2588,mcp@9.19
+[23:02:41] [Netty Local Client IO #0/INFO]: [Netty Local Client IO #0] Client side modded connection established
+[23:02:42] [Server thread/INFO]: [Server thread] Server side modded connection established
+[23:02:42] [Server thread/INFO]: MineRLAgent0[local:E:dbe5c142] logged in with entity id 783 at (-200.5, 71.0, 192.5)
+[23:02:42] [Server thread/INFO]: MineRLAgent0 joined the game
+[23:02:42] [Server thread/INFO]: [STDOUT]: SERVER request state: DORMANT
+[23:02:42] [Server thread/INFO]: [STDOUT]: SERVER enter state: DORMANT
+[23:02:42] [Server thread/INFO]: [STDOUT]: INCOMING MISSION: Received MissionInit directly through ServerStateMachine constructor.
+[23:02:42] [Server thread/INFO]: [STDOUT]: Mission received: MineRLSurviveDay-v0
+[23:02:42] [Server thread/INFO]: Received mission: §9MineRLSurviveDay-v0
+[23:02:42] [Server thread/INFO]: Source: §alocalhost
+[23:02:42] [Server thread/INFO]: [STDOUT]: SERVER request state: BUILDING_WORLD
+[23:02:42] [Server thread/INFO]: [STDOUT]: SERVER enter state: BUILDING_WORLD
+[23:02:42] [Server thread/INFO]: [STDOUT]: SERVER request state: WAITING_FOR_AGENTS_TO_ASSEMBLE
+[23:02:42] [Client thread/INFO]: [STDOUT]: ***Telling server we are ready - MineRLAgent0
+[23:02:43] [Client thread/INFO]: [CHAT] Received mission: §9MineRLSurviveDay-v0
+[23:02:43] [Client thread/INFO]: [CHAT] Source: §alocalhost
+[23:02:43] [Client thread/INFO]: [STDOUT]: ***Telling server we are ready - MineRLAgent0
+[23:02:43] [Client thread/INFO]: [STDOUT]: ***Telling server we are ready - MineRLAgent0
+[23:02:43] [Client thread/INFO]: [STDOUT]: ***Telling server we are ready - MineRLAgent0
+[23:02:43] [Server thread/INFO]: [STDOUT]: SERVER enter state: WAITING_FOR_AGENTS_TO_ASSEMBLE
+[23:02:43] [Server thread/INFO]: [STDOUT]: Experiment requires: 
+[23:02:43] [Server thread/INFO]: [STDOUT]: >>>> MineRLAgent0
+[23:02:44] [Client thread/INFO]: [STDOUT]: ***Telling server we are ready - MineRLAgent0
+[23:02:44] [Client thread/INFO]: [STDOUT]: ***Telling server we are ready - MineRLAgent0
+[23:02:44] [Server thread/INFO]: [STDOUT]: Initializing player with username MineRLAgent0 and agentname MineRLAgent0
+[23:02:44] [Client thread/INFO]: [STDOUT]: CLIENT request state: RUNNING
+[23:02:44] [Client thread/INFO]: [STDOUT]: CLIENT enter state: RUNNING
+[23:02:44] [Server thread/INFO]: [STDOUT]: SERVER request state: RUNNING
+[23:02:44] [Client thread/INFO]: [STDOUT]: Preparing reward com.microsoft.Malmo.MissionHandlers.RewardForPossessingItemImplementation@53e9d8f4 with agent name MineRLAgent0
+[23:02:44] [Server thread/INFO]: [STDOUT]: SERVER enter state: RUNNING
+[23:02:44] [Client thread/INFO]: [STDOUT]: [LOGTOPY] On Mac OSX Catalina make sure to install this OpenJDK 1.8.0_152-release-1056-b12, this prevents the NSDragRegions crash
+[23:02:44] [Client thread/INFO]: [STDOUT]: Resized the window
+[23:02:44] [Client thread/INFO]: [STDOUT]: Unpausing
+[23:02:46] [Server thread/INFO]: [STDOUT]: Warning: managed 17/20 ticks this second.
+RewardForPossessingItemImplementation - MineRLAgent0: 1
+RewardForPossessingItemImplementation - MineRLAgent0: 2
+RewardForPossessingItemImplementation - MineRLAgent0: 3
+RewardForPossessingItemImplementation - MineRLAgent0: 4
+RewardForPossessingItemImplementation - MineRLAgent0: 5
+RewardForPossessingItemImplementation - MineRLAgent0: 6
+RewardForPossessingItemImplementation - MineRLAgent0: 8
+RewardForPossessingItemImplementation - MineRLAgent0: 9
+RewardForPossessingItemImplementation - MineRLAgent0: 10
+RewardForPossessingItemImplementation - MineRLAgent0: 12
+RewardForPossessingItemImplementation - MineRLAgent0: 13
+RewardForPossessingItemImplementation - MineRLAgent0: 1
+RewardForPossessingItemImplementation - MineRLAgent0: 2
+RewardForPossessingItemImplementation - MineRLAgent0: 4
+RewardForPossessingItemImplementation - MineRLAgent0: 1
+RewardForPossessingItemImplementation - MineRLAgent0: 4
+RewardForPossessingItemImplementation - MineRLAgent0: 4
+RewardForPossessingItemImplementation - MineRLAgent0: 1
+RewardForPossessingItemImplementation - MineRLAgent0: 14
+RewardForPossessingItemImplementation - MineRLAgent0: 1
+RewardForPossessingItemImplementation - MineRLAgent0: 4
+RewardForPossessingItemImplementation - MineRLAgent0: 1
+RewardForPossessingItemImplementation - MineRLAgent0: 15
+RewardForPossessingItemImplementation - MineRLAgent0: 16
+RewardForPossessingItemImplementation - MineRLAgent0: 17
+[23:14:07] [Client thread/INFO]: [CHAT] §l29...
+[23:14:07] [Client thread/INFO]: [CHAT] §l28...
+[23:14:08] [Client thread/INFO]: [CHAT] §l27...
+[23:14:09] [Client thread/INFO]: [CHAT] §l26...
+[23:14:09] [Client thread/INFO]: [CHAT] §l25...
+[23:14:10] [Client thread/INFO]: [CHAT] §l24...
+[23:14:10] [Client thread/INFO]: [CHAT] §l23...
+[23:14:11] [Client thread/INFO]: [CHAT] §l22...
+[23:14:11] [Client thread/INFO]: [CHAT] §l21...
+[23:14:12] [Client thread/INFO]: [CHAT] §l20...
+[23:14:12] [Client thread/INFO]: [CHAT] §l19...
+[23:14:13] [Client thread/INFO]: [CHAT] §l18...
+[23:14:14] [Client thread/INFO]: [CHAT] §l17...
+[23:14:14] [Client thread/INFO]: [CHAT] §l16...
+[23:14:15] [Client thread/INFO]: [CHAT] §l15...
+[23:14:15] [Client thread/INFO]: [CHAT] §l14...
+[23:14:16] [Client thread/INFO]: [CHAT] §l13...
+[23:14:16] [Client thread/INFO]: [CHAT] §l12...
+[23:14:17] [Client thread/INFO]: [CHAT] §l11...
+[23:14:18] [Client thread/INFO]: [CHAT] §l10...
+[23:14:18] [Client thread/INFO]: [CHAT] §l9...
+[23:14:19] [Client thread/INFO]: [CHAT] §l8...
+[23:14:19] [Client thread/INFO]: [CHAT] §l7...
+[23:14:20] [Client thread/INFO]: [CHAT] §l6...
+[23:14:20] [Client thread/INFO]: [CHAT] §c§l5...
+[23:14:21] [Client thread/INFO]: [CHAT] §c§l4...
+[23:14:21] [Client thread/INFO]: [CHAT] §c§l3...
+[23:14:22] [Client thread/INFO]: [CHAT] §c§l2...
+[23:14:22] [Client thread/INFO]: [CHAT] §c§l1...
+[23:14:23] [Server thread/INFO]: [STDOUT]: SERVER request state: WAITING_FOR_AGENTS_TO_QUIT
+[23:14:23] [Server thread/INFO]: [STDOUT]: SERVER enter state: WAITING_FOR_AGENTS_TO_QUIT
+[23:14:23] [Client thread/INFO]: [CHAT] §c§l0...
+[23:14:23] [Client thread/INFO]: [STDOUT]: SM: [CLIENT_STATE_MACHINE] Mission ended for reason: null world still exists: true
+[23:14:23] [Client thread/INFO]: [STDOUT]: Unpausing
+[23:14:23] [Client thread/INFO]: [STDOUT]: CLIENT request state: MISSION_ENDED

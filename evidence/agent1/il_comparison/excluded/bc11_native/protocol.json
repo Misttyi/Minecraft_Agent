@@ -1,0 +1,33 @@
+{
+  "name": "bc11",
+  "model": "RecordedAgent",
+  "checkpoint_sha256": {
+    "phase1_1_bc/conditional": "0f19ffd6f94b7934ae78c51531cacb10844158184dc48b57d221051af6ee53b6"
+  },
+  "death_adapter": "no_op only after SkillAgent returns None on observed death, until native done",
+  "active_checkpoint": "phase1_1_bc/conditional",
+  "controller": "M1.3",
+  "original_record_limit": 3000,
+  "record_limit": 24001,
+  "evaluate_sha256": "8bcd11b8d6344e3f551235c7b704fd81a84a80b4b545886fc660769a354716b3",
+  "script_sha256": "22d19ae146611fc922745f16ea49fb490c571ae282f1bebc3c9004cd5862ee2f",
+  "pov_size": [
+    64,
+    64
+  ],
+  "action_repeat": 1,
+  "training": false,
+  "dapg": false,
+  "seeds": [
+    11,
+    23,
+    47,
+    83,
+    149,
+    211,
+    307,
+    401,
+    503,
+    607
+  ]
+}

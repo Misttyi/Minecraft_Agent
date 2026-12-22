@@ -1,0 +1,11 @@
+﻿arm,seed,steps,completed,raw_alive,raw_life,server_death,waiting_noops,recovery_reads,macros,old_recorder_limit_reached,sources,log,log_sha256
+bc11,11,23968,True,True,20.0,,0,0,2450,False,"{""bc"": 2080, ""controller"": 370}",mc_2711.log,0183dab08f88b0c6c49d61b06a23484e41bc70332acadd141350c2f4f23bf313
+bc11,23,23996,True,True,3.166668,,0,0,2893,False,"{""bc"": 2097, ""controller"": 796}",mc_2712.log,3d42d81a9dca3509a60eff639fded2f07002830690b1f86cc3c90a85eec62598
+bc11,47,23990,True,True,20.0,,0,0,2857,False,"{""bc"": 2243, ""controller"": 614}",mc_2713.log,6a9500c9e0f756321ecf647b462c6420699292e4330cee8b7cbeede632e58f73
+bc11,83,23918,True,True,20.0,,0,0,2686,False,"{""bc"": 754, ""controller"": 1932}",mc_2714.log,ca90e7f6062fc734543f621458f4f0da806d38376c5caa764135696f632c1a62
+bc11,149,6455,False,False,0.0,was slain by Zombie,19,0,522,False,"{""bc"": 256, ""controller"": 266}",mc_2715.log,e28d59625e4d7f34ef85a24019482c697c7d73d743b6327ca4bc0eb98e00d476
+bc11,211,23958,True,True,20.0,,0,0,2189,False,"{""bc"": 1909, ""controller"": 280}",mc_2716.log,661ae45211b87b6ad687eacb7667f6158f7003632769b8d2defd3f78e12f7699
+bc11,307,23976,True,True,20.0,,0,0,2653,False,"{""bc"": 2194, ""controller"": 459}",mc_2717.log,2f05d1a60125ea485b2e2657d3cdcab76b92d6284b675299007c6a925f8a6fe7
+bc11,401,1683,False,False,0.0,was slain by Zombie,19,0,133,False,"{""bc"": 115, ""controller"": 18}",mc_2718.log,929821659c79f883ef30104f9a48eaaf7fa7fc1d7bf87a36f658c0d79633da87
+bc11,503,23986,True,True,20.0,,0,0,2345,False,"{""bc"": 1944, ""controller"": 401}",mc_2719.log,7a5d5031aba89fe288cb80d6e37aaf7cf60bda15a60c3c8d2b66f446e3bc7342
+bc11,607,23956,True,True,20.0,,0,0,2275,False,"{""bc"": 491, ""controller"": 1784}",mc_2720.log,cfb73d2f1fd5888c8c46dd80aaaf5997e72b3e996f80e704535e6ef991753200
